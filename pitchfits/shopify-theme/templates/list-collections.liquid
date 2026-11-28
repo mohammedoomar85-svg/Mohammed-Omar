@@ -1,0 +1,6 @@
+<section class="col-hero"><div class="wrap"><h1 class="display">Collections</h1></div></section>
+<div class="wrap chips" style="padding:30px 20px 80px">
+  {%- assign groups = 'National Teams|Club Kits|Classic Club Kits|Classic National Kits' | split: '|' -%}
+  <a href="{{ routes.collections_url }}/all">All Jerseys</a>{%- for g in groups -%}<a href="{{ routes.collections_url }}/types?q={{ g | url_encode }}">{{ g }}</a>{%- endfor -%}
+  {%- for c in collections -%}{%- if c.handle != 'all' -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endif -%}{%- endfor -%}
+</div>

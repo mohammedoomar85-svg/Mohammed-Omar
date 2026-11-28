@@ -1,0 +1,12 @@
+<a href="{{ routes.collections_url }}/all?sort_by=created-descending">New</a>
+<a href="{{ routes.collections_url }}/types?q=Club%20Kits">Club Kits</a>
+<a href="{{ routes.collections_url }}/types?q=National%20Teams">National Teams</a>
+{%- if mobile -%}
+<a href="{{ routes.collections_url }}/types?q=Classic%20Club%20Kits">Classic Club Kits</a>
+<a href="{{ routes.collections_url }}/types?q=Classic%20National%20Kits">Classic National Kits</a>
+{%- else -%}
+<div class="dd"><a href="{{ routes.collections_url }}/all">Classic Kits ▾</a>
+  <div class="dd-menu"><a href="{{ routes.collections_url }}/types?q=Classic%20Club%20Kits">Classic Club Kits</a><a href="{{ routes.collections_url }}/types?q=Classic%20National%20Kits">Classic National Kits</a></div></div>
+{%- endif -%}
+<a href="{{ routes.root_url }}#custom">Customize</a>
+<a href="{{ routes.collections_url }}/all" class="sale">Sale</a>

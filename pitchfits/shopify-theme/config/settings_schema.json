@@ -1,0 +1,15 @@
+[
+  { "name": "theme_info", "theme_name": "PitchFits", "theme_version": "1.0.0", "theme_author": "PitchFits", "theme_documentation_url": "https://pitchfits.com", "theme_support_url": "https://pitchfits.com" },
+  { "name": "Store", "settings": [
+    { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping from ($)", "default": 75 },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@pitchfits.com" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" },
+    { "type": "url", "id": "tiktok", "label": "TikTok link" }
+  ] },
+  { "name": "Home page", "settings": [
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero label", "default": "Black Friday — All Jerseys $45" },
+    { "type": "text", "id": "hero_price", "label": "Hero price", "default": "$45" },
+    { "type": "text", "id": "promo_tag", "label": "Promo sticker", "default": "-$20" },
+    { "type": "textarea", "id": "promo_text", "label": "Promo text", "default": "Every jersey $45 — was $65. National teams, clubs and classics. While stock lasts." }
+  ] }
+]

@@ -1,0 +1,31 @@
+{%- liquid
+  assign title = collection.title
+  if collection.handle == 'types' or collection.handle == 'vendors'
+    assign title = current_tags | default: collection.title
+  endif
+  if collection.handle == 'all'
+    assign title = 'All Jerseys'
+  endif
+-%}
+{%- assign q = '' -%}{%- if collection.handle == 'types' or collection.handle == 'vendors' -%}{%- assign q = collection.title -%}{%- endif -%}
+<section class="col-hero"><div class="wrap"><p class="hero-tag">{% if collection.handle == 'all' %}Every kit in the store{% else %}PitchFits{% endif %}</p><h1 class="display">{{ q | default: title }}</h1></div></section>
+<div class="wrap">
+  <div class="toolbar"><div class="chips">
+    <a href="{{ routes.collections_url }}/all" class="{% if collection.handle == 'all' %}on{% endif %}">All</a>
+    {%- assign groups = 'National Teams|Club Kits|Classic Club Kits|Classic National Kits' | split: '|' -%}
+    {%- for g in groups -%}{%- assign n = collections.all.products | where: 'type', g -%}{%- if n.size > 0 -%}<a href="{{ routes.collections_url }}/types?q={{ g | url_encode }}" class="{% if q == g %}on{% endif %}">{{ g }}</a>{%- endif -%}{%- endfor -%}
+  </div></div>
+  {%- paginate collection.products by 48 -%}
+  {%- assign teams = collection.products | map: 'vendor' | uniq | sort -%}
+  {%- if teams.size > 1 -%}<div class="chips teams" id="teams"><a href="#" data-team-filter="" class="on">All teams</a>{%- for t in teams -%}<a href="#" data-team-filter="{{ t | escape }}">{{ t }}</a>{%- endfor -%}</div>{%- endif -%}
+  <div class="toolbar" style="padding-top:0"><span id="count" style="font-weight:700">{{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</span>
+    <select id="sort" aria-label="Sort">
+      {%- assign sorts = 'manual:Featured|best-selling:Best selling|title-ascending:Team A–Z|price-ascending:Price: low to high|price-descending:Price: high to low|created-descending:Newest' | split: '|' -%}
+      {%- for s in sorts -%}{%- assign kv = s | split: ':' -%}<option value="{{ kv[0] }}" {% if collection.sort_by == kv[0] %}selected{% endif %}>{{ kv[1] }}</option>{%- endfor -%}
+    </select></div>
+  <div class="grid" id="colGrid" style="padding-bottom:40px">
+    {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- else -%}<p class="empty" style="grid-column:1/-1">No products here yet. <a href="{{ routes.collections_url }}/all" style="text-decoration:underline">See all jerseys</a></p>{%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<div style="text-align:center;padding-bottom:60px">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</div>

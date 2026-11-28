@@ -1,0 +1,20 @@
+<section class="news block"><div class="wrap">
+  <h2 class="display">Get <em>10% Off</em> Your First Kit</h2>
+  <p>Join the squad for drops, restocks and members-only deals. Code WELCOME10 works on full-price jerseys.</p>
+  {%- form 'customer', id: 'newsForm' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    {%- if form.posted_successfully? -%}<p style="color:var(--accent);font-weight:700">You're in! Watch your inbox.</p>{%- endif -%}
+    <input type="email" name="contact[email]" required placeholder="Enter your email" aria-label="Email"><button class="btn accent">Join Now</button>
+  {%- endform -%}
+</div></section>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div><div class="logo">PITCH<b>FITS</b></div><p>Football jerseys for fans across the USA. National team, club and classic kits, delivered to your door.</p>
+      <div class="social">{% if settings.instagram != blank %}<a href="{{ settings.instagram }}" aria-label="Instagram">{% render 'icon', name: 'ig' %}</a>{% endif %}{% if settings.tiktok != blank %}<a href="{{ settings.tiktok }}" aria-label="TikTok">{% render 'icon', name: 'tt' %}</a>{% endif %}</div></div>
+    <div><h4>Shop</h4><a href="{{ routes.collections_url }}/all?sort_by=created-descending">New Arrivals</a><a href="{{ routes.collections_url }}/types?q=National%20Teams">National Teams</a><a href="{{ routes.collections_url }}/types?q=Classic%20Club%20Kits">Classic Club Kits</a><a href="{{ routes.collections_url }}/types?q=Classic%20National%20Kits">Classic National Kits</a><a href="{{ routes.collections_url }}/all">Sale</a></div>
+    <div><h4>Help</h4><a href="/pages/track-your-order">Track Your Order</a><a href="/pages/shipping-policy">Shipping Policy</a><a href="/pages/returns-refunds">Returns &amp; Refunds</a><a href="/pages/size-guide">Size Guide</a><a href="/pages/faq">FAQ</a></div>
+    <div><h4>Company</h4><a href="/pages/about-us">About Us</a><a href="/pages/contact">Contact Us</a><a href="/pages/privacy-policy">Privacy Policy</a><a href="/pages/terms-of-service">Terms of Service</a><a href="mailto:{{ settings.support_email }}">{{ settings.support_email }}</a></div>
+  </div>
+  <div class="bottom"><span>© {{ 'now' | date: '%Y' }} {{ shop.name }} — All rights reserved.</span>{% render 'pay-badges' %}</div>
+</div></footer>
+{% schema %}{ "name": "Footer" }{% endschema %}

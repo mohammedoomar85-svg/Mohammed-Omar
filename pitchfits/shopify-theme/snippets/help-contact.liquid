@@ -1,0 +1,20 @@
+
+<p class="lead">Have a question about an order, sizing or a product? Our team replies to every message within 24 hours, Monday to Saturday.</p>
+<div class="info-grid">
+  <div><b>Email</b><p><a href="mailto:support@pitchfits.com">support@pitchfits.com</a></p></div>
+  <div><b>Support hours</b><p>Monday – Saturday<br>9:00 AM – 6:00 PM (ET)</p></div>
+  <div><b>Response time</b><p>Within 24 hours (business days)</p></div>
+  <div><b>Social</b><p>Instagram &amp; TikTok: @pitchfits</p></div>
+</div>
+<h2>Send us a message</h2>
+{%- form 'contact', class: 'info-form' -%}
+  {%- if form.posted_successfully? -%}<p class="note">Thanks! Your message was sent. We reply within 24 hours.</p>{%- endif -%}
+  {{ form.errors | default_errors }}
+  <div class="row2"><input name="contact[name]" placeholder="Your name" required aria-label="Name"><input name="contact[email]" type="email" placeholder="Your email" required aria-label="Email"></div>
+  <input name="contact[order]" placeholder="Order number (optional), e.g. #1001" aria-label="Order number">
+  <select name="contact[topic]" required aria-label="Topic"><option value="">What is it about?</option><option>Order status / tracking</option><option>Return or exchange</option><option>Damaged or wrong item</option><option>Sizing question</option><option>Product question</option><option>Something else</option></select>
+  <textarea name="contact[body]" rows="5" placeholder="How can we help?" required aria-label="Message"></textarea>
+  <button class="btn">Send Message</button>
+{%- endform -%}
+<h2>Before you write</h2>
+<p>Many answers are already in our <a href="/pages/faq">FAQ</a>, <a href="/pages/shipping-policy">Shipping Policy</a> and <a href="/pages/returns-refunds">Returns &amp; Refunds</a> pages. If you're contacting us about an order, please include your order number so we can help faster.</p>

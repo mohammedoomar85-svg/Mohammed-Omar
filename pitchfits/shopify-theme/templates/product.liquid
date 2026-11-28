@@ -1,0 +1,91 @@
+{%- liquid
+  assign season = ''
+  assign pname = ''
+  assign pnum = ''
+  assign badge = ''
+  for tag in product.tags
+    if tag contains 'season:'
+      assign season = tag | remove_first: 'season:'
+    elsif tag contains 'print-name:'
+      assign pname = tag | remove_first: 'print-name:'
+    elsif tag contains 'print-number:'
+      assign pnum = tag | remove_first: 'print-number:'
+    elsif tag contains 'badge:'
+      assign badge = tag | remove_first: 'badge:'
+    endif
+  endfor
+  assign v = product.selected_or_first_available_variant
+  assign off = 0
+  if v.compare_at_price > v.price
+    assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+  endif
+  assign size_opt = product.options_with_values | where: 'name', 'Size' | first
+  assign print_opt = product.options_with_values | where: 'name', 'Print' | first
+-%}
+<div class="wrap">
+  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.collections_url }}/types?q={{ product.type | url_encode }}">{{ product.type }}</a> / {{ product.title }}</div>
+  <div class="pdp" id="pdp">
+    <div class="gallery">
+      <div class="main has-photo"><div class="badges">{% if off > 0 %}<span class="badge sale">-{{ off }}%</span>{% endif %}{% if badge != '' %}<span class="badge hot">{{ badge }}</span>{% endif %}</div>
+        <div id="mainView" style="display:contents">{{ product.featured_image | image_url: width: 1200 | image_tag: class: 'photo', alt: product.title, widths: '600,900,1200', sizes: '(max-width: 860px) 100vw, 55vw' }}</div></div>
+      {%- if product.images.size > 1 -%}<div class="thumbs">{%- for img in product.images -%}<button data-view="{{ img | image_url: width: 1200 }}" class="{% if forloop.first %}on{% endif %}" aria-label="Photo {{ forloop.index }}">{{ img | image_url: width: 300 | image_tag: class: 'photo', alt: product.title }}</button>{%- endfor -%}</div>{%- endif -%}
+    </div>
+    <div class="pinfo">
+      <div class="meta-line">{{ product.vendor }}{% if season != '' %} · {{ season }}{% endif %}</div>
+      <h1 class="display">{{ product.title }}</h1>
+      <div class="price"><span class="now {% if off > 0 %}on-sale{% endif %}" id="price">{{ v.price | money }}</span><s id="compare" {% unless v.compare_at_price > v.price %}hidden{% endunless %}>{{ v.compare_at_price | money }}</s>{% if v.compare_at_price > v.price %}<span class="save-pill" id="save">SAVE {{ v.compare_at_price | minus: v.price | money }}</span>{% endif %}</div>
+      <div class="installments">Or 4 interest-free payments of <b>{{ v.price | divided_by: 4 | money }}</b> with Klarna, Afterpay or Affirm</div>
+
+      {%- form 'product', product, id: 'productForm' -%}
+        <input type="hidden" name="id" id="variantId" value="{{ v.id }}">
+        {%- if size_opt -%}
+        <div class="opt"><label class="h"><span>Size: <span id="sizeLbl" style="color:var(--muted)">Select</span></span><a href="/pages/size-guide">How to measure</a></label>
+          <div class="sizes">{%- for val in size_opt.values -%}<button type="button" data-size="{{ val | escape }}">{{ val }}</button>{%- endfor -%}</div></div>
+        {%- endif -%}
+        {%- if print_opt -%}
+        <div class="opt"><label class="h"><span>Name &amp; Number</span></label>
+          <div class="print-opts">
+            {%- for val in print_opt.values -%}
+              {%- liquid
+                assign title = val
+                assign sub = ''
+                if val == 'As Pictured'
+                  assign title = 'As pictured: ' | append: pname | append: ' #' | append: pnum
+                  assign sub = 'Exactly like the photos'
+                elsif val == 'No Name/Number'
+                  assign title = 'No name / number'
+                  assign sub = 'Clean jersey'
+                elsif val == 'Custom Name & Number'
+                  assign title = 'Custom name &amp; number'
+                  assign sub = 'Your name, your number'
+                endif
+              -%}
+              <label class="print-opt"><input type="radio" name="pf-print" value="{{ val | escape }}" {% if forloop.first %}checked{% endif %}><span><b>{{ title }}</b><small>{{ sub }}</small></span><em data-print-price="{{ val | escape }}"></em></label>
+            {%- endfor -%}
+          </div>
+          <div class="custom-fields" id="custFields"><input id="cName" name="properties[Name]" maxlength="12" placeholder="Name" disabled><input id="cNum" name="properties[Number]" maxlength="2" inputmode="numeric" placeholder="No." disabled></div></div>
+        {%- endif -%}
+        <div class="buy-row"><div class="qty"><button type="button" data-pq="-1" aria-label="Less">−</button><span id="pq">1</span><button type="button" data-pq="1" aria-label="More">+</button></div>
+          <input type="hidden" name="quantity" id="qtyInput" value="1">
+          <button class="btn" id="addBtn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to Cart — <span id="btnPrice">{{ v.price | money }}</span>{% else %}Sold Out{% endif %}</button></div>
+      {%- endform -%}
+
+      <div class="perks">
+        <div>{% render 'icon', name: 'truck' %} Free US shipping on orders ${{ settings.free_shipping_threshold }}+ · Delivered in 5–7 business days anywhere in the USA</div>
+        <div>{% render 'icon', name: 'back' %} 30-day hassle-free returns</div>
+        <div>{% render 'icon', name: 'lock' %} Secure checkout — SSL encrypted</div>
+      </div>
+      {% render 'pay-badges' %}
+      <div style="margin-top:22px">
+        <details class="acc" open><summary>Details</summary><div class="rte">{{ product.description }}</div><ul><li>Lightweight, breathable performance fabric</li><li>Athletic fit — between sizes? Size up one</li><li>Machine wash cold, inside out — do not iron the print</li></ul></details>
+        <details class="acc"><summary>Shipping &amp; Returns</summary><p>Every order is delivered in 5–7 business days anywhere in the USA, with tracking. Free shipping on orders over ${{ settings.free_shipping_threshold }}. Returns accepted within 30 days for unworn items (custom name/number items are final sale). <a href="/pages/shipping-policy" style="text-decoration:underline">Shipping</a> · <a href="/pages/returns-refunds" style="text-decoration:underline">Returns</a></p></details>
+      </div>
+    </div>
+  </div>
+  {%- assign related = collections.all.products | where: 'vendor', product.vendor -%}
+  {%- assign related2 = collections.all.products | where: 'type', product.type -%}
+  {%- assign rel = related | concat: related2 | uniq -%}
+  <div class="sec-head"><h2 class="display">You May Also Like</h2></div>
+  <div class="grid" style="padding-bottom:72px">{%- assign c = 0 -%}{%- for p in rel -%}{%- if p.id != product.id and c < 4 -%}{% render 'product-card', product: p %}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}</div>
+</div>
+<script type="application/json" id="productJson">{{ product | json }}</script>

@@ -1,0 +1,15 @@
+<div class="announce">
+  {%- for block in section.blocks -%}<span class="{% if forloop.first %}on{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endfor -%}
+</div>
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 6,
+  "blocks": [{ "type": "message", "name": "Message", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Free US shipping on orders $75+" }] }],
+  "default": { "blocks": [
+    { "type": "message", "settings": { "text": "🖤 BLACK FRIDAY SALE — ALL JERSEYS $45 (WAS $65)" } },
+    { "type": "message", "settings": { "text": "🚚 FREE US SHIPPING ON ORDERS $75+ · DELIVERED IN 5–7 DAYS" } },
+    { "type": "message", "settings": { "text": "⚽ WORLD CUP 2026 KITS IN STOCK" } }
+  ] }
+}
+{% endschema %}

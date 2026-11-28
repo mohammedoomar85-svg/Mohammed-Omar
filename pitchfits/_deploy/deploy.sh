@@ -5,10 +5,10 @@ cd "$(dirname "$0")/.."
 python3 - <<'PY'
 import base64, json, pathlib
 root = pathlib.Path(".")
-skip = {"_src", "_deploy", "preview"}
+skip = {"_src", "_deploy", "preview", "shopify-theme"}
 items = []
 for p in sorted(root.rglob("*")):
-    if p.is_dir() or p.parts[0] in skip or p.name in {"README.md", "wrangler.jsonc", ".assetsignore"}: continue
+    if p.is_dir() or p.parts[0] in skip or p.name in {"README.md", "wrangler.jsonc", ".assetsignore", "shopify-products.csv"}: continue
     items.append({"key": p.as_posix(), "value": base64.b64encode(p.read_bytes()).decode(), "base64": True})
 pathlib.Path("_deploy/kv.json").write_text(json.dumps(items))
 print(len(items), "files")

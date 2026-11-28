@@ -1,0 +1,36 @@
+{%- liquid
+  assign tag = ''
+  assign updated = ''
+  case page.handle
+    when 'about-us'
+      assign tag = 'Our Story'
+    when 'contact'
+      assign tag = 'We're Here To Help'
+    when 'track-your-order'
+      assign tag = 'Where's My Jersey?'
+    when 'shipping-policy'
+      assign tag = 'Delivered In 5–7 Days'
+      assign updated = '<p class="updated">Last updated: November 24, 2026</p>'
+    when 'returns-refunds'
+      assign tag = '30-Day Returns'
+      assign updated = '<p class="updated">Last updated: November 24, 2026</p>'
+    when 'size-guide'
+      assign tag = 'Find Your Fit'
+    when 'faq'
+      assign tag = 'Frequently Asked Questions'
+    when 'privacy-policy'
+      assign tag = 'Your Privacy Matters'
+      assign updated = '<p class="updated">Last updated: November 24, 2026</p>'
+    when 'terms-of-service'
+      assign tag = 'The Rules Of The Game'
+      assign updated = '<p class="updated">Last updated: November 24, 2026</p>'
+  endcase
+-%}
+<section class="col-hero"><div class="wrap"><p class="hero-tag">{{ tag | default: 'PitchFits' }}</p><h1 class="display">{{ page.title }}</h1>{{ updated }}</div></section>
+<div class="wrap info-layout">
+  <aside class="info-side"><h4>Help</h4><a href="/pages/track-your-order" class="{% if page.handle == 'track-your-order' %}on{% endif %}">Track Your Order</a><a href="/pages/shipping-policy" class="{% if page.handle == 'shipping-policy' %}on{% endif %}">Shipping Policy</a><a href="/pages/returns-refunds" class="{% if page.handle == 'returns-refunds' %}on{% endif %}">Returns &amp; Refunds</a><a href="/pages/size-guide" class="{% if page.handle == 'size-guide' %}on{% endif %}">Size Guide</a><a href="/pages/faq" class="{% if page.handle == 'faq' %}on{% endif %}">FAQ</a><h4>Company</h4><a href="/pages/about-us" class="{% if page.handle == 'about-us' %}on{% endif %}">About Us</a><a href="/pages/contact" class="{% if page.handle == 'contact' %}on{% endif %}">Contact Us</a><a href="/pages/privacy-policy" class="{% if page.handle == 'privacy-policy' %}on{% endif %}">Privacy Policy</a><a href="/pages/terms-of-service" class="{% if page.handle == 'terms-of-service' %}on{% endif %}">Terms of Service</a></aside>
+  <article class="info-body">
+    {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+    {%- case page.handle -%}{%- when 'about-us' -%}{% render 'help-about-us' %}{%- when 'contact' -%}{% render 'help-contact' %}{%- when 'track-your-order' -%}{% render 'help-track-your-order' %}{%- when 'shipping-policy' -%}{% render 'help-shipping-policy' %}{%- when 'returns-refunds' -%}{% render 'help-returns-refunds' %}{%- when 'size-guide' -%}{% render 'help-size-guide' %}{%- when 'faq' -%}{% render 'help-faq' %}{%- when 'privacy-policy' -%}{% render 'help-privacy-policy' %}{%- when 'terms-of-service' -%}{% render 'help-terms-of-service' %}{%- endcase -%}
+  </article>
+</div>

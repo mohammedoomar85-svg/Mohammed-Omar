@@ -1,0 +1,37 @@
+{%- liquid
+  assign season = ''
+  assign pname = ''
+  assign pnum = ''
+  assign badge = ''
+  for tag in product.tags
+    if tag contains 'season:'
+      assign season = tag | remove_first: 'season:'
+    elsif tag contains 'print-name:'
+      assign pname = tag | remove_first: 'print-name:'
+    elsif tag contains 'print-number:'
+      assign pnum = tag | remove_first: 'print-number:'
+    elsif tag contains 'badge:'
+      assign badge = tag | remove_first: 'badge:'
+    endif
+  endfor
+  assign v = product.selected_or_first_available_variant
+  assign off = 0
+  if v.compare_at_price > v.price
+    assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+  endif
+-%}
+<div class="card" data-team="{{ product.vendor | escape }}">
+  <a class="media has-photo" href="{{ product.url }}">
+    <div class="badges">{% if off > 0 %}<span class="badge sale">-{{ off }}%</span>{% endif %}{% if badge != '' %}<span class="badge {% if badge == 'Best Seller' %}hot{% endif %}">{{ badge }}</span>{% endif %}</div>
+    {%- if product.images.size > 0 -%}
+      {{ product.images[0] | image_url: width: 700 | image_tag: class: 'photo a', loading: 'lazy', alt: product.title, widths: '360,540,700', sizes: '(max-width: 600px) 50vw, 25vw' }}
+      {%- if product.images.size > 1 -%}{{ product.images[1] | image_url: width: 700 | image_tag: class: 'photo b', loading: 'lazy', alt: product.title, widths: '360,540,700', sizes: '(max-width: 600px) 50vw, 25vw' }}{%- endif -%}
+    {%- endif -%}
+  </a>
+  <a class="info" href="{{ product.url }}">
+    <div class="meta-line">{{ product.vendor }}{% if season != '' %} · {{ season }}{% endif %}</div>
+    <div class="name">{{ product.title }}</div>
+    {% if pname != '' %}<div class="print-line">{{ pname }} #{{ pnum }}</div>{% endif %}
+    <div class="price"><span class="now {% if off > 0 %}on-sale{% endif %}">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</div>
+  </a>
+</div>

@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" data-open="mnav" aria-label="Menu">{% render 'icon', name: 'menu' %}</button>
+    <a href="{{ routes.root_url }}" class="logo">PITCH<b>FITS</b></a>
+    <nav class="nav">{% render 'nav-links' %}</nav>
+    <div class="icons">
+      <button class="icon-btn" data-toggle-search aria-label="Search">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}<a class="icon-btn" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', name: 'user' %}</a>{%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="Cart">{% render 'icon', name: 'bag' %}<span class="cart-count">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+  <div class="search-bar"><div class="wrap"><form action="{{ routes.search_url }}"><input type="hidden" name="type" value="product"><input name="q" type="search" placeholder="Search teams, players, seasons..." autocomplete="off" aria-label="Search"></form></div></div>
+</header>
+<div class="mnav" id="mnav"><div class="shade" data-close></div><div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="logo">PITCH<b>FITS</b></span><button class="icon-btn" data-close aria-label="Close">{% render 'icon', name: 'close' %}</button></div>
+  {% render 'nav-links', mobile: true %}
+</div></div>
+{% schema %}{ "name": "Header" }{% endschema %}

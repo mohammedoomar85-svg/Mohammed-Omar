@@ -29,3 +29,7 @@
 لنشر أي تعديل (من مجلد pitchfits):
 `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=ae018db2123239b93e001c02d2e15cb6 bash _deploy/deploy.sh`
 الملفات تنحفظ في KV (`pitchfits-site`) و `_deploy/worker.js` يعرضها.
+
+## Shopify
+- الثيم: `shopify-theme/` (ZIP جاهز في `downloads/pitchfits-shopify-theme.zip`)
+- المنتجات: `downloads/pitchfits-products.csv` (يتولد من `node _src/shopify_csv.js`)
