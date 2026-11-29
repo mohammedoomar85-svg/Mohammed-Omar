@@ -34,6 +34,8 @@ copyFileSync(join(here, 'admin.html'), join(here, 'dist', 'admin.html'));
 copyFileSync(join(here, 'privacy.html'), join(here, 'dist', 'privacy.html'));
 for (const f of ['favicon.svg', 'apple-touch-icon.png']) copyFileSync(join(here, f), join(here, 'dist', f));
 cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
+// Digital business card opened by the NFC card: /card/
+cpSync(join(here, 'card'), join(here, 'dist', 'card'), { recursive: true });
 // The Diwaniya party game is a standalone page served at /diwaniya/.
 mkdirSync(join(here, 'dist', 'diwaniya'), { recursive: true });
 copyFileSync(join(here, '..', 'diwaniya', 'index.html'), join(here, 'dist', 'diwaniya', 'index.html'));
