@@ -456,7 +456,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var sec = el('section', 'gsec'); sec.id = g.id;
     var head = el('div', 'ghead ' + g.cls);
     var h = el('h2', null, g.title); head.appendChild(h);
-    head.appendChild(el('span', 'gcount', lang === 'ar' ? digits(g.items.length) + ' لعبة' : g.items.length + ' toys'));
     if (g.href && limit) { var a = el('a', 'gmore', lang === 'ar' ? 'شوف الكل ←' : 'See all →'); a.href = g.href; head.appendChild(a); }
     sec.appendChild(head);
     var grid = el('div', 'grid-in');
@@ -488,7 +487,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       var n = P.filter(function (p) { return p.t === t; }).length;
       a.appendChild(el('span', 'n', digits(t)));
       a.appendChild(el('span', 'u', lang === 'ar' ? (t === 2 ? 'دينار' : 'دنانير') : 'KWD'));
-      a.appendChild(el('span', 'c', lang === 'ar' ? 'عروض · ' + digits(n) + ' لعبة' : 'Deals · ' + n + ' toys'));
+      a.appendChild(el('span', 'c', lang === 'ar' ? 'عروض' : 'Deals'));
       tiers.appendChild(a);
     });
     box.appendChild(tiers);
@@ -499,7 +498,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
      ['/brands/', 'c-brands', '⭐', 'البراندات', 'Brands', function (p) { return p.b; }]].forEach(function (c) {
       var a = el('a', 'cat ' + c[1]); a.href = c[0];
       a.appendChild(el('span', 'ic', c[2])); a.appendChild(el('b', null, lang === 'ar' ? c[3] : c[4]));
-      var n = P.filter(c[5]).length; a.appendChild(el('small', null, lang === 'ar' ? digits(n) + ' لعبة' : n + ' toys'));
       cats.appendChild(a);
     });
     box.appendChild(cats);
@@ -515,7 +513,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       var a = el('a', 'btile'); a.href = '/brands/' + b.slug + '/';
       a.appendChild(brandLogo(b, 'tile'));
       var ph = el('div', 'ph'); [0, 1, 2].forEach(function (k) { if (!items[k]) return; var img = el('img'); img.src = '/shop/p/' + items[k].id + '.jpg'; img.alt = ''; img.loading = 'lazy'; ph.appendChild(img); });
-      a.appendChild(ph); a.appendChild(el('h3', null, b[lang])); a.appendChild(el('span', 'gcount', lang === 'ar' ? digits(items.length) + ' لعبة' : items.length + ' toys'));
+      a.appendChild(ph); a.appendChild(el('h3', null, b[lang]));
       wrap.appendChild(a);
     });
     return wrap;
