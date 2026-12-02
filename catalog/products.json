@@ -1,0 +1,823 @@
+[
+{
+"id": "ball-fc3",
+"tier": 2,
+"cost": 1.25,
+"ar": "كرة قدم مقاس ٣",
+"en": "Football, size 3",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 105
+}
+},
+{
+"id": "ball-fc2",
+"tier": 2,
+"cost": 1.25,
+"ar": "كرة قدم صغيرة مقاس ٢",
+"en": "Small football, size 2",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 106
+}
+},
+{
+"id": "ball-bb",
+"tier": 2,
+"cost": 1.25,
+"ar": "كرة سلة",
+"en": "Basketball",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 107
+}
+},
+{
+"id": "side-wheels",
+"tier": 2,
+"cost": 1.0,
+"ar": "عجلات مساعدة للدراجة",
+"en": "Bike training wheels",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 83
+}
+},
+{
+"id": "light-a53",
+"tier": 2,
+"cost": 0.85,
+"ar": "ضوء خلفي للدراجة يشحن USB",
+"en": "USB rear bike light",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 84
+}
+},
+{
+"id": "light-a11",
+"tier": 2,
+"cost": 1.0,
+"ar": "ضوء لعجلة الدراجة",
+"en": "Bike wheel light",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 85
+}
+},
+{
+"id": "light-ld109",
+"tier": 2,
+"cost": 1.125,
+"ar": "ضوء أمامي للدراجة",
+"en": "Front bike light",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 86
+}
+},
+{
+"id": "slimy-orig",
+"tier": 2,
+"cost": 1.575,
+"was": 2.25,
+"ar": "سلايم أصلي ١٥٠ جرام",
+"en": "Slimy original, 150 g",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 266
+}
+},
+{
+"id": "slimy-marble",
+"tier": 2,
+"cost": 1.575,
+"was": 2.25,
+"ar": "سلايم ماربل ١٥٠ جرام",
+"en": "Slimy marble, 150 g",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 265
+}
+},
+{
+"id": "slimy-fluffy",
+"tier": 2,
+"cost": 1.75,
+"was": 2.5,
+"ar": "سلايم منفوش ١٠٠ جرام",
+"en": "Super fluffy slime, 100 g",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 271
+}
+},
+{
+"id": "dough-500",
+"tier": 2,
+"cost": 1.75,
+"was": 2.5,
+"ar": "عجين ٤ ألوان ٥٠٠ جرام مع أدوات",
+"en": "Play dough 4 colours, 500 g, with tools",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 270
+}
+},
+{
+"id": "fidget-blox",
+"tier": 2,
+"cost": 1.75,
+"was": 2.5,
+"ar": "مكعبات فدجت",
+"en": "Fidget Blox",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 20
+}
+},
+{
+"id": "braineez",
+"tier": 2,
+"cost": 1.575,
+"was": 2.25,
+"ar": "شخصية Braineez المطاطية",
+"en": "Braineez stretch figure",
+"src": {
+"t": "xlsx",
+"f": "39251a7c",
+"r": 41
+}
+},
+{
+"id": "street-smash",
+"tier": 2,
+"cost": 1.575,
+"was": 2.25,
+"ar": "شخصية Street Smash المطاطية",
+"en": "Street Smash stretch figure",
+"src": {
+"t": "xlsx",
+"f": "39251a7c",
+"r": 42
+}
+},
+{
+"id": "light-tx300",
+"tier": 3,
+"cost": 2.0,
+"ar": "ضوء أمامي قوي للدراجة يشحن USB",
+"en": "Strong USB front bike light",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 88
+}
+},
+{
+"id": "chicken-fried",
+"tier": 3,
+"cost": 2.45,
+"was": 3.5,
+"ar": "دجاجة الضغط المقلية",
+"en": "Squeeze-me fried chicken",
+"src": {
+"t": "xlsx",
+"f": "f70d4484",
+"r": 20
+}
+},
+{
+"id": "chicken-shake",
+"tier": 3,
+"cost": 2.45,
+"was": 3.5,
+"ar": "دجاجة الضغط Shake Me",
+"en": "Shake-me chicken",
+"src": {
+"t": "xlsx",
+"f": "f70d4484",
+"r": 22
+}
+},
+{
+"id": "slammerz",
+"tier": 3,
+"cost": 2.45,
+"was": 3.5,
+"ar": "شخصيات Stretch Slammerz",
+"en": "Stretch Slammerz",
+"src": {
+"t": "xlsx",
+"f": "39251a7c",
+"r": 46
+}
+},
+{
+"id": "electro-stretch",
+"tier": 3,
+"cost": 2.45,
+"was": 3.5,
+"ar": "Stretch Squad إلكترو",
+"en": "Stretch Squad Electro-Stretch",
+"src": {
+"t": "xlsx",
+"f": "39251a7c",
+"r": 48
+}
+},
+{
+"id": "bambolina-20",
+"tier": 3,
+"cost": 2.45,
+"was": 3.5,
+"ar": "دمية بامبولينا ناعمة ٢٠ سم",
+"en": "Bambolina soft doll, 20 cm",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 587
+}
+},
+{
+"id": "kinetic-icecream",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "رمل كينتك: آيس كريم",
+"en": "Kinetic Sand ice cream tub",
+"src": {
+"t": "xlsx",
+"f": "5d0c90cc",
+"r": 4
+}
+},
+{
+"id": "kinetic-mermaid",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "رمل كينتك: حورية البحر",
+"en": "Kinetic Sand mermaid tub",
+"src": {
+"t": "xlsx",
+"f": "5d0c90cc",
+"r": 5
+}
+},
+{
+"id": "dream-giraffe",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "دمية الزرافة الناعمة",
+"en": "Dream Beams giraffe plush",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 140
+}
+},
+{
+"id": "dream-tiger",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "دمية النمر الناعمة",
+"en": "Dream Beams tiger plush",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 147
+}
+},
+{
+"id": "hape-geo",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "بازل الأشكال الهندسية الخشبي",
+"en": "Hape geometry puzzle",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 5
+}
+},
+{
+"id": "mag-tri",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "مثلثات مغناطيسية ٢٤ قطعة",
+"en": "Triangle magnetic tiles, 24 pcs",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 382
+}
+},
+{
+"id": "nikko-mini5",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "سيارات صغيرة ٥ قطع",
+"en": "Nikko mini cars, 5-pack",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 641
+}
+},
+{
+"id": "bubble-wand",
+"tier": 3,
+"cost": 2.765,
+"was": 3.95,
+"ar": "عصا فقاعات كبيرة",
+"en": "Super-size bubble wand",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 369
+}
+},
+{
+"id": "foam-mat",
+"tier": 5,
+"cost": 3.5,
+"ar": "أرضية إسفنج ٦٢×٦٢ سم (باكيت)",
+"en": "Foam floor tiles 62×62 cm (pack)",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 49
+}
+},
+{
+"id": "scooter-mini",
+"tier": 5,
+"cost": 2.5,
+"ar": "سكوتر صغير ٣ عجلات",
+"en": "Mini 3-wheel scooter",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 151
+}
+},
+{
+"id": "light-ld14",
+"tier": 5,
+"cost": 3.0,
+"ar": "ضوء أمامي للدراجة مع باور بنك",
+"en": "Front bike light with power bank",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 92
+}
+},
+{
+"id": "stretch-xxl",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "شخصية Stretch XXL الكبيرة",
+"en": "Stretch XXL",
+"src": {
+"t": "xlsx",
+"f": "39251a7c",
+"r": 45
+}
+},
+{
+"id": "jelly-blox10",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "مكعبات جيلي ١٠ قطع",
+"en": "Jelly Blox, 10 pieces",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 21
+}
+},
+{
+"id": "cleaning-set",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "طقم تنظيف للأطفال ١٢ قطعة",
+"en": "Kids cleaning set, 12 pcs",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 56
+}
+},
+{
+"id": "mini-treasure",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "حفرية الكنز الصغيرة (قطعتين)",
+"en": "Mini treasure dig kit, 2 pcs",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 74
+}
+},
+{
+"id": "dissect-piranha",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "تشريح سمكة البيرانا (لعبة علمية)",
+"en": "Dissect-it piranha",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 282
+}
+},
+{
+"id": "bubble-camera",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "كاميرا الفقاعات",
+"en": "Bubble camera",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 371
+}
+},
+{
+"id": "puzzle-abc",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "بازل الحروف ABC",
+"en": "Find It! ABC puzzle",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 477
+}
+},
+{
+"id": "bambolina-first",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "دميتي الأولى بامبولينا",
+"en": "My first Bambolina doll",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 588
+}
+},
+{
+"id": "bbj-laugh",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "سيارة BB Junior الضاحكة",
+"en": "BB Junior laugh & play car",
+"src": {
+"t": "xlsx",
+"f": "b5b8e207",
+"r": 22
+}
+},
+{
+"id": "bbj-set4",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "مجموعة سياراتي الأولى ٤ قطع",
+"en": "BB Junior my first cars, set of 4",
+"src": {
+"t": "xlsx",
+"f": "b5b8e207",
+"r": 23
+}
+},
+{
+"id": "hape-chef",
+"tier": 5,
+"cost": 4.165,
+"was": 5.95,
+"ar": "طقم الطباخ الصغير الخشبي",
+"en": "Hape little chef cook & serve set",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 24
+}
+},
+{
+"id": "scooter-sk801",
+"tier": 10,
+"cost": 5.5,
+"ar": "سكوتر ٣ عجلات بأضواء · SK-801",
+"en": "3-wheel scooter with lights · SK-801",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 131
+}
+},
+{
+"id": "scooter-sk807",
+"tier": 10,
+"cost": 5.5,
+"ar": "سكوتر ٣ عجلات · SK-807",
+"en": "3-wheel scooter · SK-807",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 132
+}
+},
+{
+"id": "scooter-sk8101",
+"tier": 10,
+"cost": 5.5,
+"ar": "سكوتر ٣ عجلات بموسيقى وأضواء · SK-8101",
+"en": "3-wheel scooter with music & lights · SK-8101",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 133
+}
+},
+{
+"id": "scooter-801a",
+"tier": 10,
+"cost": 6.0,
+"ar": "سكوتر ٣ عجلات · 801-A",
+"en": "3-wheel scooter · 801-A",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 128
+}
+},
+{
+"id": "scooter-2118",
+"tier": 10,
+"cost": 6.5,
+"ar": "سكوتر ٣ عجلات بموسيقى وأضواء · 211-8",
+"en": "3-wheel scooter with music & lights · 211-8",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 127
+}
+},
+{
+"id": "scooter-110",
+"tier": 10,
+"cost": 7.5,
+"ar": "سكوتر ٣ عجلات بموسيقى وأضواء · 110",
+"en": "3-wheel scooter with music & lights · 110",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 126
+}
+},
+{
+"id": "pushcar-609",
+"tier": 10,
+"cost": 5.5,
+"ar": "سيارة دز بالبطارية · 609",
+"en": "Battery push car · 609",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 33
+}
+},
+{
+"id": "pushcar-5168",
+"tier": 10,
+"cost": 5.0,
+"ar": "سيارة دز بالبطارية · 5168",
+"en": "Battery push car · 5168",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 34
+}
+},
+{
+"id": "pushcar-908",
+"tier": 10,
+"cost": 5.0,
+"ar": "سيارة دز بالبطارية · 908",
+"en": "Battery push car · 908",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 35
+}
+},
+{
+"id": "trike-t108",
+"tier": 10,
+"cost": 6.0,
+"ar": "دراجة ٣ عجلات للأطفال",
+"en": "Kids tricycle",
+"src": {
+"t": "pdf",
+"f": "4b2a99f1",
+"n": 74
+}
+},
+{
+"id": "rings-bear",
+"tier": 10,
+"cost": 5.0,
+"ar": "حلقات رمي على شكل دب",
+"en": "Bear ring-toss set",
+"src": {
+"t": "pdf",
+"f": "7005115b",
+"n": 20
+}
+},
+{
+"id": "rings-4",
+"tier": 10,
+"cost": 6.0,
+"ar": "أنفاق الحيوانات ٤ ألوان",
+"en": "Animal ring tunnels, 4 colours",
+"src": {
+"t": "pdf",
+"f": "7005115b",
+"n": 21
+}
+},
+{
+"id": "foam-mat-100",
+"tier": 10,
+"cost": 5.0,
+"ar": "أرضية إسفنج كبيرة ١٠٠×١٠٠ سم",
+"en": "Large foam floor tile 100×100 cm",
+"src": {
+"t": "pdf",
+"f": "44cbf88f",
+"n": 51
+}
+},
+{
+"id": "kinetic-farm",
+"tier": 10,
+"cost": 7.665,
+"was": 10.95,
+"ar": "رمل كينتك: المزرعة",
+"en": "Kinetic Sand farm set",
+"src": {
+"t": "xlsx",
+"f": "5d0c90cc",
+"r": 7
+}
+},
+{
+"id": "kinetic-box",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "صندوق رمل كينتك",
+"en": "Kinetic Sand box set",
+"src": {
+"t": "xlsx",
+"f": "5d0c90cc",
+"r": 8
+}
+},
+{
+"id": "jelly-creative",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "مكعبات جيلي: طقم الإبداع",
+"en": "Jelly Blox creative kit",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 24
+}
+},
+{
+"id": "gem-mining",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "حفرية الذهب والأحجار الكريمة",
+"en": "Gold & gem mining kit",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 86
+}
+},
+{
+"id": "bongo",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "طبول البونغو للصغار",
+"en": "Little baby bongo drums",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 496
+}
+},
+{
+"id": "bambolina-40",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "دمية بامبولينا ٤٠ سم تقول ٥٠ كلمة عربي",
+"en": "Bambolina 40 cm doll, 50 Arabic words",
+"src": {
+"t": "xlsx",
+"f": "7b54ea19",
+"r": 593
+}
+},
+{
+"id": "hape-chefset",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "طقم الشيف الخشبي",
+"en": "Hape chef's cooking set",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 18
+}
+},
+{
+"id": "hape-veg",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "خضار الحديقة الخشبية",
+"en": "Hape garden vegetables",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 73
+}
+},
+{
+"id": "hape-salad",
+"tier": 10,
+"cost": 8.365,
+"was": 11.95,
+"ar": "طقم السلطة الصحية الخشبي",
+"en": "Hape healthy salad playset",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 82
+}
+},
+{
+"id": "hape-bunny",
+"tier": 10,
+"cost": 7.665,
+"was": 10.95,
+"ar": "أرنب التركيب الخشبي",
+"en": "Hape bunny stacker",
+"src": {
+"t": "xlsx",
+"f": "faa1f256",
+"r": 2
+}
+}
+]

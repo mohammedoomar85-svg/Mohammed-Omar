@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>متجر فز و العب</title>
+<title>فز و العب · أرخص ألعاب الأطفال</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="متجر فز و العب | Fizz & Play shop: ألعاب تعليمية أصلية للأطفال في الكويت، تطلبها عبر الواتساب.">
+<meta name="description" content="فز و العب: صالة ألعاب أطفال اقتصادية في الكويت. كل شي بـ ٢ و٣ و٥ و١٠ دنانير، والتوصيل لكل المناطق.">
 <meta name="theme-color" content="#FFC23D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip { flex: none; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .92rem; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* Price tiers */
+.chip.t2[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.chip.t3[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+.chip.t5[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); color: #fff; }
+.chip.t10[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #1B2A4A; }
+.tier-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 90px; }
+.tier-sec + .tier-sec { margin-top: 26px; }
+.tier-head { display: flex; align-items: center; gap: 14px; border-radius: 20px; padding: 12px 16px; color: #fff; }
+.tier-head h2 { font-size: 1.45rem; }
+.tier-head p { margin: 0; opacity: .9; font-weight: 700; }
+.tier-head .big { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; background: rgba(255,255,255,.2); border-radius: 16px; min-width: 64px; text-align: center; padding: 6px 10px; }
+.tier-head.t2 { background: var(--leaf); } .tier-head.t3 { background: var(--sea); } .tier-head.t5 { background: var(--coral); }
+.tier-head.t10 { background: var(--sun); color: #1B2A4A; } .tier-head.t10 .big { background: rgba(27,42,74,.1); }
+.tier-tag { position: absolute; top: 8px; inset-inline-end: 8px; font-family: var(--font-display); font-weight: 800; font-size: .95rem; color: #fff; border-radius: 12px; padding: 2px 10px; }
+.tier-tag.t2 { background: var(--leaf); } .tier-tag.t3 { background: var(--sea); } .tier-tag.t5 { background: var(--coral); } .tier-tag.t10 { background: var(--sun); color: #1B2A4A; }
+.badge.save { background: #1B2A4A; color: #FFC23D; bottom: 8px; top: auto; }
+.was { font-family: var(--font-body); font-size: .85rem; color: var(--muted); font-weight: 500; margin-inline-start: 6px; }
+.grid-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .grid-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .tier-head .big { font-size: 2rem; min-width: 52px; } .tier-head h2 { font-size: 1.2rem; } }
 /* Product grid */
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 10px 120px; }
+.grid { display: block; padding-block: 10px 120px; }
 .card { background: var(--surface); border: 3px solid var(--block); border-radius: 22px; box-shadow: 0 5px 0 var(--block); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .card .ph { aspect-ratio: 1; background: #fff; display: grid; place-items: center; position: relative; }
 .card .ph img { width: 88%; height: 88%; object-fit: contain; }
@@ -146,12 +166,15 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .preview-note.flash { color: var(--coral); font-weight: 700; animation: pop .35s ease; }
 @keyframes pop { 0% { transform: scale(.96); } 60% { transform: scale(1.03); } 100% { transform: none; } }
 
-@media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 @media (max-width: 640px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .card h3 { font-size: .95rem; }
   .price { font-size: 1.1rem; }
   .logo span.name { display: none; }
+  .logo .wordmark { height: 30px; }
+  .actions .pill[href="/play/"] { display: none; }
+  .actions { gap: 6px; }
+  .pill { padding: 4px 10px; }
 }
 </style>
 </head>
@@ -172,8 +195,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
 <main class="wrap">
   <section class="intro">
-    <h1><span lang="ar">متجر فز و العب</span><span lang="en">Fizz &amp; Play shop</span></h1>
-    <p><span lang="ar">ألعاب تعليمية أصلية من وكلاء معتمدين في الكويت. اختار اللي يعجبك وكمّل طلبك. <b>التوصيل ٢ دينار لكل مناطق الكويت.</b></span><span lang="en">Genuine learning toys from authorised distributors in Kuwait. Pick what you like and check out. <b>Delivery is 2 KWD anywhere in Kuwait.</b></span></p>
+    <h1><span lang="ar">أرخص ألعاب الأطفال في الكويت</span><span lang="en">Kuwait's lowest-priced kids' toys</span></h1>
+    <p><span lang="ar">أسعار ثابتة وواضحة: <b>كل شي بـ ٢ و٣ و٥ و١٠ دنانير</b>. اختار، وأضف للسلة، وكمّل طلبك. التوصيل ٢ دينار لكل مناطق الكويت.</span><span lang="en">Simple fixed prices: <b>everything at 2, 3, 5 or 10 KWD</b>. Pick, add to cart and check out. Delivery is 2 KWD anywhere in Kuwait.</span></p>
   </section>
   <nav class="chips" id="chips" aria-label="Categories"></nav>
   <div class="grid" id="grid"></div>
@@ -278,52 +301,79 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 <script>
 (function () {
   var WHATSAPP = '96555803175';
-  // `price` below is the supplier's suggested retail price. We sell 10% below it.
-  // Our own cost (30% below retail) is never put on this page.
-  var DISCOUNT = 0.10;
+  // Every product sits in one price tier (2, 3, 5 or 10 KWD). `was` is the usual shop price, when we know it.
+  // Our own cost is never put on this page.
   var DELIVERY = 2;
-  var CATS = [
-    { id: 'all', ar: 'الكل', en: 'All' },
-    { id: 'build', ar: 'المهندس الصغير', en: 'Little engineer' },
-    { id: 'science', ar: 'العالِم الصغير', en: 'Little scientist' },
-    { id: 'numbers', ar: 'الأرقام والأشكال', en: 'Numbers & shapes' },
-    { id: 'letters', ar: 'الحروف', en: 'Letters' },
-    { id: 'islamic', ar: 'مجسمات إسلامية', en: 'Islamic sets' }
-  ];
+  var TIERS = [2, 3, 5, 10];
+  var CATS = [{ id: 'all', ar: 'الكل', en: 'All' }].concat(TIERS.map(function (t) { return { id: String(t), t: t }; }));
   var P = [
-    { id: 'mt24', cat: 'build', price: 4.95, age: '3+', box: true, ar: 'مكعبات مغناطيسية ٢٤ قطعة', en: 'Magnetic tiles, 24 pieces', sar: 'البناء', sen: 'Building' },
-    { id: 'mtsq', cat: 'build', price: 4.95, age: '3+', ar: 'مربعات مغناطيسية ٢٤ قطعة', en: 'Square magnetic tiles, 24 pieces', sar: 'البناء', sen: 'Building' },
-    { id: 'mttri', cat: 'build', price: 3.95, age: '3+', ar: 'مثلثات مغناطيسية ٢٤ قطعة', en: 'Triangle magnetic tiles, 24 pieces', sar: 'البناء', sen: 'Building' },
-    { id: 'dmt', cat: 'build', price: 12.95, ar: 'طقم المكعبات المغناطيسية من Discovery', en: 'Discovery magnetic tile set', sar: 'البناء', sen: 'Building' },
-    { id: 'eng', cat: 'build', price: 15.95, ar: 'مجموعة المهندس الصغير ٨٨ قطعة', en: 'Early engineers set, 88 pieces', sar: 'الهندسة', sen: 'Engineering' },
-    { id: 'zoom', cat: 'build', price: 9.95, age: '6+', ar: 'مسار الكرات بالتروس ٨٠ قطعة', en: 'Gears marble run, 80+ pieces', sar: 'الهندسة', sen: 'Engineering' },
-    { id: 'train', cat: 'build', price: 9.95, ar: 'قطار التروس ٦٠ قطعة', en: 'Gears crazy train, 60+ pieces', sar: 'الهندسة', sen: 'Engineering' },
-    { id: 'marble', cat: 'build', price: 19.95, ar: 'مسار سباق الكرات الخشبي', en: 'Wooden marble run race track', sar: 'الهندسة', sen: 'Engineering' },
-    { id: 'dino', cat: 'build', price: 14.95, ar: 'ركّب الديناصور بالمفك ٩٠ قطعة', en: 'Dinosaur construction set, 90 pieces', sar: 'التركيب', sen: 'Construction' },
-    { id: 'solar', cat: 'build', price: 14.95, ar: 'سيارة الطاقة الشمسية ١٩٧ قطعة', en: 'Solar vehicle kit, 197 pieces', sar: 'العلوم', sen: 'Science' },
-    { id: 'treasure', cat: 'science', price: 5.95, age: '6+', box: true, ar: 'حفرية الكنز', en: 'Treasure dig kit', sar: 'الاستكشاف', sen: 'Exploring' },
-    { id: 'fossil', cat: 'science', price: 6.5, low: true, ar: 'حفرية المتحجرات', en: 'Fossil dig kit', sar: 'الاستكشاف', sen: 'Exploring' },
-    { id: 'robot', cat: 'science', price: 9.95, ar: 'تجربة الدوائر الكهربائية: الروبوت', en: 'Circuit experiment: robot', sar: 'الكهرباء', sen: 'Circuits' },
-    { id: 'anatomy', cat: 'science', price: 11.95, ar: 'مجسم جسم الإنسان', en: 'Human anatomy kit', sar: 'الجسم', sen: 'Human body' },
-    { id: 'engine', cat: 'science', price: 19.95, ar: 'محرك للتركيب', en: 'Build-your-own engine kit', sar: 'الميكانيكا', sen: 'Mechanics' },
-    { id: 'steam', cat: 'science', price: 19.95, ar: 'قطار بخاري للتركيب', en: 'DIY steam engine', sar: 'الميكانيكا', sen: 'Mechanics' },
-    { id: 'micro', cat: 'science', price: 24.95, ar: 'مجموعة الميكروسكوب ٤١ قطعة', en: 'Microscope set, 41 pieces', sar: 'الاستكشاف', sen: 'Exploring' },
-    { id: 'sand', cat: 'science', price: 10.95, ar: 'رمل كينتك: المزرعة', en: 'Kinetic Sand farm set', sar: 'الإبداع', sen: 'Creativity' },
-    { id: 'geo', cat: 'numbers', price: 3.95, age: '18m+', box: true, ar: 'بازل الأشكال الخشبي', en: 'Wooden shape puzzle', sar: 'الأشكال', sen: 'Shapes' },
-    { id: 'cupcakes', cat: 'numbers', price: 4.95, age: '2-5', ar: 'بازل عد الكب كيك', en: 'Counting cupcakes puzzle', sar: 'العد', sen: 'Counting' },
-    { id: 'stacker', cat: 'numbers', price: 4.95, ar: 'عمود العد الخشبي', en: 'Wooden counting stacker', sar: 'العد', sen: 'Counting' },
-    { id: 'chunky', cat: 'numbers', price: 7.95, age: '3+', ar: 'بازل الأرقام الخشبي', en: 'Chunky number puzzle', sar: 'الأرقام', sen: 'Numbers' },
-    { id: 'monster', cat: 'numbers', price: 12.95, age: '3+', ar: 'ميزان الحساب', en: 'Monster maths scale', sar: 'الجمع والمقارنة', sen: 'Adding & comparing' },
-    { id: 'clockpz', cat: 'numbers', price: 7.95, ar: 'بازل الساعة الخشبي', en: 'Chunky clock puzzle', sar: 'الوقت', sen: 'Time' },
-    { id: 'telly', cat: 'numbers', price: 12.95, low: true, ar: 'ساعة تعليم الوقت', en: 'Teaching time clock', sar: 'الوقت', sen: 'Time' },
-    { id: 'maglet', cat: 'letters', price: 4.95, age: '3-6', ar: 'حروف وأرقام مغناطيسية (إنجليزي)', en: 'Magnetic letters & numbers', sar: 'الحروف', sen: 'Letters' },
-    { id: 'abc', cat: 'letters', price: 4.95, age: '3-6', ar: 'بازل الحروف الإنجليزية ABC', en: 'Lift & learn ABC puzzle', sar: 'الحروف', sen: 'Letters' },
-    { id: 'words4', cat: 'letters', price: 4.95, age: '4-7', ar: 'بازل الكلمات الإنجليزية', en: '4-letter words puzzle', sar: 'القراءة', sen: 'Reading' },
-    { id: 'kaaba', cat: 'islamic', price: 39.95, age: '6+', ar: 'مجسم بناء الكعبة', en: 'Kaaba building set', sar: 'البناء والقصص', sen: 'Building & stories' },
-    { id: 'nabawi', cat: 'islamic', price: 39.95, age: '6+', ar: 'مجسم بناء المسجد النبوي', en: "Prophet's Mosque building set", sar: 'البناء والقصص', sen: 'Building & stories' },
-    { id: 'dome', cat: 'islamic', price: 39.95, age: '6+', ar: 'مجسم بناء قبة الصخرة', en: 'Dome of the Rock building set', sar: 'البناء والقصص', sen: 'Building & stories' }
+    { id: 'ball-fc3', t: 2, ar: 'كرة قدم مقاس ٣', en: 'Football, size 3' },
+    { id: 'ball-fc2', t: 2, ar: 'كرة قدم صغيرة مقاس ٢', en: 'Small football, size 2' },
+    { id: 'ball-bb', t: 2, ar: 'كرة سلة', en: 'Basketball' },
+    { id: 'side-wheels', t: 2, ar: 'عجلات مساعدة للدراجة', en: 'Bike training wheels' },
+    { id: 'light-a53', t: 2, ar: 'ضوء خلفي للدراجة يشحن USB', en: 'USB rear bike light' },
+    { id: 'light-a11', t: 2, ar: 'ضوء لعجلة الدراجة', en: 'Bike wheel light' },
+    { id: 'light-ld109', t: 2, ar: 'ضوء أمامي للدراجة', en: 'Front bike light' },
+    { id: 'slimy-orig', t: 2, ar: 'سلايم أصلي ١٥٠ جرام', en: 'Slimy original, 150 g', was: 2.25 },
+    { id: 'slimy-marble', t: 2, ar: 'سلايم ماربل ١٥٠ جرام', en: 'Slimy marble, 150 g', was: 2.25 },
+    { id: 'slimy-fluffy', t: 2, ar: 'سلايم منفوش ١٠٠ جرام', en: 'Super fluffy slime, 100 g', was: 2.5 },
+    { id: 'dough-500', t: 2, ar: 'عجين ٤ ألوان ٥٠٠ جرام مع أدوات', en: 'Play dough 4 colours, 500 g, with tools', was: 2.5 },
+    { id: 'fidget-blox', t: 2, ar: 'مكعبات فدجت', en: 'Fidget Blox', was: 2.5 },
+    { id: 'braineez', t: 2, ar: 'شخصية Braineez المطاطية', en: 'Braineez stretch figure', was: 2.25 },
+    { id: 'street-smash', t: 2, ar: 'شخصية Street Smash المطاطية', en: 'Street Smash stretch figure', was: 2.25 },
+    { id: 'light-tx300', t: 3, ar: 'ضوء أمامي قوي للدراجة يشحن USB', en: 'Strong USB front bike light' },
+    { id: 'chicken-fried', t: 3, ar: 'دجاجة الضغط المقلية', en: 'Squeeze-me fried chicken', was: 3.5 },
+    { id: 'chicken-shake', t: 3, ar: 'دجاجة الضغط Shake Me', en: 'Shake-me chicken', was: 3.5 },
+    { id: 'slammerz', t: 3, ar: 'شخصيات Stretch Slammerz', en: 'Stretch Slammerz', was: 3.5 },
+    { id: 'electro-stretch', t: 3, ar: 'Stretch Squad إلكترو', en: 'Stretch Squad Electro-Stretch', was: 3.5 },
+    { id: 'bambolina-20', t: 3, ar: 'دمية بامبولينا ناعمة ٢٠ سم', en: 'Bambolina soft doll, 20 cm', was: 3.5 },
+    { id: 'kinetic-icecream', t: 3, ar: 'رمل كينتك: آيس كريم', en: 'Kinetic Sand ice cream tub', was: 3.95 },
+    { id: 'kinetic-mermaid', t: 3, ar: 'رمل كينتك: حورية البحر', en: 'Kinetic Sand mermaid tub', was: 3.95 },
+    { id: 'dream-giraffe', t: 3, ar: 'دمية الزرافة الناعمة', en: 'Dream Beams giraffe plush', was: 3.95 },
+    { id: 'dream-tiger', t: 3, ar: 'دمية النمر الناعمة', en: 'Dream Beams tiger plush', was: 3.95 },
+    { id: 'hape-geo', t: 3, ar: 'بازل الأشكال الهندسية الخشبي', en: 'Hape geometry puzzle', was: 3.95 },
+    { id: 'mag-tri', t: 3, ar: 'مثلثات مغناطيسية ٢٤ قطعة', en: 'Triangle magnetic tiles, 24 pcs', was: 3.95 },
+    { id: 'nikko-mini5', t: 3, ar: 'سيارات صغيرة ٥ قطع', en: 'Nikko mini cars, 5-pack', was: 3.95 },
+    { id: 'bubble-wand', t: 3, ar: 'عصا فقاعات كبيرة', en: 'Super-size bubble wand', was: 3.95 },
+    { id: 'foam-mat', t: 5, ar: 'أرضية إسفنج ٦٢×٦٢ سم (باكيت)', en: 'Foam floor tiles 62\u00d762 cm (pack)' },
+    { id: 'scooter-mini', t: 5, ar: 'سكوتر صغير ٣ عجلات', en: 'Mini 3-wheel scooter' },
+    { id: 'light-ld14', t: 5, ar: 'ضوء أمامي للدراجة مع باور بنك', en: 'Front bike light with power bank' },
+    { id: 'stretch-xxl', t: 5, ar: 'شخصية Stretch XXL الكبيرة', en: 'Stretch XXL', was: 5.95 },
+    { id: 'jelly-blox10', t: 5, ar: 'مكعبات جيلي ١٠ قطع', en: 'Jelly Blox, 10 pieces', was: 5.95 },
+    { id: 'cleaning-set', t: 5, ar: 'طقم تنظيف للأطفال ١٢ قطعة', en: 'Kids cleaning set, 12 pcs', was: 5.95 },
+    { id: 'mini-treasure', t: 5, ar: 'حفرية الكنز الصغيرة (قطعتين)', en: 'Mini treasure dig kit, 2 pcs', was: 5.95 },
+    { id: 'dissect-piranha', t: 5, ar: 'تشريح سمكة البيرانا (لعبة علمية)', en: 'Dissect-it piranha', was: 5.95 },
+    { id: 'bubble-camera', t: 5, ar: 'كاميرا الفقاعات', en: 'Bubble camera', was: 5.95 },
+    { id: 'puzzle-abc', t: 5, ar: 'بازل الحروف ABC', en: 'Find It! ABC puzzle', was: 5.95 },
+    { id: 'bambolina-first', t: 5, ar: 'دميتي الأولى بامبولينا', en: 'My first Bambolina doll', was: 5.95 },
+    { id: 'bbj-laugh', t: 5, ar: 'سيارة BB Junior الضاحكة', en: 'BB Junior laugh & play car', was: 5.95 },
+    { id: 'bbj-set4', t: 5, ar: 'مجموعة سياراتي الأولى ٤ قطع', en: 'BB Junior my first cars, set of 4', was: 5.95 },
+    { id: 'hape-chef', t: 5, ar: 'طقم الطباخ الصغير الخشبي', en: 'Hape little chef cook & serve set', was: 5.95 },
+    { id: 'scooter-sk801', t: 10, ar: 'سكوتر ٣ عجلات بأضواء · SK-801', en: '3-wheel scooter with lights \u00b7 SK-801' },
+    { id: 'scooter-sk807', t: 10, ar: 'سكوتر ٣ عجلات · SK-807', en: '3-wheel scooter \u00b7 SK-807' },
+    { id: 'scooter-sk8101', t: 10, ar: 'سكوتر ٣ عجلات بموسيقى وأضواء · SK-8101', en: '3-wheel scooter with music & lights \u00b7 SK-8101' },
+    { id: 'scooter-801a', t: 10, ar: 'سكوتر ٣ عجلات · 801-A', en: '3-wheel scooter \u00b7 801-A' },
+    { id: 'scooter-2118', t: 10, ar: 'سكوتر ٣ عجلات بموسيقى وأضواء · 211-8', en: '3-wheel scooter with music & lights \u00b7 211-8' },
+    { id: 'scooter-110', t: 10, ar: 'سكوتر ٣ عجلات بموسيقى وأضواء · 110', en: '3-wheel scooter with music & lights \u00b7 110' },
+    { id: 'pushcar-609', t: 10, ar: 'سيارة دز بالبطارية · 609', en: 'Battery push car \u00b7 609' },
+    { id: 'pushcar-5168', t: 10, ar: 'سيارة دز بالبطارية · 5168', en: 'Battery push car \u00b7 5168' },
+    { id: 'pushcar-908', t: 10, ar: 'سيارة دز بالبطارية · 908', en: 'Battery push car \u00b7 908' },
+    { id: 'trike-t108', t: 10, ar: 'دراجة ٣ عجلات للأطفال', en: 'Kids tricycle' },
+    { id: 'rings-bear', t: 10, ar: 'حلقات رمي على شكل دب', en: 'Bear ring-toss set' },
+    { id: 'rings-4', t: 10, ar: 'أنفاق الحيوانات ٤ ألوان', en: 'Animal ring tunnels, 4 colours' },
+    { id: 'foam-mat-100', t: 10, ar: 'أرضية إسفنج كبيرة ١٠٠×١٠٠ سم', en: 'Large foam floor tile 100\u00d7100 cm' },
+    { id: 'kinetic-farm', t: 10, ar: 'رمل كينتك: المزرعة', en: 'Kinetic Sand farm set', was: 10.95 },
+    { id: 'kinetic-box', t: 10, ar: 'صندوق رمل كينتك', en: 'Kinetic Sand box set', was: 11.95 },
+    { id: 'jelly-creative', t: 10, ar: 'مكعبات جيلي: طقم الإبداع', en: 'Jelly Blox creative kit', was: 11.95 },
+    { id: 'gem-mining', t: 10, ar: 'حفرية الذهب والأحجار الكريمة', en: 'Gold & gem mining kit', was: 11.95 },
+    { id: 'bongo', t: 10, ar: 'طبول البونغو للصغار', en: 'Little baby bongo drums', was: 11.95 },
+    { id: 'bambolina-40', t: 10, ar: 'دمية بامبولينا ٤٠ سم تقول ٥٠ كلمة عربي', en: 'Bambolina 40 cm doll, 50 Arabic words', was: 11.95 },
+    { id: 'hape-chefset', t: 10, ar: 'طقم الشيف الخشبي', en: "Hape chef's cooking set", was: 11.95 },
+    { id: 'hape-veg', t: 10, ar: 'خضار الحديقة الخشبية', en: 'Hape garden vegetables', was: 11.95 },
+    { id: 'hape-salad', t: 10, ar: 'طقم السلطة الصحية الخشبي', en: 'Hape healthy salad playset', was: 11.95 },
+    { id: 'hape-bunny', t: 10, ar: 'أرنب التركيب الخشبي', en: 'Hape bunny stacker', was: 10.95 }
   ];
-  P.forEach(function (p) { p.price = Math.round(p.price * (1 - DISCOUNT) * 1000) / 1000; });
+  P.forEach(function (p) { p.price = p.t; });
   var byId = {}; P.forEach(function (p) { byId[p.id] = p; });
 
   var page = document.getElementById('page');
@@ -341,8 +391,9 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function renderChips() {
     var box = document.getElementById('chips'); box.textContent = '';
     CATS.forEach(function (c) {
-      var b = el('button', 'chip', c[lang]); b.type = 'button'; b.setAttribute('aria-pressed', c.id === cat ? 'true' : 'false');
-      b.addEventListener('click', function () { cat = c.id; renderChips(); renderGrid(); });
+      var label = c.t ? (lang === 'ar' ? 'كل شي بـ ' + digits(c.t) + ' د.ك' : 'All at ' + c.t + ' KWD') : c[lang];
+      var b = el('button', 'chip' + (c.t ? ' t' + c.t : ''), label); b.type = 'button'; b.setAttribute('aria-pressed', c.id === cat ? 'true' : 'false');
+      b.addEventListener('click', function () { cat = c.id; try { history.replaceState(null, '', c.t ? '#t' + c.t : location.pathname); } catch (e) {} renderChips(); renderGrid(); });
       box.appendChild(b);
     });
   }
@@ -364,28 +415,43 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     return q;
   }
 
+  function card(p) {
+    var c = el('article', 'card');
+    var ph = el('div', 'ph');
+    var img = el('img'); img.src = '/shop/p/' + p.id + '.jpg'; img.alt = p[lang]; img.loading = 'lazy';
+    ph.appendChild(img);
+    ph.appendChild(el('span', 'tier-tag t' + p.t, lang === 'ar' ? digits(p.t) + ' د.ك' : p.t + ' KWD'));
+    if (p.was) ph.appendChild(el('span', 'badge save', (lang === 'ar' ? 'وفّر ' : 'Save ') + money(p.was - p.t)));
+    c.appendChild(ph);
+    var body = el('div', 'body');
+    body.appendChild(el('h3', null, p[lang]));
+    var row = el('div', 'price-row');
+    var pr = el('span', 'price');
+    pr.appendChild(document.createTextNode(lang === 'ar' ? digits(p.t) + ' د.ك' : p.t + ' KWD'));
+    if (p.was) { var w = el('s', 'was', lang === 'ar' ? digits(p.was) : String(p.was)); pr.appendChild(w); }
+    row.appendChild(pr);
+    row.appendChild(qtyControl(p));
+    body.appendChild(row);
+    c.appendChild(body);
+    return c;
+  }
+
   function renderGrid() {
     var grid = document.getElementById('grid'); grid.textContent = '';
-    P.filter(function (p) { return cat === 'all' || p.cat === cat; }).forEach(function (p) {
-      var card = el('article', 'card');
-      var ph = el('div', 'ph');
-      var img = el('img'); img.src = '/shop/img/' + p.id + '.jpg'; img.alt = p[lang]; img.loading = 'lazy';
-      ph.appendChild(img);
-      if (p.box) ph.appendChild(el('span', 'badge box', lang === 'ar' ? 'في صندوق الشهر' : 'In the monthly box'));
-      else if (p.low) ph.appendChild(el('span', 'badge low', lang === 'ar' ? 'كمية محدودة' : 'Limited stock'));
-      card.appendChild(ph);
-      var body = el('div', 'body');
-      body.appendChild(el('h3', null, p[lang]));
-      var meta = el('div', 'meta');
-      if (p.age) meta.appendChild(el('span', 'tag', (lang === 'ar' ? 'العمر ' : 'Age ') + digits(p.age.replace('m', lang === 'ar' ? ' شهر' : 'm'))));
-      meta.appendChild(el('span', 'tag skill', lang === 'ar' ? p.sar : p.sen));
-      body.appendChild(meta);
-      var row = el('div', 'price-row');
-      row.appendChild(el('span', 'price', money(p.price)));
-      row.appendChild(qtyControl(p));
-      body.appendChild(row);
-      card.appendChild(body);
-      grid.appendChild(card);
+    TIERS.filter(function (t) { return cat === 'all' || String(t) === cat; }).forEach(function (t) {
+      var list = P.filter(function (p) { return p.t === t; });
+      var sec = el('section', 'tier-sec'); sec.id = 't' + t;
+      var head = el('div', 'tier-head t' + t);
+      head.appendChild(el('span', 'big', lang === 'ar' ? digits(t) : String(t)));
+      var words = el('div');
+      words.appendChild(el('h2', null, lang === 'ar' ? (t === 2 ? 'كل شي بدينارين' : 'كل شي بـ ' + digits(t) + ' دنانير') : 'Everything at ' + t + ' KWD'));
+      words.appendChild(el('p', null, lang === 'ar' ? digits(list.length) + ' لعبة' : list.length + ' toys'));
+      head.appendChild(words);
+      sec.appendChild(head);
+      var g = el('div', 'grid-in');
+      list.forEach(function (p) { g.appendChild(card(p)); });
+      sec.appendChild(g);
+      grid.appendChild(sec);
     });
   }
 
@@ -399,7 +465,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   function lineEl(p, editable) {
     var line = el('div', 'line');
-    var img = el('img'); img.src = '/shop/img/' + p.id + '.jpg'; img.alt = '';
+    var img = el('img'); img.src = '/shop/p/' + p.id + '.jpg'; img.alt = '';
     var info = el('div'); info.appendChild(el('div', 'n', p[lang])); info.appendChild(el('div', 'p', money(p.price)));
     line.appendChild(img); line.appendChild(info);
     line.appendChild(editable ? qtyControl(p) : el('b', null, '× ' + digits(cart[p.id])));
@@ -576,8 +642,9 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     page.setAttribute('data-lang', l);
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    document.title = l === 'ar' ? 'متجر فز و العب' : 'Fizz & Play shop';
+    document.title = l === 'ar' ? 'فز و العب · أرخص ألعاب الأطفال' : 'Fizz & Play · Low-price kids toys';
     try { localStorage.setItem('fp-lang', l); } catch (e) {}
+    var h = (location.hash || '').match(/^#t(\d+)$/); if (h && TIERS.indexOf(+h[1]) >= 0) cat = h[1];
     renderChips(); renderGrid(); renderCart(); fillGovs();
   }
   var start = 'ar';
