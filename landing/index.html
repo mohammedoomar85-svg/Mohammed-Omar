@@ -11,15 +11,15 @@
    why we're cheaper, wholesale for nurseries, and a small free-games corner. */
 :root {
   --bg: #FFFBF2; --surface: #FFFFFF; --ink: #1B2A4A; --muted: #55607A; --line: #E9DFC9; --band: #FFF1D6;
-  --navy: #1B2A4A; --sun: #FFC23D; --coral: #F2604F; --sea: #0A7F96; --leaf: #2E9E62; --wa: #1FA855; --block: #1B2A4A;
+  --navy: #1B2A4A; --sea-deep: #075E70; --plum: #7B5CC9; --sun: #FFC23D; --coral: #F2604F; --sea: #0A7F96; --leaf: #2E9E62; --wa: #1FA855; --block: #1B2A4A;
   --font-display: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
   --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #101828; --surface: #172238; --ink: #F4EFE4; --muted: #A9B3C8; --line: #2C3A58; --band: #1A2741; --block: #050A14; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --sea-deep: #0B3F4D; --bg: #101828; --surface: #172238; --ink: #F4EFE4; --muted: #A9B3C8; --line: #2C3A58; --band: #1A2741; --block: #050A14; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #101828; --surface: #172238; --ink: #F4EFE4; --muted: #A9B3C8; --line: #2C3A58; --band: #1A2741; --block: #050A14; color-scheme: dark; }
+:root[data-theme="dark"] { --sea-deep: #0B3F4D; --bg: #101828; --surface: #172238; --ink: #F4EFE4; --muted: #A9B3C8; --line: #2C3A58; --band: #1A2741; --block: #050A14; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
@@ -30,19 +30,25 @@ a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 10px; }
 /* header */
-.top { background: var(--navy); color: #fff; padding-top: env(safe-area-inset-top); position: sticky; top: 0; z-index: 5; }
+.top { background: var(--sea-deep); color: #fff; padding-top: env(safe-area-inset-top); position: sticky; top: 0; z-index: 5; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; }
 .logo .wordmark { height: 42px; width: auto; display: block; --logo-tri: #5FD0E3; color: #FFFBF2; }
 .actions { display: flex; align-items: center; gap: 8px; }
 .pill { border: 2px solid rgba(255,255,255,.45); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: .9rem; text-decoration: none; }
 .shop-btn { background: var(--sun); color: #1B2A4A; border: 2px solid #0E1830; box-shadow: 0 3px 0 #0E1830; border-radius: 14px; padding: 6px 14px; font-weight: 800; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
 /* hero */
-.hero { background: var(--navy); color: #fff; padding-block: 18px 46px; position: relative; overflow: hidden; }
+.hero { background: var(--sea-deep); color: #fff; padding-block: 18px 80px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 48px; background: var(--bg); clip-path: polygon(0 100%, 0 40%, 8% 70%, 16% 35%, 25% 65%, 34% 30%, 43% 60%, 52% 35%, 61% 65%, 70% 30%, 79% 62%, 88% 38%, 100% 60%, 100% 100%); }
+.floater { position: absolute; z-index: 0; opacity: .9; }
+.f1 { width: 70px; height: 70px; background: var(--coral); border-radius: 16px; top: 10%; inset-inline-end: 4%; rotate: 14deg; }
+.f2 { width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 58px solid var(--sun); bottom: 16%; inset-inline-start: 2%; rotate: -12deg; }
+.f3 { width: 54px; height: 54px; border-radius: 50%; background: #6BD79A; top: 30%; inset-inline-end: 40%; }
+.hero .wrap { z-index: 1; }
 .hero .wrap { display: flex; flex-direction: column; gap: 14px; position: relative; }
 .kicker { align-self: flex-start; background: var(--coral); color: #fff; font-weight: 800; border-radius: 999px; padding: 3px 14px; font-size: .95rem; }
 .hero h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); }
 .hero h1 em { font-style: normal; color: var(--sun); }
-.hero p { margin: 0; color: #D7DEEC; font-size: 1.08rem; max-width: 36em; }
+.hero p { margin: 0; color: #D4EEF3; font-size: 1.08rem; max-width: 36em; }
 .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
 .tier { text-decoration: none; border-radius: 24px; padding: 16px 14px 14px; border: 3px solid #0E1830; box-shadow: 0 6px 0 #0E1830; display: flex; flex-direction: column; gap: 2px; color: #fff; position: relative; transition: transform .12s; }
 .tier:hover { transform: translateY(-2px); }
@@ -73,6 +79,19 @@ section.block { padding-block: 40px; }
 .card h4 { margin: 0; font-size: .98rem; font-weight: 700; line-height: 1.35; }
 .card .pr { margin-top: auto; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--sea); }
 .card .pr s { font-family: var(--font-body); font-weight: 500; font-size: .85rem; color: var(--muted); margin-inline-start: 6px; }
+.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.cat { text-decoration: none; border: 3px solid var(--block); box-shadow: 0 5px 0 var(--block); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 4px; color: #fff; transition: transform .12s; }
+.cat:hover { transform: translateY(-2px); }
+.cat .ic { font-size: 2rem; }
+.cat b { font-family: var(--font-display); font-size: 1.3rem; }
+.cat small { opacity: .9; font-weight: 700; }
+.c-boys { background: var(--sea); } .c-girls { background: var(--coral); } .c-out { background: var(--leaf); } .c-brands { background: var(--plum); }
+.brands-strip { display: flex; gap: 10px; overflow-x: auto; padding: 18px 2px 6px; scrollbar-width: none; }
+.brands-strip::-webkit-scrollbar { display: none; }
+.bchip { flex: none; display: flex; align-items: center; gap: 8px; text-decoration: none; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; font-weight: 800; color: var(--ink); }
+.bchip img { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+@media (max-width: 860px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .f1, .f3 { display: none; } .f2 { bottom: 6%; } }
 /* why */
 .why { background: var(--band); }
 .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
@@ -81,7 +100,7 @@ section.block { padding-block: 40px; }
 .why-item h3 { font-size: 1.1rem; margin: 6px 0 4px; }
 .why-item p { margin: 0; color: var(--muted); font-size: .95rem; }
 /* wholesale + games */
-.split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.split { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .panel { border-radius: 24px; padding: 22px; border: 3px solid var(--block); box-shadow: 0 6px 0 var(--block); display: flex; flex-direction: column; gap: 10px; }
 .panel.navy { background: var(--navy); color: #fff; } .panel.navy p { color: #D7DEEC; }
 .panel.sun { background: var(--sun); color: #1B2A4A; }
@@ -116,16 +135,28 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 </header>
 
 <section class="hero" id="top">
+  <span class="floater f1" aria-hidden="true"></span><span class="floater f2" aria-hidden="true"></span><span class="floater f3" aria-hidden="true"></span>
   <div class="wrap">
     <span class="kicker"><span lang="ar">صالة ألعاب أطفال اقتصادية</span><span lang="en">Economy kids' toy hall</span></span>
     <h1><span lang="ar">ألعاب أطفال <em>بأرخص الأسعار</em> في الكويت</span><span lang="en">Kids' toys at <em>the lowest prices</em> in Kuwait</span></h1>
     <p><span lang="ar">أسعار ثابتة وواضحة، تختار القسم وتلقى كل اللعب فيه بنفس السعر.</span><span lang="en">Simple fixed prices: pick a section and every toy in it costs the same.</span></p>
-    <nav class="tiers" aria-label="Price sections"><a class="tier t2" href="/shop/#t2" data-t="2"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t3" href="/shop/#t3" data-t="3"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t5" href="/shop/#t5" data-t="5"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t10" href="/shop/#t10" data-t="10"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a></nav>
+    <nav class="tiers" aria-label="Price sections"><a class="tier t2" href="/offers/2/" data-t="2"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t3" href="/offers/3/" data-t="3"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t5" href="/offers/5/" data-t="5"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a><a class="tier t10" href="/offers/10/" data-t="10"><span class="n"></span><span class="u"></span><span class="c"></span><span class="go"></span></a></nav>
     <div class="facts"><span lang="ar">توصيل ٢ دينار لكل مناطق الكويت</span><span lang="en">2 KWD delivery anywhere in Kuwait</span><span lang="ar">كي نت أو كاش عند الاستلام</span><span lang="en">KNET or cash on delivery</span><span lang="ar">ألعاب أصلية من وكلاء معتمدين</span><span lang="en">Genuine toys from authorised distributors</span></div>
   </div>
 </section>
 
 <main>
+  <section class="block wrap" id="cats">
+    <h2><span lang="ar">تسوّق حسب القسم</span><span lang="en">Shop by section</span></h2>
+    <div class="cats">
+      <a class="cat c-boys" href="/boys/"><span class="ic" aria-hidden="true">🦸‍♂️</span><b><span lang="ar">ألعاب الأولاد</span><span lang="en">Boys</span></b><small><span lang="ar">سيارات وأبطال ودراجات</span><span lang="en">Cars, heroes, bikes</span></small></a>
+      <a class="cat c-girls" href="/girls/"><span class="ic" aria-hidden="true">👸</span><b><span lang="ar">ألعاب البنات</span><span lang="en">Girls</span></b><small><span lang="ar">دمى وباربي ومطابخ</span><span lang="en">Dolls, Barbie, kitchens</span></small></a>
+      <a class="cat c-out" href="/outdoor/"><span class="ic" aria-hidden="true">🛴</span><b><span lang="ar">ألعاب خارجية</span><span lang="en">Outdoor</span></b><small><span lang="ar">سكوترات وزحاليق وترامبولين</span><span lang="en">Scooters, slides, trampolines</span></small></a>
+      <a class="cat c-brands" href="/brands/"><span class="ic" aria-hidden="true">⭐</span><b><span lang="ar">البراندات</span><span lang="en">Brands</span></b><small><span lang="ar">باتمان وباربي وغيرها</span><span lang="en">Batman, Barbie and more</span></small></a>
+    </div>
+    <div class="brands-strip" id="brands"></div>
+  </section>
+
   <section class="block wrap" id="picks">
     <h2><span lang="ar">مختارات من كل قسم</span><span lang="en">Picks from every section</span></h2>
     <p class="lead"><span lang="ar">وفي المتجر أكثر، وكل أسبوع نضيف ألعاب جديدة.</span><span lang="en">There's more in the shop, and we add new toys every week.</span></p>
@@ -146,11 +177,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   <section class="block wrap">
     <div class="split">
-      <div class="panel navy">
-        <h2><span lang="ar">للحضانات والروضات والشركات</span><span lang="en">For nurseries, kindergartens and companies</span></h2>
-        <p><span lang="ar">طلبات بالجملة بأسعار خاصة: ألعاب إسفنج وتسلق، وألعاب حدائق، وهدايا للمناسبات.</span><span lang="en">Bulk orders at special prices: soft play and climbing, outdoor play, and gifts for events.</span></p>
-        <a class="btn wa" href="https://wa.me/96555803175?text=%D8%A3%D8%A8%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9" target="_blank" rel="noopener"><span lang="ar">اطلب عرض سعر</span><span lang="en">Ask for a quote</span></a>
-      </div>
       <div class="panel sun">
         <h2><span lang="ar">هدية مجانية لطفلك</span><span lang="en">A free gift for your child</span></h2>
         <p><span lang="ar">٢٠ لعبة تعليمية على الجوال بالعربي والإنجليزي، مجاناً.</span><span lang="en">20 learning games on the phone, in Arabic and English, free.</span></p>
@@ -174,13 +200,14 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 <script>
 (function () {
   var FEATURED = [{"id": "slimy-orig", "t": 2, "ar": "سلايم أصلي ١٥٠ جرام", "en": "Slimy original, 150 g", "was": 2.25}, {"id": "ball-fc3", "t": 2, "ar": "كرة قدم مقاس ٣", "en": "Football, size 3"}, {"id": "fidget-blox", "t": 2, "ar": "مكعبات فدجت", "en": "Fidget Blox", "was": 2.5}, {"id": "dough-500", "t": 2, "ar": "عجين ٤ ألوان ٥٠٠ جرام مع أدوات", "en": "Play dough 4 colours, 500 g, with tools", "was": 2.5}, {"id": "kinetic-icecream", "t": 3, "ar": "رمل كينتك: آيس كريم", "en": "Kinetic Sand ice cream tub", "was": 3.95}, {"id": "dream-giraffe", "t": 3, "ar": "دمية الزرافة الناعمة", "en": "Dream Beams giraffe plush", "was": 3.95}, {"id": "chicken-fried", "t": 3, "ar": "دجاجة الضغط المقلية", "en": "Squeeze-me fried chicken", "was": 3.5}, {"id": "hape-geo", "t": 3, "ar": "بازل الأشكال الهندسية الخشبي", "en": "Hape geometry puzzle", "was": 3.95}, {"id": "bubble-camera", "t": 5, "ar": "كاميرا الفقاعات", "en": "Bubble camera", "was": 5.95}, {"id": "cleaning-set", "t": 5, "ar": "طقم تنظيف للأطفال ١٢ قطعة", "en": "Kids cleaning set, 12 pcs", "was": 5.95}, {"id": "bbj-set4", "t": 5, "ar": "مجموعة سياراتي الأولى ٤ قطع", "en": "BB Junior my first cars, set of 4", "was": 5.95}, {"id": "scooter-mini", "t": 5, "ar": "سكوتر صغير ٣ عجلات", "en": "Mini 3-wheel scooter"}, {"id": "scooter-sk8101", "t": 10, "ar": "سكوتر ٣ عجلات بموسيقى وأضواء · SK-8101", "en": "3-wheel scooter with music & lights · SK-8101"}, {"id": "pushcar-609", "t": 10, "ar": "سيارة دز بالبطارية · 609", "en": "Battery push car · 609"}, {"id": "bambolina-40", "t": 10, "ar": "دمية بامبولينا ٤٠ سم تقول ٥٠ كلمة عربي", "en": "Bambolina 40 cm doll, 50 Arabic words", "was": 11.95}, {"id": "kinetic-farm", "t": 10, "ar": "رمل كينتك: المزرعة", "en": "Kinetic Sand farm set", "was": 10.95}];
+  var BRANDS = [{"s": "batman", "ar": "باتمان", "en": "Batman", "img": "dc-fig12"}, {"s": "barbie", "ar": "باربي", "en": "Barbie", "img": "bb-boutique"}, {"s": "gabby", "ar": "بيت غابي", "en": "Gabby's Dollhouse", "img": "gb-doll"}, {"s": "pawpatrol", "ar": "باو باترول", "en": "Paw Patrol", "img": "pp-chase13"}, {"s": "stitch", "ar": "ستيتش", "en": "Stitch", "img": "st-plush"}, {"s": "mario", "ar": "سوبر ماريو", "en": "Super Mario", "img": "mr-plush"}, {"s": "sonic", "ar": "سونيك", "en": "Sonic", "img": "sn-fig4"}, {"s": "hellokitty", "ar": "هيلو كيتي", "en": "Hello Kitty", "img": "hk-sweet"}, {"s": "miraculous", "ar": "ميراكولس", "en": "Miraculous", "img": "ml-switch"}, {"s": "godzilla", "ar": "غودزيلا", "en": "Godzilla", "img": "gz-god23"}, {"s": "monsterjam", "ar": "مونستر جام", "en": "Monster Jam", "img": "mj-grave"}];
   var COUNTS = {"2": 14, "3": 14, "5": 14, "10": 23};
   var page = document.getElementById('page');
   var lang = 'ar';
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function d(s) { return lang === 'ar' ? String(s).replace(/\d/g, function (x) { return AR[x]; }).replace('.', '٫') : String(s); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function tierTitle(t) { return lang === 'ar' ? (t === 2 ? 'كل شي بدينارين' : 'كل شي بـ ' + d(t) + ' دنانير') : 'Everything at ' + t + ' KWD'; }
+  function tierTitle(t) { return lang === 'ar' ? (t === 2 ? 'عروض الدينارين' : 'عروض الـ ' + d(t) + ' دنانير') : t + ' KWD deals'; }
   function render() {
     var box = document.getElementById('shelves'); box.textContent = '';
     [2, 3, 5, 10].forEach(function (t) {
@@ -188,11 +215,11 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       var head = el('div', 'shelf-head');
       var h = el('h3'); h.appendChild(el('span', 'chip t' + t, lang === 'ar' ? d(t) + ' د.ك' : t + ' KWD')); h.appendChild(document.createTextNode(tierTitle(t)));
       head.appendChild(h);
-      var more = el('a', 'more', lang === 'ar' ? 'شوف الكل (' + d(COUNTS[t]) + ') ←' : 'See all (' + COUNTS[t] + ') →'); more.href = '/shop/#t' + t;
+      var more = el('a', 'more', lang === 'ar' ? 'شوف الكل (' + d(COUNTS[t]) + ') ←' : 'See all (' + COUNTS[t] + ') →'); more.href = '/offers/' + t + '/';
       head.appendChild(more); shelf.appendChild(head);
       var row = el('div', 'row');
       FEATURED.filter(function (p) { return p.t === t; }).forEach(function (p) {
-        var a = el('a', 'card'); a.href = '/shop/#t' + t;
+        var a = el('a', 'card'); a.href = '/offers/' + t + '/';
         var ph = el('div', 'ph'); var img = el('img'); img.src = '/shop/p/' + p.id + '.jpg'; img.alt = p[lang]; img.loading = 'lazy'; ph.appendChild(img);
         if (p.was) ph.appendChild(el('span', 'save', (lang === 'ar' ? 'وفّر ' : 'Save ') + d((p.was - t).toFixed(2)) + (lang === 'ar' ? ' د.ك' : ' KWD')));
         a.appendChild(ph);
@@ -202,6 +229,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       });
       shelf.appendChild(row); box.appendChild(shelf);
     });
+    var bs = document.getElementById('brands'); bs.textContent = '';
+    BRANDS.forEach(function (b) { var a = el('a', 'bchip'); a.href = '/brands/' + b.s + '/'; var i = el('img'); i.src = '/shop/p/' + b.img + '.jpg'; i.alt = ''; i.loading = 'lazy'; a.appendChild(i); a.appendChild(document.createTextNode(b[lang])); bs.appendChild(a); });
     document.querySelectorAll('.tier').forEach(function (a) {
       var t = +a.getAttribute('data-t');
       a.querySelector('.n').textContent = d(t);

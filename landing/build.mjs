@@ -34,6 +34,45 @@ copyFileSync(join(here, 'admin.html'), join(here, 'dist', 'admin.html'));
 copyFileSync(join(here, 'privacy.html'), join(here, 'dist', 'privacy.html'));
 for (const f of ['favicon.svg', 'apple-touch-icon.png']) copyFileSync(join(here, f), join(here, 'dist', f));
 cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
+
+// Store catalog: public fields only (our cost and the supplier source stay in catalog/products.json).
+const BRANDS = [
+  { slug: 'batman', ar: 'باتمان وأبطال DC', en: 'Batman & DC heroes' },
+  { slug: 'barbie', ar: 'باربي', en: 'Barbie' },
+  { slug: 'gabby', ar: 'بيت غابي', en: "Gabby's Dollhouse" },
+  { slug: 'pawpatrol', ar: 'باو باترول', en: 'Paw Patrol' },
+  { slug: 'stitch', ar: 'ستيتش', en: 'Stitch' },
+  { slug: 'mario', ar: 'سوبر ماريو', en: 'Super Mario' },
+  { slug: 'sonic', ar: 'سونيك', en: 'Sonic' },
+  { slug: 'hellokitty', ar: 'هيلو كيتي وأصدقاؤها', en: 'Hello Kitty & friends' },
+  { slug: 'miraculous', ar: 'ميراكولس', en: 'Miraculous' },
+  { slug: 'godzilla', ar: 'غودزيلا وكونغ', en: 'Godzilla x Kong' },
+  { slug: 'monsterjam', ar: 'مونستر جام', en: 'Monster Jam' },
+];
+const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.json'), 'utf8')).map((p) => {
+  const o = { id: p.id, ar: p.ar, en: p.en, price: p.price, g: p.g || 'bg' };
+  if (p.t) o.t = p.t;
+  if (p.was) o.was = p.was;
+  if (p.b) o.b = p.b;
+  if (p.o) o.o = 1;
+  if (p.k) o.k = p.k;
+  return o;
+});
+writeFileSync(join(here, 'dist', 'shop', 'catalog.js'), 'window.FP_CATALOG = ' + JSON.stringify({ brands: BRANDS, products }) + ';\n');
+
+// One template, many store pages: each gets its own view and title.
+const shopTpl = readFileSync(join(here, 'shop', 'index.html'), 'utf8');
+const page = (dir, view, title) => {
+  mkdirSync(join(here, 'dist', dir), { recursive: true });
+  const html = shopTpl.replace('data-view="all"', `data-view="${view}"`).replace(/<title>[^<]*<\/title>/, `<title>${title} · فز و العب</title>`);
+  writeFileSync(join(here, 'dist', dir, 'index.html'), html);
+};
+page('boys', 'boys', 'ألعاب الأولاد');
+page('girls', 'girls', 'ألعاب البنات');
+page('outdoor', 'outdoor', 'الألعاب الخارجية');
+page('brands', 'brands', 'البراندات');
+for (const b of BRANDS) page(join('brands', b.slug), 'brand:' + b.slug, b.ar);
+for (const t of [2, 3, 5, 10]) page(join('offers', String(t)), 'offer:' + t, t === 2 ? 'عروض الدينارين' : `عروض ${t} دنانير`);
 // Digital business card opened by the NFC card: /card/
 cpSync(join(here, 'card'), join(here, 'dist', 'card'), { recursive: true });
 // The Diwaniya party game is a standalone page served at /diwaniya/.
