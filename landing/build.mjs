@@ -1,34 +1,13 @@
 // Builds the public site for hosting (Cloudflare Pages).
-// landing/index.html is written as a page fragment; this wraps it in a full HTML document.
-// Usage: node landing/build.mjs   → landing/dist/index.html
+// The home page and every store page are built from landing/shop/index.html.
+// Usage: node landing/build.mjs   → landing/dist/
 import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const src = readFileSync(join(here, 'index.html'), 'utf8');
-const split = src.indexOf('<div class="page"');
-if (split < 0) throw new Error('Could not find the page wrapper in landing/index.html');
-const head = src.slice(0, split).trim();
-const body = src.slice(split).trim();
-
-const html = `<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta property="og:title" content="فز و العب · Fizz & Play">
-<meta property="og:description" content="صندوق ألعاب تعليمية شهري وتطبيق ألعاب بالعربي والإنجليزي للأطفال من ٣ إلى ٨ سنوات.">
-<meta name="theme-color" content="#FFC23D">
-${head}
-</head>
-<body>
-${body}
-</body>
-</html>
-`;
 mkdirSync(join(here, 'dist'), { recursive: true });
-writeFileSync(join(here, 'dist', 'index.html'), html);
+// The home page is the store itself (written below from the shop template).
 // The admin dashboard is already a full page.
 copyFileSync(join(here, 'admin.html'), join(here, 'dist', 'admin.html'));
 copyFileSync(join(here, 'privacy.html'), join(here, 'dist', 'privacy.html'));
@@ -37,17 +16,17 @@ cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
 
 // Store catalog: public fields only (our cost and the supplier source stay in catalog/products.json).
 const BRANDS = [
-  { slug: 'batman', ar: 'باتمان وأبطال DC', en: 'Batman & DC heroes' },
-  { slug: 'barbie', ar: 'باربي', en: 'Barbie' },
-  { slug: 'gabby', ar: 'بيت غابي', en: "Gabby's Dollhouse" },
-  { slug: 'pawpatrol', ar: 'باو باترول', en: 'Paw Patrol' },
-  { slug: 'stitch', ar: 'ستيتش', en: 'Stitch' },
-  { slug: 'mario', ar: 'سوبر ماريو', en: 'Super Mario' },
-  { slug: 'sonic', ar: 'سونيك', en: 'Sonic' },
-  { slug: 'hellokitty', ar: 'هيلو كيتي وأصدقاؤها', en: 'Hello Kitty & friends' },
-  { slug: 'miraculous', ar: 'ميراكولس', en: 'Miraculous' },
-  { slug: 'godzilla', ar: 'غودزيلا وكونغ', en: 'Godzilla x Kong' },
-  { slug: 'monsterjam', ar: 'مونستر جام', en: 'Monster Jam' },
+  { slug: 'batman', bg: '#111111', fg: '#FFD200', logo: 'batman.png', ar: 'باتمان وأبطال DC', en: 'Batman & DC heroes' },
+  { slug: 'barbie', bg: '#E0218A', fg: '#FFFFFF', logo: 'barbie.png', ar: 'باربي', en: 'Barbie' },
+  { slug: 'gabby', bg: '#7B3FA0', fg: '#FFD1EC', logo: 'gabby.png', ar: 'بيت غابي', en: "Gabby's Dollhouse" },
+  { slug: 'pawpatrol', bg: '#1C4FA1', fg: '#FFFFFF', logo: 'pawpatrol.png', ar: 'باو باترول', en: 'Paw Patrol' },
+  { slug: 'stitch', bg: '#2F7FD0', fg: '#FFFFFF', logo: 'stitch.png', ar: 'ستيتش', en: 'Stitch' },
+  { slug: 'mario', bg: '#E52521', fg: '#FFFFFF', logo: 'mario.png', ar: 'سوبر ماريو', en: 'Super Mario' },
+  { slug: 'sonic', bg: '#1B4DB1', fg: '#FFD200', logo: 'sonic.png', ar: 'سونيك', en: 'Sonic' },
+  { slug: 'hellokitty', bg: '#FFFFFF', fg: '#E60033', logo: 'hellokitty.png', ar: 'هيلو كيتي وأصدقاؤها', en: 'Hello Kitty & friends' },
+  { slug: 'miraculous', bg: '#D7262E', fg: '#FFFFFF', logo: 'miraculous.png', ar: 'ميراكولس', en: 'Miraculous' },
+  { slug: 'godzilla', bg: '#16302A', fg: '#9BE15D', logo: 'godzilla.png', ar: 'غودزيلا وكونغ', en: 'Godzilla x Kong' },
+  { slug: 'monsterjam', bg: '#111111', fg: '#FF8A00', logo: 'monsterjam.png', ar: 'مونستر جام', en: 'Monster Jam' },
 ];
 const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.json'), 'utf8')).map((p) => {
   const o = { id: p.id, ar: p.ar, en: p.en, price: p.price, g: p.g || 'bg' };
@@ -67,6 +46,7 @@ const page = (dir, view, title) => {
   const html = shopTpl.replace('data-view="all"', `data-view="${view}"`).replace(/<title>[^<]*<\/title>/, `<title>${title} · فز و العب</title>`);
   writeFileSync(join(here, 'dist', dir, 'index.html'), html);
 };
+{ const html = shopTpl.replace('data-view="all"', 'data-view="home"').replace(/<title>[^<]*<\/title>/, '<title>فز و العب · أرخص ألعاب الأطفال في الكويت</title>'); writeFileSync(join(here, 'dist', 'index.html'), html); }
 page('boys', 'boys', 'ألعاب الأولاد');
 page('girls', 'girls', 'ألعاب البنات');
 page('outdoor', 'outdoor', 'الألعاب الخارجية');
