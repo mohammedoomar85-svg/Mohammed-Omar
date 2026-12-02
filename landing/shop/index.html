@@ -211,6 +211,15 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .pay-opt input { margin-top: 5px; accent-color: var(--sea); }
 .pay-opt b { display: block; }
 .pay-opt small { color: var(--muted); }
+.bday h2 small.opt { font-family: var(--font-body); font-size: .85rem; color: var(--muted); font-weight: 500; }
+.bday .note b { color: var(--coral); }
+.bd-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bd-g .pay-opt { align-items: center; padding: 10px 12px; }
+.consent { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; color: var(--muted); }
+.consent input { margin-top: 4px; accent-color: var(--sea); width: 18px; height: 18px; flex: none; }
+.bd-done { margin: 0; font-weight: 700; color: var(--leaf); }
+.linkbtn { background: none; border: 0; color: var(--sea); font-weight: 800; text-decoration: underline; padding: 0; }
+.bday-page { max-width: 640px; margin: 0 auto; padding-bottom: 40px; }
 .err { color: var(--coral); font-weight: 700; min-height: 1.2em; margin: 0; }
 .go.big { justify-content: center; font-size: 1.15rem; padding-block: 14px; }
 .done { align-items: center; text-align: center; }
@@ -345,6 +354,29 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
         <div class="sum"><span><span lang="ar">التوصيل</span><span lang="en">Delivery</span></span><span id="co-del"></span></div>
         <div class="total"><span><span lang="ar">المجموع</span><span lang="en">Total</span></span><span id="co-total"></span></div>
       </div>
+      <div class="co-card bday" id="bday-card">
+        <h2>🎂 <span lang="ar">عيد ميلاد طفلك</span><span lang="en">Your child's birthday</span> <small class="opt"><span lang="ar">(اختياري)</span><span lang="en">(optional)</span></small></h2>
+        <p class="note"><span lang="ar">سجّل عيد ميلاد طفلك، ونرسل له <b>هدية أو خصم</b> بيوم ميلاده.</span><span lang="en">Add your child's birthday and we'll send a <b>gift or a discount</b> on the day.</span></p>
+        <div class="bday-who" id="bday-who" hidden>
+          <div class="f"><label for="bd-pname"><span lang="ar">اسمك</span><span lang="en">Your name</span></label><input id="bd-pname" autocomplete="name"></div>
+          <div class="f"><label for="bd-phone"><span lang="ar">رقم الواتساب</span><span lang="en">WhatsApp number</span></label>
+            <div class="ph-in"><span>+965</span><input id="bd-phone" inputmode="numeric" maxlength="8" placeholder="5XXXXXXX" autocomplete="tel-national"></div></div>
+        </div>
+        <div class="f"><label for="bd-child"><span lang="ar">اسم الطفل</span><span lang="en">Child's name</span></label><input id="bd-child" maxlength="40"></div>
+        <div class="row3">
+          <div class="f"><label for="bd-day"><span lang="ar">اليوم</span><span lang="en">Day</span></label><select id="bd-day"></select></div>
+          <div class="f"><label for="bd-month"><span lang="ar">الشهر</span><span lang="en">Month</span></label><select id="bd-month"></select></div>
+          <div class="f"><label for="bd-year"><span lang="ar">السنة (اختياري)</span><span lang="en">Year (optional)</span></label><select id="bd-year"></select></div>
+        </div>
+        <div class="bd-g" role="radiogroup" aria-label="Boy or girl">
+          <label class="pay-opt"><input type="radio" name="bd-g" value="b"><b><span lang="ar">ولد</span><span lang="en">Boy</span></b></label>
+          <label class="pay-opt"><input type="radio" name="bd-g" value="g"><b><span lang="ar">بنت</span><span lang="en">Girl</span></b></label>
+        </div>
+        <label class="consent"><input type="checkbox" id="bd-ok"> <span lang="ar">أوافق إن فز و العب تحفظ اسم طفلي وتاريخ ميلاده، وتتواصل معي بالواتساب بهدية أو خصم بيوم ميلاده. وأقدر أطلب الحذف بأي وقت.</span><span lang="en">I agree that Fizz &amp; Play keeps my child's name and birthday and contacts me on WhatsApp with a gift or discount on the day. I can ask for deletion at any time.</span></label>
+        <button type="button" class="go bd-save" id="bd-save" hidden><span lang="ar">سجّل عيد الميلاد</span><span lang="en">Save the birthday</span></button>
+        <p class="err" id="bd-err" role="alert"></p>
+        <p class="bd-done" id="bd-done" hidden>🎉 <span lang="ar">تم! نتواصل معك قبل عيد ميلاده.</span><span lang="en">Done! We'll be in touch before the big day.</span> <button type="button" class="linkbtn" id="bd-more"><span lang="ar">أضف طفل ثاني</span><span lang="en">Add another child</span></button></p>
+      </div>
       <p class="err" id="co-err" role="alert"></p>
       <!-- Real payment buttons. Shown only in preview (?preview=1) until a payment gateway is connected. -->
       <div class="paybtns" id="paybtns" hidden>
@@ -430,6 +462,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (VIEW === 'brands') return { ar: 'البراندات', en: 'Brands', lar: 'ألعاب أصلية من الوكلاء المعتمدين في الكويت، بأسعار أقل من المحلات.', len: 'Genuine toys from authorised distributors in Kuwait, for less than the shops.' };
     if (VIEW.indexOf('brand:') === 0 && (b = brandOf(VIEW.slice(6)))) return { ar: b.ar, en: b.en, lar: 'ألعاب ' + b.ar + ' الأصلية بأسعار أقل من المحلات.', len: 'Genuine ' + b.en + ' toys for less than the shops.' };
     if (VIEW.indexOf('offer:') === 0) { var t = +VIEW.slice(6); return { ar: lang === 'ar' && t === 2 ? 'كل شي بدينارين' : 'كل شي بـ ' + digits(t) + ' دنانير', en: 'Everything at ' + t + ' KWD', lar: 'كل الألعاب في هالقسم بنفس السعر.', len: 'Every toy in this section costs the same.' }; }
+    if (VIEW === 'birthday') return { ar: 'سجّل عيد ميلاد طفلك', en: 'Add your child\'s birthday', lar: 'ونرسل له هدية أو خصم بيوم ميلاده 🎁', len: 'and we\'ll send a gift or a discount on the day 🎁' };
     if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'عروض بدينارين و٣ و٥ و١٠ دنانير، وبراندات أصلية، وألعاب خارجية. التوصيل ٢ دينار لكل مناطق الكويت.', len: 'Deals at 2, 3, 5 and 10 KWD, genuine brands and outdoor toys. Delivery is 2 KWD anywhere in Kuwait.' };
     return { ar: 'أرخص ألعاب الأطفال في الكويت', en: 'Kuwait\'s lowest-priced kids\' toys', lar: 'عروض بدينارين و٣ و٥ و١٠ دنانير، وبراندات أصلية، وألعاب خارجية. التوصيل ٢ دينار لكل مناطق الكويت.', len: 'Deals at 2, 3, 5 and 10 KWD, genuine brands and outdoor toys. Delivery is 2 KWD anywhere in Kuwait.' };
   }
@@ -563,6 +596,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     document.getElementById('vtitle').textContent = info[lang];
     document.getElementById('vlead').textContent = lang === 'ar' ? info.lar : info.len;
     var grid = document.getElementById('grid'); grid.textContent = '';
+    if (VIEW === 'birthday') { birthdayPage(grid); return; }
     var list = P;
     if (VIEW === 'brands') { grid.appendChild(brandTiles()); return; }
     if (VIEW === 'boys') list = P.filter(function (p) { return p.g.indexOf('b') >= 0; });
@@ -683,6 +717,59 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   function normalizeDigits(v) { return v.replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); }); }
 
+
+  // ---- Children's birthdays (optional, with consent) ----
+  var SB_URL = 'https://mxocmwkxnihenqmfhjcc.supabase.co';
+  var SB_KEY = 'sb_publishable_NgFczrw5qNiMZN_VDpdeQg_0wcG4wxD';
+  var MONTHS = { ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], en: ['January','February','March','April','May','June','July','August','September','October','November','December'] };
+  function fillBday() {
+    var d = $('bd-day'), m = $('bd-month'), y = $('bd-year');
+    var keep = [d.value, m.value, y.value];
+    d.textContent = ''; m.textContent = ''; y.textContent = '';
+    d.appendChild(new Option('—', '')); m.appendChild(new Option('—', '')); y.appendChild(new Option('—', ''));
+    for (var i = 1; i <= 31; i++) d.appendChild(new Option(digits(i), String(i)));
+    MONTHS[lang].forEach(function (n, i) { m.appendChild(new Option(n, String(i + 1))); });
+    var now = new Date().getFullYear();
+    for (var k = now; k >= now - 15; k--) y.appendChild(new Option(digits(k), String(k)));
+    d.value = keep[0]; m.value = keep[1]; y.value = keep[2];
+  }
+  function readBday() {
+    var g = document.querySelector('input[name="bd-g"]:checked');
+    return { child: $('bd-child').value.trim(), day: +$('bd-day').value, month: +$('bd-month').value, year: +$('bd-year').value || null, g: g ? g.value : null, ok: $('bd-ok').checked };
+  }
+  function bdayError(b) {
+    if (!b.child) return '';
+    if (!b.day || !b.month) return lang === 'ar' ? 'اختار يوم وشهر الميلاد.' : 'Please choose the birthday day and month.';
+    if (!b.ok) return lang === 'ar' ? 'وافق على حفظ عيد الميلاد عشان نسجّله.' : 'Please tick the consent box to save the birthday.';
+    return '';
+  }
+  function saveBday(b, parentName, phone, orderNo, source) {
+    var row = { parent_name: parentName || null, parent_phone: phone, child_name: b.child.slice(0, 40), birth_day: b.day, birth_month: b.month, birth_year: b.year, gender: b.g, order_no: orderNo || null, consent: true, source: source };
+    return fetch(SB_URL + '/rest/v1/birthdays', { method: 'POST', keepalive: true, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+      .then(function (r) { if (!r.ok) throw new Error('save failed'); });
+  }
+  // On /birthday/ the same card stands alone, with the parent's name and number.
+  function birthdayPage(grid) {
+    var card = $('bday-card'); if (!card) return;
+    var wrap = el('div', 'bday-page'); grid.appendChild(wrap); wrap.appendChild(card);
+    card.querySelector('.opt').hidden = true;
+    $('bday-who').hidden = false; $('bd-save').hidden = false;
+    if (!card.dataset.wired) {
+      card.dataset.wired = '1';
+      $('bd-save').addEventListener('click', function () {
+        var b = readBday(), name = $('bd-pname').value.trim(), phone = normalizeDigits($('bd-phone').value).replace(/\D/g, '');
+        var err = !/^[2569]\d{7}$/.test(phone) ? (lang === 'ar' ? 'اكتب رقم واتساب كويتي من ٨ أرقام.' : 'Please enter an 8-digit Kuwaiti WhatsApp number.')
+          : !b.child ? (lang === 'ar' ? 'اكتب اسم الطفل.' : 'Please enter the child\'s name.') : bdayError(b);
+        $('bd-err').textContent = err; if (err) return;
+        $('bd-save').disabled = true;
+        saveBday(b, name, phone, null, 'birthday-page').then(function () { $('bd-done').hidden = false; $('bd-save').hidden = true; })
+          .catch(function () { $('bd-err').textContent = lang === 'ar' ? 'ما قدرنا نحفظ. جرّب مرة ثانية.' : 'Could not save. Please try again.'; })
+          .then(function () { $('bd-save').disabled = false; });
+      });
+      $('bd-more').addEventListener('click', function () { resetBday(); $('bd-done').hidden = true; $('bd-save').hidden = false; $('bd-child').focus(); });
+    }
+  }
+  function resetBday() { $('bd-child').value = ''; $('bd-day').value = ''; $('bd-month').value = ''; $('bd-year').value = ''; document.querySelectorAll('input[name="bd-g"]').forEach(function (r) { r.checked = false; }); $('bd-ok').checked = false; $('bd-err').textContent = ''; }
   $('co-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var t = totals();
@@ -694,6 +781,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     else if (!/^[569]\d{7}$/.test(phone)) err = lang === 'ar' ? 'رقم الواتساب لازم يكون ٨ أرقام ويبدأ بـ ٥ أو ٦ أو ٩.' : 'The WhatsApp number should be 8 digits starting with 5, 6 or 9.';
     else if (!v['co-gov']) err = lang === 'ar' ? 'اختار المحافظة.' : 'Please choose a governorate.';
     else if (!v['co-area'] || !v['co-block'] || !v['co-street'] || !v['co-house']) err = lang === 'ar' ? 'كمّل العنوان: المنطقة والقطعة والشارع والمنزل.' : 'Please complete the address: area, block, street and house.';
+    var bd = readBday();
+    if (!err) err = bdayError(bd);
     $('co-err').textContent = err;
     if (err) return;
     try { localStorage.setItem('fp-addr', JSON.stringify(v)); } catch (e2) {}
@@ -726,7 +815,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       addr.join('\n'),
       '',
       (A ? 'الدفع: ' : 'Payment: ') + PAY[pay][lang]
-    ].join('\n');
+    ].concat(bd.child ? ['', (A ? '🎂 عيد ميلاد ' : '🎂 Birthday: ') + bd.child + ' · ' + digits(bd.day) + ' ' + MONTHS[lang][bd.month - 1] + (bd.year ? ' ' + digits(bd.year) : '')] : []).join('\n');
+    if (bd.child) saveBday(bd, v['co-name'], phone, no, 'checkout').catch(function () {});
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
     $('co-resend').href = url;
     $('co-no').textContent = no;
@@ -767,7 +857,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     var vi = viewInfo(); document.title = (l === 'ar' ? vi.ar : vi.en) + (l === 'ar' ? ' · فز و العب' : ' · Fizz & Play');
     try { localStorage.setItem('fp-lang', l); } catch (e) {}
-    renderChips(); renderGrid(); renderCart(); fillGovs();
+    renderChips(); renderGrid(); renderCart(); fillGovs(); fillBday();
   }
   var start = 'ar';
   try { start = localStorage.getItem('fp-lang') || ((navigator.language || 'ar').slice(0, 2) === 'ar' ? 'ar' : 'en'); } catch (e) {}
