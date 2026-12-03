@@ -48,6 +48,7 @@ const page = (dir, view, title) => {
 };
 { const html = shopTpl.replace('data-view="all"', 'data-view="home"').replace(/<title>[^<]*<\/title>/, '<title>فز و العب · أرخص ألعاب الأطفال في الكويت</title>'); writeFileSync(join(here, 'dist', 'index.html'), html); }
 page('birthday', 'birthday', 'عيد ميلاد طفلك');
+page('offers', 'offers', 'العروض');
 page('boys', 'boys', 'ألعاب الأولاد');
 page('girls', 'girls', 'ألعاب البنات');
 page('outdoor', 'outdoor', 'الألعاب الخارجية');
