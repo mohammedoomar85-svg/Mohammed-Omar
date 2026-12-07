@@ -136,21 +136,23 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 <div class="sheet" id="qrSheet" role="dialog" aria-modal="true"><div class="in"><div class="qr" id="qr"></div><h2 id="qrT"></h2><p id="qrP"></p><p class="code" id="qrC" style="margin-top:12px;color:#fff"></p><button class="close" id="qrX"></button></div></div>
 <div class="sheet dim" id="info" role="dialog" aria-modal="true"><div class="in box" id="infoBody"></div></div>
 
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
 <script src="shared.js"></script>
 <script src="qrcode.js"></script>
 <script src="barcode.js"></script>
 <script>
 {
-const D=window.Dhibco;
+const D=window.Dhibco,sb=D.sb;
 const T={
-so:{claimT:'Qaado shaambaddaada',claimP:'Geli lambarkaaga mar keliya. Kadib iskaan garee oo keliya.',phone:'Lambarka taleefanka',nameO:'Magacaaga (ikhtiyaari)',get:'Qaado',got:p=>`+${p} waa lagu daray!`,eExpired:'Koodkan wuu dhacay. Iskaan garee koodka cusub ee khasnajiga.',eUsed:'Koodkan horey ayaa loo isticmaalay.',eSoon:'Shaambad ayaad dhawaan heshay. Mar kale soo noqo!',eAmount:'Khasnajigu wali ma gelin qiimaha iibka.',bad:'Geli 9 god, tus. 61 234 5678',sub:'Kasbo shaambado badan!',gifts:'Hadiyadahayga',left:(x,r)=>`${x} kale ayaa kaa dhiman: ${r}`,ready:'Hambalyo!',readyP:'Tus shaqaalaha shaashaddan si aad u hesho hadiyaddaada',show:'Tus shaqaalaha koodkan',qrT:'Tus koodka QR',qrP:'Fadlan u tus khasnajiga',close:'Xir',save:'Ku kaydi taleefankaaga',apple:'Ku dar Apple Wallet',samsung:'Ku dar Samsung Wallet',google:'Ku dar Google Wallet',add:'Add to',other:'Taleefan kale?',sms:'SMS ayaa laguu soo diraa',smsP:'Taleefan caadi ah? Cusboonaysiinta shaambadaha waxay kuugu imanaysaa SMS',hist:'Taariikhda',visit:'Booqasho',purchase:'Iibsi',reward:'Hadiyad',welcome:'Soo dhawoow',type:{cafe:'Kafee',rest:'Maqaayad',salon:'Salon'},pts:'dhibcood',demo:'Tijaabo: xogtu waxay ku jirtaa qalabkan oo keliya.',none:'Kaarkan lama helin.',walT:'Wallet wali ma shaqaynayo',walP:'Badhankani wuxuu shaqayn doonaa marka ganacsigu furo akoonka Apple / Samsung / Google. Inta ka horreysa, SMS iyo boggan ayaad ku arki kartaa shaambadahaaga.',home:'Ku dar shaashadda hore',homeP:'Ku dhufo ⋮ ama Share, kadibna "Add to Home Screen".',due:'Muddada',once:'Hal mar',yes:'Haa'},
-en:{claimT:'Collect your stamp',claimP:'Enter your number once. After that, just scan.',phone:'Phone number',nameO:'Your name (optional)',get:'Collect',got:p=>`+${p} added!`,eExpired:'This code has expired. Scan the new one at the counter.',eUsed:'This code was already used.',eSoon:'You got a stamp a moment ago. Come back next time!',eAmount:'The cashier has not entered the amount yet.',bad:'Enter 9 digits, e.g. 61 234 5678',sub:"Let's earn more stamps!",gifts:'My gifts',left:(x,r)=>`${x} more to get ${r}`,ready:'Congratulation!',readyP:'Show this screen to the staff to claim your free treat',show:'Show this code to the staff',qrT:'Show QR code',qrP:'Please show your QR code to the cashier',close:'Close',save:'Save to your phone',apple:'Add to Apple Wallet',samsung:'Add to Samsung Wallet',google:'Add to Google Wallet',add:'Add to',other:'Another phone?',sms:'Updates by SMS',smsP:'Basic phone? Your stamps arrive by SMS after every visit',hist:'History',visit:'Visit',purchase:'Purchase',reward:'Gift',welcome:'Welcome',type:{cafe:'Café',rest:'Restaurant',salon:'Salon'},pts:'points',demo:'Demo: data lives on this device only.',none:'Card not found.',walT:'Wallet not switched on yet',walP:'This button works once the business turns on its Apple / Samsung / Google wallet account. Until then, SMS and this page show your stamps.',home:'Add to home screen',homeP:'Tap ⋮ or Share, then "Add to Home Screen".',due:'Valid',once:'One time',yes:'Yes'},
-ar:{claimT:'خذ ختمك',claimP:'اكتب رقمك مرة وحدة بس. بعدها صوّر الكود وخلاص.',phone:'رقم الجوال',nameO:'اسمك (اختياري)',get:'خذ الختم',got:p=>`+${p} انضافت!`,eExpired:'الكود انتهى. صوّر الكود الجديد عند الكاشير.',eUsed:'هذا الكود مستخدم.',eSoon:'أخذت ختم قبل شوي. نشوفك المرة الجاية!',eAmount:'الكاشير ما دخّل المبلغ للحين.',bad:'اكتب 9 أرقام، مثل 61 234 5678',sub:'اجمع أختام أكثر!',gifts:'هداياي',left:(x,r)=>`باقي ${x} وتاخذ ${r}`,ready:'مبروك!',readyP:'ورّ هذي الشاشة للموظف وخذ هديتك',show:'ورّ هذا الكود للموظف',qrT:'كود QR',qrP:'ورّ الكود للكاشير',close:'إغلاق',save:'احفظه في جوالك',apple:'أضف إلى Apple Wallet',samsung:'أضف إلى Samsung Wallet',google:'أضف إلى Google Wallet',add:'Add to',other:'جوال ثاني؟',sms:'التحديثات بالرسائل',smsP:'جوال عادي؟ توصلك أختامك برسالة SMS بعد كل زيارة',hist:'السجل',visit:'زيارة',purchase:'شراء',reward:'هدية',welcome:'ترحيب',type:{cafe:'كافيه',rest:'مطعم',salon:'صالون'},pts:'نقطة',demo:'تجربة: البيانات محفوظة في هذا الجهاز فقط.',none:'ما لقينا الكرت.',walT:'المحفظة ما تفعّلت للحين',walP:'هالزر يشتغل لما المحل يفعّل حساب Apple / Samsung / Google. لين ذاك، توصلك أختامك بالرسائل وتشوفها في هالصفحة.',home:'أضف للشاشة الرئيسية',homeP:'اضغط ⋮ أو مشاركة، ثم "إضافة إلى الشاشة الرئيسية".',due:'صالح لين',once:'مرة وحدة',yes:'نعم'}};
+so:{hi:'Salaan',scanHere:'Iskaan garee koodka QR ee khasnajiga si aad u hesho kaarkaaga.',undo:'Laga noqday',claimT:'Qaado shaambaddaada',claimP:'Geli lambarkaaga mar keliya. Kadib iskaan garee oo keliya.',phone:'Lambarka taleefanka',nameO:'Magacaaga (ikhtiyaari)',get:'Qaado',got:p=>`+${p} waa lagu daray!`,eExpired:'Koodkan wuu dhacay. Iskaan garee koodka cusub ee khasnajiga.',eUsed:'Koodkan horey ayaa loo isticmaalay.',eSoon:'Shaambad ayaad dhawaan heshay. Mar kale soo noqo!',eAmount:'Khasnajigu wali ma gelin qiimaha iibka.',bad:'Geli 9 god, tus. 61 234 5678',sub:'Kasbo shaambado badan!',gifts:'Hadiyadahayga',left:(x,r)=>`${x} kale ayaa kaa dhiman: ${r}`,ready:'Hambalyo!',readyP:'Tus shaqaalaha shaashaddan si aad u hesho hadiyaddaada',show:'Tus shaqaalaha koodkan',qrT:'Tus koodka QR',qrP:'Fadlan u tus khasnajiga',close:'Xir',save:'Ku kaydi taleefankaaga',apple:'Ku dar Apple Wallet',samsung:'Ku dar Samsung Wallet',google:'Ku dar Google Wallet',add:'Add to',other:'Taleefan kale?',sms:'SMS ayaa laguu soo diraa',smsP:'Taleefan caadi ah? Cusboonaysiinta shaambadaha waxay kuugu imanaysaa SMS',hist:'Taariikhda',visit:'Booqasho',purchase:'Iibsi',reward:'Hadiyad',welcome:'Soo dhawoow',type:{cafe:'Kafee',restaurant:'Maqaayad',salon:'Salon'},pts:'dhibcood',none:'Kaarkan lama helin.',walT:'Wallet wali ma shaqaynayo',walP:'Badhankani wuxuu shaqayn doonaa marka ganacsigu furo akoonka Apple / Samsung / Google. Inta ka horreysa, SMS iyo boggan ayaad ku arki kartaa shaambadahaaga.',home:'Ku dar shaashadda hore',homeP:'Ku dhufo ⋮ ama Share, kadibna "Add to Home Screen".',due:'Muddada',once:'Hal mar',yes:'Haa'},
+en:{hi:'Hi',scanHere:'Scan the QR code at the counter to get your card.',undo:'Undone',claimT:'Collect your stamp',claimP:'Enter your number once. After that, just scan.',phone:'Phone number',nameO:'Your name (optional)',get:'Collect',got:p=>`+${p} added!`,eExpired:'This code has expired. Scan the new one at the counter.',eUsed:'This code was already used.',eSoon:'You got a stamp a moment ago. Come back next time!',eAmount:'The cashier has not entered the amount yet.',bad:'Enter 9 digits, e.g. 61 234 5678',sub:"Let's earn more stamps!",gifts:'My gifts',left:(x,r)=>`${x} more to get ${r}`,ready:'Congratulation!',readyP:'Show this screen to the staff to claim your free treat',show:'Show this code to the staff',qrT:'Show QR code',qrP:'Please show your QR code to the cashier',close:'Close',save:'Save to your phone',apple:'Add to Apple Wallet',samsung:'Add to Samsung Wallet',google:'Add to Google Wallet',add:'Add to',other:'Another phone?',sms:'Updates by SMS',smsP:'Basic phone? Your stamps arrive by SMS after every visit',hist:'History',visit:'Visit',purchase:'Purchase',reward:'Gift',welcome:'Welcome',type:{cafe:'Café',restaurant:'Restaurant',salon:'Salon'},pts:'points',none:'Card not found.',walT:'Wallet not switched on yet',walP:'This button works once the business turns on its Apple / Samsung / Google wallet account. Until then, SMS and this page show your stamps.',home:'Add to home screen',homeP:'Tap ⋮ or Share, then "Add to Home Screen".',due:'Valid',once:'One time',yes:'Yes'},
+ar:{hi:'هلا',scanHere:'صوّر كود QR عند الكاشير وياخذك لكرتك.',undo:'تراجع',claimT:'خذ ختمك',claimP:'اكتب رقمك مرة وحدة بس. بعدها صوّر الكود وخلاص.',phone:'رقم الجوال',nameO:'اسمك (اختياري)',get:'خذ الختم',got:p=>`+${p} انضافت!`,eExpired:'الكود انتهى. صوّر الكود الجديد عند الكاشير.',eUsed:'هذا الكود مستخدم.',eSoon:'أخذت ختم قبل شوي. نشوفك المرة الجاية!',eAmount:'الكاشير ما دخّل المبلغ للحين.',bad:'اكتب 9 أرقام، مثل 61 234 5678',sub:'اجمع أختام أكثر!',gifts:'هداياي',left:(x,r)=>`باقي ${x} وتاخذ ${r}`,ready:'مبروك!',readyP:'ورّ هذي الشاشة للموظف وخذ هديتك',show:'ورّ هذا الكود للموظف',qrT:'كود QR',qrP:'ورّ الكود للكاشير',close:'إغلاق',save:'احفظه في جوالك',apple:'أضف إلى Apple Wallet',samsung:'أضف إلى Samsung Wallet',google:'أضف إلى Google Wallet',add:'Add to',other:'جوال ثاني؟',sms:'التحديثات بالرسائل',smsP:'جوال عادي؟ توصلك أختامك برسالة SMS بعد كل زيارة',hist:'السجل',visit:'زيارة',purchase:'شراء',reward:'هدية',welcome:'ترحيب',type:{cafe:'كافيه',restaurant:'مطعم',salon:'صالون'},pts:'نقطة',none:'ما لقينا الكرت.',walT:'المحفظة ما تفعّلت للحين',walP:'هالزر يشتغل لما المحل يفعّل حساب Apple / Samsung / Google. لين ذاك، توصلك أختامك بالرسائل وتشوفها في هالصفحة.',home:'أضف للشاشة الرئيسية',homeP:'اضغط ⋮ أو مشاركة، ثم "إضافة إلى الشاشة الرئيسية".',due:'صالح لين',once:'مرة وحدة',yes:'نعم'}};
 let lang;try{lang=localStorage.getItem('dhibco.lang')||'so'}catch(e){lang='so'}
 const t=k=>T[lang][k]??T.en[k];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon=(db)=>({cafe:'cup',rest:'plate',salon:'scis'})[db.cfg.type]||'cup';
+const icon=k=>({cafe:'cup',restaurant:'plate',salon:'scis'})[k]||'cup';
 const giftIcon=(n,i)=>/keeg|cake|كيك/i.test(n)?'cake':['gift','cup','cake'][i%3];
 const day=ts=>{const d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getFullYear()).slice(2)};
 let showOther=false;
@@ -160,66 +162,80 @@ const sams=`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><
 const goog=`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="16" rx="3" fill="#4285f4"/><rect x="3" y="9" width="20" height="5" fill="#34a853"/><rect x="3" y="12" width="20" height="5" fill="#fbbc04"/><path d="M3 15h20v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#ea4335"/></svg>`;
 const smsI=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg>`;
 const wbtn=(k)=>{const lab={apple:[apple,'apple'],samsung:[sams,'samsung'],google:[goog,'google']}[k];
-  const href=D.API?`${D.API}/wallet/${k}/${D.cardCode(cur)}`:'#';
+  const href=D.API?`${D.API}/wallet/${k}/${esc(card.code)}`:'#';
   return `<a class="wb" data-w="${k}" href="${esc(href)}" ${D.API?'rel="noopener"':''}>${lab[0]}<span class="t"><small>${t('add')}</small>${k==='apple'?'Apple Wallet':k==='samsung'?'Samsung Wallet':'Google Wallet'}</span></a>`};
 
-let db=D.load()||D.seed(),cur=null,tok=null,flash=null;
-const me=()=>{try{return localStorage.getItem('dhibco.me')}catch(e){return null}};
-const setMe=c=>{try{localStorage.setItem('dhibco.me',c)}catch(e){}};
-function doClaim(phone,name){db=D.load()||db;const r=D.claim(db,tok,phone,name);db=D.load()||db;
-  flash=r.ok?{ok:t('got')(r.pts)}:{err:t({expired:'eExpired',used:'eUsed',soon:'eSoon',amount:'eAmount'}[r.err])};
-  tok=null;if(db.cust[phone]){cur=phone;setMe(D.cardCode(phone));history.replaceState(null,'','#'+D.cardCode(phone))}render()}
-function pick(){const h=location.hash.slice(1);tok=null;
-  if(h.startsWith('v-')){tok=h.slice(2);const mine=me()&&D.byCode(db,me());if(mine){doClaim(mine);return true}cur=null;return false}
-  cur=h?D.byCode(db,h):null;if(cur)setMe(h.toUpperCase());
-  if(!cur&&!h){cur=(me()&&D.byCode(db,me()))||Object.entries(db.cust).sort((a,b)=>b[1].pts-a[1].pts)[0]?.[0]||null}}
 
-function render(){
+// card: what get_card() returned. tok: the one-time visit code from the cashier's QR (#v-CODE).
+let card=null,tok=null,flash=null,busy=false;
+// This phone remembers the cards it has (one per shop), newest first.
+const mine=()=>{try{return JSON.parse(localStorage.getItem('dhibco.cards')||'[]')}catch(e){return[]}};
+const remember=c=>{try{localStorage.setItem('dhibco.cards',JSON.stringify([c,...mine().filter(x=>x!==c)].slice(0,8)))}catch(e){}};
+async function load(code){const{data,error}=await sb.rpc('get_card',{p_code:code});if(error)throw error;card=data;if(card)remember(card.code)}
+async function doClaim(phone,name){if(busy)return;busy=true;
+  try{let r;
+    // Try the cards this phone already has; the right one is the one from this shop. Otherwise use the phone number.
+    if(!phone)for(const c of mine()){r=(await sb.rpc('claim_visit',{p_code:tok,p_card:c})).data;if(r?.error!=='phone')break}
+    if(phone){const{data,error}=await sb.rpc('claim_visit',{p_code:tok,p_phone:phone,p_name:name||null});if(error)throw error;r=data}
+    if(!r||r.error==='phone'){render(true);return}
+    flash=r.ok?{ok:t('got')(r.points)}:{err:t({expired:'eExpired',used:'eUsed',soon:'eSoon'}[r.error])||r.error};
+    tok=null;
+    if(r.card){history.replaceState(null,'','#'+r.card);await load(r.card)}
+    else if(mine()[0])await load(mine()[0]);
+    render();
+  }catch(e){flash={err:String(e.message||e)};render(!!tok)}finally{busy=false}}
+async function pick(){const h=location.hash.slice(1);tok=null;card=null;
+  $('app').innerHTML='<div class="empty">…</div>';
+  try{
+    if(h.startsWith('v-')){tok=h.slice(2);if(mine().length)return doClaim();return render(true)}
+    const code=h||mine()[0];if(code)await load(code);
+  }catch(e){flash={err:String(e.message||e)}}
+  render()}
+
+function render(claimForm){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  const c=cur&&db.cust[cur];
+  const c=card;
   const head=`<div class="top"><svg class="mark" viewBox="0 0 40 40" aria-label="Dhibco"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fc6a0"/><stop offset="1" stop-color="#d8f76c"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#gm)"/><path d="M11 29c2-11 9-17 19-18-2 10-8 17-19 18z" fill="#07130e"/></svg><div class="sp"></div>
   <select id="lang" aria-label="Language"><option value="so">SO</option><option value="en">EN</option><option value="ar">ع</option></select>
   <span class="ib" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
   <span class="av">${c?esc((c.name||'?').trim()[0]||'?'):'?'}</span></div>`;
-  if(tok&&!c){$('app').innerHTML=head+`<h1>${t('claimT')}</h1><p class="sub">${esc(db.cfg.name)} · ${t('claimP')}</p><form class="glass" id="fClaim">
+  if(claimForm&&tok){$('app').innerHTML=head+`<h1>${t('claimT')}</h1><p class="sub">${t('claimP')}</p><form class="glass" id="fClaim">
     <label class="lab" for="cPh">${t('phone')}</label><div class="ph"><span>+252</span><input id="cPh" inputmode="tel" autocomplete="tel" placeholder="61 234 5678" required></div>
     <label class="lab" for="cNm">${t('nameO')}</label><input class="in" id="cNm" maxlength="40" autocomplete="given-name">
-    <p class="err" id="cErr"></p><button class="get">${t('get')}</button></form>`;bind();
-    $('fClaim').onsubmit=e=>{e.preventDefault();let d=$('cPh').value.replace(/\D/g,'');if(d.startsWith('252'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);
-      if(!/^[1-9]\d{8}$/.test(d)){$('cErr').textContent=t('bad');return}doClaim(d,$('cNm').value.trim())};$('cPh').focus();return}
-  if(!c){$('app').innerHTML=head+`<div class="empty">${flash?.err?esc(flash.err):t('none')}</div>`;bind();return}
-  const rs=D.sorted(db),r=D.nextReward(db,c.pts),top=rs[rs.length-1]||{c:10,n:''};
-  const goal=r?r.c:top.c,ready=rs.filter(x=>x.c<=c.pts);
+    <p class="err" id="cErr">${flash?.err?esc(flash.err):''}</p><button class="get">${t('get')}</button></form>`;bind();flash=null;
+    $('fClaim').onsubmit=e=>{e.preventDefault();const d=D.normPhone($('cPh').value);
+      if(!D.validPhone(d)){$('cErr').textContent=t('bad');return}doClaim(d,$('cNm').value.trim())};$('cPh').focus();return}
+  if(!c){$('app').innerHTML=head+`<div class="empty">${flash?.err?esc(flash.err):location.hash?t('none'):t('scanHere')}</div>`;bind();return}
+  const rs=D.sorted(c.rewards),r=D.nextReward(c.rewards,c.balance),top=rs[rs.length-1]||{cost:10,name:''};
+  const goal=r?r.cost:top.cost,ready=rs.filter(x=>x.cost<=c.balance),biz=c.business;
   const first=(c.name||'').split(' ')[0];
   let h=head+(flash?`<div class="flash ${flash.ok?'ok':'bad'}" role="status">${esc(flash.ok||flash.err)}</div>`:'')+`<h1>${t('hi')}${first?', '+esc(first):''}</h1><p class="sub">${t('sub')}</p>`;
   if(ready.length){const g=ready[ready.length-1];
-    h+=`<div class="tk"><svg width="54" height="54" aria-hidden="true"><use href="#${giftIcon(g.n,0)}"/></svg><h3>${t('ready')}</h3><p>${t('readyP')}</p><div class="row3"><div><span>${t('reward')}</span><b>${esc(g.n)}</b></div><div><span>${t('due')}</span><b>${day(Date.now()+30*864e5)}</b></div><div><span>${t('once')}</span><b>${t('yes')}</b></div></div></div>`}
-  h+=`<div class="glass" style="margin-top:22px"><div class="mer"><span class="ic"><svg width="30" height="30" aria-hidden="true"><use href="#${icon(db)}"/></svg></span><div style="flex:1"><b>${esc(db.cfg.name)}</b><span>${esc(t('type')[db.cfg.type]||'')}</span></div><span class="ib" aria-hidden="true">↗</span></div>`;
-  if(db.cfg.mode==='stamps'&&goal<=16){
+    h+=`<div class="tk"><svg width="54" height="54" aria-hidden="true"><use href="#${giftIcon(g.name,0)}"/></svg><h3>${t('ready')}</h3><p>${t('readyP')}</p><div class="row3"><div><span>${t('reward')}</span><b>${esc(g.name)}</b></div><div><span>${t('due')}</span><b>${day(Date.now()+30*864e5)}</b></div><div><span>${t('once')}</span><b>${t('yes')}</b></div></div></div>`}
+  h+=`<div class="glass" style="margin-top:22px"><div class="mer"><span class="ic"><svg width="30" height="30" aria-hidden="true"><use href="#${icon(biz.kind)}"/></svg></span><div style="flex:1"><b>${esc(biz.name)}</b><span>${esc(t('type')[biz.kind]||'')}</span></div><span class="ib" aria-hidden="true">↗</span></div>`;
+  if(biz.mode==='stamps'&&goal<=16){
     const cols=goal<=8?4:goal<=10?5:goal%4===0?4:5;
-    h+=`<div class="stamps" style="--cols:${cols}">${Array.from({length:goal},(_,i)=>{const last=i===goal-1,on=i<c.pts;
-      if(last)return `<div class="st gift ${c.pts>=goal?'ready':''}"><svg aria-hidden="true"><use href="#gift"/></svg></div>`;
-      return on?`<div class="st on" style="animation-delay:${i*40}ms"><svg aria-hidden="true"><use href="#${icon(db)}"/></svg></div>`:`<div class="st off"></div>`}).join('')}</div>`;
-  }else h+=`<div class="meter"><div class="n">${c.pts} <span style="font:500 16px Rubik">${db.cfg.mode==='stamps'?'':t('pts')}</span></div><div class="bar"><i style="width:${Math.min(100,c.pts/goal*100)}%"></i></div></div>`;
-  h+=`<div class="left">${r?esc(t('left')(r.c-c.pts,r.n)):''}</div><div class="bc"><svg id="bar" role="img" aria-label="Barcode ${D.cardCode(cur)}"></svg><p>${t('show')} · <span class="code">${D.cardCode(cur)}</span></p></div></div>
+    h+=`<div class="stamps" style="--cols:${cols}">${Array.from({length:goal},(_,i)=>{const last=i===goal-1,on=i<c.balance;
+      if(last)return `<div class="st gift ${c.balance>=goal?'ready':''}"><svg aria-hidden="true"><use href="#gift"/></svg></div>`;
+      return on?`<div class="st on" style="animation-delay:${i*40}ms"><svg aria-hidden="true"><use href="#${icon(biz.kind)}"/></svg></div>`:`<div class="st off"></div>`}).join('')}</div>`;
+  }else h+=`<div class="meter"><div class="n">${c.balance} <span style="font:500 16px Rubik">${biz.mode==='stamps'?'':t('pts')}</span></div><div class="bar"><i style="width:${Math.min(100,c.balance/goal*100)}%"></i></div></div>`;
+  h+=`<div class="left">${r?esc(t('left')(r.cost-c.balance,r.name)):''}</div><div class="bc"><svg id="bar" role="img" aria-label="Barcode ${esc(c.code)}"></svg><p>${t('show')} · <span class="code">${esc(c.code)}</span></p></div></div>
   <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>`;
   // wallets: the one for this phone first
   const dev=D.device(),order=dev==='desktop'?['apple','samsung','google']:[dev,...['apple','samsung','google'].filter(x=>x!==dev)];
   h+=`<div class="hd"><h2>${t('save')}</h2></div><div class="wal">${wbtn(order[0])}${(showOther||dev==='desktop')?order.slice(1).map(wbtn).join(''):''}
-   <div class="wb sms" style="cursor:default">${smsI}<span class="t"><small>${t('sms')}</small><span class="ltr" dir="ltr">${D.fmtPh(cur)}</span></span></div></div>
+   <div class="wb sms" style="cursor:default">${smsI}<span class="t"><small>${t('sms')}</small><span class="ltr" dir="ltr">+252 ••• ••${esc(c.phone_last||'')}</span></span></div></div>
    ${dev!=='desktop'&&!showOther?`<button class="more" id="more">${t('other')}</button>`:''}<p class="note">${t('smsP')}</p>`;
-  h+=`<div class="hd"><h2>${t('gifts')}</h2></div><div class="gifts">${rs.map((g,i)=>`<div class="glass gf"><svg aria-hidden="true"><use href="#${giftIcon(g.n,i)}"/></svg><b>${esc(g.n)}</b><span>${Math.min(c.pts,g.c)}/${g.c}</span><div class="mini"><i style="width:${Math.min(100,c.pts/g.c*100)}%"></i></div></div>`).join('')}</div>`;
-  const hs=db.tx.filter(x=>x.ph===cur).slice(-6).reverse();
-  if(hs.length)h+=`<div class="hd"><h2>${t('hist')}</h2></div><div class="glass hist">${hs.map(x=>`<div><span>${t(x.k)}${x.r?' · '+esc(x.r):''}<br><em>${day(x.ts)}</em></span><b style="color:${x.p<0?'#ff8f8f':'var(--a1)'}">${x.p>0?'+':''}${x.p}</b></div>`).join('')}</div>`;
-  if(!D.API)h+=`<p class="demo">${t('demo')}</p>`;
+  h+=`<div class="hd"><h2>${t('gifts')}</h2></div><div class="gifts">${rs.map((g,i)=>`<div class="glass gf"><svg aria-hidden="true"><use href="#${giftIcon(g.name,i)}"/></svg><b>${esc(g.name)}</b><span>${Math.min(c.balance,g.cost)}/${g.cost}</span><div class="mini"><i style="width:${Math.min(100,c.balance/g.cost*100)}%"></i></div></div>`).join('')}</div>`;
+  if(c.history.length)h+=`<div class="hd"><h2>${t('hist')}</h2></div><div class="glass hist">${c.history.map(x=>`<div><span>${t(x.kind)}${x.reward?' · '+esc(x.reward):''}<br><em>${day(x.created_at)}</em></span><b style="color:${x.points<0?'#ff8f8f':'var(--a1)'}">${x.points>0?'+':''}${x.points}</b></div>`).join('')}</div>`;
   h+=`<nav class="nav"><div class="pill"><a href="#" class="on" aria-label="Home" id="navHome"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></a><a href="#" aria-label="${t('gifts')}" id="navGift"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg></a></div>
    <button class="qrb" id="qrOpen" aria-label="QR"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#06281c" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M14 20v.01"/></svg></button></nav>`;
   $('app').innerHTML=h;
-  try{JsBarcode('#bar',D.cardCode(cur),{format:'CODE128',displayValue:false,background:'transparent',lineColor:'#ffffff',margin:0,height:84,width:2.4})}catch(e){}
+  try{JsBarcode('#bar',c.code,{format:'CODE128',displayValue:false,background:'transparent',lineColor:'#ffffff',margin:0,height:84,width:2.4})}catch(e){}
   bind();
 }
 function bind(){
-  const l=$('lang');l.value=lang;l.onchange=()=>{lang=l.value;try{localStorage.setItem('dhibco.lang',lang)}catch(e){}render()};
+  const l=$('lang');l.value=lang;l.onchange=()=>{lang=l.value;try{localStorage.setItem('dhibco.lang',lang)}catch(e){}render(!card&&!!tok)};
   if($('more'))$('more').onclick=()=>{showOther=true;render()};
   document.querySelectorAll('[data-w]').forEach(a=>a.onclick=e=>{if(D.API)return;e.preventDefault();
     $('infoBody').innerHTML=`<h2>${t('walT')}</h2><p>${t('walP')}</p><h2 style="font-size:18px;margin-top:16px">${t('home')}</h2><p>${t('homeP')}</p><button class="close" id="infoX" style="background:var(--glass);border:1px solid var(--edge)">${t('close')}</button>`;
@@ -228,18 +244,16 @@ function bind(){
   if($('navGift'))$('navGift').onclick=e=>{e.preventDefault();document.querySelector('.gifts')?.scrollIntoView({behavior:'smooth',block:'center'})};
   if($('navHome'))$('navHome').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
 }
-function openQR(){const code=D.cardCode(cur);const q=qrcode(0,'M');q.addData('DHIBCO:'+code);q.make();
-  const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){
-    const fin=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);p+=fin?'':`<rect x="${x+.1}" y="${y+.1}" width=".8" height=".8" rx=".4"/>`}
-  const eye=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="1.6" fill="none" stroke="#fff" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".8"/>`;
-  $('qr').innerHTML=`<svg viewBox="-1 -1 ${n+2} ${n+2}" fill="#fff" role="img" aria-label="QR ${code}">${p}${eye(0,0)}${eye(n-7,0)}${eye(0,n-7)}</svg>`;
-  $('qrT').textContent=t('qrT');$('qrP').textContent=t('qrP');$('qrC').textContent=code;$('qrX').textContent=t('close');
+// The cashier can scan this QR (or type the code) to find the customer.
+function openQR(){$('qr').innerHTML=D.qrSvg('DHIBCO:'+card.code);
+  $('qrT').textContent=t('qrT');$('qrP').textContent=t('qrP');$('qrC').textContent=card.code;$('qrX').textContent=t('close');
   $('qrSheet').style.display='grid';$('qrX').focus()}
 $('qrX').onclick=()=>$('qrSheet').style.display='none';
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('qrSheet').style.display='none';$('info').style.display='none'}});
-addEventListener('hashchange',()=>{db=D.load()||db;flash=null;if(!pick())render()});
-addEventListener('storage',()=>{db=D.load()||db;if(!tok)render()});
-if(!pick())render();
+addEventListener('hashchange',()=>{flash=null;pick()});
+// Back on the page (e.g. after the cashier added a stamp): show the new balance.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&card&&!busy)load(card.code).then(()=>render(),()=>{})});
+pick();
 }
 </script>
 </body>
