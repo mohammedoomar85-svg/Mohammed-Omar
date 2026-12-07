@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="so" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhibco · Loyalty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly counter tool, fast for a cashier with a queue.
+   IDEA: the paper stamp card a café hands out — now on the phone number.
+   PICTURE: the customer's card, large, stamps filling toward the reward.
+   COLOUR and TYPE: Somali sky blue field, white card, one star-gold accent; Rubik (Latin + Arabic).
+   LAYOUT: tabs on top, one column on phones, card beside actions above 800px. */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fb,#0d1726);--ink:light-dark(#0f1b2d,#e8eef7);--mut:light-dark(#5a6b82,#93a4bc);
+--blue:#4189dd;--deep:light-dark(#1f5fae,#7fb2ef);--card:light-dark(#fff,#15243a);--line:light-dark(#d6e2f0,#253852);--gold:#f5b700;--red:#d64545;--ok:#1f9d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:14px max(4vw,14px) 0}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}
+.biz{opacity:.9;font-size:14px}
+.sp{flex:1}
+select,input,button{font:inherit;font-size:16px}
+.lang{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 8px;min-height:40px}
+.lang option{color:#000}
+nav{display:flex;gap:4px;max-width:1100px;margin:12px auto 0;overflow-x:auto}
+nav button{background:none;border:0;color:#ffffffcc;padding:12px 16px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;flex:none}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:500}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 60px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.grid.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.phone{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:1 1 220px;direction:ltr}
+.phone span{padding:12px;background:var(--bg);color:var(--mut);font-weight:500}
+.phone input{border:0;padding:12px;flex:1;background:none;color:var(--ink);font-size:20px;letter-spacing:.04em;outline:none}
+.phone:focus-within{border-color:var(--blue)}
+input.f,select.f{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+input.f:focus,select.f:focus{border-color:var(--blue);outline:none}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;font-weight:500}
+.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1b1400}
+.btn.red{background:none;color:var(--red);border:1px solid var(--red)}
+.btn.wa{background:#1fa855}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}
+/* the stamp card */
+.scard{background:linear-gradient(135deg,var(--blue),#2a6cc0);color:#fff;border-radius:20px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 30px #1f5fae40}
+.scard::after{content:"★";position:absolute;font-size:220px;line-height:1;right:-30px;bottom:-70px;opacity:.12}
+[dir=rtl] .scard::after{right:auto;left:-30px}
+.scard .nm{font-size:24px;font-weight:700;line-height:1.1}
+.scard .ph{opacity:.85;direction:ltr;unicode-bidi:isolate}
+.big{font-size:clamp(44px,9vw,64px);font-weight:700;line-height:1;margin-top:14px}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px;max-width:340px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff88;display:grid;place-items:center;font-size:22px}
+.st.on{background:#fff;color:var(--gold);border:2px solid #fff}
+.bar{height:10px;background:#ffffff33;border-radius:9px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.next{margin-top:8px;font-size:14px;opacity:.95}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rw:first-child{border-top:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw;display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500;font-size:13px}
+td.n{text-align:end;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;background:#d6454522;color:var(--red);font-size:12px}
+.hist{max-height:280px;overflow:auto}
+.dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:8;padding:16px}
+.dlg .panel{max-width:380px;width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 5l2 4.6 5 .5-3.8 3.3 1.1 4.9L12 15.8 7.7 18.3l1.1-4.9L5 10.1l5-.5z" fill="#4189dd"/></svg>Dhibco</div>
+    <div class="biz" id="bizName"></div>
+    <div class="sp"></div>
+    <select class="lang" id="lang" aria-label="Language"><option value="so">Soomaali</option><option value="en">English</option><option value="ar">العربية</option></select>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div class="dlg" id="dlg"><div class="panel" id="dlgBody"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const T={
+so:{cashier:'Khasnajiga',customers:'Macaamiisha',stats:'Warbixin',settings:'Dejinta',phone:'Lambarka taleefanka',find:'Raadi',newCust:'Macmiil cusub',name:'Magaca (ikhtiyaari)',register:'Diiwaangeli',pts:'dhibcood',stampsW:'shaambad',amount:'Qiimaha iibka ($)',addPurchase:'Ku dar iibsi',addVisit:'+1 booqasho',rewards:'Abaalmarinno',redeem:'Isticmaal',need:'Wali waxaa ka dhiman',toNext:'si uu u helo',ready:'Diyaar! Abaalmarin ayuu heli karaa',wa:'Ku dir WhatsApp',history:'Taariikhda',undo:'Ka noqo',visits:'Booqashooyin',last:'Booqashadii u dambeysay',balance:'Haraaga',search:'Raadi magac ama lambar',lapsed:'Muddo ma iman',remind:'Xusuusi',total:'Macaamiil guud',today:'Booqashooyinka maanta',issued:'Dhibcaha la bixiyay',redeemed:'Abaalmarinno la siiyay',sales:'Iibka la diiwaangeliyay',repeat:'Macaamiil soo noqday',bizN:'Magaca ganacsiga',type:'Nooca',rest:'Maqaayad',cafe:'Kafee',salon:'Timo-jare / Salon',mode:'Nidaamka',modeP:'Dhibco $ kasta',modeS:'Shaambad booqasho kasta',perD:'Dhibcood $1 kasta',welcome:'Hadiyad diiwaangelin (dhibco)',pin:'PIN-ka maamulaha (abaalmarinta)',save:'Kaydi',rwName:'Abaalmarin',rwCost:'Qiimaha',addRw:'Ku dar abaalmarin',export:'Koobiyee CSV',demo:'Xog tijaabo ah',reset:'Tirtir dhammaan',saved:'Waa la kaydiyay',badPhone:'Geli lambar sax ah (9 god, tus. 61 234 5678)',enterPin:'Geli PIN-ka',wrongPin:'PIN khaldan',cancel:'Jooji',ok:'Haa',confirmReset:'Ma hubtaa? Xogta oo dhan way tirtirmaysaa.',copied:'Waa la koobiyeeyay',purchase:'Iibsi',visit:'Booqasho',reward:'Abaalmarin',welcomeE:'Soo dhawoow',undone:'Waa laga noqday',sample:'Xogtani waa tijaabo, waxay ku kaydsan tahay qalabkan oo keliya.',noCust:'Wali macmiil ma jiro. Ka bilow Khasnajiga.',days:'maalmood',
+ msgEarn:(b,n,p,u)=>`Mahadsanid ${n}! ${b}: hadda waxaad haysataa ${p} ${u}.`,msgNext:(r,x,u)=>` ${x} ${u} kale ayaa kaa dhiman si aad u hesho: ${r}.`,msgRedeem:(b,n,r)=>`Hambalyo ${n}! Waxaad ka heshay ${b}: ${r}. Mahadsanid!`,msgRemind:(b,n,p,u)=>`Salaan ${n}, waanu ku xiisnay! ${b}: waxaad haysataa ${p} ${u}. Soo booqo dhawaan.`},
+en:{cashier:'Cashier',customers:'Customers',stats:'Report',settings:'Settings',phone:'Phone number',find:'Find',newCust:'New customer',name:'Name (optional)',register:'Register',pts:'points',stampsW:'stamps',amount:'Purchase amount ($)',addPurchase:'Add purchase',addVisit:'+1 visit',rewards:'Rewards',redeem:'Redeem',need:'Still needs',toNext:'for',ready:'Ready! Can claim a reward',wa:'Send on WhatsApp',history:'History',undo:'Undo',visits:'Visits',last:'Last visit',balance:'Balance',search:'Search name or number',lapsed:'Not seen lately',remind:'Remind',total:'Total customers',today:'Visits today',issued:'Points issued',redeemed:'Rewards given',sales:'Sales recorded',repeat:'Returning customers',bizN:'Business name',type:'Type',rest:'Restaurant',cafe:'Café',salon:'Barber / salon',mode:'Program',modeP:'Points per $',modeS:'Stamp per visit',perD:'Points per $1',welcome:'Sign-up gift (points)',pin:'Manager PIN (for rewards)',save:'Save',rwName:'Reward',rwCost:'Cost',addRw:'Add reward',export:'Copy CSV',demo:'Load sample data',reset:'Erase everything',saved:'Saved',badPhone:'Enter a valid number (9 digits, e.g. 61 234 5678)',enterPin:'Enter PIN',wrongPin:'Wrong PIN',cancel:'Cancel',ok:'Yes',confirmReset:'Are you sure? All data will be erased.',copied:'Copied',purchase:'Purchase',visit:'Visit',reward:'Reward',welcomeE:'Welcome',undone:'Undone',sample:'Sample data, stored on this device only.',noCust:'No customers yet. Start at the Cashier.',days:'days',
+ msgEarn:(b,n,p,u)=>`Thank you ${n}! ${b}: you now have ${p} ${u}.`,msgNext:(r,x,u)=>` ${x} more ${u} to get: ${r}.`,msgRedeem:(b,n,r)=>`Congratulations ${n}! You got ${r} from ${b}. Thank you!`,msgRemind:(b,n,p,u)=>`Hi ${n}, we miss you! ${b}: you have ${p} ${u}. Visit us soon.`},
+ar:{cashier:'الكاشير',customers:'العملاء',stats:'التقرير',settings:'الإعدادات',phone:'رقم الجوال',find:'بحث',newCust:'عميل جديد',name:'الاسم (اختياري)',register:'تسجيل',pts:'نقطة',stampsW:'ختم',amount:'مبلغ الشراء ($)',addPurchase:'أضف عملية شراء',addVisit:'+1 زيارة',rewards:'المكافآت',redeem:'استبدال',need:'باقي له',toNext:'عشان ياخذ',ready:'جاهز! يقدر ياخذ مكافأة',wa:'أرسل واتساب',history:'السجل',undo:'تراجع',visits:'الزيارات',last:'آخر زيارة',balance:'الرصيد',search:'ابحث بالاسم أو الرقم',lapsed:'غايب من فترة',remind:'ذكّره',total:'إجمالي العملاء',today:'زيارات اليوم',issued:'النقاط الممنوحة',redeemed:'المكافآت المصروفة',sales:'المبيعات المسجلة',repeat:'عملاء رجعوا',bizN:'اسم النشاط',type:'النوع',rest:'مطعم',cafe:'كافيه',salon:'صالون حلاقة / شعر',mode:'نظام البرنامج',modeP:'نقاط لكل دولار',modeS:'ختم لكل زيارة',perD:'نقاط لكل 1$',welcome:'هدية التسجيل (نقاط)',pin:'رمز المدير (للمكافآت)',save:'حفظ',rwName:'المكافأة',rwCost:'السعر',addRw:'أضف مكافأة',export:'انسخ CSV',demo:'حمّل بيانات تجريبية',reset:'امسح كل شي',saved:'تم الحفظ',badPhone:'اكتب رقم صحيح (9 أرقام، مثل 61 234 5678)',enterPin:'اكتب الرمز',wrongPin:'رمز غلط',cancel:'إلغاء',ok:'نعم',confirmReset:'متأكد؟ بتنمسح كل البيانات.',copied:'تم النسخ',purchase:'شراء',visit:'زيارة',reward:'مكافأة',welcomeE:'ترحيب',undone:'تم التراجع',sample:'بيانات تجريبية، محفوظة على هذا الجهاز فقط.',noCust:'ما فيه عملاء للحين. ابدأ من الكاشير.',days:'يوم',
+ msgEarn:(b,n,p,u)=>`شكراً ${n}! ${b}: رصيدك الحين ${p} ${u}.`,msgNext:(r,x,u)=>` باقي لك ${x} ${u} وتاخذ: ${r}.`,msgRedeem:(b,n,r)=>`مبروك ${n}! أخذت ${r} من ${b}. شكراً لك!`,msgRemind:(b,n,p,u)=>`هلا ${n}، اشتقنا لك! ${b}: عندك ${p} ${u}. ننتظرك.`}
+};
+const KEY='dhibco.v1';
+const fresh=()=>({cfg:{name:'Kafee Xamar',type:'cafe',mode:'stamps',perDollar:1,welcome:0,pin:'1234',rewards:[{n:'Shaah/Kafee bilaash',c:10}]},cust:{},tx:[]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){db=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+let lang;try{lang=localStorage.getItem('dhibco.lang')||'so'}catch(e){lang='so'}
+let tab='cashier',cur=null;
+const t=k=>T[lang][k]??T.en[k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unit=()=>db.cfg.mode==='stamps'?t('stampsW'):t('pts');
+const norm=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('252'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d};
+const valid=d=>/^[1-9]\d{8}$/.test(d);
+const fmtPh=d=>'+252 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5);
+const day=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=ts=>Math.floor((Date.now()-ts)/864e5);
+const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
+const rws=()=>[...db.cfg.rewards].sort((a,b)=>a.c-b.c);
+const nextRw=p=>rws().find(r=>r.c>p)||null;
+const waLink=(d,msg)=>'https://wa.me/252'+d+'?text='+encodeURIComponent(msg);
+
+function addTx(phone,kind,pts,extra={}){
+  const c=db.cust[phone];c.pts+=pts;c.last=Date.now();if(kind!=='reward')c.visits+=kind==='welcome'?0:1;
+  db.tx.push({id:Date.now()+Math.random(),ph:phone,k:kind,p:pts,ts:Date.now(),...extra});save();
+}
+function earnMsg(c){const b=db.cfg.name,n=c.name||'',u=unit();let m=t('msgEarn')(b,n,c.pts,u);const r=nextRw(c.pts);if(r)m+=t('msgNext')(r.n,r.c-c.pts,u);return m.replace('  ',' ')}
+
+function ask(html,onOk){$('dlgBody').innerHTML=html+`<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn alt" id="dNo">${t('cancel')}</button><button class="btn" id="dYes">${t('ok')}</button></div>`;
+  $('dlg').style.display='grid';const close=()=>$('dlg').style.display='none';$('dNo').onclick=close;$('dYes').onclick=()=>{close();if(onOk()===false){$('dlg').style.display='grid'}};const i=$('dlgBody').querySelector('input');if(i)i.focus()}
+function withPin(fn){if(!db.cfg.pin)return fn();ask(`<h2>${t('enterPin')}</h2><input class="f ltr" id="pinI" type="password" inputmode="numeric" autocomplete="off">`,()=>{if($('pinI').value!==db.cfg.pin){toast(t('wrongPin'));return false}fn()})}
+
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').value=lang;
+  $('bizName').textContent=db.cfg.name;
+  $('nav').innerHTML=['cashier','customers','stats','settings'].map(k=>`<button data-tab="${k}" class="${k===tab?'on':''}">${t(k)}</button>`).join('');
+  ({cashier,customers,stats,settings})[tab]();
+}
+
+function cashier(){
+  const c=cur&&db.cust[cur];
+  let h=`<div class="grid two"><div><form id="fFind" class="row"><label class="phone" aria-label="${t('phone')}"><span>+252</span><input id="ph" inputmode="tel" autocomplete="off" placeholder="61 234 5678" value="${cur?esc(cur):''}"></label><button class="btn">${t('find')}</button></form>`;
+  if(cur&&!c){h+=`<div class="panel" style="margin-top:16px"><h2>${t('newCust')}</h2><p class="mut ltr">${fmtPh(cur)}</p><input class="f" id="nm" placeholder="${t('name')}" maxlength="40"><div class="row" style="margin-top:12px"><button class="btn" id="reg">${t('register')}</button></div></div>`}
+  if(c){
+    const r=nextRw(c.pts),top=rws()[rws().length-1],goal=r?r.c:(top?top.c:10);
+    const stampsN=db.cfg.mode==='stamps'&&goal<=20;
+    h+=`<div class="scard" style="margin-top:16px"><div class="nm">${esc(c.name||'—')}</div><div class="ph">${fmtPh(cur)}</div>
+    <div class="big">${c.pts} <span style="font-size:18px;font-weight:500">${unit()}</span></div>`;
+    if(stampsN)h+=`<div class="stamps">${Array.from({length:goal},(_,i)=>`<div class="st ${i<c.pts?'on':''}">${i<c.pts?'★':''}</div>`).join('')}</div>`;
+    else h+=`<div class="bar"><i style="width:${Math.min(100,c.pts/goal*100)}%"></i></div>`;
+    h+=`<div class="next">${r?`${t('need')} ${r.c-c.pts} ${unit()} ${t('toNext')} ${esc(r.n)}`:t('ready')}</div></div>`;
+    h+=`<div class="row" style="margin-top:12px"><a class="btn wa" style="text-decoration:none" href="${waLink(cur,earnMsg(c))}" target="_blank" rel="noopener">${t('wa')}</a><span class="mut ltr">wa.me/252${esc(cur)}</span></div></div>`;
+    h+=`<div class="grid"><div class="panel">`;
+    if(db.cfg.mode==='points')h+=`<form id="fBuy"><label for="amt">${t('amount')}</label><div class="row"><input class="f ltr" id="amt" inputmode="decimal" placeholder="5.00" style="flex:1 1 120px;width:auto"><button class="btn">${t('addPurchase')}</button></div></form>`;
+    else h+=`<button class="btn" id="visit" style="width:100%;font-size:20px;min-height:64px">${t('addVisit')}</button><label for="amt">${t('amount')}</label><input class="f ltr" id="amt" inputmode="decimal" placeholder="—">`;
+    h+=`</div><div class="panel"><h2>${t('rewards')}</h2>${rws().map((x,i)=>`<div class="rw"><div><b>${esc(x.n)}</b><div class="mut">${x.c} ${unit()}</div></div><button class="btn gold" data-red="${esc(x.n)}" ${c.pts<x.c?'disabled':''}>${t('redeem')}</button></div>`).join('')}</div>`;
+    const hs=db.tx.filter(x=>x.ph===cur).slice(-15).reverse();
+    h+=`<div class="panel"><h2>${t('history')}</h2><div class="hist">${hs.map((x,i)=>`<div class="rw"><div>${t(x.k==='welcome'?'welcomeE':x.k)}${x.r?': '+esc(x.r):''}${x.amt?` <span class="mut ltr">$${x.amt.toFixed(2)}</span>`:''}<div class="mut ltr">${day(x.ts)} ${new Date(x.ts).toTimeString().slice(0,5)}</div></div><div class="row"><b class="ltr" style="color:${x.p<0?'var(--red)':'var(--ok)'}">${x.p>0?'+':''}${x.p}</b>${i===0&&x.k!=='welcome'?`<button class="btn red" id="undo" style="min-height:36px;padding:6px 10px">${t('undo')}</button>`:''}</div></div>`).join('')}</div></div></div>`;
+  }
+  h+=`</div>`;if(!cur)h+=`<p class="mut">${t('sample')}</p>`;
+  $('main').innerHTML=h;
+  $('fFind').onsubmit=e=>{e.preventDefault();const d=norm($('ph').value);if(!valid(d)){toast(t('badPhone'));return}cur=d;render()};
+  if(!cur)$('ph').focus();
+  if($('reg'))$('reg').onclick=()=>{db.cust[cur]={name:$('nm').value.trim().slice(0,40),pts:0,visits:0,joined:Date.now(),last:Date.now()};save();if(+db.cfg.welcome>0)addTx(cur,'welcome',+db.cfg.welcome);render()};
+  if($('fBuy'))$('fBuy').onsubmit=e=>{e.preventDefault();const a=parseFloat($('amt').value);if(!(a>0))return;const p=Math.floor(a*db.cfg.perDollar);addTx(cur,'purchase',p,{amt:a});toast('+'+p+' '+unit());render()};
+  if($('visit'))$('visit').onclick=()=>{const a=parseFloat($('amt').value);addTx(cur,'visit',1,a>0?{amt:a}:{});toast('+1 '+unit());render()};
+  document.querySelectorAll('[data-red]').forEach(b=>b.onclick=()=>{const r=db.cfg.rewards.find(x=>x.n===b.dataset.red);withPin(()=>{const c=db.cust[cur];addTx(cur,'reward',-r.c,{r:r.n});toast('★ '+r.n);render();
+    ask(`<h2>★ ${esc(r.n)}</h2><p><a class="btn wa" style="text-decoration:none;display:inline-block" href="${waLink(cur,t('msgRedeem')(db.cfg.name,c.name||'',r.n))}" target="_blank" rel="noopener">${t('wa')}</a></p>`,()=>{})})});
+  if($('undo'))$('undo').onclick=()=>withPin(()=>{const i=db.tx.findLastIndex(x=>x.ph===cur);const x=db.tx[i];const c=db.cust[cur];c.pts-=x.p;if(x.k!=='reward')c.visits=Math.max(0,c.visits-1);db.tx.splice(i,1);save();toast(t('undone'));render()});
+}
+
+function customers(){
+  const list=Object.entries(db.cust).sort((a,b)=>b[1].last-a[1].last);
+  if(!list.length){$('main').innerHTML=`<div class="panel empty">${t('noCust')}</div>`;return}
+  $('main').innerHTML=`<div class="row" style="margin-bottom:12px"><input class="f" id="q" placeholder="${t('search')}" style="flex:1 1 220px;width:auto"><button class="btn alt" id="csv">${t('export')}</button></div><div class="panel"><table class="stack"><thead><tr><th>${t('name')}</th><th>${t('phone')}</th><th>${t('balance')}</th><th>${t('visits')}</th><th>${t('last')}</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw=()=>{const q=$('q').value.toLowerCase().replace(/\s/g,'');
+    $('tb').innerHTML=list.filter(([p,c])=>!q||p.includes(q.replace(/\D/g,'')||'§')||(c.name||'').toLowerCase().replace(/\s/g,'').includes(q)).map(([p,c])=>{const a=ago(c.last),lap=a>=30;
+      return `<tr><td><a href="#" data-open="${p}">${esc(c.name||'—')}</a></td><td class="ltr">${fmtPh(p)}</td><td class="n">${c.pts}</td><td class="n">${c.visits}</td><td>${a} ${t('days')} ${lap?`<span class="tag">${t('lapsed')}</span>`:''}</td><td>${lap?`<a class="btn wa" style="text-decoration:none;padding:6px 10px;min-height:36px;display:inline-block" target="_blank" rel="noopener" href="${waLink(p,t('msgRemind')(db.cfg.name,c.name||'',c.pts,unit()))}">${t('remind')}</a>`:''}</td></tr>`}).join('');
+    document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.open;tab='cashier';render()})};
+  $('q').oninput=draw;draw();
+  $('csv').onclick=()=>{const s='phone,name,balance,visits,last_visit\n'+list.map(([p,c])=>`+252${p},"${(c.name||'').replace(/"/g,'""')}",${c.pts},${c.visits},${day(c.last)}`).join('\n');navigator.clipboard.writeText(s).then(()=>toast(t('copied')),()=>toast('✗'))};
+}
+
+function stats(){
+  const cs=Object.values(db.cust),today=day(Date.now()),since=Date.now()-30*864e5;
+  const tx30=db.tx.filter(x=>x.ts>=since);
+  const k=[[t('total'),cs.length],[t('today'),db.tx.filter(x=>day(x.ts)===today&&(x.k==='visit'||x.k==='purchase')).length],[t('repeat'),cs.filter(c=>c.visits>=2).length],
+    [t('issued'),tx30.filter(x=>x.p>0).reduce((s,x)=>s+x.p,0)],[t('redeemed'),tx30.filter(x=>x.k==='reward').length],[t('sales'),'$'+tx30.reduce((s,x)=>s+(x.amt||0),0).toFixed(0)]];
+  const days=[...Array(14)].map((_,i)=>{const d=day(Date.now()-(13-i)*864e5);return[d,db.tx.filter(x=>day(x.ts)===d&&(x.k==='visit'||x.k==='purchase')).length]});
+  const mx=Math.max(1,...days.map(d=>d[1]));
+  $('main').innerHTML=`<div class="kpis">${k.map((x,i)=>`<div class="panel kpi"><span class="mut">${x[0]}${i>2?' · 30d':''}</span><b class="ltr">${x[1]}</b></div>`).join('')}</div>
+  <div class="panel" style="margin-top:16px"><h2>${t('visits')} · 14d</h2><div style="display:flex;align-items:flex-end;gap:4px;height:160px;direction:ltr">${days.map(d=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%" title="${d[0]}: ${d[1]}"><span class="mut" style="font-size:12px">${d[1]||''}</span><div style="width:100%;background:var(--blue);border-radius:6px 6px 0 0;height:${d[1]/mx*120}px"></div><span class="mut" style="font-size:11px">${d[0].slice(8)}</span></div>`).join('')}</div></div>`;
+}
+
+function settings(){
+  const c=db.cfg;
+  $('main').innerHTML=`<div class="grid two"><div class="panel"><form id="fS">
+  <label for="sN">${t('bizN')}</label><input class="f" id="sN" value="${esc(c.name)}" maxlength="50">
+  <label for="sT">${t('type')}</label><select class="f" id="sT">${['rest','cafe','salon'].map(x=>`<option value="${x}" ${c.type===x?'selected':''}>${t(x)}</option>`).join('')}</select>
+  <label for="sM">${t('mode')}</label><select class="f" id="sM"><option value="points" ${c.mode==='points'?'selected':''}>${t('modeP')}</option><option value="stamps" ${c.mode==='stamps'?'selected':''}>${t('modeS')}</option></select>
+  <label for="sD">${t('perD')}</label><input class="f ltr" id="sD" type="number" min="1" max="100" value="${c.perDollar}">
+  <label for="sW">${t('welcome')}</label><input class="f ltr" id="sW" type="number" min="0" max="1000" value="${c.welcome}">
+  <label for="sP">${t('pin')}</label><input class="f ltr" id="sP" inputmode="numeric" maxlength="8" value="${esc(c.pin)}">
+  <h2 style="margin-top:20px">${t('rewards')}</h2><div id="rwL">${c.rewards.map(r=>rwRow(r)).join('')}</div>
+  <button type="button" class="btn alt" id="addRw">${t('addRw')}</button>
+  <div class="row" style="margin-top:20px"><button class="btn">${t('save')}</button></div></form></div>
+  <div class="panel"><div class="row"><button class="btn alt" id="demo">${t('demo')}</button><button class="btn red" id="reset">${t('reset')}</button></div><p class="mut">${t('sample')}</p></div></div>`;
+  $('addRw').onclick=()=>$('rwL').insertAdjacentHTML('beforeend',rwRow({n:'',c:10}));
+  $('rwL').onclick=e=>{if(e.target.dataset.del!==undefined)e.target.closest('.row').remove()};
+  $('fS').onsubmit=e=>{e.preventDefault();
+    const rw=[...document.querySelectorAll('#rwL .row')].map(r=>({n:r.querySelector('.rn').value.trim(),c:Math.max(1,parseInt(r.querySelector('.rc').value)||1)})).filter(r=>r.n);
+    Object.assign(c,{name:$('sN').value.trim()||'—',type:$('sT').value,mode:$('sM').value,perDollar:Math.max(1,parseInt($('sD').value)||1),welcome:Math.max(0,parseInt($('sW').value)||0),pin:$('sP').value.trim(),rewards:rw.length?rw:c.rewards});save();toast(t('saved'));render()};
+  $('demo').onclick=()=>{seed();toast(t('saved'));tab='customers';render()};
+  $('reset').onclick=()=>ask(`<p>${t('confirmReset')}</p>`,()=>{db=fresh();db.cfg.name='—';db.cfg.rewards=[{n:t('reward'),c:10}];cur=null;save();render()});
+}
+const rwRow=r=>`<div class="row" style="margin-bottom:8px"><input class="f rn" placeholder="${t('rwName')}" value="${esc(r.n)}" style="flex:2 1 150px;width:auto"><input class="f rc ltr" type="number" min="1" value="${r.c}" style="flex:1 1 70px;width:auto" aria-label="${t('rwCost')}"><button type="button" class="btn red" data-del aria-label="×">×</button></div>`;
+
+function seed(){
+  db=fresh();const names=['Xamdi Cali','Faadumo Maxamed','Cabdi Nuur','Hodan Yuusuf','Axmed Warsame','Sahra Ismaaciil','Mukhtaar Xasan','Ifraax Cumar','Bashiir Aadan','Nasra Faarax','Yaasiin Jaamac','Ubax Cabdullaahi'];
+  names.forEach((n,i)=>{const ph=String([61,61,61,77,68,61,90,77,61,65,61,77][i])+String(1000000+((i+3)*7919*131)%9000000).slice(0,7);
+    db.cust[ph]={name:n,pts:0,visits:0,joined:Date.now()-60*864e5,last:0};
+    const v=[14,9,3,11,2,6,12,1,4,8,5,7][i],gap=i%5===2?45:0;
+    for(let j=0;j<v;j++){const ts=Date.now()-gap*864e5-((v-j)*(40/v))*864e5+i*3600e3;db.cust[ph].pts++;db.cust[ph].visits++;db.cust[ph].last=ts;db.tx.push({id:ts+i,ph,k:'visit',p:1,ts,amt:+(1.5+((i*j)%5)*0.75).toFixed(2)})}
+    if(db.cust[ph].pts>=10){db.cust[ph].pts-=10;db.tx.push({id:Date.now()+i,ph,k:'reward',p:-10,r:'Shaah/Kafee bilaash',ts:db.cust[ph].last})}});
+  db.tx.sort((a,b)=>a.ts-b.ts);save();
+}
+
+$('nav').onclick=e=>{const k=e.target.dataset.tab;if(k){tab=k;render()}};
+$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('dhibco.lang',lang)}catch(x){}render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').style.display='none'});
+if(!Object.keys(db.cust).length&&!db.tx.length)seed();
+render();
+}
+</script>
+</body>
+</html>
