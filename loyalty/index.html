@@ -5,66 +5,65 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dhibco · Loyalty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly counter tool, fast for a cashier with a queue.
    IDEA: the paper stamp card a café hands out — now on the phone number.
    PICTURE: the customer's card, large, stamps filling toward the reward.
    COLOUR and TYPE: Somali sky blue field, white card, one star-gold accent; Rubik (Latin + Arabic).
    LAYOUT: tabs on top, one column on phones, card beside actions above 800px. */
-:root{color-scheme:light dark;--bg:light-dark(#eef4fb,#0d1726);--ink:light-dark(#0f1b2d,#e8eef7);--mut:light-dark(#5a6b82,#93a4bc);
---blue:#4189dd;--deep:light-dark(#1f5fae,#7fb2ef);--card:light-dark(#fff,#15243a);--line:light-dark(#d6e2f0,#253852);--gold:#f5b700;--red:#d64545;--ok:#1f9d63}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#07130e;--ink:#eef7f1;--mut:#9cb3a7;--blue:#2fc6a0;--deep:#5fe3b0;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--gold:#ffcf4a;--red:#ff7b7b;--ok:#b8f36b;--a1:#b8f36b;--a2:#2fc6a0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--blue);color:#fff;padding:14px max(4vw,14px) 0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 50% at 85% 0%,#1d5a41,transparent 60%),linear-gradient(#0b1f17,#07130e 70%);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{color:var(--ink);padding:14px max(4vw,14px) 0}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:auto}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px}
 .biz{opacity:.9;font-size:14px}
 .sp{flex:1}
 select,input,button{font:inherit;font-size:16px}
-.lang{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:6px 8px;min-height:40px}
+.lang{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:23px;padding:6px 8px;min-height:40px}
 .lang option{color:#000}
-nav{display:flex;gap:4px;max-width:1100px;margin:12px auto 0;overflow-x:auto}
-nav button{background:none;border:0;color:#ffffffcc;padding:12px 16px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;flex:none}
-nav button.on{background:var(--bg);color:var(--ink);font-weight:500}
+nav{display:flex;gap:4px;max-width:1100px;margin:14px auto 0;overflow-x:auto;background:rgba(10,24,18,.85);border:1px solid var(--line);border-radius:40px;padding:6px;width:max-content;max-width:100%}
+nav button{background:none;border:0;color:var(--mut);padding:10px 18px;border-radius:30px;cursor:pointer;min-height:44px;flex:none}
+nav button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;font-weight:500}
 main{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 60px}
 h2{font-size:22px;margin:0 0 12px;line-height:1.2}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(12px);padding:18px}
 .grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:800px){.grid.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.phone{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:1 1 220px;direction:ltr}
-.phone span{padding:12px;background:var(--bg);color:var(--mut);font-weight:500}
+.phone{display:flex;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);flex:1 1 220px;direction:ltr}
+.phone span{padding:12px;background:rgba(255,255,255,.06);color:var(--mut);font-weight:500}
 .phone input{border:0;padding:12px;flex:1;background:none;color:var(--ink);font-size:20px;letter-spacing:.04em;outline:none}
 .phone:focus-within{border-color:var(--blue)}
-input.f,select.f{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+input.f,select.f{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.05);color:var(--ink);min-height:44px;width:100%}
+select.f option,.lang option{color:#000}
 input.f:focus,select.f:focus{border-color:var(--blue);outline:none}
-.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--blue);color:#fff;font-weight:500}
-.btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn{border:0;border-radius:16px;padding:12px 18px;min-height:46px;cursor:pointer;background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
 .btn.gold{background:var(--gold);color:#1b1400}
 .btn.red{background:none;color:var(--red);border:1px solid var(--red)}
-.btn.wa{background:#1fa855}
+.btn.wa{background:#1fa855;color:#fff}.btn.sms{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mut{color:var(--mut);font-size:14px}
 /* the stamp card */
-.scard{background:linear-gradient(135deg,var(--blue),#2a6cc0);color:#fff;border-radius:20px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 30px #1f5fae40}
-.scard::after{content:"★";position:absolute;font-size:220px;line-height:1;right:-30px;bottom:-70px;opacity:.12}
+.scard{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),#0f2a20;border:1px solid var(--line);color:var(--ink);border-radius:28px;padding:22px;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.scard::after{content:none}
 [dir=rtl] .scard::after{right:auto;left:-30px}
 .scard .nm{font-size:24px;font-weight:700;line-height:1.1}
 .scard .ph{opacity:.85;direction:ltr;unicode-bidi:isolate}
 .big{font-size:clamp(44px,9vw,64px);font-weight:700;line-height:1;margin-top:14px}
 .stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px;max-width:340px}
-.st{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff88;display:grid;place-items:center;font-size:22px}
-.st.on{background:#fff;color:var(--gold);border:2px solid #fff}
-.bar{height:10px;background:#ffffff33;border-radius:9px;margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px}
+.st.on{background:radial-gradient(circle at 35% 30%,#fff,#e9f3ec);color:#16946b;border:0;box-shadow:0 0 0 3px #cfe8cf inset}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:9px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:9px;transition:width .4s}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .next{margin-top:8px;font-size:14px;opacity:.95}
 .rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .rw:first-child{border-top:0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw;display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--a1);color:#06281c;padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw;display:none}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .kpi b{display:block;font-size:30px;line-height:1.1}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -75,7 +74,7 @@ td.n{text-align:end;white-space:nowrap}
 .tag{display:inline-block;padding:2px 8px;border-radius:20px;background:#d6454522;color:var(--red);font-size:12px}
 .hist{max-height:280px;overflow:auto}
 .dlg{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:8;padding:16px}
-.dlg .panel{max-width:380px;width:100%}
+.dlg .panel{max-width:380px;width:100%;background:#10241b}
 label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 .empty{text-align:center;padding:30px 10px;color:var(--mut)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
@@ -83,9 +82,24 @@ label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gCup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd39a"/><stop offset="1" stop-color="#16946b"/></linearGradient>
+    <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#15181b"/></linearGradient>
+    <linearGradient id="gBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57e3a9"/><stop offset="1" stop-color="#1d9c72"/></linearGradient>
+    <linearGradient id="gRib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e6df"/></linearGradient>
+    <linearGradient id="gCake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e4"/><stop offset="1" stop-color="#f08bb0"/></linearGradient>
+    <linearGradient id="gScis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset="1" stop-color="#8b98a5"/></linearGradient>
+  </defs>
+  <symbol id="cup" viewBox="0 0 48 48"><path d="M13 16h22l-3 26a3 3 0 0 1-3 2.6H19a3 3 0 0 1-3-2.6z" fill="url(#gCup)"/><path d="M15 24h18l-.9 8H15.9z" fill="#fff" opacity=".9"/><path d="M11 11.5c0-1.4 1.1-2.5 2.5-2.5h21c1.4 0 2.5 1.1 2.5 2.5V16H11z" fill="url(#gLid)"/><rect x="14" y="6" width="20" height="4" rx="2" fill="#2b3035"/><path d="M17 17l1.5 24" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="scis" viewBox="0 0 48 48"><circle cx="14" cy="36" r="6" fill="none" stroke="url(#gCup)" stroke-width="4"/><circle cx="34" cy="36" r="6" fill="none" stroke="url(#gCup)" stroke-width="4"/><path d="M18 31L33 6M30 31L15 6" stroke="url(#gScis)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="plate" viewBox="0 0 48 48"><ellipse cx="24" cy="34" rx="19" ry="7" fill="#e9f0ec"/><path d="M9 30c0-9 7-16 15-16s15 7 15 16z" fill="url(#gCup)"/><circle cx="24" cy="12" r="3" fill="#2b3035"/></symbol>
+  <symbol id="gift" viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="url(#gBox)"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#5ff0b4"/><rect x="21" y="14" width="6" height="28" fill="url(#gRib)"/><path d="M24 14c-3-7-11-9-12-4s7 5 12 4c5 1 13 1 12-4s-9-3-12 4z" fill="#fff"/></symbol>
+  <symbol id="cake" viewBox="0 0 48 48"><path d="M8 26h32v14a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#f6d39b"/><path d="M8 26c0-6 7-11 16-11s16 5 16 11c-3 3-5 0-8 3s-5 0-8 2-5-1-8 1-6-3-8-6z" fill="url(#gCake)"/><circle cx="24" cy="11" r="4" fill="#e23d5c"/></symbol>
+</svg>
 <header>
   <div class="top">
-    <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M12 5l2 4.6 5 .5-3.8 3.3 1.1 4.9L12 15.8 7.7 18.3l1.1-4.9L5 10.1l5-.5z" fill="#4189dd"/></svg>Dhibco</div>
+    <div class="logo" style="font-family:'Lilita One',Rubik;font-weight:400;font-size:26px"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fc6a0"/><stop offset="1" stop-color="#d8f76c"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#gm)"/><path d="M11 29c2-11 9-17 19-18-2 10-8 17-19 18z" fill="#07130e"/></svg>Dhibco</div>
     <div class="biz" id="bizName"></div>
     <div class="sp"></div>
     <select class="lang" id="lang" aria-label="Language"><option value="so">Soomaali</option><option value="en">English</option><option value="ar">العربية</option></select>
@@ -95,20 +109,21 @@ label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 <main id="main"></main>
 <div class="dlg" id="dlg"><div class="panel" id="dlgBody"></div></div>
 <div class="toast" id="toast"></div>
+<script src="shared.js"></script>
+<script src="qrcode.js"></script>
 <script>
 {
 const T={
-so:{cashier:'Khasnajiga',customers:'Macaamiisha',stats:'Warbixin',settings:'Dejinta',phone:'Lambarka taleefanka',find:'Raadi',newCust:'Macmiil cusub',name:'Magaca (ikhtiyaari)',register:'Diiwaangeli',pts:'dhibcood',stampsW:'shaambad',amount:'Qiimaha iibka ($)',addPurchase:'Ku dar iibsi',addVisit:'+1 booqasho',rewards:'Abaalmarinno',redeem:'Isticmaal',need:'Wali waxaa ka dhiman',toNext:'si uu u helo',ready:'Diyaar! Abaalmarin ayuu heli karaa',wa:'Ku dir WhatsApp',history:'Taariikhda',undo:'Ka noqo',visits:'Booqashooyin',last:'Booqashadii u dambeysay',balance:'Haraaga',search:'Raadi magac ama lambar',lapsed:'Muddo ma iman',remind:'Xusuusi',total:'Macaamiil guud',today:'Booqashooyinka maanta',issued:'Dhibcaha la bixiyay',redeemed:'Abaalmarinno la siiyay',sales:'Iibka la diiwaangeliyay',repeat:'Macaamiil soo noqday',bizN:'Magaca ganacsiga',type:'Nooca',rest:'Maqaayad',cafe:'Kafee',salon:'Timo-jare / Salon',mode:'Nidaamka',modeP:'Dhibco $ kasta',modeS:'Shaambad booqasho kasta',perD:'Dhibcood $1 kasta',welcome:'Hadiyad diiwaangelin (dhibco)',pin:'PIN-ka maamulaha (abaalmarinta)',save:'Kaydi',rwName:'Abaalmarin',rwCost:'Qiimaha',addRw:'Ku dar abaalmarin',export:'Koobiyee CSV',demo:'Xog tijaabo ah',reset:'Tirtir dhammaan',saved:'Waa la kaydiyay',badPhone:'Geli lambar sax ah (9 god, tus. 61 234 5678)',enterPin:'Geli PIN-ka',wrongPin:'PIN khaldan',cancel:'Jooji',ok:'Haa',confirmReset:'Ma hubtaa? Xogta oo dhan way tirtirmaysaa.',copied:'Waa la koobiyeeyay',purchase:'Iibsi',visit:'Booqasho',reward:'Abaalmarin',welcomeE:'Soo dhawoow',undone:'Waa laga noqday',sample:'Xogtani waa tijaabo, waxay ku kaydsan tahay qalabkan oo keliya.',noCust:'Wali macmiil ma jiro. Ka bilow Khasnajiga.',days:'maalmood',
+so:{cashier:'Khasnajiga',scan:'Macmiilku ha iskaan gareeyo',scanP:'Macmiilku wuxuu ku iskaan gareeyaa kamaradda taleefanka. Koodhku wuu is beddelaa daqiiqad kasta.',newCode:'Koodh cusub',demoOpen:'Tijaabo: fur sida macmiil',gotScan:'ayaa qaatay',amtFirst:'Geli qiimaha iibka, kadib macmiilku ha iskaan gareeyo',sendSms:'Ku dir SMS',openCard:'Fur kaarka',code:'Koodhka kaarka',smsNote:'SMS-ku wuxuu gaaraa taleefan kasta, xitaa kuwa caadiga ah.',customers:'Macaamiisha',stats:'Warbixin',settings:'Dejinta',phone:'Lambarka taleefanka',find:'Raadi',newCust:'Macmiil cusub',name:'Magaca (ikhtiyaari)',register:'Diiwaangeli',pts:'dhibcood',stampsW:'shaambad',amount:'Qiimaha iibka ($)',addPurchase:'Ku dar iibsi',addVisit:'+1 booqasho',rewards:'Abaalmarinno',redeem:'Isticmaal',need:'Wali waxaa ka dhiman',toNext:'si uu u helo',ready:'Diyaar! Abaalmarin ayuu heli karaa',wa:'Ku dir WhatsApp',history:'Taariikhda',undo:'Ka noqo',visits:'Booqashooyin',last:'Booqashadii u dambeysay',balance:'Haraaga',search:'Raadi magac ama lambar',lapsed:'Muddo ma iman',remind:'Xusuusi',total:'Macaamiil guud',today:'Booqashooyinka maanta',issued:'Dhibcaha la bixiyay',redeemed:'Abaalmarinno la siiyay',sales:'Iibka la diiwaangeliyay',repeat:'Macaamiil soo noqday',bizN:'Magaca ganacsiga',type:'Nooca',rest:'Maqaayad',cafe:'Kafee',salon:'Timo-jare / Salon',mode:'Nidaamka',modeP:'Dhibco $ kasta',modeS:'Shaambad booqasho kasta',perD:'Dhibcood $1 kasta',welcome:'Hadiyad diiwaangelin (dhibco)',pin:'PIN-ka maamulaha (abaalmarinta)',save:'Kaydi',rwName:'Abaalmarin',rwCost:'Qiimaha',addRw:'Ku dar abaalmarin',export:'Koobiyee CSV',demo:'Xog tijaabo ah',reset:'Tirtir dhammaan',saved:'Waa la kaydiyay',badPhone:'Geli lambar sax ah (9 god, tus. 61 234 5678)',enterPin:'Geli PIN-ka',wrongPin:'PIN khaldan',cancel:'Jooji',ok:'Haa',confirmReset:'Ma hubtaa? Xogta oo dhan way tirtirmaysaa.',copied:'Waa la koobiyeeyay',purchase:'Iibsi',visit:'Booqasho',reward:'Abaalmarin',welcomeE:'Soo dhawoow',undone:'Waa laga noqday',sample:'Xogtani waa tijaabo, waxay ku kaydsan tahay qalabkan oo keliya.',noCust:'Wali macmiil ma jiro. Ka bilow Khasnajiga.',days:'maalmood',
  msgEarn:(b,n,p,u)=>`Mahadsanid ${n}! ${b}: hadda waxaad haysataa ${p} ${u}.`,msgNext:(r,x,u)=>` ${x} ${u} kale ayaa kaa dhiman si aad u hesho: ${r}.`,msgRedeem:(b,n,r)=>`Hambalyo ${n}! Waxaad ka heshay ${b}: ${r}. Mahadsanid!`,msgRemind:(b,n,p,u)=>`Salaan ${n}, waanu ku xiisnay! ${b}: waxaad haysataa ${p} ${u}. Soo booqo dhawaan.`},
-en:{cashier:'Cashier',customers:'Customers',stats:'Report',settings:'Settings',phone:'Phone number',find:'Find',newCust:'New customer',name:'Name (optional)',register:'Register',pts:'points',stampsW:'stamps',amount:'Purchase amount ($)',addPurchase:'Add purchase',addVisit:'+1 visit',rewards:'Rewards',redeem:'Redeem',need:'Still needs',toNext:'for',ready:'Ready! Can claim a reward',wa:'Send on WhatsApp',history:'History',undo:'Undo',visits:'Visits',last:'Last visit',balance:'Balance',search:'Search name or number',lapsed:'Not seen lately',remind:'Remind',total:'Total customers',today:'Visits today',issued:'Points issued',redeemed:'Rewards given',sales:'Sales recorded',repeat:'Returning customers',bizN:'Business name',type:'Type',rest:'Restaurant',cafe:'Café',salon:'Barber / salon',mode:'Program',modeP:'Points per $',modeS:'Stamp per visit',perD:'Points per $1',welcome:'Sign-up gift (points)',pin:'Manager PIN (for rewards)',save:'Save',rwName:'Reward',rwCost:'Cost',addRw:'Add reward',export:'Copy CSV',demo:'Load sample data',reset:'Erase everything',saved:'Saved',badPhone:'Enter a valid number (9 digits, e.g. 61 234 5678)',enterPin:'Enter PIN',wrongPin:'Wrong PIN',cancel:'Cancel',ok:'Yes',confirmReset:'Are you sure? All data will be erased.',copied:'Copied',purchase:'Purchase',visit:'Visit',reward:'Reward',welcomeE:'Welcome',undone:'Undone',sample:'Sample data, stored on this device only.',noCust:'No customers yet. Start at the Cashier.',days:'days',
+en:{cashier:'Cashier',scan:'Customer scans',scanP:'The customer scans with the phone camera. The code changes every minute and works once.',newCode:'New code',demoOpen:'Demo: open as the customer',gotScan:'collected',amtFirst:'Enter the amount, then the customer scans',sendSms:'Send SMS',openCard:'Open card',code:'Card code',smsNote:'SMS reaches every phone, even basic ones.',customers:'Customers',stats:'Report',settings:'Settings',phone:'Phone number',find:'Find',newCust:'New customer',name:'Name (optional)',register:'Register',pts:'points',stampsW:'stamps',amount:'Purchase amount ($)',addPurchase:'Add purchase',addVisit:'+1 visit',rewards:'Rewards',redeem:'Redeem',need:'Still needs',toNext:'for',ready:'Ready! Can claim a reward',wa:'Send on WhatsApp',history:'History',undo:'Undo',visits:'Visits',last:'Last visit',balance:'Balance',search:'Search name or number',lapsed:'Not seen lately',remind:'Remind',total:'Total customers',today:'Visits today',issued:'Points issued',redeemed:'Rewards given',sales:'Sales recorded',repeat:'Returning customers',bizN:'Business name',type:'Type',rest:'Restaurant',cafe:'Café',salon:'Barber / salon',mode:'Program',modeP:'Points per $',modeS:'Stamp per visit',perD:'Points per $1',welcome:'Sign-up gift (points)',pin:'Manager PIN (for rewards)',save:'Save',rwName:'Reward',rwCost:'Cost',addRw:'Add reward',export:'Copy CSV',demo:'Load sample data',reset:'Erase everything',saved:'Saved',badPhone:'Enter a valid number (9 digits, e.g. 61 234 5678)',enterPin:'Enter PIN',wrongPin:'Wrong PIN',cancel:'Cancel',ok:'Yes',confirmReset:'Are you sure? All data will be erased.',copied:'Copied',purchase:'Purchase',visit:'Visit',reward:'Reward',welcomeE:'Welcome',undone:'Undone',sample:'Sample data, stored on this device only.',noCust:'No customers yet. Start at the Cashier.',days:'days',
  msgEarn:(b,n,p,u)=>`Thank you ${n}! ${b}: you now have ${p} ${u}.`,msgNext:(r,x,u)=>` ${x} more ${u} to get: ${r}.`,msgRedeem:(b,n,r)=>`Congratulations ${n}! You got ${r} from ${b}. Thank you!`,msgRemind:(b,n,p,u)=>`Hi ${n}, we miss you! ${b}: you have ${p} ${u}. Visit us soon.`},
-ar:{cashier:'الكاشير',customers:'العملاء',stats:'التقرير',settings:'الإعدادات',phone:'رقم الجوال',find:'بحث',newCust:'عميل جديد',name:'الاسم (اختياري)',register:'تسجيل',pts:'نقطة',stampsW:'ختم',amount:'مبلغ الشراء ($)',addPurchase:'أضف عملية شراء',addVisit:'+1 زيارة',rewards:'المكافآت',redeem:'استبدال',need:'باقي له',toNext:'عشان ياخذ',ready:'جاهز! يقدر ياخذ مكافأة',wa:'أرسل واتساب',history:'السجل',undo:'تراجع',visits:'الزيارات',last:'آخر زيارة',balance:'الرصيد',search:'ابحث بالاسم أو الرقم',lapsed:'غايب من فترة',remind:'ذكّره',total:'إجمالي العملاء',today:'زيارات اليوم',issued:'النقاط الممنوحة',redeemed:'المكافآت المصروفة',sales:'المبيعات المسجلة',repeat:'عملاء رجعوا',bizN:'اسم النشاط',type:'النوع',rest:'مطعم',cafe:'كافيه',salon:'صالون حلاقة / شعر',mode:'نظام البرنامج',modeP:'نقاط لكل دولار',modeS:'ختم لكل زيارة',perD:'نقاط لكل 1$',welcome:'هدية التسجيل (نقاط)',pin:'رمز المدير (للمكافآت)',save:'حفظ',rwName:'المكافأة',rwCost:'السعر',addRw:'أضف مكافأة',export:'انسخ CSV',demo:'حمّل بيانات تجريبية',reset:'امسح كل شي',saved:'تم الحفظ',badPhone:'اكتب رقم صحيح (9 أرقام، مثل 61 234 5678)',enterPin:'اكتب الرمز',wrongPin:'رمز غلط',cancel:'إلغاء',ok:'نعم',confirmReset:'متأكد؟ بتنمسح كل البيانات.',copied:'تم النسخ',purchase:'شراء',visit:'زيارة',reward:'مكافأة',welcomeE:'ترحيب',undone:'تم التراجع',sample:'بيانات تجريبية، محفوظة على هذا الجهاز فقط.',noCust:'ما فيه عملاء للحين. ابدأ من الكاشير.',days:'يوم',
+ar:{cashier:'الكاشير',scan:'العميل يصوّر الكود',scanP:'العميل يصوّر الكود بكاميرا جواله. الكود يتغير كل دقيقة ويشتغل مرة وحدة.',newCode:'كود جديد',demoOpen:'تجربة: افتحه كأنك العميل',gotScan:'أخذ',amtFirst:'اكتب المبلغ، بعدين خل العميل يصوّر',sendSms:'أرسل SMS',openCard:'افتح الكرت',code:'كود الكرت',smsNote:'الرسالة توصل لأي جوال، حتى الجوالات العادية.',customers:'العملاء',stats:'التقرير',settings:'الإعدادات',phone:'رقم الجوال',find:'بحث',newCust:'عميل جديد',name:'الاسم (اختياري)',register:'تسجيل',pts:'نقطة',stampsW:'ختم',amount:'مبلغ الشراء ($)',addPurchase:'أضف عملية شراء',addVisit:'+1 زيارة',rewards:'المكافآت',redeem:'استبدال',need:'باقي له',toNext:'عشان ياخذ',ready:'جاهز! يقدر ياخذ مكافأة',wa:'أرسل واتساب',history:'السجل',undo:'تراجع',visits:'الزيارات',last:'آخر زيارة',balance:'الرصيد',search:'ابحث بالاسم أو الرقم',lapsed:'غايب من فترة',remind:'ذكّره',total:'إجمالي العملاء',today:'زيارات اليوم',issued:'النقاط الممنوحة',redeemed:'المكافآت المصروفة',sales:'المبيعات المسجلة',repeat:'عملاء رجعوا',bizN:'اسم النشاط',type:'النوع',rest:'مطعم',cafe:'كافيه',salon:'صالون حلاقة / شعر',mode:'نظام البرنامج',modeP:'نقاط لكل دولار',modeS:'ختم لكل زيارة',perD:'نقاط لكل 1$',welcome:'هدية التسجيل (نقاط)',pin:'رمز المدير (للمكافآت)',save:'حفظ',rwName:'المكافأة',rwCost:'السعر',addRw:'أضف مكافأة',export:'انسخ CSV',demo:'حمّل بيانات تجريبية',reset:'امسح كل شي',saved:'تم الحفظ',badPhone:'اكتب رقم صحيح (9 أرقام، مثل 61 234 5678)',enterPin:'اكتب الرمز',wrongPin:'رمز غلط',cancel:'إلغاء',ok:'نعم',confirmReset:'متأكد؟ بتنمسح كل البيانات.',copied:'تم النسخ',purchase:'شراء',visit:'زيارة',reward:'مكافأة',welcomeE:'ترحيب',undone:'تم التراجع',sample:'بيانات تجريبية، محفوظة على هذا الجهاز فقط.',noCust:'ما فيه عملاء للحين. ابدأ من الكاشير.',days:'يوم',
  msgEarn:(b,n,p,u)=>`شكراً ${n}! ${b}: رصيدك الحين ${p} ${u}.`,msgNext:(r,x,u)=>` باقي لك ${x} ${u} وتاخذ: ${r}.`,msgRedeem:(b,n,r)=>`مبروك ${n}! أخذت ${r} من ${b}. شكراً لك!`,msgRemind:(b,n,p,u)=>`هلا ${n}، اشتقنا لك! ${b}: عندك ${p} ${u}. ننتظرك.`}
 };
-const KEY='dhibco.v1';
-const fresh=()=>({cfg:{name:'Kafee Xamar',type:'cafe',mode:'stamps',perDollar:1,welcome:0,pin:'1234',rewards:[{n:'Shaah/Kafee bilaash',c:10}]},cust:{},tx:[]});
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){db=fresh()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const D=window.Dhibco,fresh=D.fresh;
+let db=D.load()||D.seed();
+const save=()=>D.store(db);
 let lang;try{lang=localStorage.getItem('dhibco.lang')||'so'}catch(e){lang='so'}
 let tab='cashier',cur=null;
 const t=k=>T[lang][k]??T.en[k];
@@ -117,13 +132,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const unit=()=>db.cfg.mode==='stamps'?t('stampsW'):t('pts');
 const norm=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('252'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d};
 const valid=d=>/^[1-9]\d{8}$/.test(d);
-const fmtPh=d=>'+252 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5);
 const day=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ago=ts=>Math.floor((Date.now()-ts)/864e5);
 const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
 const rws=()=>[...db.cfg.rewards].sort((a,b)=>a.c-b.c);
 const nextRw=p=>rws().find(r=>r.c>p)||null;
 const waLink=(d,msg)=>'https://wa.me/252'+d+'?text='+encodeURIComponent(msg);
+const fmtPh=D.fmtPh;
 
 function addTx(phone,kind,pts,extra={}){
   const c=db.cust[phone];c.pts+=pts;c.last=Date.now();if(kind!=='reward')c.visits+=kind==='welcome'?0:1;
@@ -144,17 +159,17 @@ function render(){
 
 function cashier(){
   const c=cur&&db.cust[cur];
-  let h=`<div class="grid two"><div><form id="fFind" class="row"><label class="phone" aria-label="${t('phone')}"><span>+252</span><input id="ph" inputmode="tel" autocomplete="off" placeholder="61 234 5678" value="${cur?esc(cur):''}"></label><button class="btn">${t('find')}</button></form>`;
+  let h=`<button class="btn" id="selfScan" style="width:100%;margin-bottom:14px;min-height:56px;font-size:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M14 20v.01"/></svg>${t('scan')}</button><div class="grid two"><div><form id="fFind" class="row"><label class="phone" aria-label="${t('phone')}"><span>+252</span><input id="ph" inputmode="tel" autocomplete="off" placeholder="61 234 5678 / KR4DYLUT" value="${cur?esc(cur):''}"></label><button class="btn">${t('find')}</button></form>`;
   if(cur&&!c){h+=`<div class="panel" style="margin-top:16px"><h2>${t('newCust')}</h2><p class="mut ltr">${fmtPh(cur)}</p><input class="f" id="nm" placeholder="${t('name')}" maxlength="40"><div class="row" style="margin-top:12px"><button class="btn" id="reg">${t('register')}</button></div></div>`}
   if(c){
     const r=nextRw(c.pts),top=rws()[rws().length-1],goal=r?r.c:(top?top.c:10);
     const stampsN=db.cfg.mode==='stamps'&&goal<=20;
     h+=`<div class="scard" style="margin-top:16px"><div class="nm">${esc(c.name||'—')}</div><div class="ph">${fmtPh(cur)}</div>
     <div class="big">${c.pts} <span style="font-size:18px;font-weight:500">${unit()}</span></div>`;
-    if(stampsN)h+=`<div class="stamps">${Array.from({length:goal},(_,i)=>`<div class="st ${i<c.pts?'on':''}">${i<c.pts?'★':''}</div>`).join('')}</div>`;
+    if(stampsN)h+=`<div class="stamps">${Array.from({length:goal},(_,i)=>(i===goal-1?`<div class="st ${c.pts>=goal?'on':''}"><svg style="width:62%;height:62%"><use href="#gift"/></svg></div>`:`<div class="st ${i<c.pts?'on':''}">${i<c.pts?'<svg style="width:62%;height:62%"><use href="#cup"/></svg>':''}</div>`)).join('')}</div>`;
     else h+=`<div class="bar"><i style="width:${Math.min(100,c.pts/goal*100)}%"></i></div>`;
     h+=`<div class="next">${r?`${t('need')} ${r.c-c.pts} ${unit()} ${t('toNext')} ${esc(r.n)}`:t('ready')}</div></div>`;
-    h+=`<div class="row" style="margin-top:12px"><a class="btn wa" style="text-decoration:none" href="${waLink(cur,earnMsg(c))}" target="_blank" rel="noopener">${t('wa')}</a><span class="mut ltr">wa.me/252${esc(cur)}</span></div></div>`;
+    h+=`<div class="row" style="margin-top:12px"><a class="btn sms" href="sms:+252${esc(cur)}?body=${encodeURIComponent(D.smsText(db,cur))}">${t('sendSms')}</a><a class="btn wa" href="${waLink(cur,earnMsg(c)+' '+D.cardUrl(cur))}" target="_blank" rel="noopener">${t('wa')}</a><a class="btn alt" href="card.html#${D.cardCode(cur)}" target="_blank" rel="noopener">${t('openCard')}</a></div><p class="mut">${t('code')}: <b class="ltr" style="letter-spacing:.12em">${D.cardCode(cur)}</b> · ${t('smsNote')}</p></div>`;
     h+=`<div class="grid"><div class="panel">`;
     if(db.cfg.mode==='points')h+=`<form id="fBuy"><label for="amt">${t('amount')}</label><div class="row"><input class="f ltr" id="amt" inputmode="decimal" placeholder="5.00" style="flex:1 1 120px;width:auto"><button class="btn">${t('addPurchase')}</button></div></form>`;
     else h+=`<button class="btn" id="visit" style="width:100%;font-size:20px;min-height:64px">${t('addVisit')}</button><label for="amt">${t('amount')}</label><input class="f ltr" id="amt" inputmode="decimal" placeholder="—">`;
@@ -164,8 +179,9 @@ function cashier(){
   }
   h+=`</div>`;if(!cur)h+=`<p class="mut">${t('sample')}</p>`;
   $('main').innerHTML=h;
-  $('fFind').onsubmit=e=>{e.preventDefault();const d=norm($('ph').value);if(!valid(d)){toast(t('badPhone'));return}cur=d;render()};
+  $('fFind').onsubmit=e=>{e.preventDefault();const v=$('ph').value.trim().replace(/^DHIBCO:/i,'');const byC=/[a-z]/i.test(v)&&D.byCode(db,v.replace(/\s/g,''));if(byC){cur=byC;render();return}const d=norm(v);if(!valid(d)){toast(t('badPhone'));return}cur=d;render()};
   if(!cur)$('ph').focus();
+  $('selfScan').onclick=selfScan;
   if($('reg'))$('reg').onclick=()=>{db.cust[cur]={name:$('nm').value.trim().slice(0,40),pts:0,visits:0,joined:Date.now(),last:Date.now()};save();if(+db.cfg.welcome>0)addTx(cur,'welcome',+db.cfg.welcome);render()};
   if($('fBuy'))$('fBuy').onsubmit=e=>{e.preventDefault();const a=parseFloat($('amt').value);if(!(a>0))return;const p=Math.floor(a*db.cfg.perDollar);addTx(cur,'purchase',p,{amt:a});toast('+'+p+' '+unit());render()};
   if($('visit'))$('visit').onclick=()=>{const a=parseFloat($('amt').value);addTx(cur,'visit',1,a>0?{amt:a}:{});toast('+1 '+unit());render()};
@@ -174,6 +190,26 @@ function cashier(){
   if($('undo'))$('undo').onclick=()=>withPin(()=>{const i=db.tx.findLastIndex(x=>x.ph===cur);const x=db.tx[i];const c=db.cust[cur];c.pts-=x.p;if(x.k!=='reward')c.visits=Math.max(0,c.visits-1);db.tx.splice(i,1);save();toast(t('undone'));render()});
 }
 
+let scanTimer=null,scanTok=null;
+function selfScan(){
+  const pts=db.cfg.mode==='points';
+  $('dlgBody').innerHTML=`<h2>${t('scan')}</h2>${pts?`<label for="sAmt">${t('amount')}</label><input class="f ltr" id="sAmt" inputmode="decimal" placeholder="5.00">`:''}
+    <div id="sQr" style="background:linear-gradient(160deg,#8fd98a,#2fb8a6);border-radius:22px;padding:18px;margin-top:12px;aspect-ratio:1;display:grid;place-items:center"></div>
+    <div class="bar" style="background:rgba(255,255,255,.1)"><i id="sBar" style="width:100%"></i></div><p class="mut">${t('scanP')}</p>
+    <div class="row"><button class="btn alt" id="sNew">${t('newCode')}</button><a class="btn alt" id="sDemo" target="_blank" rel="noopener">${t('demoOpen')}</a><button class="btn" id="sClose" style="margin-inline-start:auto">${t('cancel')}</button></div>`;
+  $('dlg').style.display='grid';
+  const make=()=>{const a=pts?parseFloat($('sAmt').value):null;
+    if(pts&&!(a>0)){$('sQr').innerHTML=`<p style="color:#06281c;text-align:center;margin:0">${t('amtFirst')}</p>`;scanTok=null;$('sDemo').removeAttribute('href');return}
+    db=D.load()||db;scanTok=D.newVisit(db,a);const u=D.visitUrl(scanTok);$('sQr').innerHTML=D.qrSvg(u);$('sQr').firstChild.style.width='100%';$('sDemo').href=u;start=Date.now()};
+  let start=Date.now();make();
+  if(pts)$('sAmt').oninput=make;
+  $('sNew').onclick=make;
+  const stop=()=>{clearInterval(scanTimer);scanTimer=null;$('dlg').style.display='none';render()};
+  $('sClose').onclick=stop;
+  // The code changes every minute; when the customer uses it, we show who and make a new one.
+  scanTimer=setInterval(()=>{if(!$('sBar')){clearInterval(scanTimer);return}const left=1-(Date.now()-start)/60e3;$('sBar').style.width=Math.max(0,left*100)+'%';if(left<=0&&scanTok)make();
+    db=D.load()||db;const v=(db.visits||[]).find(x=>x.tok===scanTok);if(v&&v.used){const c=db.cust[v.used];toast(`★ ${c.name||D.fmtPh(v.used)} ${t('gotScan')} +${pts?Math.floor(v.amt*db.cfg.perDollar):1}`);if(pts)$('sAmt').value='';make()}},500);
+}
 function customers(){
   const list=Object.entries(db.cust).sort((a,b)=>b[1].last-a[1].last);
   if(!list.length){$('main').innerHTML=`<div class="panel empty">${t('noCust')}</div>`;return}
@@ -220,20 +256,10 @@ function settings(){
 }
 const rwRow=r=>`<div class="row" style="margin-bottom:8px"><input class="f rn" placeholder="${t('rwName')}" value="${esc(r.n)}" style="flex:2 1 150px;width:auto"><input class="f rc ltr" type="number" min="1" value="${r.c}" style="flex:1 1 70px;width:auto" aria-label="${t('rwCost')}"><button type="button" class="btn red" data-del aria-label="×">×</button></div>`;
 
-function seed(){
-  db=fresh();const names=['Xamdi Cali','Faadumo Maxamed','Cabdi Nuur','Hodan Yuusuf','Axmed Warsame','Sahra Ismaaciil','Mukhtaar Xasan','Ifraax Cumar','Bashiir Aadan','Nasra Faarax','Yaasiin Jaamac','Ubax Cabdullaahi'];
-  names.forEach((n,i)=>{const ph=String([61,61,61,77,68,61,90,77,61,65,61,77][i])+String(1000000+((i+3)*7919*131)%9000000).slice(0,7);
-    db.cust[ph]={name:n,pts:0,visits:0,joined:Date.now()-60*864e5,last:0};
-    const v=[14,9,3,11,2,6,12,1,4,8,5,7][i],gap=i%5===2?45:0;
-    for(let j=0;j<v;j++){const ts=Date.now()-gap*864e5-((v-j)*(40/v))*864e5+i*3600e3;db.cust[ph].pts++;db.cust[ph].visits++;db.cust[ph].last=ts;db.tx.push({id:ts+i,ph,k:'visit',p:1,ts,amt:+(1.5+((i*j)%5)*0.75).toFixed(2)})}
-    if(db.cust[ph].pts>=10){db.cust[ph].pts-=10;db.tx.push({id:Date.now()+i,ph,k:'reward',p:-10,r:'Shaah/Kafee bilaash',ts:db.cust[ph].last})}});
-  db.tx.sort((a,b)=>a.ts-b.ts);save();
-}
-
+function seed(){db=D.seed()}
 $('nav').onclick=e=>{const k=e.target.dataset.tab;if(k){tab=k;render()}};
 $('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('dhibco.lang',lang)}catch(x){}render()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').style.display='none'});
-if(!Object.keys(db.cust).length&&!db.tx.length)seed();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('dlg').style.display='none';clearInterval(scanTimer)}});
 render();
 }
 </script>

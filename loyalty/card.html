@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="so" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130e">
+<title>Dhibco · Kaarkaaga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a customer's own card, warm and a little playful.
+   IDEA: the paper stamp card turned into a glowing glass card on a night-green phone.
+   PICTURE: the merchant card: cup stamps filling toward a gift, barcode under it.
+   COLOUR and TYPE: deep green night, frosted glass panels, lime-to-teal accent, white ticket for rewards; Lilita One titles, Rubik text.
+   LAYOUT: one phone-width column centred; bottom pill nav with a round QR button. */
+:root{color-scheme:dark;--bg:#07130e;--ink:#eef7f1;--mut:#9cb3a7;--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.1);--mint:#5fe3b0;--a1:#b8f36b;--a2:#2fc6a0;--gold:#ffcf4a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background:radial-gradient(120% 60% at 80% 0%,#1d5a41 0%,transparent 60%),radial-gradient(90% 50% at 0% 40%,#0f3b2b 0%,transparent 70%),linear-gradient(#0b1f17,#07130e 70%)}
+.wrap{max-width:440px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px}
+.mark{width:40px;height:40px}
+.sp{flex:1}
+.ib{width:46px;height:46px;border-radius:50%;background:var(--glass);border:1px solid var(--edge);display:grid;place-items:center;color:var(--ink)}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;display:grid;place-items:center;font-weight:700;font-size:18px}
+select{font:inherit;font-size:14px;background:var(--glass);color:var(--ink);border:1px solid var(--edge);border-radius:23px;padding:0 10px;height:46px}
+select option{color:#000}
+h1{font:400 40px/1.05 'Lilita One',Rubik,sans-serif;margin:22px 0 4px;letter-spacing:.01em}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] .tk h3{font-family:Rubik;font-weight:700}
+.sub{color:var(--mut);margin:0 0 18px}
+h2{font:400 22px/1.2 'Lilita One',Rubik,sans-serif;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.hd a{color:var(--mint);text-decoration:none;font-size:15px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--edge);border-radius:28px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mer{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--edge)}
+.mer .ic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.mer b{display:block;font-size:19px;font-weight:500}
+.mer span{color:var(--mut);font-size:14px}
+.stamps{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:10px;padding:18px 0;border-bottom:1px solid var(--edge)}
+.st{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.st.on{background:radial-gradient(circle at 35% 30%,#fff,#e9f3ec);box-shadow:0 0 0 3px #cfe8cf inset,0 6px 14px rgba(0,0,0,.35);animation:pop .5s backwards}
+.st.off{border:2px dashed rgba(255,255,255,.22)}
+.st.gift{border:2px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.04)}
+.st.gift.ready{border:0;background:radial-gradient(circle at 35% 30%,#fff7d6,#ffd75e);box-shadow:0 0 24px rgba(255,207,74,.55)}
+.st svg{width:62%;height:62%}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.st.on{animation:none}}
+.meter{padding:18px 0;border-bottom:1px solid var(--edge)}
+.meter .n{font:400 46px/1 'Lilita One',Rubik}
+.meter .bar{height:12px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.left{color:var(--mut);font-size:14px;margin-top:10px}
+.bc{padding-top:16px;text-align:center}
+.bc svg{width:100%;height:84px;display:block}
+.bc p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.code{font-weight:500;letter-spacing:.18em;color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:10px;margin:14px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.on{background:var(--a1);width:12px;height:12px;margin-top:-2px}
+/* reward ticket */
+.tk{position:relative;background:#fff;color:#123;border-radius:6px;padding:26px 22px 20px;margin-top:22px;text-align:center;
+ -webkit-mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/26px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 98%,#000) 0 100%/26px 51% repeat-x;
+ mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/26px 51% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 98%,#000) 0 100%/26px 51% repeat-x}
+.tk h3{font:400 34px/1 'Lilita One',Rubik;margin:8px 0 6px;background:linear-gradient(90deg,#2a9d7c,#7ac943);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk p{margin:0;color:#56657a;font-size:15px}
+.tk .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px dashed #dde3ea;border-bottom:2px dashed #dde3ea;margin:16px 0 0;padding:12px 0}
+.tk .row3 span{display:block;font-size:12px;color:#7a8799}.tk .row3 b{font-size:15px}
+/* wallets */
+.wal{display:grid;gap:10px}
+.wb{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;background:#000;color:#fff;text-decoration:none;font-weight:500;font-size:16px;border:1px solid rgba(255,255,255,.22);cursor:pointer;width:100%;font-family:inherit}
+.wb small{display:block;font-size:11px;font-weight:400;opacity:.8;line-height:1}
+.wb .t{text-align:start;line-height:1.15}
+.wb.sms{background:var(--glass);border-color:var(--edge)}
+.more{background:none;border:0;color:var(--mint);font:inherit;font-size:15px;padding:10px 0;cursor:pointer}
+.note{color:var(--mut);font-size:13px;margin:8px 2px 0}
+/* gifts */
+.gifts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gf{scroll-snap-align:start;text-align:center;padding:18px 12px}
+.gf svg{width:76px;height:76px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.gf b{display:block;margin-top:8px;font-weight:500}
+.gf span{color:var(--mut);font-size:14px}
+.gf .mini{height:6px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}.gf .mini i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.hist div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--edge);font-size:15px}
+.hist div:first-child{border-top:0}
+.hist em{font-style:normal;color:var(--mut);font-size:13px}
+/* nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;z-index:5}
+.pill{display:flex;gap:6px;background:rgba(10,24,18,.85);border:1px solid var(--edge);border-radius:40px;padding:8px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pill a{width:46px;height:46px;display:grid;place-items:center;color:var(--mut);border-radius:50%}
+.pill a.on{color:var(--a1)}
+.qrb{width:72px;height:72px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(47,198,160,.45)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:9;display:none;place-items:center;padding:24px;text-align:center;background:linear-gradient(160deg,#8fd98a,#2fb8a6)}
+.sheet.dim{background:rgba(3,10,7,.8);backdrop-filter:blur(6px)}
+.sheet .in{max-width:360px;width:100%}
+.sheet h2{font-size:34px;color:#fff;margin:22px 0 6px}
+.sheet p{color:rgba(255,255,255,.85);margin:0}
+.qr{background:transparent;margin:auto;width:min(78vw,280px)}
+.qr svg{width:100%;height:auto;display:block}
+.close{margin-top:28px;height:52px;padding:0 30px;border-radius:30px;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;cursor:pointer}
+.box{background:#10241b;border:1px solid var(--edge);border-radius:24px;padding:22px;text-align:start}
+.box h2{font-size:24px;margin:0 0 8px;color:var(--ink)}
+.box p,.box li{color:var(--mut);font-size:15px}
+.demo{color:var(--mut);font-size:12px;text-align:center;margin-top:28px}
+.flash{margin-top:16px;padding:14px 16px;border-radius:18px;font-weight:500;animation:pop .4s}
+.flash.ok{background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c}.flash.bad{background:rgba(255,123,123,.15);border:1px solid rgba(255,123,123,.4);color:#ffc9c9}
+.lab{display:block;color:var(--mut);font-size:14px;margin:14px 0 6px}.lab:first-child{margin-top:0}
+.ph{display:flex;border:1px solid var(--edge);border-radius:16px;overflow:hidden;direction:ltr}.ph span{padding:14px;background:rgba(255,255,255,.06);color:var(--mut)}
+.ph input,.in{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:20px;padding:12px 14px;outline:none}
+.in{width:100%;border:1px solid var(--edge);border-radius:16px;font-size:17px}.ph:focus-within,.in:focus{border-color:var(--a1)}
+.err{color:#ffb0b0;min-height:1.4em;margin:10px 0 0;font-size:14px}
+.get{width:100%;height:58px;border:0;border-radius:18px;margin-top:6px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;font:500 18px Rubik;cursor:pointer}
+.empty{padding:60px 0;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gCup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd39a"/><stop offset="1" stop-color="#16946b"/></linearGradient>
+    <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset="1" stop-color="#15181b"/></linearGradient>
+    <linearGradient id="gBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57e3a9"/><stop offset="1" stop-color="#1d9c72"/></linearGradient>
+    <linearGradient id="gRib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e6df"/></linearGradient>
+    <linearGradient id="gCake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e4"/><stop offset="1" stop-color="#f08bb0"/></linearGradient>
+    <linearGradient id="gScis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset="1" stop-color="#8b98a5"/></linearGradient>
+  </defs>
+  <symbol id="cup" viewBox="0 0 48 48"><path d="M13 16h22l-3 26a3 3 0 0 1-3 2.6H19a3 3 0 0 1-3-2.6z" fill="url(#gCup)"/><path d="M15 24h18l-.9 8H15.9z" fill="#fff" opacity=".9"/><path d="M11 11.5c0-1.4 1.1-2.5 2.5-2.5h21c1.4 0 2.5 1.1 2.5 2.5V16H11z" fill="url(#gLid)"/><rect x="14" y="6" width="20" height="4" rx="2" fill="#2b3035"/><path d="M17 17l1.5 24" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="scis" viewBox="0 0 48 48"><circle cx="14" cy="36" r="6" fill="none" stroke="url(#gCup)" stroke-width="4"/><circle cx="34" cy="36" r="6" fill="none" stroke="url(#gCup)" stroke-width="4"/><path d="M18 31L33 6M30 31L15 6" stroke="url(#gScis)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="plate" viewBox="0 0 48 48"><ellipse cx="24" cy="34" rx="19" ry="7" fill="#e9f0ec"/><path d="M9 30c0-9 7-16 15-16s15 7 15 16z" fill="url(#gCup)"/><circle cx="24" cy="12" r="3" fill="#2b3035"/></symbol>
+  <symbol id="gift" viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="url(#gBox)"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#5ff0b4"/><rect x="21" y="14" width="6" height="28" fill="url(#gRib)"/><path d="M24 14c-3-7-11-9-12-4s7 5 12 4c5 1 13 1 12-4s-9-3-12 4z" fill="#fff"/></symbol>
+  <symbol id="cake" viewBox="0 0 48 48"><path d="M8 26h32v14a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#f6d39b"/><path d="M8 26c0-6 7-11 16-11s16 5 16 11c-3 3-5 0-8 3s-5 0-8 2-5-1-8 1-6-3-8-6z" fill="url(#gCake)"/><circle cx="24" cy="11" r="4" fill="#e23d5c"/></symbol>
+</svg>
+
+<div class="wrap" id="app"></div>
+
+<div class="sheet" id="qrSheet" role="dialog" aria-modal="true"><div class="in"><div class="qr" id="qr"></div><h2 id="qrT"></h2><p id="qrP"></p><p class="code" id="qrC" style="margin-top:12px;color:#fff"></p><button class="close" id="qrX"></button></div></div>
+<div class="sheet dim" id="info" role="dialog" aria-modal="true"><div class="in box" id="infoBody"></div></div>
+
+<script src="shared.js"></script>
+<script src="qrcode.js"></script>
+<script src="barcode.js"></script>
+<script>
+{
+const D=window.Dhibco;
+const T={
+so:{claimT:'Qaado shaambaddaada',claimP:'Geli lambarkaaga mar keliya. Kadib iskaan garee oo keliya.',phone:'Lambarka taleefanka',nameO:'Magacaaga (ikhtiyaari)',get:'Qaado',got:p=>`+${p} waa lagu daray!`,eExpired:'Koodhkan wuu dhacay. Iskaan garee koodhka cusub ee khasnajiga.',eUsed:'Koodhkan horey ayaa loo isticmaalay.',eSoon:'Shaambad ayaad dhawaan heshay. Mar kale soo noqo!',eAmount:'Khasnajigu wali ma gelin qiimaha iibka.',bad:'Geli 9 god, tus. 61 234 5678',sub:'Kasbo shaambado badan!',gifts:'Hadiyadahayga',left:(x,r)=>`${x} kale ayaa kaa dhiman: ${r}`,ready:'Hambalyo!',readyP:'Tus shaqaalaha shaashaddan si aad u hesho hadiyaddaada',show:'Tus shaqaalaha koodhkan',qrT:'Tus koodhka QR',qrP:'Fadlan u tus khasnajiga',close:'Xir',save:'Ku kaydi taleefankaaga',apple:'Ku dar Apple Wallet',samsung:'Ku dar Samsung Wallet',google:'Ku dar Google Wallet',add:'Add to',other:'Taleefan kale?',sms:'SMS ayaa laguu soo diraa',smsP:'Taleefan caadi ah? Cusboonaysiinta shaambadaha waxay kuugu imanaysaa SMS',hist:'Taariikhda',visit:'Booqasho',purchase:'Iibsi',reward:'Hadiyad',welcome:'Soo dhawoow',type:{cafe:'Kafee',rest:'Maqaayad',salon:'Salon'},pts:'dhibcood',demo:'Tijaabo: xogtu waxay ku jirtaa qalabkan oo keliya.',none:'Kaarkan lama helin.',walT:'Wallet wali ma shaqaynayo',walP:'Badhankani wuxuu shaqayn doonaa marka ganacsigu furo akoonka Apple / Samsung / Google. Inta ka horreysa, SMS iyo boggan ayaad ku arki kartaa shaambadahaaga.',home:'Ku dar shaashadda hore',homeP:'Ku dhufo ⋮ ama Share, kadibna "Add to Home Screen".',due:'Muddada',once:'Hal mar',yes:'Haa'},
+en:{claimT:'Collect your stamp',claimP:'Enter your number once. After that, just scan.',phone:'Phone number',nameO:'Your name (optional)',get:'Collect',got:p=>`+${p} added!`,eExpired:'This code has expired. Scan the new one at the counter.',eUsed:'This code was already used.',eSoon:'You got a stamp a moment ago. Come back next time!',eAmount:'The cashier has not entered the amount yet.',bad:'Enter 9 digits, e.g. 61 234 5678',sub:"Let's earn more stamps!",gifts:'My gifts',left:(x,r)=>`${x} more to get ${r}`,ready:'Congratulation!',readyP:'Show this screen to the staff to claim your free treat',show:'Show this code to the staff',qrT:'Show QR code',qrP:'Please show your QR code to the cashier',close:'Close',save:'Save to your phone',apple:'Add to Apple Wallet',samsung:'Add to Samsung Wallet',google:'Add to Google Wallet',add:'Add to',other:'Another phone?',sms:'Updates by SMS',smsP:'Basic phone? Your stamps arrive by SMS after every visit',hist:'History',visit:'Visit',purchase:'Purchase',reward:'Gift',welcome:'Welcome',type:{cafe:'Café',rest:'Restaurant',salon:'Salon'},pts:'points',demo:'Demo: data lives on this device only.',none:'Card not found.',walT:'Wallet not switched on yet',walP:'This button works once the business turns on its Apple / Samsung / Google wallet account. Until then, SMS and this page show your stamps.',home:'Add to home screen',homeP:'Tap ⋮ or Share, then "Add to Home Screen".',due:'Valid',once:'One time',yes:'Yes'},
+ar:{claimT:'خذ ختمك',claimP:'اكتب رقمك مرة وحدة بس. بعدها صوّر الكود وخلاص.',phone:'رقم الجوال',nameO:'اسمك (اختياري)',get:'خذ الختم',got:p=>`+${p} انضافت!`,eExpired:'الكود انتهى. صوّر الكود الجديد عند الكاشير.',eUsed:'هذا الكود مستخدم.',eSoon:'أخذت ختم قبل شوي. نشوفك المرة الجاية!',eAmount:'الكاشير ما دخّل المبلغ للحين.',bad:'اكتب 9 أرقام، مثل 61 234 5678',sub:'اجمع أختام أكثر!',gifts:'هداياي',left:(x,r)=>`باقي ${x} وتاخذ ${r}`,ready:'مبروك!',readyP:'ورّ هذي الشاشة للموظف وخذ هديتك',show:'ورّ هذا الكود للموظف',qrT:'كود QR',qrP:'ورّ الكود للكاشير',close:'إغلاق',save:'احفظه في جوالك',apple:'أضف إلى Apple Wallet',samsung:'أضف إلى Samsung Wallet',google:'أضف إلى Google Wallet',add:'Add to',other:'جوال ثاني؟',sms:'التحديثات بالرسائل',smsP:'جوال عادي؟ توصلك أختامك برسالة SMS بعد كل زيارة',hist:'السجل',visit:'زيارة',purchase:'شراء',reward:'هدية',welcome:'ترحيب',type:{cafe:'كافيه',rest:'مطعم',salon:'صالون'},pts:'نقطة',demo:'تجربة: البيانات محفوظة في هذا الجهاز فقط.',none:'ما لقينا الكرت.',walT:'المحفظة ما تفعّلت للحين',walP:'هالزر يشتغل لما المحل يفعّل حساب Apple / Samsung / Google. لين ذاك، توصلك أختامك بالرسائل وتشوفها في هالصفحة.',home:'أضف للشاشة الرئيسية',homeP:'اضغط ⋮ أو مشاركة، ثم "إضافة إلى الشاشة الرئيسية".',due:'صالح لين',once:'مرة وحدة',yes:'نعم'}};
+let lang;try{lang=localStorage.getItem('dhibco.lang')||'so'}catch(e){lang='so'}
+const t=k=>T[lang][k]??T.en[k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(db)=>({cafe:'cup',rest:'plate',salon:'scis'})[db.cfg.type]||'cup';
+const giftIcon=(n,i)=>/keeg|cake|كيك/i.test(n)?'cake':['gift','cup','cake'][i%3];
+const day=ts=>{const d=new Date(ts);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getFullYear()).slice(2)};
+let showOther=false;
+
+const apple=`<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="2" width="28" height="20" rx="4" fill="#fff"/><rect x="1" y="2" width="28" height="7" rx="3" fill="#2fb36b"/><rect x="1" y="7" width="28" height="6" fill="#f6b73c"/><rect x="1" y="11" width="28" height="6" fill="#ef5b4c"/><path d="M1 15h9c2 0 3 3 5 3s3-3 5-3h9v3a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4z" fill="#1d1d1f" stroke="#fff" stroke-width=".8"/></svg>`;
+const sams=`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#1f4bd8"/><rect x="5" y="8" width="16" height="11" rx="2.5" fill="#fff"/><rect x="5" y="11" width="16" height="2.4" fill="#1f4bd8"/></svg>`;
+const goog=`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="16" rx="3" fill="#4285f4"/><rect x="3" y="9" width="20" height="5" fill="#34a853"/><rect x="3" y="12" width="20" height="5" fill="#fbbc04"/><path d="M3 15h20v3a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#ea4335"/></svg>`;
+const smsI=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg>`;
+const wbtn=(k)=>{const lab={apple:[apple,'apple'],samsung:[sams,'samsung'],google:[goog,'google']}[k];
+  const href=D.API?`${D.API}/wallet/${k}/${D.cardCode(cur)}`:'#';
+  return `<a class="wb" data-w="${k}" href="${esc(href)}" ${D.API?'rel="noopener"':''}>${lab[0]}<span class="t"><small>${t('add')}</small>${k==='apple'?'Apple Wallet':k==='samsung'?'Samsung Wallet':'Google Wallet'}</span></a>`};
+
+let db=D.load()||D.seed(),cur=null,tok=null,flash=null;
+const me=()=>{try{return localStorage.getItem('dhibco.me')}catch(e){return null}};
+const setMe=c=>{try{localStorage.setItem('dhibco.me',c)}catch(e){}};
+function doClaim(phone,name){db=D.load()||db;const r=D.claim(db,tok,phone,name);db=D.load()||db;
+  flash=r.ok?{ok:t('got')(r.pts)}:{err:t({expired:'eExpired',used:'eUsed',soon:'eSoon',amount:'eAmount'}[r.err])};
+  tok=null;if(db.cust[phone]){cur=phone;setMe(D.cardCode(phone));history.replaceState(null,'','#'+D.cardCode(phone))}render()}
+function pick(){const h=location.hash.slice(1);tok=null;
+  if(h.startsWith('v-')){tok=h.slice(2);const mine=me()&&D.byCode(db,me());if(mine){doClaim(mine);return true}cur=null;return false}
+  cur=h?D.byCode(db,h):null;if(cur)setMe(h.toUpperCase());
+  if(!cur&&!h){cur=(me()&&D.byCode(db,me()))||Object.entries(db.cust).sort((a,b)=>b[1].pts-a[1].pts)[0]?.[0]||null}}
+
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const c=cur&&db.cust[cur];
+  const head=`<div class="top"><svg class="mark" viewBox="0 0 40 40" aria-label="Dhibco"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fc6a0"/><stop offset="1" stop-color="#d8f76c"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#gm)"/><path d="M11 29c2-11 9-17 19-18-2 10-8 17-19 18z" fill="#07130e"/></svg><div class="sp"></div>
+  <select id="lang" aria-label="Language"><option value="so">SO</option><option value="en">EN</option><option value="ar">ع</option></select>
+  <span class="ib" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span>
+  <span class="av">${c?esc((c.name||'?').trim()[0]||'?'):'?'}</span></div>`;
+  if(tok&&!c){$('app').innerHTML=head+`<h1>${t('claimT')}</h1><p class="sub">${esc(db.cfg.name)} · ${t('claimP')}</p><form class="glass" id="fClaim">
+    <label class="lab" for="cPh">${t('phone')}</label><div class="ph"><span>+252</span><input id="cPh" inputmode="tel" autocomplete="tel" placeholder="61 234 5678" required></div>
+    <label class="lab" for="cNm">${t('nameO')}</label><input class="in" id="cNm" maxlength="40" autocomplete="given-name">
+    <p class="err" id="cErr"></p><button class="get">${t('get')}</button></form>`;bind();
+    $('fClaim').onsubmit=e=>{e.preventDefault();let d=$('cPh').value.replace(/\D/g,'');if(d.startsWith('252'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);
+      if(!/^[1-9]\d{8}$/.test(d)){$('cErr').textContent=t('bad');return}doClaim(d,$('cNm').value.trim())};$('cPh').focus();return}
+  if(!c){$('app').innerHTML=head+`<div class="empty">${flash?.err?esc(flash.err):t('none')}</div>`;bind();return}
+  const rs=D.sorted(db),r=D.nextReward(db,c.pts),top=rs[rs.length-1]||{c:10,n:''};
+  const goal=r?r.c:top.c,ready=rs.filter(x=>x.c<=c.pts);
+  const first=(c.name||'').split(' ')[0];
+  let h=head+(flash?`<div class="flash ${flash.ok?'ok':'bad'}" role="status">${esc(flash.ok||flash.err)}</div>`:'')+`<h1>${t('hi')}${first?', '+esc(first):''}</h1><p class="sub">${t('sub')}</p>`;
+  if(ready.length){const g=ready[ready.length-1];
+    h+=`<div class="tk"><svg width="54" height="54" aria-hidden="true"><use href="#${giftIcon(g.n,0)}"/></svg><h3>${t('ready')}</h3><p>${t('readyP')}</p><div class="row3"><div><span>${t('reward')}</span><b>${esc(g.n)}</b></div><div><span>${t('due')}</span><b>${day(Date.now()+30*864e5)}</b></div><div><span>${t('once')}</span><b>${t('yes')}</b></div></div></div>`}
+  h+=`<div class="glass" style="margin-top:22px"><div class="mer"><span class="ic"><svg width="30" height="30" aria-hidden="true"><use href="#${icon(db)}"/></svg></span><div style="flex:1"><b>${esc(db.cfg.name)}</b><span>${esc(t('type')[db.cfg.type]||'')}</span></div><span class="ib" aria-hidden="true">↗</span></div>`;
+  if(db.cfg.mode==='stamps'&&goal<=16){
+    const cols=goal<=8?4:goal<=10?5:goal%4===0?4:5;
+    h+=`<div class="stamps" style="--cols:${cols}">${Array.from({length:goal},(_,i)=>{const last=i===goal-1,on=i<c.pts;
+      if(last)return `<div class="st gift ${c.pts>=goal?'ready':''}"><svg aria-hidden="true"><use href="#gift"/></svg></div>`;
+      return on?`<div class="st on" style="animation-delay:${i*40}ms"><svg aria-hidden="true"><use href="#${icon(db)}"/></svg></div>`:`<div class="st off"></div>`}).join('')}</div>`;
+  }else h+=`<div class="meter"><div class="n">${c.pts} <span style="font:500 16px Rubik">${db.cfg.mode==='stamps'?'':t('pts')}</span></div><div class="bar"><i style="width:${Math.min(100,c.pts/goal*100)}%"></i></div></div>`;
+  h+=`<div class="left">${r?esc(t('left')(r.c-c.pts,r.n)):''}</div><div class="bc"><svg id="bar" role="img" aria-label="Barcode ${D.cardCode(cur)}"></svg><p>${t('show')} · <span class="code">${D.cardCode(cur)}</span></p></div></div>
+  <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>`;
+  // wallets: the one for this phone first
+  const dev=D.device(),order=dev==='desktop'?['apple','samsung','google']:[dev,...['apple','samsung','google'].filter(x=>x!==dev)];
+  h+=`<div class="hd"><h2>${t('save')}</h2></div><div class="wal">${wbtn(order[0])}${(showOther||dev==='desktop')?order.slice(1).map(wbtn).join(''):''}
+   <div class="wb sms" style="cursor:default">${smsI}<span class="t"><small>${t('sms')}</small><span class="ltr" dir="ltr">${D.fmtPh(cur)}</span></span></div></div>
+   ${dev!=='desktop'&&!showOther?`<button class="more" id="more">${t('other')}</button>`:''}<p class="note">${t('smsP')}</p>`;
+  h+=`<div class="hd"><h2>${t('gifts')}</h2></div><div class="gifts">${rs.map((g,i)=>`<div class="glass gf"><svg aria-hidden="true"><use href="#${giftIcon(g.n,i)}"/></svg><b>${esc(g.n)}</b><span>${Math.min(c.pts,g.c)}/${g.c}</span><div class="mini"><i style="width:${Math.min(100,c.pts/g.c*100)}%"></i></div></div>`).join('')}</div>`;
+  const hs=db.tx.filter(x=>x.ph===cur).slice(-6).reverse();
+  if(hs.length)h+=`<div class="hd"><h2>${t('hist')}</h2></div><div class="glass hist">${hs.map(x=>`<div><span>${t(x.k)}${x.r?' · '+esc(x.r):''}<br><em>${day(x.ts)}</em></span><b style="color:${x.p<0?'#ff8f8f':'var(--a1)'}">${x.p>0?'+':''}${x.p}</b></div>`).join('')}</div>`;
+  if(!D.API)h+=`<p class="demo">${t('demo')}</p>`;
+  h+=`<nav class="nav"><div class="pill"><a href="#" class="on" aria-label="Home" id="navHome"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></a><a href="#" aria-label="${t('gifts')}" id="navGift"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg></a></div>
+   <button class="qrb" id="qrOpen" aria-label="QR"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#06281c" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M14 20v.01"/></svg></button></nav>`;
+  $('app').innerHTML=h;
+  try{JsBarcode('#bar',D.cardCode(cur),{format:'CODE128',displayValue:false,background:'transparent',lineColor:'#ffffff',margin:0,height:84,width:2.4})}catch(e){}
+  bind();
+}
+function bind(){
+  const l=$('lang');l.value=lang;l.onchange=()=>{lang=l.value;try{localStorage.setItem('dhibco.lang',lang)}catch(e){}render()};
+  if($('more'))$('more').onclick=()=>{showOther=true;render()};
+  document.querySelectorAll('[data-w]').forEach(a=>a.onclick=e=>{if(D.API)return;e.preventDefault();
+    $('infoBody').innerHTML=`<h2>${t('walT')}</h2><p>${t('walP')}</p><h2 style="font-size:18px;margin-top:16px">${t('home')}</h2><p>${t('homeP')}</p><button class="close" id="infoX" style="background:var(--glass);border:1px solid var(--edge)">${t('close')}</button>`;
+    $('info').style.display='grid';$('infoX').onclick=()=>$('info').style.display='none';$('infoX').focus()});
+  if($('qrOpen'))$('qrOpen').onclick=openQR;
+  if($('navGift'))$('navGift').onclick=e=>{e.preventDefault();document.querySelector('.gifts')?.scrollIntoView({behavior:'smooth',block:'center'})};
+  if($('navHome'))$('navHome').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+}
+function openQR(){const code=D.cardCode(cur);const q=qrcode(0,'M');q.addData('DHIBCO:'+code);q.make();
+  const n=q.getModuleCount();let p='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){
+    const fin=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);p+=fin?'':`<rect x="${x+.1}" y="${y+.1}" width=".8" height=".8" rx=".4"/>`}
+  const eye=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="1.6" fill="none" stroke="#fff" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".8"/>`;
+  $('qr').innerHTML=`<svg viewBox="-1 -1 ${n+2} ${n+2}" fill="#fff" role="img" aria-label="QR ${code}">${p}${eye(0,0)}${eye(n-7,0)}${eye(0,n-7)}</svg>`;
+  $('qrT').textContent=t('qrT');$('qrP').textContent=t('qrP');$('qrC').textContent=code;$('qrX').textContent=t('close');
+  $('qrSheet').style.display='grid';$('qrX').focus()}
+$('qrX').onclick=()=>$('qrSheet').style.display='none';
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('qrSheet').style.display='none';$('info').style.display='none'}});
+addEventListener('hashchange',()=>{db=D.load()||db;flash=null;if(!pick())render()});
+addEventListener('storage',()=>{db=D.load()||db;if(!tok)render()});
+if(!pick())render();
+}
+</script>
+</body>
+</html>
