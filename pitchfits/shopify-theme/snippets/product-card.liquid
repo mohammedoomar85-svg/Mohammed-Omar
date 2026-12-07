@@ -17,7 +17,7 @@
   assign v = product.selected_or_first_available_variant
   assign off = 0
   if v.compare_at_price > v.price
-    assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+    assign off = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round
   endif
 -%}
 <div class="card" data-team="{{ product.vendor | escape }}">
