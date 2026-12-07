@@ -157,11 +157,7 @@ end $$;
 revoke all on function public.upsert_customer(text, text), public.earn(bigint, numeric, text), public.redeem(bigint, bigint, text) from public, anon;
 grant execute on function public.upsert_customer(text, text), public.earn(bigint, numeric, text), public.redeem(bigint, bigint, text) to authenticated;
 
--- Public balance check for a customer's own card page (/c/<business>?phone=...): returns only the number, nothing else.
-create or replace function public.check_balance(p_business uuid, p_phone text)
-returns int language sql stable security definer set search_path = public as
-$$ select balance from public.customers where business_id = p_business and phone = p_phone $$;
-grant execute on function public.check_balance(uuid, text) to anon, authenticated;
+
 
 -- ───────────── Customer card, phone wallets and SMS (added 2026-12-07) ─────────────
 -- Every customer gets a random card code (shown under the barcode, used in the card link and as the Wallet pass serial).
@@ -176,7 +172,7 @@ alter table public.customers alter column card_code set not null;
 alter table public.customers add column if not exists notify text not null default 'sms' check (notify in ('sms', 'whatsapp', 'none'));
 -- Changes whenever the balance changes: Apple Wallet asks "what changed since…".
 alter table public.customers add column if not exists updated_at timestamptz not null default now();
-create or replace function public.touch_customer() returns trigger language plpgsql as $$
+create or replace function public.touch_customer() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at := now(); return new; end $$;
 drop trigger if exists customers_touch on public.customers;
 create trigger customers_touch before update on public.customers for each row execute function public.touch_customer();
@@ -217,8 +213,6 @@ returns json language sql stable security definer set search_path = public as $$
   from public.customers c join public.businesses b on b.id = c.business_id
   where c.card_code = upper(p_code) and b.plan <> 'suspended' $$;
 grant execute on function public.get_card(text) to anon, authenticated;
--- The old phone-based lookup let anyone guess numbers; the card code replaces it.
-drop function if exists public.check_balance(uuid, text);
 
 -- ───────────── Self-scan: customer scans the QR on the cashier screen (added 2026-12-07) ─────────────
 -- The cashier screen asks for a one-time code every minute; the QR opens card.html#v-<code> on the customer's phone.

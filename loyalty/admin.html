@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130e">
+<title>Dhibco · Super Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the platform owner's control room: calm, exact, money and health first.
+   IDEA: the same night-green glass as the shops' cards, laid out like a ledger.
+   PICTURE: the KPI row and the "needs you" list, then the 30-day visits chart.
+   COLOUR and TYPE: deep green, frosted panels, lime-teal accent; amber for due soon, coral for overdue; Rubik, Lilita One for the brand.
+   LAYOUT: one column on phones; KPIs in a wrapping grid; attention list beside the chart above 900px; full table below. */
+:root{color-scheme:dark;--bg:#07130e;--ink:#eef7f1;--mut:#9cb3a7;--glass:rgba(255,255,255,.055);--edge:rgba(255,255,255,.1);--a1:#b8f36b;--a2:#2fc6a0;--amber:#ffcf4a;--red:#ff7b7b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:radial-gradient(120% 50% at 85% 0%,#1d5a41,transparent 60%),linear-gradient(#0b1f17,#07130e 900px) #07130e}
+html{background:#07130e}
+.wrap{max-width:1240px;margin:auto;padding:18px max(4vw,14px) 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:400 26px 'Lilita One',Rubik}
+.brand small{font:500 13px Rubik;color:#06281c;background:linear-gradient(135deg,var(--a1),var(--a2));padding:3px 10px;border-radius:20px}
+.sp{flex:1}
+.who{color:var(--mut);font-size:14px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:26px 0 4px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--mut);margin:0 0 20px}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--edge);border-radius:24px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi span{color:var(--mut);font-size:14px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.15;margin-top:4px}
+.kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+.kpi.money b{color:var(--a1)}
+.up{color:var(--a1)!important}.down{color:var(--red)!important}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.att{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--edge)}
+.att:first-of-type{border-top:0}
+.att .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.att div{flex:1}.att small{display:block;color:var(--mut);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;direction:ltr}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.chart i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(var(--a1),var(--a2));min-height:2px}
+.chart span{font-size:11px;color:var(--mut);margin-top:4px;height:14px}
+.bar-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 12px}
+.chip{border:1px solid var(--edge);background:var(--glass);color:var(--ink);border-radius:30px;padding:8px 14px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;border-color:transparent}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;min-height:44px;width:100%}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a1)}
+.search{flex:1 1 220px;width:auto}
+.btn{border:0;border-radius:14px;padding:10px 16px;min-height:44px;cursor:pointer;background:linear-gradient(135deg,var(--a1),var(--a2));color:#06281c;font:500 15px Rubik;display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
+.btn.alt{background:var(--glass);color:var(--ink);border:1px solid var(--edge)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px;border-radius:11px}
+.btn.red{background:transparent;border:1px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:12px 8px;border-bottom:1px solid var(--edge);vertical-align:middle}
+th{color:var(--mut);font-weight:500;font-size:13px;white-space:nowrap}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mut);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;white-space:nowrap}
+.t-trial{background:rgba(255,207,74,.15);color:var(--amber)}.t-basic{background:rgba(47,198,160,.18);color:#7ff0cf}
+.t-pro{background:rgba(184,243,107,.18);color:var(--a1)}.t-suspended{background:rgba(255,123,123,.15);color:var(--red)}
+.due-late{color:var(--red)}.due-soon{color:var(--amber)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.dlg{position:fixed;inset:0;background:rgba(3,10,7,.75);backdrop-filter:blur(6px);display:none;place-items:center;z-index:9;padding:16px;overflow:auto}
+.dlg .panel{max-width:460px;width:100%;background:#10241b}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--a1);color:#06281c;padding:12px 18px;border-radius:14px;z-index:10;display:none;max-width:90vw}
+.toast.err{background:var(--red)}
+.login{max-width:420px;margin:12vh auto 0}
+.login h1{font:400 40px 'Lilita One',Rubik;margin:0 0 6px}
+.msg{min-height:1.5em;color:var(--amber);font-size:14px;margin:10px 0 0}
+.inv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--edge);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap" id="app"><p class="empty">…</p></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="panel" id="dlgBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const T={
+ar:{login:'دخول المسؤول',loginP:'لوحة صاحب منصة Dhibco: المحلات، الاشتراكات، والدفعات.',email:'الإيميل',pass:'كلمة السر',signin:'دخول',signup:'حساب جديد',checkMail:'أرسلنا لك رابط تأكيد على الإيميل. أكّده ثم ادخل.',notAdmin:'هذا الحساب مو مسؤول عن المنصة.',logout:'خروج',
+ title:'نظرة على المنصة',sub:'كل المحلات المشتركة في Dhibco، وش دفعوا، ومين يحتاج اتصال.',active:'محلات فعّالة',mrr:'الدخل الشهري',late:'متأخرين بالدفع',trials:'في فترة التجربة',custs:'إجمالي العملاء',visits:'زيارات 30 يوم',vsPrev:'عن الشهر اللي قبله',perMonth:'بالشهر',
+ att:'يحتاج انتباهك',attNone:'ما فيه شي يحتاج انتباهك الحين.',aLate:d=>`متأخر بالدفع ${d} يوم`,aTrial:d=>d<=0?'التجربة خلصت':`التجربة تخلص بعد ${d} يوم`,aDrop:p=>`الزيارات نزلت ${p}%`,aIdle:d=>`ما فيه نشاط من ${d} يوم`,aNone:'ما بدأ يستخدم النظام',call:'واتساب',
+ chart:'الزيارات اليومية في كل المحلات',all:'الكل',fLate:'متأخر',fTrial:'تجربة',fActive:'فعّال',fSusp:'موقوف',search:'ابحث باسم المحل أو المالك أو المدينة',newBiz:'محل جديد',
+ cBiz:'المحل',cPlan:'الخطة',cPaid:'مدفوع لين',cCust:'العملاء',cVisits:'زيارات 30 يوم',cLast:'آخر نشاط',cSms:'SMS',cAct:'',
+ plan:{trial:'تجربة',basic:'أساسي',pro:'برو',suspended:'موقوف'},kind:{cafe:'كافيه',restaurant:'مطعم',salon:'صالون'},
+ pay:'دفعة',edit:'تعديل',invite:'دعوة',suspend:'إيقاف',activate:'تفعيل',never:'—',today:'اليوم',daysAgo:d=>d===0?'اليوم':`قبل ${d} يوم`,noBiz:'ما فيه محلات للحين. أضف أول محل.',
+ bName:'اسم المحل',bKind:'النوع',bCity:'المدينة',bOwner:'اسم المالك',bPhone:'جوال المالك',badPhone:'رقم الجوال لازم 9 أرقام، مثل 61 555 1234',bPrice:'الاشتراك الشهري ($)',bNotes:'ملاحظات',save:'حفظ',cancel:'إلغاء',saved:'تم الحفظ',
+ pTitle:n=>`دفعة من ${n}`,date:'التاريخ',pAmount:'المبلغ ($)',pMethod:'طريقة الدفع',pRef:'رقم العملية',pMonths:'عدد الشهور',pDone:d=>`تم. مدفوع لين ${d}`,
+ m:{evc:'EVC Plus',zaad:'Zaad',edahab:'eDahab',sahal:'Sahal',cash:'كاش',bank:'تحويل بنكي',other:'غير'},
+ iTitle:n=>`دعوة لـ ${n}`,iP:'لما يسوي حساب بنفس الإيميل في شاشة الكاشير، ينضم للمحل تلقائياً.',role:'الصلاحية',r:{owner:'مالك',manager:'مدير',cashier:'كاشير'},iSend:'أرسل الدعوة',joined:'انضم للمحل',invited:'تم حفظ الدعوة',pending:'دعوات تنتظر',remove:'حذف',
+ confirmS:n=>`توقف ${n}؟ الكاشير ما يقدر يضيف أختام لين تفعّله.`,payments:'آخر الدفعات',noPay:'ما فيه دفعات للحين.',
+ waLate:(n,d)=>`Salaan ${n}, rukhsadda Dhibco waxay dhacday ${d}. Fadlan ku bixi EVC Plus si adeeggu u sii socdo. Mahadsanid!`,waTrial:(n,d)=>`Salaan ${n}, tijaabada Dhibco waxay dhammaanaysaa ${d}. Ma rabtaa inaad sii wadato?`,waHi:n=>`Salaan ${n}, sidee buu Dhibco kuugu shaqaynayaa?`},
+en:{login:'Admin sign in',loginP:'The Dhibco platform owner’s panel: businesses, subscriptions, payments.',email:'Email',pass:'Password',signin:'Sign in',signup:'Create account',checkMail:'We sent a confirmation link to your email. Confirm it, then sign in.',notAdmin:'This account is not a platform admin.',logout:'Sign out',
+ title:'Platform overview',sub:'Every business on Dhibco, what they paid, and who needs a call.',active:'Active businesses',mrr:'Monthly revenue',late:'Late payers',trials:'On trial',custs:'Total customers',visits:'Visits, 30 days',vsPrev:'vs the month before',perMonth:'a month',
+ att:'Needs you',attNone:'Nothing needs you right now.',aLate:d=>`${d} days late`,aTrial:d=>d<=0?'Trial ended':`Trial ends in ${d} days`,aDrop:p=>`Visits down ${p}%`,aIdle:d=>`No activity for ${d} days`,aNone:'Has not started using it',call:'WhatsApp',
+ chart:'Daily visits across all businesses',all:'All',fLate:'Late',fTrial:'Trial',fActive:'Active',fSusp:'Suspended',search:'Search business, owner or city',newBiz:'New business',
+ cBiz:'Business',cPlan:'Plan',cPaid:'Paid until',cCust:'Customers',cVisits:'Visits 30d',cLast:'Last activity',cSms:'SMS',cAct:'',
+ plan:{trial:'Trial',basic:'Basic',pro:'Pro',suspended:'Suspended'},kind:{cafe:'Café',restaurant:'Restaurant',salon:'Salon'},
+ pay:'Payment',edit:'Edit',invite:'Invite',suspend:'Suspend',activate:'Activate',never:'—',today:'today',daysAgo:d=>d===0?'today':`${d} days ago`,noBiz:'No businesses yet. Add the first one.',
+ bName:'Business name',bKind:'Type',bCity:'City',bOwner:'Owner name',bPhone:'Owner phone',badPhone:'The phone needs 9 digits, e.g. 61 555 1234',bPrice:'Monthly price ($)',bNotes:'Notes',save:'Save',cancel:'Cancel',saved:'Saved',
+ pTitle:n=>`Payment from ${n}`,date:'Date',pAmount:'Amount ($)',pMethod:'Method',pRef:'Transaction id',pMonths:'Months',pDone:d=>`Done. Paid until ${d}`,
+ m:{evc:'EVC Plus',zaad:'Zaad',edahab:'eDahab',sahal:'Sahal',cash:'Cash',bank:'Bank transfer',other:'Other'},
+ iTitle:n=>`Invite to ${n}`,iP:'When they create an account with this email on the cashier screen, they join this business automatically.',role:'Role',r:{owner:'Owner',manager:'Manager',cashier:'Cashier'},iSend:'Send invite',joined:'Joined the business',invited:'Invite saved',pending:'Waiting invites',remove:'Remove',
+ confirmS:n=>`Suspend ${n}? The cashier can't add stamps until you activate it.`,payments:'Latest payments',noPay:'No payments yet.',
+ waLate:(n,d)=>`Salaan ${n}, rukhsadda Dhibco waxay dhacday ${d}. Fadlan ku bixi EVC Plus si adeeggu u sii socdo. Mahadsanid!`,waTrial:(n,d)=>`Salaan ${n}, tijaabada Dhibco waxay dhammaanaysaa ${d}. Ma rabtaa inaad sii wadato?`,waHi:n=>`Salaan ${n}, sidee buu Dhibco kuugu shaqaynayaa?`}};
+let lang;try{lang=localStorage.getItem('dhibco.admin.lang')||'ar'}catch(e){lang='ar'}
+const t=k=>T[lang][k]??T.en[k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const num=n=>Number(n||0).toLocaleString('en-US');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/864e5);   // date strings, local
+const ago=ts=>ts?Math.floor((Date.now()-new Date(ts))/864e5):null;
+const toast=(m,err)=>{const e=$('toast');e.textContent=m;e.className='toast'+(err?' err':'');e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)};
+const C=window.DHIBCO_SUPABASE,sb=supabase.createClient(C.url,C.key);
+let me=null,biz=[],daily=[],pays=[],filter='all',q='';
+
+async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error){toast(error.message,1);throw error}return data}
+function dir(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'}
+const langSel=()=>`<select id="lang" aria-label="Language" style="width:auto"><option value="ar">العربية</option><option value="en">English</option></select>`;
+function bindLang(){const l=$('lang');l.value=lang;l.onchange=()=>{lang=l.value;try{localStorage.setItem('dhibco.admin.lang',lang)}catch(e){}me?draw():loginView()}}
+
+function loginView(msg=''){dir();
+  $('app').innerHTML=`<div class="top"><div class="brand">Dhibco <small>Super Admin</small></div><div class="sp"></div>${langSel()}</div>
+  <form class="panel login" id="fLogin"><h1>${t('login')}</h1><p class="sub">${t('loginP')}</p>
+  <label for="em">${t('email')}</label><input id="em" type="email" autocomplete="email" required dir="ltr">
+  <label for="pw">${t('pass')}</label><input id="pw" type="password" autocomplete="current-password" minlength="8" required dir="ltr">
+  <p class="msg" id="msg">${esc(msg)}</p><div class="foot"><button type="button" class="btn alt" id="up">${t('signup')}</button><button class="btn" id="in">${t('signin')}</button></div></form>`;
+  bindLang();
+  const busy=b=>{$('in').disabled=$('up').disabled=b};
+  $('fLogin').onsubmit=async e=>{e.preventDefault();busy(true);const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});busy(false);if(error)$('msg').textContent=error.message;else start()};
+  $('up').onclick=async()=>{if(!$('fLogin').reportValidity())return;busy(true);const{data,error}=await sb.auth.signUp({email:$('em').value.trim(),password:$('pw').value,options:{emailRedirectTo:location.href.split('#')[0]}});busy(false);
+    if(error)$('msg').textContent=error.message;else if(data.session)start();else $('msg').textContent=t('checkMail')};
+}
+
+async function start(){
+  const{data:{session}}=await sb.auth.getSession();if(!session)return loginView();
+  me=session.user;
+  let ok=false;try{ok=await rpc('claim_first_admin')}catch(e){}
+  if(!ok){await sb.auth.signOut();me=null;return loginView(t('notAdmin'))}
+  await load();
+}
+async function load(){
+  [biz,daily,pays]=await Promise.all([rpc('admin_overview'),rpc('admin_daily',{p_days:30}),rpc('admin_payments',{p_business:null})]);
+  draw();
+}
+// Status of each business today.
+function stat(b){const td=todayStr();
+  if(b.plan==='suspended')return 'susp';
+  if(b.plan==='trial')return 'trial';
+  if(b.paid_until&&b.paid_until<td)return 'late';
+  return 'active'}
+function attention(){const td=todayStr(),out=[];
+  for(const b of biz){const s=stat(b);if(s==='susp')continue;
+    if(s==='late')out.push({b,w:3,c:'var(--red)',txt:t('aLate')(dayDiff(td,b.paid_until)),wa:t('waLate')(b.owner_name||b.name,b.paid_until)});
+    else if(s==='trial'&&b.paid_until&&dayDiff(b.paid_until,td)<=7)out.push({b,w:2,c:'var(--amber)',txt:t('aTrial')(dayDiff(b.paid_until,td)),wa:t('waTrial')(b.owner_name||b.name,b.paid_until)});
+    else if(b.visits_prev_30>=10&&b.visits_30<b.visits_prev_30*.5)out.push({b,w:2,c:'var(--amber)',txt:t('aDrop')(Math.round((1-b.visits_30/b.visits_prev_30)*100)),wa:t('waHi')(b.owner_name||b.name)});
+    else if(!b.last_activity&&ago(b.created_at)>=3)out.push({b,w:1,c:'var(--mut)',txt:t('aNone'),wa:t('waHi')(b.owner_name||b.name)});
+    else if(b.last_activity&&ago(b.last_activity)>=7)out.push({b,w:1,c:'var(--mut)',txt:t('aIdle')(ago(b.last_activity)),wa:t('waHi')(b.owner_name||b.name)})}
+  return out.sort((a,b)=>b.w-a.w)}
+
+function draw(){dir();
+  const live=biz.filter(b=>['active','late'].includes(stat(b))),paying=biz.filter(b=>stat(b)==='active');
+  const v30=biz.reduce((s,b)=>s+Number(b.visits_30),0),vp=biz.reduce((s,b)=>s+Number(b.visits_prev_30),0),ch=vp?Math.round((v30-vp)/vp*100):null;
+  const at=attention(),mx=Math.max(1,...daily.map(d=>d.visits));
+  const k=[[t('active'),num(paying.length),''],[t('mrr'),money(paying.reduce((s,b)=>s+Number(b.price_usd),0)),t('perMonth'),'money'],
+    [t('late'),num(biz.filter(b=>stat(b)==='late').length),''],[t('trials'),num(biz.filter(b=>stat(b)==='trial').length),''],
+    [t('custs'),num(biz.reduce((s,b)=>s+Number(b.customers),0)),''],[t('visits'),num(v30),ch===null?'':`<span class="${ch>=0?'up':'down'}">${ch>=0?'+':''}${ch}%</span> ${t('vsPrev')}`]];
+  $('app').innerHTML=`<div class="top"><div class="brand">Dhibco <small>Super Admin</small></div><div class="sp"></div><span class="who ltr">${esc(me.email)}</span>${langSel()}<button class="btn alt sm" id="out">${t('logout')}</button></div>
+  <h1>${t('title')}</h1><p class="sub">${t('sub')}</p>
+  <div class="kpis">${k.map(x=>`<div class="panel kpi ${x[3]||''}"><span>${x[0]}</span><b class="ltr">${x[1]}</b><em>${x[2]}</em></div>`).join('')}</div>
+  <div class="two"><div class="panel"><h2>${t('att')}</h2>${at.length?at.slice(0,8).map(a=>`<div class="att"><span class="dot" style="background:${a.c}"></span><div><b>${esc(a.b.name)}</b><small>${esc(a.txt)}</small></div>${a.b.owner_phone?`<a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/252${esc(a.b.owner_phone)}?text=${encodeURIComponent(a.wa)}">${t('call')}</a>`:''}</div>`).join(''):`<p class="empty">${t('attNone')}</p>`}</div>
+  <div class="panel"><h2>${t('chart')}</h2><div class="chart">${daily.map((d,i)=>`<div title="${esc(d.day)}: ${d.visits}"><i style="height:${d.visits/mx*150}px"></i><span>${i%5===4?esc(String(d.day).slice(8)):''}</span></div>`).join('')}</div></div></div>
+  <div class="bar-tools">${[['all',t('all')],['late',t('fLate')],['trial',t('fTrial')],['active',t('fActive')],['susp',t('fSusp')]].map(([f,l])=>`<button class="chip ${filter===f?'on':''}" data-f="${f}">${l} <span class="ltr">${f==='all'?biz.length:biz.filter(b=>stat(b)===f).length}</span></button>`).join('')}
+   <input class="search" id="q" placeholder="${t('search')}" value="${esc(q)}"><button class="btn" id="newBiz">+ ${t('newBiz')}</button></div>
+  <div class="panel scroll"><table class="stack"><thead><tr><th>${t('cBiz')}</th><th>${t('cPlan')}</th><th>${t('cPaid')}</th><th>${t('cCust')}</th><th>${t('cVisits')}</th><th>${t('cLast')}</th><th>${t('cSms')}</th><th>${t('cAct')}</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="panel" style="margin-top:16px"><h2>${t('payments')}</h2>${pays.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('cBiz')}</th><th>${t('pAmount')}</th><th>${t('pMethod')}</th><th>${t('pRef')}</th><th>${t('pMonths')}</th><th>${t('date')}</th></tr></thead><tbody>${pays.slice(0,10).map(p=>`<tr><td>${esc(p.business)}</td><td class="n"><span class="ltr">${money(p.amount_usd)}</span></td><td>${esc(t('m')[p.method]||p.method)}</td><td><span class="ltr">${esc(p.reference||'')}</span></td><td>${p.months}</td><td><span class="ltr">${esc(String(p.paid_at).slice(0,10))}</span></td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${t('noPay')}</p>`}</div>`;
+  bindLang();
+  $('out').onclick=async()=>{await sb.auth.signOut();me=null;loginView()};
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;draw()});
+  $('q').oninput=e=>{q=e.target.value;rows()};
+  $('newBiz').onclick=()=>bizForm(null);
+  rows();
+}
+function rows(){const td=todayStr(),s=q.trim().toLowerCase();
+  const list=biz.filter(b=>(filter==='all'||stat(b)===filter)&&(!s||[b.name,b.owner_name,b.city,b.owner_phone].some(x=>(x||'').toLowerCase().includes(s))));
+  $('tb').innerHTML=list.length?list.map(b=>{const due=b.paid_until?dayDiff(b.paid_until,td):null,trend=Number(b.visits_prev_30)?Math.round((b.visits_30-b.visits_prev_30)/b.visits_prev_30*100):null,la=ago(b.last_activity);
+    return `<tr><td><b>${esc(b.name)}</b><small>${esc(t('kind')[b.kind]||b.kind)}${b.city?' · '+esc(b.city):''}${b.owner_name?' · '+esc(b.owner_name):''}</small></td>
+    <td><span class="tag t-${esc(b.plan)}">${esc(t('plan')[b.plan]||b.plan)}</span></td>
+    <td class="${due!==null&&due<0&&b.plan!=='suspended'?'due-late':due!==null&&due<=7?'due-soon':''}"><span class="ltr">${esc(b.paid_until||'—')}</span></td>
+    <td class="n">${num(b.customers)}</td><td class="n">${num(b.visits_30)} ${trend===null?'':`<small class="${trend>=0?'up':'down'}">${trend>=0?'▲':'▼'} ${Math.abs(trend)}%</small>`}</td>
+    <td>${la===null?t('never'):esc(t('daysAgo')(la))}</td><td class="n">${num(b.sms_30)}</td>
+    <td><div class="acts"><button class="btn sm" data-pay="${esc(b.id)}">${t('pay')}</button><button class="btn alt sm" data-edit="${esc(b.id)}">${t('edit')}</button><button class="btn alt sm" data-inv="${esc(b.id)}">${t('invite')}${b.invites?.length?` <span class="ltr">(${b.invites.length})</span>`:''}</button>
+      ${b.plan==='suspended'?`<button class="btn alt sm" data-act="${esc(b.id)}">${t('activate')}</button>`:`<button class="btn red sm" data-sus="${esc(b.id)}">${t('suspend')}</button>`}</div></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${t('noBiz')}</td></tr>`;
+  const find=id=>biz.find(b=>b.id===id);
+  document.querySelectorAll('[data-pay]').forEach(x=>x.onclick=()=>payForm(find(x.dataset.pay)));
+  document.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>bizForm(find(x.dataset.edit)));
+  document.querySelectorAll('[data-inv]').forEach(x=>x.onclick=()=>inviteForm(find(x.dataset.inv)));
+  document.querySelectorAll('[data-sus]').forEach(x=>x.onclick=()=>{const b=find(x.dataset.sus);dialog(`<h2>${t('suspend')}</h2><p>${esc(t('confirmS')(b.name))}</p><div class="foot"><button type="button" class="btn alt" data-close>${t('cancel')}</button><button class="btn red">${t('suspend')}</button></div>`,async()=>{await rpc('admin_set_plan',{p_business:b.id,p_plan:'suspended'});await load()})});
+  document.querySelectorAll('[data-act]').forEach(x=>x.onclick=async()=>{const b=find(x.dataset.act);await rpc('admin_set_plan',{p_business:b.id,p_plan:Number(b.paid_total)>0?'basic':'trial'});await load();toast(t('saved'))});
+}
+
+function dialog(html,onSubmit){$('dlgBody').innerHTML=`<form id="fD">${html}</form>`;$('dlg').style.display='grid';
+  const close=()=>$('dlg').style.display='none';
+  $('dlgBody').querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+  $('fD').onsubmit=async e=>{e.preventDefault();const btns=$('fD').querySelectorAll('button');btns.forEach(b=>b.disabled=true);
+    try{const keep=await onSubmit();if(!keep)close()}catch(err){}finally{btns.forEach(b=>b.disabled=false)}};
+  const f=$('fD').querySelector('input,select');if(f)f.focus()}
+const foot=ok=>`<div class="foot"><button type="button" class="btn alt" data-close>${t('cancel')}</button><button class="btn">${ok}</button></div>`;
+
+function bizForm(b){
+  dialog(`<h2>${b?esc(b.name):t('newBiz')}</h2>
+  <label for="fN">${t('bName')}</label><input id="fN" required maxlength="60" value="${esc(b?.name)}">
+  <div class="row"><div><label for="fK">${t('bKind')}</label><select id="fK">${['cafe','restaurant','salon'].map(k=>`<option value="${k}" ${b?.kind===k?'selected':''}>${t('kind')[k]}</option>`).join('')}</select></div>
+  <div><label for="fC">${t('bCity')}</label><input id="fC" maxlength="40" value="${esc(b?.city)}" placeholder="Muqdisho"></div></div>
+  <div class="row"><div><label for="fO">${t('bOwner')}</label><input id="fO" maxlength="60" value="${esc(b?.owner_name)}"></div>
+  <div><label for="fP">${t('bPhone')}</label><input id="fP" dir="ltr" inputmode="tel" placeholder="61 555 1234" value="${esc(b?.owner_phone)}"></div></div>
+  <label for="fM">${t('bPrice')}</label><input id="fM" type="number" min="0" step="1" dir="ltr" value="${esc(b?.price_usd??10)}">
+  <label for="fX">${t('bNotes')}</label><textarea id="fX" maxlength="500" rows="2">${esc(b?.notes)}</textarea>${foot(t('save'))}`,
+  async()=>{let ph=$('fP').value.replace(/\D/g,'');if(ph.startsWith('252'))ph=ph.slice(3);if(ph.startsWith('0'))ph=ph.slice(1);
+    if(ph&&!/^[1-9]\d{8}$/.test(ph)){toast(t('badPhone'),1);$('fP').focus();return true}
+    await rpc('admin_save_business',{p_id:b?.id||null,p_name:$('fN').value,p_kind:$('fK').value,p_city:$('fC').value,p_owner_name:$('fO').value,p_owner_phone:ph,p_price:Number($('fM').value),p_notes:$('fX').value});
+    await load();toast(t('saved'))});
+}
+function payForm(b){
+  dialog(`<h2>${esc(t('pTitle')(b.name))}</h2>
+  <div class="row"><div><label for="pM">${t('pMonths')}</label><select id="pM">${[1,2,3,6,12].map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div>
+  <div><label for="pA">${t('pAmount')}</label><input id="pA" type="number" min="1" step="0.01" dir="ltr" required value="${esc(Number(b.price_usd))}"></div></div>
+  <label for="pW">${t('pMethod')}</label><select id="pW">${Object.entries(t('m')).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+  <label for="pR">${t('pRef')}</label><input id="pR" dir="ltr" maxlength="60">${foot(t('save'))}`,
+  async()=>{const d=await rpc('admin_record_payment',{p_business:b.id,p_amount:Number($('pA').value),p_method:$('pW').value,p_reference:$('pR').value,p_months:Number($('pM').value)});await load();toast(t('pDone')(d))});
+  $('pM').onchange=()=>{$('pA').value=Number(b.price_usd)*Number($('pM').value)};
+}
+function inviteForm(b){
+  dialog(`<h2>${esc(t('iTitle')(b.name))}</h2><p class="sub" style="margin:0">${t('iP')}</p>
+  <label for="iE">${t('email')}</label><input id="iE" type="email" required dir="ltr">
+  <label for="iR">${t('role')}</label><select id="iR">${Object.entries(t('r')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  ${b.invites?.length?`<h2 style="font-size:16px;margin:18px 0 4px">${t('pending')}</h2>${b.invites.map(e=>`<div class="inv"><span class="ltr">${esc(e)}</span><button type="button" class="btn red sm" data-rm="${esc(e)}">${t('remove')}</button></div>`).join('')}`:''}${foot(t('iSend'))}`,
+  async()=>{const r=await rpc('admin_invite',{p_business:b.id,p_email:$('iE').value,p_role:$('iR').value});await load();toast(t(r))});
+  $('dlgBody').querySelectorAll('[data-rm]').forEach(x=>x.onclick=async()=>{await rpc('admin_cancel_invite',{p_business:b.id,p_email:x.dataset.rm});await load();$('dlg').style.display='none';toast(t('saved'))});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').style.display='none'});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&me){me=null;loginView()}});
+start();
+}
+</script>
+</body>
+</html>
