@@ -1,0 +1,9 @@
+// Publishes the Dhibco pages on Cloudflare Workers.
+// From this folder: node deploy/build.mjs && npx wrangler deploy
+{
+  "name": "dhibco",
+  "main": "deploy/.build/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false
+}
