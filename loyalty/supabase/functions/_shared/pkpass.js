@@ -37,7 +37,7 @@ export function passJson(card, cfg) {
       ],
       backFields: [
         { key: 'rewards', label: 'Abaalmarinno / Rewards', value: rs.map((r) => `${r.cost} – ${r.name}`).join('\n') || '—' },
-        { key: 'how', label: 'Sida loo isticmaalo / How it works', value: 'Tus koodhka khasnajiga booqasho kasta. Show this code at every visit.' },
+        { key: 'how', label: 'Sida loo isticmaalo / How it works', value: 'Tus koodka khasnajiga booqasho kasta. Show this code at every visit.' },
         { key: 'web', label: 'Kaarka / Card', value: cfg.cardUrl(card.code), attributedValue: `<a href="${cfg.cardUrl(card.code)}">${cfg.cardUrl(card.code)}</a>` },
       ],
     },
