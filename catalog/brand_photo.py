@@ -28,12 +28,14 @@ def main():
     # trim surrounding white, then pad to a square with a margin
     bbox = Image.eval(im.convert('L'), lambda v: 255 if v < 235 else 0).getbbox()
     im = im.crop(bbox)
-    side = int(max(im.size) * 1.12)
-    sq = Image.new('RGB', (side, side), 'white')
-    sq.paste(im, ((side - im.width) // 2, int((side - im.height) * 0.42)))
-    sq = sq.resize((SIZE, SIZE), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    # the product fills the top of the square; the bottom band stays free for our logo
+    scale = min(SIZE * 0.92 / im.width, SIZE * 0.76 / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    sq = Image.new('RGB', (SIZE, SIZE), 'white')
+    sq.paste(im, ((SIZE - im.width) // 2, int(SIZE * 0.03) + (int(SIZE * 0.76) - im.height) // 2))
+    sq = sq.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     logo = Image.open(LOGO)
-    logo.thumbnail((int(SIZE * 0.2), int(SIZE * 0.2)), Image.LANCZOS)
+    logo.thumbnail((int(SIZE * 0.3), int(SIZE * 0.3)), Image.LANCZOS)
     sq.paste(logo, (SIZE - logo.width - 18, SIZE - logo.height - 14), logo)
     sq.save(out, quality=92)
 
