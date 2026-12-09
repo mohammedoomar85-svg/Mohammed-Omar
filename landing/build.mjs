@@ -11,7 +11,7 @@ mkdirSync(join(here, 'dist'), { recursive: true });
 // The admin dashboard is already a full page.
 copyFileSync(join(here, 'admin.html'), join(here, 'dist', 'admin.html'));
 copyFileSync(join(here, 'privacy.html'), join(here, 'dist', 'privacy.html'));
-for (const f of ['favicon.svg', 'apple-touch-icon.png']) copyFileSync(join(here, f), join(here, 'dist', f));
+for (const f of ['favicon.svg', 'favicon.png', 'logo.png', 'apple-touch-icon.png']) copyFileSync(join(here, f), join(here, 'dist', f));
 cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
 
 // Store catalog: public fields only (our cost and the supplier source stay in catalog/products.json).
