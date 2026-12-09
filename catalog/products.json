@@ -1,1 +1,18 @@
-[]
+[
+{
+"id": "wrestler-stage",
+"cost": 6,
+"ar": "حلبة المصارعة مع ٣ مصارعين",
+"en": "Wrestling ring with 3 wrestlers",
+"src": {
+"t": "toyland",
+"name": "WRESTLER & STAGE"
+},
+"rsp": 9,
+"g": "b",
+"age": "3+",
+"n": 3,
+"price": 7.5,
+"was": 9
+}
+]

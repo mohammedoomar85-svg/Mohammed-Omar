@@ -35,6 +35,8 @@ const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.j
   if (p.b) o.b = p.b;
   if (p.o) o.o = 1;
   if (p.k) o.k = p.k;
+  if (p.n > 1) o.n = p.n; // extra photos: p/<id>-2.jpg, p/<id>-3.jpg …
+  if (p.age) o.age = p.age;
   return o;
 });
 writeFileSync(join(here, 'dist', 'shop', 'catalog.js'), 'window.FP_CATALOG = ' + JSON.stringify({ brands: BRANDS, products }) + ';\n');

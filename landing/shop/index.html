@@ -139,7 +139,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tier-head.t10 { background: var(--sun); color: #1B2A4A; } .tier-head.t10 .big { background: rgba(27,42,74,.1); }
 .tier-tag { position: absolute; top: 8px; inset-inline-end: 8px; font-family: var(--font-display); font-weight: 800; font-size: .95rem; color: #fff; border-radius: 12px; padding: 2px 10px; }
 .tier-tag.t2 { background: var(--leaf); } .tier-tag.t3 { background: var(--sea); } .tier-tag.t5 { background: var(--coral); } .tier-tag.t10 { background: var(--sun); color: #1B2A4A; }
-.badge.save { background: #1B2A4A; color: #FFC23D; bottom: 8px; top: auto; }
+.badge.save { background: #2B1D14; color: #FFCC3D; bottom: 8px; top: auto; }
 .was { font-family: var(--font-body); font-size: .85rem; color: var(--muted); font-weight: 500; margin-inline-start: 6px; }
 .grid-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 960px) { .grid-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -149,7 +149,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card { background: var(--surface); border: 3px solid var(--block); border-radius: 22px; box-shadow: 0 5px 0 var(--block); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .card .ph { aspect-ratio: 1; background: #fff; display: grid; place-items: center; position: relative; }
 .card .ph img { width: 88%; height: 88%; object-fit: contain; }
-.badge { position: absolute; top: 8px; inset-inline-start: 8px; font-size: .75rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+.badge { position: absolute; top: 8px; inset-inline-start: 8px; font-family: var(--font-display); font-size: .8rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
 .badge.box { background: var(--sun); color: #1B2A4A; }
 .badge.low { background: var(--coral); color: #fff; }
 .card .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; border-top: 2px solid var(--line); }
@@ -359,6 +359,11 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .empty-s.soon .soon-t { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--sea-deep); margin: 0; }
 .empty-s.soon p { max-width: 34em; margin: 0; }
 .empty-s.soon a { text-decoration: none; }
+.qv-thumbs { display: flex; gap: 8px; }
+.qv-th { width: 64px; height: 64px; padding: 3px; background: #fff; border: 2px solid var(--line); border-radius: 12px; }
+.qv-th[aria-pressed="true"] { border-color: var(--sea-deep); }
+.qv-th img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.qv-age { margin: 0; color: var(--muted); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -824,13 +829,26 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var p = byId[id]; if (!p) return; qvId = id;
     var box = document.getElementById('qv-card'); box.textContent = '';
     var x = el('button', 'x qv-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', tr('إغلاق', 'Close')); x.addEventListener('click', closeQV); box.appendChild(x);
-    var ph = el('div', 'qv-ph'); ph.appendChild(img(p.id)); box.appendChild(ph);
+    var ph = el('div', 'qv-ph'); var big = img(p.id); ph.appendChild(big); box.appendChild(ph);
+    if (p.n > 1) {
+      var th = el('div', 'qv-thumbs');
+      for (var k = 1; k <= p.n; k++) (function (k) {
+        var src = '/shop/p/' + p.id + (k > 1 ? '-' + k : '') + '.jpg';
+        var b = el('button', 'qv-th'); b.type = 'button'; b.setAttribute('aria-label', tr('صورة ', 'Photo ') + k);
+        if (k === 1) b.setAttribute('aria-pressed', 'true');
+        var i = el('img'); i.src = src; i.alt = ''; b.appendChild(i);
+        b.addEventListener('click', function () { big.src = src; th.querySelectorAll('.qv-th').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+        th.appendChild(b);
+      })(k);
+      box.appendChild(th);
+    }
     var tags = el('div', 'qv-tags');
     if (p.t) tags.appendChild(el('span', 'tier-tag static t' + p.t, tr('عرض ', '') + (lang === 'ar' ? digits(p.t) + ' د.ك' : p.t + ' KWD deal')));
     if (p.b && brandOf(p.b)) tags.appendChild(el('span', 'brand-tag static', brandOf(p.b)[lang]));
     if (p.o) tags.appendChild(el('span', 'kind-tag', tr('ألعاب خارجية', 'Outdoor')));
     box.appendChild(tags);
     box.appendChild(el('h2', 'qv-name', p[lang]));
+    if (p.age) box.appendChild(el('p', 'qv-age', tr('العمر: ', 'Ages: ') + (lang === 'ar' ? digits(parseInt(p.age, 10)) + '+ سنوات' : p.age + ' years')));
     var pr = el('div', 'qv-price'); pr.appendChild(el('span', 'price', fmt(p.price)));
     if (p.was) { pr.appendChild(el('s', 'was', lang === 'ar' ? digits(p.was) : String(p.was))); pr.appendChild(el('span', 'badge save static', tr('وفّر ', 'Save ') + fmt(p.was - p.price))); }
     box.appendChild(pr);
