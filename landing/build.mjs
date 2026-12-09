@@ -43,10 +43,10 @@ writeFileSync(join(here, 'dist', 'shop', 'catalog.js'), 'window.FP_CATALOG = ' +
 const shopTpl = readFileSync(join(here, 'shop', 'index.html'), 'utf8');
 const page = (dir, view, title) => {
   mkdirSync(join(here, 'dist', dir), { recursive: true });
-  const html = shopTpl.replace('data-view="all"', `data-view="${view}"`).replace(/<title>[^<]*<\/title>/, `<title>${title} · فز و العب</title>`);
+  const html = shopTpl.replace('data-view="all"', `data-view="${view}"`).replace(/<title>[^<]*<\/title>/, `<title>${title} · فز ولعب</title>`);
   writeFileSync(join(here, 'dist', dir, 'index.html'), html);
 };
-{ const html = shopTpl.replace('data-view="all"', 'data-view="home"').replace(/<title>[^<]*<\/title>/, '<title>فز و العب · أرخص ألعاب الأطفال في الكويت</title>'); writeFileSync(join(here, 'dist', 'index.html'), html); }
+{ const html = shopTpl.replace('data-view="all"', 'data-view="home"').replace(/<title>[^<]*<\/title>/, '<title>فز ولعب · أرخص ألعاب الأطفال في الكويت</title>'); writeFileSync(join(here, 'dist', 'index.html'), html); }
 page('birthday', 'birthday', 'عيد ميلاد طفلك');
 page('offers', 'offers', 'العروض');
 page('boys', 'boys', 'ألعاب الأولاد');

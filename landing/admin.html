@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>لوحة فز و العب</title>
+<title>لوحة فز ولعب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700&display=swap">
@@ -67,7 +67,7 @@ input:focus { outline: none; border-color: var(--sea); }
 <div class="wrap">
 
   <section id="login-view" class="login" hidden>
-    <h1>لوحة فز و العب</h1>
+    <h1>لوحة فز ولعب</h1>
     <form id="login-form" class="card" style="display:flex;flex-direction:column;gap:12px" novalidate>
       <div><label for="email">الإيميل</label><input id="email" type="email" autocomplete="username"></div>
       <div><label for="password">كلمة السر</label><input id="password" type="password" autocomplete="current-password"></div>
@@ -78,7 +78,7 @@ input:focus { outline: none; border-color: var(--sea); }
 
   <section id="app-view" hidden style="display:flex;flex-direction:column;gap:16px">
     <header class="top">
-      <h1>لوحة فز و العب</h1>
+      <h1>لوحة فز ولعب</h1>
       <div style="display:flex;gap:8px">
         <button class="ghost" id="refresh-btn" type="button">تحديث</button>
         <button class="ghost" id="logout-btn" type="button">خروج</button>
@@ -118,7 +118,7 @@ input:focus { outline: none; border-color: var(--sea); }
   function waLink(r) {
     var msg = r.app_lang === 'en'
       ? 'Hi ' + r.parent_name + '! This is the Fizz & Play team. Thank you for reserving a box for your child.'
-      : 'هلا ' + r.parent_name + '! معاك فريق فز و العب. شكراً على حجزك لصندوق طفلك.';
+      : 'هلا ' + r.parent_name + '! معاك فريق فز ولعب. شكراً على حجزك لصندوق طفلك.';
     return 'https://wa.me/965' + r.phone + '?text=' + encodeURIComponent(msg);
   }
 

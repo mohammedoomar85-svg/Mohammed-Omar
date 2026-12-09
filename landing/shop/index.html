@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>فز و العب · أرخص ألعاب الأطفال</title>
+<title>فز ولعب · أرخص ألعاب الأطفال</title>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="فز و العب: صالة ألعاب أطفال اقتصادية في الكويت. كل شي بـ ٢ و٣ و٥ و١٠ دنانير، والتوصيل لكل المناطق.">
+<meta name="description" content="فز ولعب: صالة ألعاب أطفال اقتصادية في الكويت. كل شي بـ ٢ و٣ و٥ و١٠ دنانير، والتوصيل لكل المناطق.">
 <meta name="theme-color" content="#D9692F">
-<meta property="og:title" content="فز و العب · أرخص ألعاب الأطفال في الكويت">
+<meta property="og:title" content="فز ولعب · أرخص ألعاب الأطفال في الكويت">
 <meta property="og:description" content="عروض بدينارين و٣ و٥ و١٠ دنانير، وبراندات أصلية، وألعاب خارجية. التوصيل لكل مناطق الكويت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -367,7 +367,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 <div class="preview-bar" id="preview-bar" hidden><span lang="ar">وضع المعاينة: أزرار الدفع ظاهرة لك بس</span><span lang="en">Preview mode: payment buttons are visible to you only</span></div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="فز و العب"><img class="wordmark" src="/logo.png" alt="فز ولعب" width="751" height="509"></a>
+    <a class="logo" href="/" aria-label="فز ولعب"><img class="wordmark" src="/logo.png" alt="فز ولعب" width="751" height="509"></a>
     <div class="actions">
       <button class="icon-btn" id="search-btn" type="button" aria-label="بحث"><span aria-hidden="true">🔍</span></button>
       <button class="pill" id="lang-btn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
@@ -433,7 +433,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       <label class="pay-opt"><input type="radio" name="bd-g" value="b"><b><span lang="ar">ولد</span><span lang="en">Boy</span></b></label>
       <label class="pay-opt"><input type="radio" name="bd-g" value="g"><b><span lang="ar">بنت</span><span lang="en">Girl</span></b></label>
     </div>
-    <label class="consent"><input type="checkbox" id="bd-ok"> <span lang="ar">أوافق إن فز و العب تحفظ اسم طفلي وتاريخ ميلاده، وتتواصل معي بالواتساب بهدية أو خصم بيوم ميلاده. وأقدر أطلب الحذف بأي وقت.</span><span lang="en">I agree that Fizz &amp; Play keeps my child's name and birthday and contacts me on WhatsApp with a gift or discount on the day. I can ask for deletion at any time.</span></label>
+    <label class="consent"><input type="checkbox" id="bd-ok"> <span lang="ar">أوافق إن فز ولعب تحفظ اسم طفلي وتاريخ ميلاده، وتتواصل معي بالواتساب بهدية أو خصم بيوم ميلاده. وأقدر أطلب الحذف بأي وقت.</span><span lang="en">I agree that Fizz &amp; Play keeps my child's name and birthday and contacts me on WhatsApp with a gift or discount on the day. I can ask for deletion at any time.</span></label>
     <button type="button" class="go bd-save" id="bd-save"><span lang="ar">سجّل وخذ الهدية 🎉</span><span lang="en">Save and get the gift 🎉</span></button>
     <button type="button" class="linkbtn bd-later" id="bd-later"><span lang="ar">مو الحين</span><span lang="en">Not now</span></button>
     <p class="err" id="bd-err" role="alert"></p>
@@ -1084,7 +1084,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (v['co-map']) addr.push((A ? 'الخريطة: ' : 'Map: ') + v['co-map']);
     if (v['co-notes']) addr.push((A ? 'ملاحظات: ' : 'Notes: ') + v['co-notes']);
     var msg = [
-      A ? 'طلب جديد من متجر فز و العب' : 'New order from the Fizz & Play shop',
+      A ? 'طلب جديد من متجر فز ولعب' : 'New order from the Fizz & Play shop',
       (A ? 'رقم الطلب: ' : 'Order no.: ') + no,
       '',
       lines.join('\n'),
@@ -1139,7 +1139,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     page.setAttribute('data-lang', l);
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-    var vi = viewInfo(); document.title = (l === 'ar' ? vi.ar : vi.en) + (l === 'ar' ? ' · فز و العب' : ' · Fizz & Play');
+    var vi = viewInfo(); document.title = (l === 'ar' ? vi.ar : vi.en) + (l === 'ar' ? ' · فز ولعب' : ' · Fizz & Play');
     try { localStorage.setItem('fp-lang', l); } catch (e) {}
     renderChips(); renderGrid(); renderCart(); fillGovs(); fillBday();
     if (!wired) {
