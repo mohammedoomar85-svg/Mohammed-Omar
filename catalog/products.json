@@ -12,8 +12,8 @@
 "g": "b",
 "age": "3+",
 "n": 3,
-"price": 7.5,
-"was": 9
+"price": 9,
+"fixed": true
 },
 {
 "id": "push-jeep",
@@ -46,7 +46,8 @@
 "g": "bg",
 "age": "3+",
 "n": 2,
-"price": 4.0
+"price": 4,
+"fixed": true
 },
 {
 "id": "construction-trucks-6",
@@ -61,8 +62,8 @@
 "g": "b",
 "age": "3+",
 "n": 3,
-"price": 6.25,
-"was": 13
+"price": 13,
+"fixed": true
 },
 {
 "id": "cutting-food-set",
@@ -77,8 +78,8 @@
 "g": "bg",
 "age": "3+",
 "n": 3,
-"price": 5.0,
-"was": 7
+"price": 7,
+"fixed": true
 },
 {
 "id": "dart-blaster-targets",
