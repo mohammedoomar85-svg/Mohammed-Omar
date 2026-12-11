@@ -114,5 +114,37 @@
 "k": "scooter",
 "age": "3+",
 "n": 5
+},
+{
+"id": "magic-sand-moulding",
+"cost": null,
+"fixed": true,
+"price": 4,
+"ar": "رمل سحري مع قوالب سيارات وقطار",
+"en": "Magic moulding sand with vehicle moulds",
+"src": {
+"t": "toyland",
+"name": "MAGIC SAND MOULDING"
+},
+"rsp": 4,
+"g": "bg",
+"age": "3+",
+"n": 3
+},
+{
+"id": "car-shoot-track",
+"cost": null,
+"fixed": true,
+"price": 11,
+"ar": "مضمار سيارات بقاذف ودوّارة مع ٦ سيارات معدن",
+"en": "Car launcher track with loop and 6 die-cast cars",
+"src": {
+"t": "toyland",
+"name": "CAR SHOOT TRACK"
+},
+"rsp": 11,
+"g": "b",
+"age": "3+",
+"n": 2
 }
 ]
