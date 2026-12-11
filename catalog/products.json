@@ -79,5 +79,39 @@
 "n": 3,
 "price": 5.0,
 "was": 7
+},
+{
+"id": "dart-blaster-targets",
+"cost": null,
+"fixed": true,
+"price": 7,
+"ar": "مسدس إسفنج مع أهداف و١٢ طلقة ناعمة",
+"en": "Soft dart blaster with targets and 12 darts",
+"src": {
+"t": "toyland",
+"name": "SOFT DART GUN & TARGETS"
+},
+"rsp": 7,
+"g": "b",
+"age": "3+",
+"n": 2
+},
+{
+"id": "scooter-3wheel",
+"cost": null,
+"fixed": true,
+"price": 15,
+"ar": "سكوتر ٣ عجلات رياضي (رمادي أو أخضر)",
+"en": "Sporty 3-wheel scooter (grey or green)",
+"src": {
+"t": "toyland",
+"name": "3-Wheel Drift Scooter"
+},
+"rsp": 15,
+"g": "bg",
+"o": true,
+"k": "scooter",
+"age": "3+",
+"n": 5
 }
 ]

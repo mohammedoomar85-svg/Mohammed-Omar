@@ -19,10 +19,16 @@ def main():
     mask = np.zeros((h, w), np.uint8)
 
     # 1. the Toy Land mark: match the top part (cube + "TOY"), which is always visible
-    tpl = cv2.imread(TEMPLATE)
-    th = min(tpl.shape[0], 120)
-    res = cv2.matchTemplate(img[h // 2:], tpl[:th], cv2.TM_CCOEFF_NORMED)
-    _, score, _, (mx, my) = cv2.minMaxLoc(res)
+    # the mark is drawn at slightly different sizes on different product pages, so try a few scales
+    base = cv2.imread(TEMPLATE)
+    score, mx, my, tpl = -1, 0, 0, base
+    for sc in (1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7):
+        t = base if sc == 1.0 else cv2.resize(base, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
+        th = min(t.shape[0], int(120 * sc))
+        res = cv2.matchTemplate(img[h // 2:], t[:th], cv2.TM_CCOEFF_NORMED)
+        _, sco, _, (x, y) = cv2.minMaxLoc(res)
+        if sco > score:
+            score, mx, my, tpl = sco, x, y, t
     my += h // 2
     if score > 0.5:
         tmask = (cv2.cvtColor(tpl, cv2.COLOR_BGR2GRAY) < 235).astype(np.uint8) * 255
