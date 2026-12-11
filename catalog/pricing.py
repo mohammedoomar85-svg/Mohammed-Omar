@@ -13,7 +13,9 @@ def normal(cost):
 moved = dropped = 0
 for it in items:
     c = it['cost']
-    if it.get('t') or it.get('tier0'):
+    if it.get('fixed'):  # price agreed by hand (e.g. same as the supplier's shop price)
+        pass
+    elif it.get('t') or it.get('tier0'):
         it.setdefault('tier0', it.get('t'))
         fit = [t for t in TIERS if 1 <= t - c <= 5]
         if fit:
@@ -27,6 +29,6 @@ for it in items:
     if it.get('rsp') and it['rsp'] > it['price']: it['was'] = it['rsp']
     else: it.pop('was', None)
 json.dump(items, open('products.json', 'w'), ensure_ascii=False, indent=0)
-prof = [round(i['price'] - i['cost'], 3) for i in items]
+prof = [round(i['price'] - i['cost'], 3) for i in items if i.get('cost') is not None]
 print('products', len(items), '| moved tier', moved, '| left offers', dropped, '| profit min', min(prof), 'max', max(prof))
 for t in TIERS: print('tier', t, sum(1 for i in items if i.get('t') == t))

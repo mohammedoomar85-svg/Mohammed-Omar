@@ -359,7 +359,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .empty-s.soon .soon-t { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--sea-deep); margin: 0; }
 .empty-s.soon p { max-width: 34em; margin: 0; }
 .empty-s.soon a { text-decoration: none; }
-.qv-thumbs { display: flex; gap: 8px; }
+.qv-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
 .qv-th { width: 64px; height: 64px; padding: 3px; background: #fff; border: 2px solid var(--line); border-radius: 12px; }
 .qv-th[aria-pressed="true"] { border-color: var(--sea-deep); }
 .qv-th img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -848,7 +848,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (p.o) tags.appendChild(el('span', 'kind-tag', tr('ألعاب خارجية', 'Outdoor')));
     box.appendChild(tags);
     box.appendChild(el('h2', 'qv-name', p[lang]));
-    if (p.age) box.appendChild(el('p', 'qv-age', tr('العمر: ', 'Ages: ') + (lang === 'ar' ? digits(parseInt(p.age, 10)) + '+ سنوات' : p.age + ' years')));
+    if (p.age) box.appendChild(el('p', 'qv-age', tr('العمر: ', 'Ages: ') + (p.age.indexOf('-') > 0 ? (lang === 'ar' ? 'من ' + digits(p.age.split('-')[0]) + ' إلى ' + digits(p.age.split('-')[1]) + ' سنوات' : p.age + ' years') : (lang === 'ar' ? digits(parseInt(p.age, 10)) + '+ سنوات' : p.age + ' years'))));
     var pr = el('div', 'qv-price'); pr.appendChild(el('span', 'price', fmt(p.price)));
     if (p.was) { pr.appendChild(el('s', 'was', lang === 'ar' ? digits(p.was) : String(p.was))); pr.appendChild(el('span', 'badge save static', tr('وفّر ', 'Save ') + fmt(p.was - p.price))); }
     box.appendChild(pr);

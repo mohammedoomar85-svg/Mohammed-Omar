@@ -14,5 +14,23 @@
 "n": 3,
 "price": 7.5,
 "was": 9
+},
+{
+"id": "push-jeep",
+"cost": null,
+"fixed": true,
+"price": 15,
+"ar": "سيارة جيب للصغار مع عصا دفع للأهل (أحمر أو رمادي)",
+"en": "Push jeep with parent handle (red or grey)",
+"src": {
+"t": "toyland",
+"name": "Push Car"
+},
+"rsp": 15,
+"g": "bg",
+"o": true,
+"k": "ride",
+"age": "2-4",
+"n": 8
 }
 ]
