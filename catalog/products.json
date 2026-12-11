@@ -32,5 +32,52 @@
 "k": "ride",
 "age": "2-4",
 "n": 8
+},
+{
+"id": "magnetic-cubes-80",
+"cost": 3,
+"ar": "مكعبات مغناطيس ٨٠ قطعة لبناء عالم المغامرات",
+"en": "Magnetic building cubes, 80 pieces",
+"src": {
+"t": "toyland",
+"name": "80PC MAGNETUC CUBE"
+},
+"rsp": 4,
+"g": "bg",
+"age": "3+",
+"n": 2,
+"price": 4.0
+},
+{
+"id": "construction-trucks-6",
+"cost": 5,
+"ar": "طقم ٦ سيارات إنشاءات (حفّار، خلّاطة، رافعة وغيرها)",
+"en": "Construction trucks set of 6",
+"src": {
+"t": "toyland",
+"name": "CONSTRUCTION TRUCK"
+},
+"rsp": 13,
+"g": "b",
+"age": "3+",
+"n": 3,
+"price": 6.25,
+"was": 13
+},
+{
+"id": "cutting-food-set",
+"cost": 4,
+"ar": "طقم أكل للتقطيع (بيتزا، آيسكريم وغيرها)",
+"en": "Cutting food play set",
+"src": {
+"t": "toyland",
+"name": "Cutting Food Set"
+},
+"rsp": 7,
+"g": "bg",
+"age": "3+",
+"n": 3,
+"price": 5.0,
+"was": 7
 }
 ]
