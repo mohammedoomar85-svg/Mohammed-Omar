@@ -311,6 +311,24 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .cat-logo svg { width: 70px; height: 70px; }
 .c-boys .cat-logo { color: var(--sea); } .c-girls .cat-logo { color: var(--coral); } .c-cars .cat-logo { color: var(--coral); } .c-learn .cat-logo { color: var(--leaf); }
 .cat-name { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
+.p-u5 { background: #1FA855; } .p-m10 { background: var(--sea); } .p-m25 { background: var(--coral); } .p-o25 { background: #2B1D14; }
+.price-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; color: #2B1D14; line-height: 1; border: 4px dashed rgba(0,0,0,.12); }
+.price-logo small { font-weight: 800; font-size: .72rem; color: var(--muted); }
+.price-logo strong { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; line-height: 1.05; margin: 2px 0; }
+.p-u5 .price-logo strong { color: #1FA855; } .p-m10 .price-logo strong { color: var(--sea); } .p-m25 .price-logo strong { color: var(--coral); } .p-o25 .price-logo strong { color: #2B1D14; }
+.prices { margin-bottom: 8px; }
+/* Calmer top: shorter hero, compact header buttons, filters in one row */
+.vhero { padding: 18px 0 40px; }
+.vhero h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); }
+.vhero p { font-size: .95rem; }
+.vhero p:empty { display: none; }
+#lang-btn { min-width: 40px; height: 40px; padding: 0 10px; font-weight: 800; }
+.subnav .wrap { padding-block: 8px; }
+.subnav .chip { padding: 5px 13px; font-size: .9rem; }
+.sortw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sortw .sort { width: 100%; padding: 8px 10px; border-radius: 14px; }
+@media (min-width: 700px) { .sortw { grid-template-columns: auto auto; justify-content: start; } }
+@media (max-width: 640px) { .cart-word { display: none !important; } .vhero { padding: 14px 0 34px; } .vhero h1 { font-size: 1.55rem; } .vhero p { font-size: .9rem; } .price-logo strong { font-size: 1.6rem; } }
 @media (max-width: 640px) { .cat-logo { width: 84px; height: 84px; } .cat-logo svg { width: 60px; height: 60px; } .cat-name { font-size: 1.1rem; } }
 .bgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .bcell { text-decoration: none; border-radius: 18px; border: 2px solid var(--line); padding: 4px; background: var(--surface); }
@@ -382,8 +400,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     <a class="logo" href="/" aria-label="فز ولعب"><img class="wordmark" src="/logo.png" alt="فز ولعب" width="751" height="509"></a>
     <div class="actions">
       <button class="icon-btn" id="search-btn" type="button" aria-label="بحث"><span aria-hidden="true">🔍</span></button>
-      <button class="pill" id="lang-btn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
-      <button class="cart-btn" id="open-cart" type="button"><span aria-hidden="true">🛒</span><span lang="ar">السلة</span><span lang="en">Cart</span><span class="count" id="count">0</span></button>
+      <button class="pill" id="lang-btn" type="button" aria-label="English / العربية"><span lang="ar">EN</span><span lang="en">ع</span></button>
+      <button class="cart-btn" id="open-cart" type="button"><span aria-hidden="true">🛒</span><span class="cart-word" lang="ar">السلة</span><span class="cart-word" lang="en">Cart</span><span class="count" id="count">0</span></button>
     </div>
   </div>
 </header>
@@ -597,13 +615,14 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   function viewInfo() {
     if (VIEW === 'birthday') return { ar: 'سجّل عيد ميلاد طفلك', en: 'Add your child\'s birthday', lar: 'ونرسل له هدية أو خصم بيوم ميلاده 🎁', len: 'and we\'ll send a gift or a discount on the day 🎁' };
-    if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'ابحث، أو تصفّح حسب القسم.', len: 'Search, or browse by section.' };
+    if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: '', len: '' };
     if (VIEW === 'boys') return { ar: 'ألعاب الأولاد', en: 'Boys\' toys', lar: 'سيارات، وأبطال، ودراجات، وكل اللي يحبه الولد.', len: 'Cars, heroes, bikes and everything boys love.' };
     if (VIEW === 'girls') return { ar: 'ألعاب البنات', en: 'Girls\' toys', lar: 'دمى، وباربي، وبيت غابي، ومطابخ، وكل اللي تحبه البنت.', len: 'Dolls, Barbie, Gabby\'s Dollhouse, kitchens and more.' };
     if (VIEW === 'cars') return { ar: 'ألعاب السيارات', en: 'Car toys', lar: 'سيارات شحن، ولاسلكي، ومضامير، وشاحنات، ودراجات نارية.', len: 'Ride-on cars, remote control, tracks, trucks and motorbikes.' };
     if (VIEW === 'learning') return { ar: 'الألعاب التعليمية', en: 'Learning toys', lar: 'مكعبات وتركيب، ورسم وتلوين، وبيانو، وألعاب تنمّي مهارات طفلك.', len: 'Building blocks, drawing, pianos and toys that grow skills.' };
     if (VIEW === 'outdoor') return { ar: 'الألعاب الخارجية', en: 'Outdoor toys', lar: 'دراجات، وسكوترات، وسيارات شحن، وزحاليق، ومراجيح، وترامبولين.', len: 'Bikes, scooters, ride-on cars, slides, swings and trampolines.' };
-    return { ar: 'كل الألعاب', en: 'All toys', lar: 'كل ألعاب المتجر في مكان واحد. استخدم الفلتر عشان تلقى اللي يناسبك.', len: 'Every toy in one place. Use the filters to find the right one.' };
+    if (state.band !== 'all') { var pb = PRICES.filter(function (x) { return x.id === state.band; })[0]; if (pb) return { ar: 'ألعاب ' + pb.ar, en: 'Toys ' + pb.en.toLowerCase(), lar: 'غيّر السعر من القائمة تحت.', len: 'Change the price from the list below.' }; }
+    return { ar: 'كل الألعاب', en: 'All toys', lar: 'كل ألعاب المتجر في مكان واحد.', len: 'Every toy in one place.' };
   }
 
   function fmt(n) { var s = String(Math.round(n * 1000) / 1000); return lang === 'ar' ? digits(s) + ' د.ك' : s + ' KWD'; }
@@ -617,8 +636,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function collage(ids) { var c = el('div', 'collage'); ids.forEach(function (id) { if (byId[id]) c.appendChild(img(id)); }); return c; }
 
   var ICONS = {
-    boys: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="17" fill="#FFD9B8"/><path d="M14 31c0-11 8-18 18-18s18 7 18 18H14z" fill="currentColor"/><path d="M44 31h11c1 0 2 1 1 2-2 2-6 3-12 3z" fill="currentColor"/><circle cx="26" cy="38" r="2.4" fill="#2B1D14"/><circle cx="38" cy="38" r="2.4" fill="#2B1D14"/><path d="M26 45q6 5 12 0" stroke="#2B1D14" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
-    girls: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="34" r="7" fill="currentColor"/><circle cx="51" cy="34" r="7" fill="currentColor"/><circle cx="32" cy="35" r="17" fill="#FFD9B8"/><path d="M15 33c0-11 7-19 17-19s17 8 17 19c-6-1-12-5-15-10-3 5-10 9-19 10z" fill="currentColor"/><path d="M40 12l7-5v10zM40 12l-7-5v10z" fill="#FFCC3D"/><circle cx="40" cy="12" r="2.5" fill="#FFCC3D"/><circle cx="26" cy="38" r="2.4" fill="#2B1D14"/><circle cx="38" cy="38" r="2.4" fill="#2B1D14"/><path d="M26 45q6 5 12 0" stroke="#2B1D14" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="43" r="2.2" fill="#F7A1A1"/><circle cx="42" cy="43" r="2.2" fill="#F7A1A1"/></svg>',
+    boys: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bSkin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FAD7B5"/><stop offset=".7" stop-color="#EDB88F"/><stop offset="1" stop-color="#D99A6E"/></radialGradient><linearGradient id="bHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3A22"/><stop offset="1" stop-color="#2E1C10"/></linearGradient><linearGradient id="bShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C9BE8"/><stop offset="1" stop-color="#2C6DB5"/></linearGradient></defs><path d="M14 100c2-16 15-24 36-24s34 8 36 24z" fill="url(#bShirt)"/><path d="M40 68h20v12c-3 4-17 4-20 0z" fill="#D99A6E"/><path d="M41 78q9 6 18 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><ellipse cx="24" cy="48" rx="5" ry="7" fill="#E6A97F"/><ellipse cx="76" cy="48" rx="5" ry="7" fill="#E6A97F"/><ellipse cx="50" cy="47" rx="25" ry="28" fill="url(#bSkin)"/><path d="M24 44c-2-18 10-28 26-28 17 0 29 9 27 28-3-7-8-11-14-12-6 4-15 6-26 5-6 0-10 3-13 7z" fill="url(#bHair)"/><path d="M33 28c6-5 16-7 25-4" stroke="#7A5233" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M33 41q6-3 11 0M56 41q6-3 11 0" stroke="#3A2414" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="39" cy="48" rx="5" ry="4.2" fill="#fff"/><ellipse cx="61" cy="48" rx="5" ry="4.2" fill="#fff"/><circle cx="39.5" cy="48.5" r="3.2" fill="#6B4226"/><circle cx="61.5" cy="48.5" r="3.2" fill="#6B4226"/><circle cx="39.5" cy="48.5" r="1.6" fill="#1A0F08"/><circle cx="61.5" cy="48.5" r="1.6" fill="#1A0F08"/><circle cx="40.6" cy="47.3" r=".9" fill="#fff"/><circle cx="62.6" cy="47.3" r=".9" fill="#fff"/><path d="M50 51q-2 6 0 8q2 1 4-1" stroke="#C98A60" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="59" rx="4.5" ry="2.6" fill="#F29C8A" opacity=".45"/><ellipse cx="66" cy="59" rx="4.5" ry="2.6" fill="#F29C8A" opacity=".45"/><path d="M41 63q9 8 18 0q-9 3-18 0z" fill="#8E3B2E"/><path d="M43 63.6q7 2.4 14 0v1.6q-7 2-14 0z" fill="#fff"/></svg>',
+    girls: '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gSkin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#FCDCC0"/><stop offset=".7" stop-color="#F0BE98"/><stop offset="1" stop-color="#DDA078"/></radialGradient><linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4428"/><stop offset="1" stop-color="#3A2214"/></linearGradient><linearGradient id="gShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7739A"/><stop offset="1" stop-color="#E0457A"/></linearGradient></defs><path d="M18 46c-4 22 0 38 8 46h48c8-8 12-24 8-46z" fill="url(#gHair)"/><path d="M14 100c2-16 15-24 36-24s34 8 36 24z" fill="url(#gShirt)"/><path d="M40 68h20v12c-3 4-17 4-20 0z" fill="#DDA078"/><path d="M38 78q12 8 24 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="url(#gSkin)"/><path d="M24 50c-4-22 8-35 26-35s30 13 26 35c-2-8-5-13-9-16-8 5-22 5-31 1-6 3-10 8-12 15z" fill="url(#gHair)"/><path d="M30 30c8-8 26-9 38 1" stroke="#8C5A37" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M64 20l9-6 2 10zM64 20l-2-11 10 4z" fill="#FFCC3D"/><circle cx="66" cy="19" r="3" fill="#F2A900"/><path d="M33 41q6-3 11 0M56 41q6-3 11 0" stroke="#4A2C18" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="39" cy="48" rx="5.2" ry="4.6" fill="#fff"/><ellipse cx="61" cy="48" rx="5.2" ry="4.6" fill="#fff"/><circle cx="39.5" cy="48.5" r="3.4" fill="#5B3A1E"/><circle cx="61.5" cy="48.5" r="3.4" fill="#5B3A1E"/><circle cx="39.5" cy="48.5" r="1.7" fill="#1A0F08"/><circle cx="61.5" cy="48.5" r="1.7" fill="#1A0F08"/><circle cx="40.7" cy="47.2" r="1" fill="#fff"/><circle cx="62.7" cy="47.2" r="1" fill="#fff"/><path d="M33.5 45l-2-2M35.5 43.8l-1-2.4M64.5 43.8l1-2.4M66.5 45l2-2" stroke="#2A170C" stroke-width="1.2" stroke-linecap="round"/><path d="M50 51q-1.6 5 0 6.6q2 .8 3.4-.8" stroke="#CF9168" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="58.5" rx="4.8" ry="2.8" fill="#F58BA0" opacity=".5"/><ellipse cx="66" cy="58.5" rx="4.8" ry="2.8" fill="#F58BA0" opacity=".5"/><path d="M42 62.5q8 7 16 0q-8 2.6-16 0z" fill="#D9536F"/></svg>',
     cars: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40v-6c0-2 1-3 3-4l6-2 6-8c1-1 2-2 4-2h12c2 0 3 1 4 2l7 8h4c3 0 5 2 5 5v7c0 1-1 2-2 2H10c-1 0-2-1-2-2z" fill="currentColor"/><path d="M25 21h7v8H19zM35 21h5l6 8H35z" fill="#DCEBFA"/><circle cx="20" cy="42" r="7" fill="#2B1D14"/><circle cx="20" cy="42" r="3" fill="#fff"/><circle cx="46" cy="42" r="7" fill="#2B1D14"/><circle cx="46" cy="42" r="3" fill="#fff"/><rect x="51" y="33" width="5" height="3" rx="1.5" fill="#FFCC3D"/></svg>',
     learning: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="34" width="22" height="22" rx="4" fill="currentColor"/><rect x="33" y="34" width="22" height="22" rx="4" fill="#3D8FDF"/><rect x="20" y="10" width="22" height="22" rx="4" fill="#EF3B3B"/><text x="18" y="51" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">ب</text><text x="44" y="51" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">ت</text><text x="31" y="27" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">أ</text></svg>'
   };
@@ -637,6 +656,25 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       var logo = el('span', 'cat-logo'); logo.innerHTML = ICONS[c.v]; a.appendChild(logo);
       a.appendChild(el('b', 'cat-name', c[lang]));
       wrap.appendChild(a);
+    });
+    return wrap;
+  }
+
+  var PRICES = [
+    { id: 'u5', cls: 'p-u5', top: ['أقل من', 'Under'], num: 5, ar: 'أقل من ٥ دنانير', en: 'Under 5 KWD' },
+    { id: 'm10', cls: 'p-m10', top: ['من', 'From'], num: '5–10', ar: 'من ٥ إلى ١٠', en: '5 to 10 KWD' },
+    { id: 'm25', cls: 'p-m25', top: ['من', 'From'], num: '10–25', ar: 'من ١٠ إلى ٢٥', en: '10 to 25 KWD' },
+    { id: 'o25', cls: 'p-o25', top: ['أكثر من', 'Over'], num: 25, ar: 'أكثر من ٢٥ دينار', en: 'Over 25 KWD' }
+  ];
+  function priceTiles() {
+    var wrap = el('div', 'cats prices');
+    PRICES.forEach(function (c) {
+      var a = el('a', 'cat ' + c.cls); a.href = '/shop/?price=' + c.id;
+      var logo = el('span', 'cat-logo price-logo');
+      logo.appendChild(el('small', null, tr(c.top[0], c.top[1])));
+      logo.appendChild(el('strong', null, lang === 'ar' ? digits(String(c.num)) : String(c.num)));
+      logo.appendChild(el('small', null, tr('د.ك', 'KWD')));
+      a.appendChild(logo); a.appendChild(el('b', 'cat-name', c[lang])); wrap.appendChild(a);
     });
     return wrap;
   }
@@ -670,6 +708,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     { id: 'group', ar: 'ألعاب جماعية', en: 'Family games' }
   ];
   var state = { band: 'all', kind: 'all', sec: 'all', sort: 'fit' };
+  (function () { var m = /[?&]price=(u5|m10|m25|o25)\b/.exec(location.search); if (m) state.band = m[1]; })();
 
   function baseList() {
     if (VIEW === 'boys') return P.filter(function (p) { return p.g.indexOf('b') >= 0; });
@@ -705,14 +744,14 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function toolbar() {
     var bar = el('div', 'toolbar');
     if (VIEW === 'outdoor') bar.appendChild(chipRow(KINDS_ALL, 'kind'));
-    var secRow = chipRow(SECS, 'sec'); if (secRow.children.length > 2) bar.appendChild(secRow);
-    bar.appendChild(chipRow(BANDS, 'band'));
-    {
-      var sel = el('select', 'sort'); sel.setAttribute('aria-label', tr('ترتيب', 'Sort'));
-      [['fit', 'الأنسب', 'Recommended'], ['low', 'الأرخص أولاً', 'Lowest price'], ['high', 'الأغلى أولاً', 'Highest price']].forEach(function (o) { var op = new Option(tr(o[1], o[2]), o[0]); sel.appendChild(op); });
-      sel.value = state.sort; sel.addEventListener('change', function () { state.sort = sel.value; renderGrid(); });
-      var w = el('label', 'sortw'); w.appendChild(el('span', null, tr('ترتيب:', 'Sort:'))); w.appendChild(sel); bar.appendChild(w);
-    }
+    var w = el('div', 'sortw');
+    var ps = el('select', 'sort'); ps.setAttribute('aria-label', tr('السعر', 'Price'));
+    BANDS.forEach(function (b) { ps.appendChild(new Option(b.id === 'all' ? tr('💰 كل الأسعار', '💰 All prices') : (lang === 'ar' ? b.ar + ' د.ك' : b.en + ' KWD'), b.id)); });
+    ps.value = state.band; ps.addEventListener('change', function () { state.band = ps.value; renderGrid(); });
+    var sel = el('select', 'sort'); sel.setAttribute('aria-label', tr('ترتيب', 'Sort'));
+    [['fit', '↕ الأنسب', '↕ Recommended'], ['low', '↕ الأرخص أولاً', '↕ Lowest price'], ['high', '↕ الأغلى أولاً', '↕ Highest price']].forEach(function (o) { sel.appendChild(new Option(tr(o[1], o[2]), o[0])); });
+    sel.value = state.sort; sel.addEventListener('change', function () { state.sort = sel.value; renderGrid(); });
+    w.appendChild(ps); w.appendChild(sel); bar.appendChild(w);
     return bar;
   }
   // A section with no toys yet: new stock is on the way.
@@ -778,6 +817,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (VIEW === 'home') {
       grid.appendChild(blockTitle(tr('تسوّق حسب القسم', 'Shop by section')));
       grid.appendChild(catTiles());
+      grid.appendChild(blockTitle(tr('تسوّق حسب السعر', 'Shop by price')));
+      grid.appendChild(priceTiles());
       grid.appendChild(trustStrip());
       return;
     }
