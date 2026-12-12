@@ -12,14 +12,15 @@
 "g": "b",
 "age": "3+",
 "n": 3,
-"price": 9,
-"fixed": true
+"price": 8,
+"fixed": true,
+"was": 9
 },
 {
 "id": "push-jeep",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "ar": "سيارة جيب للصغار مع عصا دفع للأهل (أحمر أو رمادي)",
 "en": "Push jeep with parent handle (red or grey)",
 "src": {
@@ -31,7 +32,8 @@
 "o": true,
 "k": "ride",
 "age": "2-4",
-"n": 8
+"n": 8,
+"was": 15
 },
 {
 "id": "magnetic-cubes-80",
@@ -46,11 +48,12 @@
 "g": "bg",
 "age": "3+",
 "n": 2,
-"price": 4,
+"price": 3,
 "fixed": true,
 "s": [
 "build"
-]
+],
+"was": 4
 },
 {
 "id": "construction-trucks-6",
@@ -65,8 +68,9 @@
 "g": "b",
 "age": "3+",
 "n": 3,
-"price": 13,
-"fixed": true
+"price": 12,
+"fixed": true,
+"was": 13
 },
 {
 "id": "cutting-food-set",
@@ -81,17 +85,18 @@
 "g": "bg",
 "age": "3+",
 "n": 3,
-"price": 7,
+"price": 6,
 "fixed": true,
 "s": [
 "pretend"
-]
+],
+"was": 7
 },
 {
 "id": "dart-blaster-targets",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "ar": "مسدس إسفنج مع أهداف و١٢ طلقة ناعمة",
 "en": "Soft dart blaster with targets and 12 darts",
 "src": {
@@ -101,13 +106,14 @@
 "rsp": 7,
 "g": "b",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 7
 },
 {
 "id": "scooter-3wheel",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "ar": "سكوتر ٣ عجلات رياضي (رمادي أو أخضر)",
 "en": "Sporty 3-wheel scooter (grey or green)",
 "src": {
@@ -119,13 +125,14 @@
 "o": true,
 "k": "scooter",
 "age": "3+",
-"n": 5
+"n": 5,
+"was": 15
 },
 {
 "id": "magic-sand-moulding",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "ar": "رمل سحري مع قوالب سيارات وقطار",
 "en": "Magic moulding sand with vehicle moulds",
 "src": {
@@ -138,13 +145,14 @@
 "n": 3,
 "s": [
 "edu"
-]
+],
+"was": 4
 },
 {
 "id": "car-shoot-track",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "ar": "مضمار سيارات بقاذف ودوّارة مع ٦ سيارات معدن",
 "en": "Car launcher track with loop and 6 die-cast cars",
 "src": {
@@ -154,13 +162,14 @@
 "rsp": 11,
 "g": "b",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 11
 },
 {
 "id": "tl-HWM3232",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "مجموعة جيش مع دبابة وبرج مراقبة",
 "en": "Army set with tank and watchtower",
@@ -174,13 +183,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 9
 },
 {
 "id": "tl-HWM4231",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "مجموعة جيش كبيرة مع هليكوبتر",
 "en": "Big army set with helicopter",
@@ -194,13 +204,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 11
 },
 {
 "id": "tl-8021SCOOTER",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "سكوتر ٣ عجلات رياضي (أحمر أو أزرق)",
 "en": "Sporty 3-wheel scooter (red or blue)",
@@ -214,13 +225,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "4+",
-"n": 2
+"n": 2,
+"was": 15
 },
 {
 "id": "tl-2302",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "سكوتر ٣ عجلات (٤ ألوان)",
 "en": "3-wheel scooter (4 colours)",
@@ -236,13 +248,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 7
+"n": 7,
+"was": 12
 },
 {
 "id": "tl-6026",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "سكوتر ٣ عجلات بسطح ملوّن",
 "en": "3-wheel scooter with colourful deck",
@@ -258,13 +271,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 5
+"n": 5,
+"was": 12
 },
 {
 "id": "tl-8061",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "سكوتر ٣ عجلات أحمر بعجلات عريضة",
 "en": "Red 3-wheel scooter with wide wheels",
@@ -278,13 +292,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "4+",
-"n": 2
+"n": 2,
+"was": 15
 },
 {
 "id": "tl-8081",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "سكوتر ٣ عجلات سباق أحمر",
 "en": "Red racing 3-wheel scooter",
@@ -298,13 +313,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "4+",
-"n": 4
+"n": 4,
+"was": 15
 },
 {
 "id": "tl-688",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "سكوتر ٣ عجلات (أحمر، أخضر أو وردي)",
 "en": "3-wheel scooter (red, green or pink)",
@@ -320,13 +336,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 13
 },
 {
 "id": "tl-2113",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "سكوتر ٣ عجلات اقتصادي (أزرق أو وردي)",
 "en": "Budget 3-wheel scooter (blue or pink)",
@@ -342,13 +359,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 6
+"n": 6,
+"was": 4
 },
 {
 "id": "tl-203SCOOTER",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "سكوتر ٣ عجلات أحمر قابل للطي",
 "en": "Red folding 3-wheel scooter",
@@ -362,13 +380,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 12
 },
 {
 "id": "tl-CFK24",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "مكعبات مغناطيس ١٥٠ قطعة",
 "en": "Magnetic cubes, 150 pieces",
@@ -388,13 +407,14 @@
 "s": [
 "build"
 ],
-"n": 2
+"n": 2,
+"was": 6
 },
 {
 "id": "tl-D009",
 "cost": null,
 "fixed": true,
-"price": 6.5,
+"price": 5.5,
 "rsp": 6.5,
 "ar": "مكعبات مغناطيس ١٥٤ قطعة (قرية ملوّنة)",
 "en": "Magnetic cubes, 154 pieces (village)",
@@ -414,13 +434,14 @@
 "s": [
 "build"
 ],
-"n": 5
+"n": 5,
+"was": 6.5
 },
 {
 "id": "tl-CFK09",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "مكعبات مغناطيس ١٠٠ قطعة",
 "en": "Magnetic cubes, 100 pieces",
@@ -440,13 +461,14 @@
 "s": [
 "build"
 ],
-"n": 5
+"n": 5,
+"was": 4
 },
 {
 "id": "tl-1037",
 "cost": null,
 "fixed": true,
-"price": 14,
+"price": 13,
 "rsp": 14,
 "ar": "بيانو أورج مع ستاند وكرسي وميكروفون",
 "en": "Keyboard piano with stand, stool and mic",
@@ -465,13 +487,14 @@
 "n": 11,
 "s": [
 "edu"
-]
+],
+"was": 14
 },
 {
 "id": "tl-CFK12",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "مكعبات مغناطيس ١٠٠ قطعة (بيت الشجرة)",
 "en": "Magnetic cubes, 100 pieces (tree house)",
@@ -491,13 +514,14 @@
 "s": [
 "build"
 ],
-"n": 2
+"n": 2,
+"was": 8
 },
 {
 "id": "tl-2037B",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "خيمة فضاء للأطفال",
 "en": "Space tent for kids",
@@ -513,13 +537,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "12+",
-"n": 2
+"n": 2,
+"was": 9
 },
 {
 "id": "tl-1109",
 "cost": null,
 "fixed": true,
-"price": 2.75,
+"price": 1.75,
 "rsp": 2.75,
 "ar": "لعبة العثور على الصورة (Find it first)",
 "en": "Find It First matching game",
@@ -538,13 +563,14 @@
 "s": [
 "group"
 ],
-"n": 3
+"n": 3,
+"was": 2.75
 },
 {
 "id": "tl-ylkb806",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "سكوتر ٣ عجلات (أسود، أزرق، أخضر أو وردي)",
 "en": "3-wheel scooter (black, blue, green or pink)",
@@ -560,13 +586,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "2-7",
-"n": 6
+"n": 6,
+"was": 8
 },
 {
 "id": "tl-ylkb301",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "سكوتر ٣ عجلات (وردي، برتقالي أو أزرق)",
 "en": "3-wheel scooter (pink, orange or blue)",
@@ -582,13 +609,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "2-7",
-"n": 7
+"n": 7,
+"was": 7.5
 },
 {
 "id": "tl-SK807",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "سكوتر ٣ عجلات (وردي أو أصفر)",
 "en": "3-wheel scooter (pink or yellow)",
@@ -604,13 +632,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "2-7",
-"n": 5
+"n": 5,
+"was": 7.5
 },
 {
 "id": "tl-SK801",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "سكوتر ٣ عجلات بألوان هادئة (أصفر أو وردي)",
 "en": "3-wheel scooter, soft colours (yellow or pink)",
@@ -626,13 +655,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "2-7",
-"n": 3
+"n": 3,
+"was": 7.5
 },
 {
 "id": "tl-DCA51984ST",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "سكوتر ٣ عجلات برتقالي ورمادي",
 "en": "Orange and grey 3-wheel scooter",
@@ -648,13 +678,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "2-7",
-"n": 2
+"n": 2,
+"was": 8
 },
 {
 "id": "tl-2118",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "سكوتر ٣ عجلات بعجلات مضيئة",
 "en": "3-wheel scooter with light-up wheels",
@@ -669,13 +700,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"age": "2-7"
+"age": "2-7",
+"was": 9
 },
 {
 "id": "tl-678D",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "شاحنة حاملة طائرات وسيارات",
 "en": "Carrier truck with planes and cars",
@@ -689,13 +721,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 9
 },
 {
 "id": "tl-5088B",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "دراجة شرطة مع شرطي",
 "en": "Police motorbike with officer",
@@ -709,13 +742,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 2.5
 },
 {
 "id": "tl-671B",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "سيارة فضاء صاروخ مع رائد فضاء",
 "en": "Rocket space car with astronaut",
@@ -729,13 +763,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 2
 },
 {
 "id": "tl-868E18",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "طقم أواني شاي للتلوين مع ألوان",
 "en": "Paint-your-own tea set with paints",
@@ -755,13 +790,14 @@
 "s": [
 "edu"
 ],
-"n": 5
+"n": 5,
+"was": 2
 },
 {
 "id": "tl-868E32",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "طقم أواني شاي أبيض للتلوين",
 "en": "White paint-your-own tea set",
@@ -781,13 +817,14 @@
 "s": [
 "edu"
 ],
-"n": 2
+"n": 2,
+"was": 2
 },
 {
 "id": "tl-868E16",
 "cost": null,
 "fixed": true,
-"price": 1.75,
+"price": 1,
 "rsp": 1.75,
 "ar": "طقم أواني شاي للتلوين ١٥ قطعة",
 "en": "Paint-your-own tea set, 15 pieces",
@@ -807,13 +844,14 @@
 "s": [
 "edu"
 ],
-"n": 4
+"n": 4,
+"was": 1.75
 },
 {
 "id": "tl-MH176",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "حاملة سيارات ديناصور",
 "en": "Dinosaur car launcher",
@@ -827,13 +865,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 9
 },
 {
 "id": "tl-QX004",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "سيارة حركات لاسلكي تدور ٣٦٠°",
 "en": "RC stunt car, 360° flips",
@@ -851,13 +890,14 @@
 "s": [
 "rc"
 ],
-"n": 2
+"n": 2,
+"was": 9
 },
 {
 "id": "tl-008201",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "طقم أدوات نجارة",
 "en": "Carpentry tool set",
@@ -871,13 +911,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 11
 },
 {
 "id": "tl-P926A",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "حاملة سيارات إسعاف ومركز طوارئ",
 "en": "Ambulance carrier and rescue centre",
@@ -891,13 +932,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 6
 },
 {
 "id": "tl-ZC7108",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "مسدس طلقات فلين أزرق",
 "en": "Blue foam dart blaster",
@@ -911,13 +953,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "7+",
-"n": 4
+"n": 4,
+"was": 2
 },
 {
 "id": "tl-zc7097",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "مسدس طلقات فلين كبير بخزنة دوّارة",
 "en": "Big foam dart blaster with rotating drum",
@@ -931,13 +974,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "7+",
-"n": 4
+"n": 4,
+"was": 4
 },
 {
 "id": "tl-JHX6331",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "قطار مع مسار وأضواء وأصوات",
 "en": "Train set with track, lights and sounds",
@@ -951,13 +995,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 7.5
 },
 {
 "id": "tl-88531B",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "بيانو طاولة أزرق بأنشطة",
 "en": "Blue activity piano table",
@@ -976,13 +1021,14 @@
 "n": 3,
 "s": [
 "edu"
-]
+],
+"was": 3.5
 },
 {
 "id": "tl-CLM557",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "مركز إسعاف مع سيارة إسعاف",
 "en": "Rescue centre with ambulance",
@@ -997,13 +1043,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 8
 },
 {
 "id": "tl-204P",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "رشاش صوت بأضواء",
 "en": "Sound and light toy rifle",
@@ -1017,13 +1064,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 3.5
 },
 {
 "id": "tl-826M",
 "cost": null,
 "fixed": true,
-"price": 3,
+"price": 2,
 "rsp": 3,
 "ar": "رشاش صوت مموّه بأضواء",
 "en": "Camo sound and light toy rifle",
@@ -1037,13 +1085,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 3
 },
 {
 "id": "tl-5050",
 "cost": null,
 "fixed": true,
-"price": 4.5,
+"price": 3.5,
 "rsp": 4.5,
 "ar": "ميكروفون بستاند للأطفال",
 "en": "Kids' microphone with stand",
@@ -1058,13 +1107,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 4.5
 },
 {
 "id": "tl-868",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "سبورة رسم بوجهين مع كرسي",
 "en": "Double-sided drawing board with chair",
@@ -1084,13 +1134,14 @@
 "s": [
 "edu"
 ],
-"n": 6
+"n": 6,
+"was": 13
 },
 {
 "id": "tl-SN05",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "رمل ثلج أبيض مع قوالب حيوانات",
 "en": "White snow sand with animal moulds",
@@ -1106,13 +1157,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 8
+"n": 8,
+"was": 8
 },
 {
 "id": "tl-SN09",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "بيت الثلج (رمل حركي أبيض)",
 "en": "Snow house kinetic sand set",
@@ -1128,13 +1180,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 5
+"n": 5,
+"was": 8
 },
 {
 "id": "tl-66051",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "جيتار أطفال أحمر",
 "en": "Red kids' guitar",
@@ -1150,13 +1203,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 5.5
 },
 {
 "id": "tl-08810",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "طاولة رسم للأطفال",
 "en": "Kids' drawing table",
@@ -1174,13 +1228,14 @@
 ],
 "s": [
 "edu"
-]
+],
+"was": 6
 },
 {
 "id": "tl-668123",
 "cost": null,
 "fixed": true,
-"price": 4.5,
+"price": 3.5,
 "rsp": 4.5,
 "ar": "كاشير ٢ في ١ مع ماسح",
 "en": "2-in-1 toy cash register with scanner",
@@ -1196,13 +1251,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 4.5
 },
 {
 "id": "tl-8130",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "بيت الحيوانات الأليفة",
 "en": "Pet house playset",
@@ -1218,13 +1274,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 7
 },
 {
 "id": "tl-Y1806",
 "cost": null,
 "fixed": true,
-"price": 4.5,
+"price": 3.5,
 "rsp": 4.5,
 "ar": "لعبة رمي الحلقات",
 "en": "Ring toss game",
@@ -1244,13 +1301,14 @@
 "s": [
 "group"
 ],
-"n": 5
+"n": 5,
+"was": 4.5
 },
 {
 "id": "tl-3202A",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "ماكينة قهوة مع محمصة خبز",
 "en": "Toy coffee machine with toaster",
@@ -1269,13 +1327,14 @@
 "s": [
 "pretend"
 ],
-"n": 5
+"n": 5,
+"was": 7.5
 },
 {
 "id": "tl-9943A",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "مسدسين طلقات فلين (قرش)",
 "en": "Shark foam dart blasters, set of 2",
@@ -1288,13 +1347,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 2
+"n": 2,
+"was": 2.5
 },
 {
 "id": "tl-yy6024",
 "cost": null,
 "fixed": true,
-"price": 12.5,
+"price": 11.5,
 "rsp": 12.5,
 "ar": "طاولة طبيب مع أدوات وشاشة",
 "en": "Doctor table with tools and monitor",
@@ -1309,13 +1369,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 4
+"n": 4,
+"was": 12.5
 },
 {
 "id": "tl-68828",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "مسدس كرات مع أهداف",
 "en": "Ball blaster with targets",
@@ -1328,13 +1389,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"age": "3+"
+"age": "3+",
+"was": 5.5
 },
 {
 "id": "tl-898E120",
 "cost": null,
 "fixed": true,
-"price": 4.5,
+"price": 3.5,
 "rsp": 4.5,
 "ar": "مجموعة باصات المدرسة ٢٢ قطعة",
 "en": "School bus set, 22 pieces",
@@ -1349,13 +1411,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 2
+"n": 2,
+"was": 4.5
 },
 {
 "id": "tl-88371B",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "بيانو ٢ في ١ مع سكة بط",
 "en": "2-in-1 piano with duck track",
@@ -1373,13 +1436,14 @@
 "n": 3,
 "s": [
 "edu"
-]
+],
+"was": 5
 },
 {
 "id": "tl-R881",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "جهازين لاسلكي (ووكي توكي)",
 "en": "Walkie-talkie pair",
@@ -1395,13 +1459,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 6
+"n": 6,
+"was": 8
 },
 {
 "id": "tl-P918A",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "مطار كبير مع طائرات",
 "en": "Big airport playset with planes",
@@ -1417,13 +1482,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 7
 },
 {
 "id": "tl-P906A",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "طائرة نقل مع سيارات وهليكوبتر",
 "en": "Cargo plane with cars and helicopter",
@@ -1439,13 +1505,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 6
 },
 {
 "id": "tl-QX053",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "صدام الديناصورات لاسلكي",
 "en": "RC dinosaur battle",
@@ -1462,13 +1529,14 @@
 "s": [
 "rc"
 ],
-"n": 8
+"n": 8,
+"was": 10
 },
 {
 "id": "tl-DK6894A",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "طقم طبيب ٢٩ قطعة",
 "en": "Doctor set, 29 pieces",
@@ -1483,13 +1551,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 5
+"n": 5,
+"was": 6
 },
 {
 "id": "tl-35532H",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "كاشير بآلة حاسبة",
 "en": "Toy cash register with calculator",
@@ -1505,13 +1574,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 5.5
 },
 {
 "id": "tl-CXL800106A",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "بورد بوكسينج (ضرب الأهداف)",
 "en": "Boxing reaction board",
@@ -1525,13 +1595,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 6
+"n": 6,
+"was": 11
 },
 {
 "id": "tl-35999",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "تحدي المطرقة (فضاء)",
 "en": "Space whack-a-mole game",
@@ -1550,13 +1621,14 @@
 "s": [
 "group"
 ],
-"n": 3
+"n": 3,
+"was": 12
 },
 {
 "id": "tl-HSY037",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "مجموعة أدوات شرطة مع خوذة وقناع",
 "en": "Police gear set with helmet and mask",
@@ -1569,13 +1641,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 8
+"n": 8,
+"was": 7.5
 },
 {
 "id": "tl-35882D",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "ثلاجة أطفال مع أطعمة",
 "en": "Toy fridge with food",
@@ -1590,13 +1663,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 4
+"n": 4,
+"was": 8
 },
 {
 "id": "tl-RS0361RS0362",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "ديناصور فك وتركيب لاسلكي",
 "en": "RC build-your-own dinosaur",
@@ -1613,13 +1687,14 @@
 "age": "3+",
 "s": [
 "build"
-]
+],
+"was": 2.5
 },
 {
 "id": "tl-HCL3204A",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "سيارة مرسيدس حديد",
 "en": "Die-cast Mercedes car",
@@ -1632,13 +1707,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 7
+"n": 7,
+"was": 3.5
 },
 {
 "id": "tl-HCL913",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "سيارة مايباخ حديد",
 "en": "Die-cast Maybach car",
@@ -1651,13 +1727,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 4
+"n": 4,
+"was": 6
 },
 {
 "id": "tl-HCL912",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "سيارة بنتلي حديد",
 "en": "Die-cast Bentley car",
@@ -1670,13 +1747,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 4
+"n": 4,
+"was": 6
 },
 {
 "id": "tl-HCL803",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "وانيت فورد حديد",
 "en": "Die-cast Ford pickup",
@@ -1689,13 +1767,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 7
+"n": 7,
+"was": 6
 },
 {
 "id": "tl-008912",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "طاولة أدوات نجارة كبيرة",
 "en": "Big carpentry workbench",
@@ -1708,13 +1787,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 5
+"n": 5,
+"was": 12
 },
 {
 "id": "tl-Z11361",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "رشاش طلقات فلين ٥٠ طلقة",
 "en": "Foam dart rifle with 50 darts",
@@ -1727,13 +1807,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 3
+"n": 3,
+"was": 4
 },
 {
 "id": "tl-302SCOOTER",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "سكوتر ٣ عجلات باستيل (وردي وأزرق)",
 "en": "Pastel 3-wheel scooter (pink and blue)",
@@ -1749,13 +1830,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 9
+"n": 9,
+"was": 12
 },
 {
 "id": "tl-6898",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "طاولة مطعم هامبرغر بحقيبة",
 "en": "Burger restaurant playset in a case",
@@ -1773,13 +1855,14 @@
 "age": "3+",
 "s": [
 "pretend"
-]
+],
+"was": 5.5
 },
 {
 "id": "tl-YP1962A",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "حلبة مصارعين مع شخصيات",
 "en": "Wrestling ring with figures",
@@ -1793,13 +1876,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 7
 },
 {
 "id": "tl-7737B",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "طاولة صيد سمك",
 "en": "Fishing game table",
@@ -1818,13 +1902,14 @@
 "s": [
 "group"
 ],
-"n": 2
+"n": 2,
+"was": 8
 },
 {
 "id": "tl-108B2",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "بندقية طلقات فلين",
 "en": "Foam dart rifle",
@@ -1836,13 +1921,14 @@
 "g": "b",
 "cats": [
 "ألعاب-الأولاد"
-]
+],
+"was": 8
 },
 {
 "id": "tl-118850",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "شاحنة قلاب دز",
 "en": "Push dump truck",
@@ -1855,13 +1941,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 4
+"n": 4,
+"was": 2.5
 },
 {
 "id": "tl-777516B",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "بولينج ١٠ أقماع مع كرة",
 "en": "Bowling set, 10 pins and ball",
@@ -1876,13 +1963,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 6
+"n": 6,
+"was": 5
 },
 {
 "id": "tl-21A1",
 "cost": null,
 "fixed": true,
-"price": 3.75,
+"price": 2.75,
 "rsp": 3.75,
 "ar": "أدوات طعام للأطفال",
 "en": "Kids' dinnerware set",
@@ -1896,13 +1984,14 @@
 "ألعاب-الأولاد",
 "ألعاب-البنات"
 ],
-"n": 3
+"n": 3,
+"was": 3.75
 },
 {
 "id": "tl-696R11",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "سكوتر ٣ في ١ (دراجة وسكوتر ومقعد)",
 "en": "3-in-1 scooter with seat",
@@ -1917,13 +2006,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 3
+"n": 3,
+"was": 13
 },
 {
 "id": "tl-E4026SA00",
 "cost": null,
 "fixed": true,
-"price": 19.95,
+"price": 18.95,
 "rsp": 19.95,
 "ar": "رشاش طلقات فلين كبير ٥٠ طلقة",
 "en": "Big foam dart rifle with 50 darts",
@@ -1936,13 +2026,14 @@
 "cats": [
 "ألعاب-الأولاد"
 ],
-"n": 9
+"n": 9,
+"was": 19.95
 },
 {
 "id": "tl-628119",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "طاولة بروجيكتور للرسم",
 "en": "Drawing projector table",
@@ -1960,13 +2051,14 @@
 "n": 3,
 "s": [
 "edu"
-]
+],
+"was": 5
 },
 {
 "id": "tl-SO6618",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "عربانة جمعية",
 "en": "Toy shopping trolley",
@@ -1981,13 +2073,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 7
+"n": 7,
+"was": 8
 },
 {
 "id": "tl-66046",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "عربانة أدوات طبيب",
 "en": "Doctor trolley playset",
@@ -2001,13 +2094,14 @@
 "ألعاب-الأولاد",
 "ألعاب-البنات",
 "ألعاب-للجنسين"
-]
+],
+"was": 8
 },
 {
 "id": "tl-35881",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "ماكينة المشروبات الغازية",
 "en": "Toy soda machine",
@@ -2022,13 +2116,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 3
+"n": 3,
+"was": 12
 },
 {
 "id": "tl-660A320",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "باركينج سيارات شرطة بمصعد",
 "en": "Police car park with lift",
@@ -2042,13 +2137,14 @@
 "ألعاب-الأولاد"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 8
 },
 {
 "id": "tl-777515",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "بولينج بشنطة",
 "en": "Bowling set in a carry case",
@@ -2066,13 +2162,14 @@
 "s": [
 "group"
 ],
-"n": 4
+"n": 4,
+"was": 7.5
 },
 {
 "id": "tl-RS0381B",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "ديناصور فك وتركيب بالبطارية",
 "en": "Battery take-apart dinosaur",
@@ -2089,13 +2186,14 @@
 "s": [
 "rc"
 ],
-"n": 2
+"n": 2,
+"was": 2.5
 },
 {
 "id": "tl-LD69003F",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "عروسة بيبي مع كرسي ومرجيحة",
 "en": "Baby doll with chair and swing",
@@ -2109,13 +2207,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 13
 },
 {
 "id": "tl-MBK360",
 "cost": null,
 "fixed": true,
-"price": 8.5,
+"price": 7.5,
 "rsp": 8.5,
 "ar": "ماكينة صناعة أساور",
 "en": "Bracelet maker machine",
@@ -2129,13 +2228,14 @@
 "ألعاب-البنات"
 ],
 "age": "5+",
-"n": 3
+"n": 3,
+"was": 8.5
 },
 {
 "id": "tl-8033A14",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "عروسة مع ملابس وإكسسوارات",
 "en": "Doll with outfits and accessories",
@@ -2149,13 +2249,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 5
 },
 {
 "id": "tl-MBK527",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "ماكينة خرز للشعر",
 "en": "Hair bead machine",
@@ -2169,13 +2270,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 7
+"n": 7,
+"was": 7
 },
 {
 "id": "tl-2024",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "سكوتر ٣ عجلات أزرق فاتح قابل للطي",
 "en": "Light blue folding 3-wheel scooter",
@@ -2189,13 +2291,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 7
+"n": 7,
+"was": 10
 },
 {
 "id": "tl-3381087",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "مجموعة خرز لصناعة الإكسسوارات",
 "en": "Bead jewellery kit",
@@ -2209,13 +2312,14 @@
 "ألعاب-البنات"
 ],
 "age": "4+",
-"n": 2
+"n": 2,
+"was": 4
 },
 {
 "id": "tl-88125",
 "cost": null,
 "fixed": true,
-"price": 9.5,
+"price": 8.5,
 "rsp": 9.5,
 "ar": "بيبي مولود مع ملابس",
 "en": "Newborn baby doll with clothes",
@@ -2229,13 +2333,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 9.5
 },
 {
 "id": "tl-DF14012C",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "بيبي مولود مع رضّاعة وأدوات",
 "en": "Newborn baby doll with bottle and care set",
@@ -2249,13 +2354,14 @@
 "ألعاب-البنات"
 ],
 "age": "2-5",
-"n": 2
+"n": 2,
+"was": 9
 },
 {
 "id": "tl-008903",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "عربانة جمعية وردية مع أغراض",
 "en": "Pink shopping trolley with groceries",
@@ -2269,13 +2375,14 @@
 "ألعاب-البنات"
 ],
 "age": "2-5",
-"n": 3
+"n": 3,
+"was": 5.5
 },
 {
 "id": "tl-WZB9096",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "عروسة مع تسريحة ومرآة",
 "en": "Doll with vanity and mirror",
@@ -2289,13 +2396,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 4
+"n": 4,
+"was": 7
 },
 {
 "id": "tl-WZB81317",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "عروسة مع عربانة وسرير",
 "en": "Doll with pram and bed",
@@ -2309,13 +2417,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 12
 },
 {
 "id": "tl-KB9943",
 "cost": null,
 "fixed": true,
-"price": 3,
+"price": 2,
 "rsp": 3,
 "ar": "عروسة مع بيت وأدوات",
 "en": "Doll with house and accessories",
@@ -2328,13 +2437,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 3
 },
 {
 "id": "tl-5023A",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "أدوات مطبخ مع أطعمة",
 "en": "Kitchen cookware set with food",
@@ -2352,13 +2462,14 @@
 "s": [
 "pretend"
 ],
-"n": 2
+"n": 2,
+"was": 5.5
 },
 {
 "id": "tl-KSY965",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "تصميم خرز للشعر",
 "en": "Hair bead styling set",
@@ -2371,13 +2482,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 6
 },
 {
 "id": "tl-WZB1106",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "بيبي توأم مع أدوات",
 "en": "Twin baby dolls with care set",
@@ -2390,13 +2502,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 12
 },
 {
 "id": "tl-KSY997",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "مجموعة تلوين بماكينة دوّارة",
 "en": "Spin art colouring set",
@@ -2413,13 +2526,14 @@
 "n": 5,
 "s": [
 "edu"
-]
+],
+"was": 5.5
 },
 {
 "id": "tl-71781",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "عروسة ٣ في ١ مع إكسسوارات",
 "en": "3-in-1 doll set with accessories",
@@ -2432,13 +2546,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 7
 },
 {
 "id": "tl-12013",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "حوض غسيل أطباق بماء حقيقي",
 "en": "Toy dish sink with running water",
@@ -2457,13 +2572,14 @@
 "s": [
 "pretend"
 ],
-"n": 4
+"n": 4,
+"was": 8
 },
 {
 "id": "tl-A8609",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "ماكينة قهوة وردية مع حلويات",
 "en": "Pink toy coffee machine with sweets",
@@ -2477,13 +2593,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 6
+"n": 6,
+"was": 12
 },
 {
 "id": "tl-88282",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "بيبي مولود مع فرشة نوم",
 "en": "Newborn baby doll with sleeping mat",
@@ -2496,13 +2613,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 13
 },
 {
 "id": "tl-8868B",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "بيانو وردي مع ستاند وكرسي وميكروفون",
 "en": "Pink keyboard with stand, stool and mic",
@@ -2519,13 +2637,14 @@
 "n": 7,
 "s": [
 "edu"
-]
+],
+"was": 10
 },
 {
 "id": "tl-K023",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "سيارة الموضة الوردية مع عروسة",
 "en": "Pink fashion car with doll",
@@ -2539,13 +2658,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 6
 },
 {
 "id": "tl-Y1024C",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "عروسة مع عربانة",
 "en": "Doll with pram",
@@ -2558,13 +2678,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 4
+"n": 4,
+"was": 5.5
 },
 {
 "id": "tl-16838B",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "بيت الأرانب",
 "en": "Bunny house playset",
@@ -2577,13 +2698,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 2
+"n": 2,
+"was": 10
 },
 {
 "id": "tl-680118",
 "cost": null,
 "fixed": true,
-"price": 7.5,
+"price": 6.5,
 "rsp": 7.5,
 "ar": "عربة أدوات نظافة",
 "en": "Cleaning trolley playset",
@@ -2596,13 +2718,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 5
+"n": 5,
+"was": 7.5
 },
 {
 "id": "tl-6631",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "إكسسوارات الأرانب",
 "en": "Bunny family accessories",
@@ -2616,13 +2739,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 5
 },
 {
 "id": "tl-92219",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "متجر آيس كريم",
 "en": "Ice cream shop playset",
@@ -2635,13 +2759,14 @@
 "cats": [
 "ألعاب-البنات",
 "ألعاب-للجنسين"
-]
+],
+"was": 11
 },
 {
 "id": "tl-0785",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "مكنسة كهربائية لعبة",
 "en": "Toy vacuum cleaner",
@@ -2655,13 +2780,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 4
 },
 {
 "id": "tl-5011A",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "أواني مطبخ مع طعام وحلويات",
 "en": "Kitchen set with food and sweets",
@@ -2678,13 +2804,14 @@
 "s": [
 "pretend"
 ],
-"n": 2
+"n": 2,
+"was": 4
 },
 {
 "id": "tl-7015",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "قلعة الأميرة الوردية",
 "en": "Pink princess castle",
@@ -2698,13 +2825,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 7
 },
 {
 "id": "tl-6701",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "بيت الأرانب مع أثاث",
 "en": "Bunny house with furniture",
@@ -2718,13 +2846,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 12
 },
 {
 "id": "tl-FL81161",
 "cost": null,
 "fixed": true,
-"price": 9.5,
+"price": 8.5,
 "rsp": 9.5,
 "ar": "عربانة عرايس وردية بمظلة",
 "en": "Pink doll pram with canopy",
@@ -2736,13 +2865,14 @@
 "g": "g",
 "cats": [
 "ألعاب-البنات"
-]
+],
+"was": 9.5
 },
 {
 "id": "tl-71731",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "شنطة أدوات طبيب",
 "en": "Doctor kit in a case",
@@ -2755,13 +2885,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 3
+"n": 3,
+"was": 7
 },
 {
 "id": "tl-7026",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "عربة وجبات سريعة وردية مع عروسة",
 "en": "Pink food truck with doll",
@@ -2774,13 +2905,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 7
 },
 {
 "id": "tl-35883S",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "غسالة أطفال بماء حقيقي",
 "en": "Toy washing machine with water",
@@ -2794,13 +2926,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 6
+"n": 6,
+"was": 7
 },
 {
 "id": "tl-WZB6648",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "بيبي مع أدوات العناية",
 "en": "Baby doll with care set",
@@ -2813,13 +2946,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"age": "3+"
+"age": "3+",
+"was": 5
 },
 {
 "id": "tl-GN5027B8",
 "cost": null,
 "fixed": true,
-"price": 1.25,
+"price": 1,
 "rsp": 1.25,
 "ar": "عروسة جينا",
 "en": "Jenna fashion doll",
@@ -2837,13 +2971,14 @@
 "s": [
 "pretend"
 ],
-"n": 4
+"n": 4,
+"was": 1.25
 },
 {
 "id": "tl-WX1623",
 "cost": null,
 "fixed": true,
-"price": 6.5,
+"price": 5.5,
 "rsp": 6.5,
 "ar": "مجموعة عرايس",
 "en": "Doll collection set",
@@ -2855,13 +2990,14 @@
 "g": "g",
 "cats": [
 "ألعاب-البنات"
-]
+],
+"was": 6.5
 },
 {
 "id": "tl-680120",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "أدوات نظافة للأطفال",
 "en": "Kids' cleaning set",
@@ -2874,13 +3010,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 2
+"n": 2,
+"was": 5
 },
 {
 "id": "tl-680117",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "أدوات نظافة",
 "en": "Cleaning play set",
@@ -2893,13 +3030,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 4
+"n": 4,
+"was": 5.5
 },
 {
 "id": "tl-990126",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "أدوات طبيب",
 "en": "Doctor play set",
@@ -2911,13 +3049,14 @@
 "g": "g",
 "cats": [
 "ألعاب-البنات"
-]
+],
+"was": 3.5
 },
 {
 "id": "tl-678610A",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "تسريحة للزينة مع كرسي",
 "en": "Vanity table with stool",
@@ -2930,13 +3069,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 5
+"n": 5,
+"was": 9
 },
 {
 "id": "tl-8828",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "تصميم الإكسسوارات (خرز وأحجار)",
 "en": "Jewellery design kit",
@@ -2948,13 +3088,14 @@
 "g": "g",
 "cats": [
 "ألعاب-البنات"
-]
+],
+"was": 2.5
 },
 {
 "id": "tl-18599",
 "cost": null,
 "fixed": true,
-"price": 4.5,
+"price": 3.5,
 "rsp": 4.5,
 "ar": "مطعم وجبات سريعة",
 "en": "Fast food restaurant playset",
@@ -2967,13 +3108,14 @@
 "cats": [
 "ألعاب-البنات",
 "ألعاب-للجنسين"
-]
+],
+"was": 4.5
 },
 {
 "id": "tl-20D1",
 "cost": null,
 "fixed": true,
-"price": 2.75,
+"price": 1.75,
 "rsp": 2.75,
 "ar": "أدوات شواء",
 "en": "Toy BBQ set",
@@ -2987,13 +3129,14 @@
 "ألعاب-البنات",
 "ألعاب-للجنسين"
 ],
-"n": 5
+"n": 5,
+"was": 2.75
 },
 {
 "id": "tl-MBK390",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "جهاز مساج لعبة",
 "en": "Toy massage set",
@@ -3006,13 +3149,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 6
+"n": 6,
+"was": 9
 },
 {
 "id": "tl-1380",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "بيت الأحلام",
 "en": "Dream house playset",
@@ -3024,13 +3168,14 @@
 "g": "g",
 "cats": [
 "ألعاب-البنات"
-]
+],
+"was": 5.5
 },
 {
 "id": "tl-628119A",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "طاولة بروجيكتور",
 "en": "Projector table",
@@ -3043,13 +3188,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 4
+"n": 4,
+"was": 5
 },
 {
 "id": "tl-008977",
 "cost": null,
 "fixed": true,
-"price": 16,
+"price": 15,
 "rsp": 16,
 "ar": "إصلاح محرك السيارة",
 "en": "Car engine repair toy",
@@ -3062,13 +3208,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 5
+"n": 5,
+"was": 16
 },
 {
 "id": "tl-MBK330",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "جهاز العناية بالأقدام",
 "en": "Foot spa play set",
@@ -3081,13 +3228,14 @@
 "cats": [
 "ألعاب-البنات"
 ],
-"n": 7
+"n": 7,
+"was": 9
 },
 {
 "id": "tl-82261",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "بيت عرائس بلاستيك",
 "en": "Plastic dollhouse",
@@ -3104,13 +3252,14 @@
 "s": [
 "pretend"
 ],
-"n": 2
+"n": 2,
+"was": 12
 },
 {
 "id": "tl-35385",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "غسالة أطباق وبوتاجاز ٢ في ١",
 "en": "2-in-1 dishwasher and stove",
@@ -3124,13 +3273,14 @@
 "ألعاب-البنات"
 ],
 "age": "3+",
-"n": 10
+"n": 10,
+"was": 11
 },
 {
 "id": "tl-9912A",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "بورد تركيب بمسامير ملوّنة",
 "en": "Peg board with screwdriver",
@@ -3147,13 +3297,14 @@
 "s": [
 "build"
 ],
-"n": 5
+"n": 5,
+"was": 3.5
 },
 {
 "id": "tl-66647",
 "cost": null,
 "fixed": true,
-"price": 7,
+"price": 6,
 "rsp": 7,
 "ar": "تركيب ٥٥ قطعة مع مفك كهربائي",
 "en": "55-piece building set with toy drill",
@@ -3170,13 +3321,14 @@
 "age": "3+",
 "s": [
 "build"
-]
+],
+"was": 7
 },
 {
 "id": "tl-5600",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "مكعبات مغناطيس ٨٠ قطعة (مسار كرات)",
 "en": "Magnetic marble run, 80 pieces",
@@ -3193,13 +3345,14 @@
 "s": [
 "build"
 ],
-"n": 2
+"n": 2,
+"was": 12
 },
 {
 "id": "tl-325A6",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "مجموعة شاحنات فك وتركيب",
 "en": "Take-apart trucks set",
@@ -3217,13 +3370,14 @@
 "s": [
 "build"
 ],
-"n": 2
+"n": 2,
+"was": 4
 },
 {
 "id": "tl-HC0293B",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "سطل مكعبات تركيب ٤٣ قطعة",
 "en": "Building blocks bucket, 43 pieces",
@@ -3239,13 +3393,14 @@
 "s": [
 "build"
 ],
-"n": 8
+"n": 8,
+"was": 3.5
 },
 {
 "id": "tl-CHD5082026",
 "cost": null,
 "fixed": true,
-"price": 90,
+"price": 89,
 "rsp": 90,
 "ar": "بيت أطفال بلاستيك مع زحليقة وسلة",
 "en": "Kids' playhouse with slide and hoop",
@@ -3264,13 +3419,14 @@
 "s": [
 "pretend"
 ],
-"n": 4
+"n": 4,
+"was": 90
 },
 {
 "id": "tl-GY2001",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "ميزان حديد (سي سو)",
 "en": "Metal seesaw",
@@ -3286,13 +3442,14 @@
 "o": true,
 "k": "garden",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 15
 },
 {
 "id": "tl-02011",
 "cost": null,
 "fixed": true,
-"price": 50,
+"price": 49,
 "rsp": 50,
 "ar": "مرجيحة حديد بمقعدين وميزان",
 "en": "Metal swing set with seesaw",
@@ -3307,13 +3464,14 @@
 ],
 "o": true,
 "k": "garden",
-"n": 3
+"n": 3,
+"was": 50
 },
 {
 "id": "tl-kwt366",
 "cost": null,
 "fixed": true,
-"price": 22,
+"price": 21,
 "rsp": 22,
 "ar": "مرمى كرة قدم شبك",
 "en": "Football goal with net",
@@ -3328,13 +3486,14 @@
 ],
 "o": true,
 "k": "garden",
-"n": 5
+"n": 5,
+"was": 22
 },
 {
 "id": "tl-KWT240",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "مرمى كرة قدم شبك صغير",
 "en": "Small football goal with net",
@@ -3353,13 +3512,14 @@
 "s": [
 "group"
 ],
-"n": 6
+"n": 6,
+"was": 15
 },
 {
 "id": "tl-kwt400",
 "cost": null,
 "fixed": true,
-"price": 70,
+"price": 69,
 "rsp": 70,
 "ar": "مرمى كرة قدم شبك كبير",
 "en": "Large football goal with net",
@@ -3378,13 +3538,14 @@
 "s": [
 "group"
 ],
-"n": 7
+"n": 7,
+"was": 70
 },
 {
 "id": "tl-KWT500",
 "cost": null,
 "fixed": true,
-"price": 80,
+"price": 79,
 "rsp": 80,
 "ar": "مرمى كرة قدم شبك كبير جداً",
 "en": "Extra large football goal with net",
@@ -3403,13 +3564,14 @@
 "s": [
 "group"
 ],
-"n": 12
+"n": 12,
+"was": 80
 },
 {
 "id": "tl-KWT300S",
 "cost": null,
 "fixed": true,
-"price": 60,
+"price": 59,
 "rsp": 60,
 "ar": "مرمى كرة قدم شبك متوسط",
 "en": "Medium football goal with net",
@@ -3428,13 +3590,14 @@
 "s": [
 "group"
 ],
-"n": 6
+"n": 6,
+"was": 60
 },
 {
 "id": "tl-83017",
 "cost": null,
 "fixed": true,
-"price": 85,
+"price": 84,
 "rsp": 85,
 "ar": "نطاطية هواء مائية بزحليقة",
 "en": "Inflatable water slide",
@@ -3449,13 +3612,14 @@
 ],
 "o": true,
 "k": "garden",
-"n": 7
+"n": 7,
+"was": 85
 },
 {
 "id": "tl-73002",
 "cost": null,
 "fixed": true,
-"price": 120,
+"price": 119,
 "rsp": 120,
 "ar": "قلعة هواء مائية بزحليقتين",
 "en": "Inflatable water castle with 2 slides",
@@ -3470,13 +3634,14 @@
 ],
 "o": true,
 "k": "garden",
-"n": 5
+"n": 5,
+"was": 120
 },
 {
 "id": "tl-FC25S2",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "كرة قدم",
 "en": "Football",
@@ -3494,13 +3659,14 @@
 "k": "garden",
 "s": [
 "group"
-]
+],
+"was": 2
 },
 {
 "id": "tl-g707",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "كرة سلة",
 "en": "Basketball",
@@ -3519,13 +3685,14 @@
 "age": "3+",
 "s": [
 "group"
-]
+],
+"was": 2
 },
 {
 "id": "tl-tlg09",
 "cost": null,
 "fixed": true,
-"price": 140,
+"price": 139,
 "rsp": 140,
 "ar": "مرجيحة حديد كبيرة مع زحليقة",
 "en": "Big metal swing set with slide",
@@ -3541,13 +3708,14 @@
 "o": true,
 "k": "garden",
 "age": "3+",
-"n": 7
+"n": 7,
+"was": 140
 },
 {
 "id": "tl-sw0103",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "مرجيحة حديد صغيرة",
 "en": "Small metal swing",
@@ -3561,13 +3729,14 @@
 "ألعاب-الحدائق"
 ],
 "o": true,
-"k": "garden"
+"k": "garden",
+"was": 30
 },
 {
 "id": "tl-F56702NF56704N",
 "cost": null,
 "fixed": true,
-"price": 60,
+"price": 59,
 "rsp": 60,
 "ar": "طاولة بيبي فوت خشب كبيرة",
 "en": "Large wooden foosball table",
@@ -3587,13 +3756,14 @@
 "s": [
 "group"
 ],
-"n": 11
+"n": 11,
+"was": 60
 },
 {
 "id": "tl-F48064N",
 "cost": null,
 "fixed": true,
-"price": 32,
+"price": 31,
 "rsp": 32,
 "ar": "طاولة بيبي فوت خشب",
 "en": "Wooden foosball table",
@@ -3613,13 +3783,14 @@
 "s": [
 "group"
 ],
-"n": 6
+"n": 6,
+"was": 32
 },
 {
 "id": "tl-mw8601",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "توكتوك شحن أخضر",
 "en": "Green electric tuk-tuk",
@@ -3636,13 +3807,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 35
 },
 {
 "id": "tl-JM7188A",
 "cost": null,
 "fixed": true,
-"price": 45,
+"price": 44,
 "rsp": 45,
 "ar": "سيارة جيب شحن أبيض وبرتقالي",
 "en": "Electric jeep, white and orange",
@@ -3659,13 +3831,14 @@
 "s": [
 "charge"
 ],
-"n": 8
+"n": 8,
+"was": 45
 },
 {
 "id": "tl-FB6299CAR",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "سيارة بي إم دبليو شحن وردية",
 "en": "Pink electric BMW ride-on",
@@ -3682,13 +3855,14 @@
 "s": [
 "charge"
 ],
-"n": 13
+"n": 13,
+"was": 30
 },
 {
 "id": "tl-3510017CAR",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "سيارة مرسيدس شحن زرقاء",
 "en": "Blue electric Mercedes ride-on",
@@ -3705,13 +3879,14 @@
 "s": [
 "charge"
 ],
-"n": 13
+"n": 13,
+"was": 30
 },
 {
 "id": "tl-2640013ACAR",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "سيارة شرطة مرسيدس شحن",
 "en": "Electric Mercedes police ride-on",
@@ -3728,13 +3903,14 @@
 "s": [
 "charge"
 ],
-"n": 5
+"n": 5,
+"was": 30
 },
 {
 "id": "tl-27000081p",
 "cost": null,
 "fixed": true,
-"price": 23,
+"price": 22,
 "rsp": 23,
 "ar": "سبيس كار شحن أزرق",
 "en": "Blue electric space car",
@@ -3751,13 +3927,14 @@
 "s": [
 "charge"
 ],
-"n": 13
+"n": 13,
+"was": 23
 },
 {
 "id": "tl-51882026",
 "cost": null,
 "fixed": true,
-"price": 45,
+"price": 44,
 "rsp": 45,
 "ar": "سيارة جيب شرطة شحن",
 "en": "Electric police jeep",
@@ -3774,13 +3951,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 45
 },
 {
 "id": "tl-XC618",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "سيارة ديناصور شحن",
 "en": "Electric dinosaur car",
@@ -3797,13 +3975,14 @@
 "s": [
 "charge"
 ],
-"n": 4
+"n": 4,
+"was": 25
 },
 {
 "id": "tl-NELR1200GS",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "دراجة شرطة كهربائية ٣ عجلات",
 "en": "Electric police motorbike, 3 wheels",
@@ -3818,13 +3997,14 @@
 ],
 "s": [
 "charge"
-]
+],
+"was": 25
 },
 {
 "id": "tl-6189",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "سيارة جيب شحن سوداء",
 "en": "Black electric jeep",
@@ -3841,13 +4021,14 @@
 "s": [
 "charge"
 ],
-"n": 13
+"n": 13,
+"was": 30
 },
 {
 "id": "tl-BDQ011",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "سيارة تنقّل كهربائية",
 "en": "Electric mobility car",
@@ -3864,13 +4045,14 @@
 "s": [
 "charge"
 ],
-"n": 9
+"n": 9,
+"was": 20
 },
 {
 "id": "tl-2680011CAR",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "سيارة فضائية شحن صفراء",
 "en": "Yellow electric space car",
@@ -3887,13 +4069,14 @@
 "s": [
 "charge"
 ],
-"n": 7
+"n": 7,
+"was": 25
 },
 {
 "id": "tl-BLF158A",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "حفار شحن",
 "en": "Electric ride-on digger",
@@ -3910,13 +4093,14 @@
 "s": [
 "charge"
 ],
-"n": 8
+"n": 8,
+"was": 25
 },
 {
 "id": "tl-KN1688",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "توكتوك شحن وردي",
 "en": "Pink electric tuk-tuk",
@@ -3933,13 +4117,14 @@
 "s": [
 "charge"
 ],
-"n": 13
+"n": 13,
+"was": 30
 },
 {
 "id": "tl-911",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "سيارة بورش شحن وردية",
 "en": "Pink electric Porsche ride-on",
@@ -3956,13 +4141,14 @@
 "s": [
 "charge"
 ],
-"n": 3
+"n": 3,
+"was": 25
 },
 {
 "id": "tl-SMT901",
 "cost": null,
 "fixed": true,
-"price": 95,
+"price": 94,
 "rsp": 95,
 "ar": "سيارة جيب صحراوي شحن كبيرة",
 "en": "Big electric desert jeep",
@@ -3979,13 +4165,14 @@
 "s": [
 "charge"
 ],
-"n": 5
+"n": 5,
+"was": 95
 },
 {
 "id": "tl-SMT902",
 "cost": null,
 "fixed": true,
-"price": 85,
+"price": 84,
 "rsp": 85,
 "ar": "سيارة جيب شحن بأضواء وموسيقى",
 "en": "Electric jeep with lights and music",
@@ -4001,13 +4188,14 @@
 "s": [
 "charge"
 ],
-"n": 5
+"n": 5,
+"was": 85
 },
 {
 "id": "tl-JM9188",
 "cost": null,
 "fixed": true,
-"price": 80,
+"price": 79,
 "rsp": 80,
 "ar": "سيارة بي إم دبليو جيب شحن",
 "en": "Electric BMW jeep ride-on",
@@ -4023,13 +4211,14 @@
 "s": [
 "charge"
 ],
-"n": 11
+"n": 11,
+"was": 80
 },
 {
 "id": "tl-XGZ5188",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "دراجة شرطة شحن صفراء",
 "en": "Yellow electric police motorbike",
@@ -4045,13 +4234,14 @@
 "age": "3+",
 "s": [
 "charge"
-]
+],
+"was": 30
 },
 {
 "id": "tl-XGZ1388L",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "سيارة لامبورجيني شحن بريموت",
 "en": "Electric Lamborghini ride-on with remote",
@@ -4067,13 +4257,14 @@
 "s": [
 "charge"
 ],
-"n": 3
+"n": 3,
+"was": 30
 },
 {
 "id": "tl-SMT7588",
 "cost": null,
 "fixed": true,
-"price": 60,
+"price": 59,
 "rsp": 60,
 "ar": "سيارة ليكزس شحن",
 "en": "Electric Lexus ride-on",
@@ -4088,13 +4279,14 @@
 ],
 "s": [
 "charge"
-]
+],
+"was": 60
 },
 {
 "id": "tl-999",
 "cost": null,
 "fixed": true,
-"price": 80,
+"price": 79,
 "rsp": 80,
 "ar": "سيارة مرسيدس جيب شحن",
 "en": "Electric Mercedes jeep ride-on",
@@ -4110,13 +4302,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 80
 },
 {
 "id": "tl-XGZ8088",
 "cost": null,
 "fixed": true,
-"price": 45,
+"price": 44,
 "rsp": 45,
 "ar": "حصان مع عربة",
 "en": "Horse and carriage ride-on",
@@ -4132,13 +4325,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 45
 },
 {
 "id": "tl-XGZ608",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "تروسيكل شحن مع جرّافة",
 "en": "Electric tricycle with digger bucket",
@@ -4155,13 +4349,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 35
 },
 {
 "id": "tl-3750491CAR",
 "cost": null,
 "fixed": true,
-"price": 23,
+"price": 22,
 "rsp": 23,
 "ar": "باجي شحن",
 "en": "Electric buggy",
@@ -4177,13 +4372,14 @@
 "s": [
 "charge"
 ],
-"n": 4
+"n": 4,
+"was": 23
 },
 {
 "id": "tl-BDQ6388",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "دراجة نارية شحن",
 "en": "Electric motorbike",
@@ -4199,13 +4395,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 13
 },
 {
 "id": "tl-Z005",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "سيارة كرتون للتلوين",
 "en": "Colour-your-own cardboard car",
@@ -4224,13 +4421,14 @@
 "edu",
 "group"
 ],
-"n": 3
+"n": 3,
+"was": 3.5
 },
 {
 "id": "tl-868E38",
 "cost": null,
 "fixed": true,
-"price": 3.5,
+"price": 2.5,
 "rsp": 3.5,
 "ar": "طقم شاي للتلوين ملوّن",
 "en": "Paint-your-own tea set, colourful",
@@ -4248,13 +4446,14 @@
 "s": [
 "edu"
 ],
-"n": 5
+"n": 5,
+"was": 3.5
 },
 {
 "id": "tl-868E19",
 "cost": null,
 "fixed": true,
-"price": 2,
+"price": 1,
 "rsp": 2,
 "ar": "طقم شاي للتلوين ١٥ قطعة",
 "en": "Paint-your-own tea set, 15 pieces",
@@ -4272,13 +4471,14 @@
 "s": [
 "edu"
 ],
-"n": 4
+"n": 4,
+"was": 2
 },
 {
 "id": "tl-AC7656",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "مثلث ألعاب خشبية ٦ في ١",
 "en": "6-in-1 wooden activity triangle",
@@ -4295,13 +4495,14 @@
 "s": [
 "edu"
 ],
-"n": 7
+"n": 7,
+"was": 5
 },
 {
 "id": "tl-Y1808",
 "cost": null,
 "fixed": true,
-"price": 5,
+"price": 4,
 "rsp": 5,
 "ar": "راكيت مع شبكة",
 "en": "Racket set with net",
@@ -4318,13 +4519,14 @@
 "s": [
 "group"
 ],
-"n": 3
+"n": 3,
+"was": 5
 },
 {
 "id": "tl-8043",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "لودو والسلم والثعبان ٢ في ١",
 "en": "2-in-1 Ludo and Snakes & Ladders",
@@ -4342,13 +4544,14 @@
 "s": [
 "group"
 ],
-"n": 5
+"n": 5,
+"was": 4
 },
 {
 "id": "tl-2410",
 "cost": null,
 "fixed": true,
-"price": 16,
+"price": 15,
 "rsp": 16,
 "ar": "هوكي وبيبي فوت ٢ في ١",
 "en": "2-in-1 air hockey and foosball",
@@ -4364,13 +4567,14 @@
 "s": [
 "group"
 ],
-"n": 4
+"n": 4,
+"was": 16
 },
 {
 "id": "tl-02555",
 "cost": null,
 "fixed": true,
-"price": 16,
+"price": 15,
 "rsp": 16,
 "ar": "طاولة هوكي هوائي",
 "en": "Air hockey table",
@@ -4387,13 +4591,14 @@
 "s": [
 "group"
 ],
-"n": 6
+"n": 6,
+"was": 16
 },
 {
 "id": "tl-XJ631",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "طاولة تنس",
 "en": "Table tennis table",
@@ -4409,13 +4614,14 @@
 "s": [
 "group"
 ],
-"n": 5
+"n": 5,
+"was": 9
 },
 {
 "id": "tl-F48004RT",
 "cost": null,
 "fixed": true,
-"price": 40,
+"price": 39,
 "rsp": 40,
 "ar": "طاولة بيبي فوت كبيرة",
 "en": "Large foosball table",
@@ -4432,13 +4638,14 @@
 "s": [
 "group"
 ],
-"n": 5
+"n": 5,
+"was": 40
 },
 {
 "id": "tl-1234",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "السلم والثعبان على مفرش كبير",
 "en": "Giant Snakes & Ladders floor mat",
@@ -4455,13 +4662,14 @@
 "s": [
 "group"
 ],
-"n": 3
+"n": 3,
+"was": 10
 },
 {
 "id": "tl-66892",
 "cost": null,
 "fixed": true,
-"price": 6,
+"price": 5,
 "rsp": 6,
 "ar": "كاشير جمعية مع ماسح",
 "en": "Supermarket cash register with scanner",
@@ -4475,13 +4683,14 @@
 "ألعاب-للجنسين"
 ],
 "age": "3+",
-"n": 7
+"n": 7,
+"was": 6
 },
 {
 "id": "tl-FL985",
 "cost": null,
 "fixed": true,
-"price": 4,
+"price": 3,
 "rsp": 4,
 "ar": "عربانة جمعية متعددة",
 "en": "Multi-use shopping trolley",
@@ -4494,13 +4703,14 @@
 "cats": [
 "ألعاب-للجنسين"
 ],
-"n": 4
+"n": 4,
+"was": 4
 },
 {
 "id": "tl-MOTO2026",
 "cost": null,
 "fixed": true,
-"price": 250,
+"price": 249,
 "rsp": 250,
 "ar": "دراجة كهربائية ٤٨ فولت",
 "en": "48V electric bike",
@@ -4519,13 +4729,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 250
 },
 {
 "id": "tl-F3PRO",
 "cost": null,
 "fixed": true,
-"price": 145,
+"price": 144,
 "rsp": 145,
 "ar": "سكوتر كهربائي كوجو بمقعد",
 "en": "Kugoo electric scooter with seat",
@@ -4544,13 +4755,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 145
 },
 {
 "id": "tl-F4PRO",
 "cost": null,
 "fixed": true,
-"price": 125,
+"price": 124,
 "rsp": 125,
 "ar": "سكوتر كهربائي كوجو رياضي",
 "en": "Kugoo sport electric scooter",
@@ -4569,13 +4781,14 @@
 "s": [
 "charge"
 ],
-"n": 4
+"n": 4,
+"was": 125
 },
 {
 "id": "tl-GTM02",
 "cost": null,
 "fixed": true,
-"price": 140,
+"price": 139,
 "rsp": 140,
 "ar": "دراجة كهربائية موتوكروس",
 "en": "Electric motocross bike",
@@ -4594,13 +4807,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 140
 },
 {
 "id": "tl-TAF1257INCH",
 "cost": null,
 "fixed": true,
-"price": 300,
+"price": 299,
 "rsp": 300,
 "ar": "بجي بنزين ١٢٥ سي سي",
 "en": "125cc petrol quad",
@@ -4619,13 +4833,14 @@
 "s": [
 "charge"
 ],
-"n": 7
+"n": 7,
+"was": 300
 },
 {
 "id": "tl-TAF1508INCH",
 "cost": null,
 "fixed": true,
-"price": 350,
+"price": 349,
 "rsp": 350,
 "ar": "بجي بنزين ١٥٠ سي سي أحمر",
 "en": "150cc petrol quad, red",
@@ -4644,13 +4859,14 @@
 "s": [
 "charge"
 ],
-"n": 8
+"n": 8,
+"was": 350
 },
 {
 "id": "tl-TAFP1508INCH",
 "cost": null,
 "fixed": true,
-"price": 400,
+"price": 399,
 "rsp": 400,
 "ar": "بجي بنزين ١٥٠ سي سي",
 "en": "150cc petrol quad",
@@ -4668,13 +4884,14 @@
 "s": [
 "charge"
 ],
-"n": 9
+"n": 9,
+"was": 400
 },
 {
 "id": "tl-WHA701",
 "cost": null,
 "fixed": true,
-"price": 370,
+"price": 369,
 "rsp": 370,
 "ar": "سيارة بنزين ١٢٥ سي سي بمقعدين",
 "en": "125cc petrol 2-seater buggy",
@@ -4692,13 +4909,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 370
 },
 {
 "id": "tl-WHA705",
 "cost": null,
 "fixed": true,
-"price": 430,
+"price": 429,
 "rsp": 430,
 "ar": "سيارة بنزين ١٢٥ سي سي ٣ سرعات",
 "en": "125cc petrol buggy, 3 speeds",
@@ -4716,13 +4934,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 430
 },
 {
 "id": "tl-WHG703",
 "cost": null,
 "fixed": true,
-"price": 280,
+"price": 279,
 "rsp": 280,
 "ar": "سيارة بنزين ١١٠ سي سي",
 "en": "110cc petrol buggy",
@@ -4740,13 +4959,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 280
 },
 {
 "id": "tl-WHA712",
 "cost": null,
 "fixed": true,
-"price": 160,
+"price": 159,
 "rsp": 160,
 "ar": "باجي بنزين ٦ انش مموّه",
 "en": "Camo petrol buggy, 6 inch",
@@ -4765,13 +4985,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 160
 },
 {
 "id": "tl-WHA703",
 "cost": null,
 "fixed": true,
-"price": 170,
+"price": 169,
 "rsp": 170,
 "ar": "باجي بنزين ٦ انش ١١٠ سي سي",
 "en": "110cc petrol buggy, 6 inch",
@@ -4789,13 +5010,14 @@
 "s": [
 "charge"
 ],
-"n": 2
+"n": 2,
+"was": 170
 },
 {
 "id": "tl-WHA702AM",
 "cost": null,
 "fixed": true,
-"price": 160,
+"price": 159,
 "rsp": 160,
 "ar": "باجي بنزين ٦ انش",
 "en": "Petrol buggy, 6 inch",
@@ -4812,13 +5034,14 @@
 "k": "ride",
 "s": [
 "charge"
-]
+],
+"was": 160
 },
 {
 "id": "tl-SMDX11PLUS",
 "cost": null,
 "fixed": true,
-"price": 280,
+"price": 279,
 "rsp": 280,
 "ar": "دراجة هارلي كهربائية ٢٠٠٠ وات",
 "en": "Electric Harley-style bike, 2000W",
@@ -4836,13 +5059,14 @@
 "s": [
 "charge"
 ],
-"n": 4
+"n": 4,
+"was": 280
 },
 {
 "id": "tl-HARLEY702",
 "cost": null,
 "fixed": true,
-"price": 280,
+"price": 279,
 "rsp": 280,
 "ar": "دراجة هارلي كهربائية ٢٠٠٠ وات (لون ثاني)",
 "en": "Electric Harley-style bike, 2000W (2nd colour)",
@@ -4860,13 +5084,14 @@
 "s": [
 "charge"
 ],
-"n": 5
+"n": 5,
+"was": 280
 },
 {
 "id": "tl-SMDX7",
 "cost": null,
 "fixed": true,
-"price": 220,
+"price": 219,
 "rsp": 220,
 "ar": "دراجة هارلي كهربائية ١٥٠٠ وات",
 "en": "Electric Harley-style bike, 1500W",
@@ -4884,13 +5109,14 @@
 "s": [
 "charge"
 ],
-"n": 9
+"n": 9,
+"was": 220
 },
 {
 "id": "tl-TX1431",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "مطبخ خشب كبير بألوان طبيعية",
 "en": "Large natural wooden kitchen",
@@ -4907,13 +5133,14 @@
 "s": [
 "pretend"
 ],
-"n": 3
+"n": 3,
+"was": 35
 },
 {
 "id": "tl-TX1817W",
 "cost": null,
 "fixed": true,
-"price": 50,
+"price": 49,
 "rsp": 50,
 "ar": "مطبخ خشب أبيض كبير مع ثلاجة",
 "en": "Large white wooden kitchen with fridge",
@@ -4929,13 +5156,14 @@
 "s": [
 "pretend"
 ],
-"n": 3
+"n": 3,
+"was": 50
 },
 {
 "id": "tl-TX1817P",
 "cost": null,
 "fixed": true,
-"price": 50,
+"price": 49,
 "rsp": 50,
 "ar": "مطبخ خشب وردي كبير",
 "en": "Large pink wooden kitchen",
@@ -4951,13 +5179,14 @@
 "age": "2-7",
 "s": [
 "pretend"
-]
+],
+"was": 50
 },
 {
 "id": "tl-TX1735P",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "مطبخ خشب أبيض وبنفسجي",
 "en": "White and purple wooden kitchen",
@@ -4973,13 +5202,14 @@
 "age": "2-7",
 "s": [
 "pretend"
-]
+],
+"was": 35
 },
 {
 "id": "tl-TX1735W",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "مطبخ خشب رمادي وأبيض",
 "en": "Grey and white wooden kitchen",
@@ -4996,13 +5226,14 @@
 "s": [
 "pretend"
 ],
-"n": 3
+"n": 3,
+"was": 35
 },
 {
 "id": "tl-TL403005G",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "مطبخ الأحلام الخشبي",
 "en": "Dream wooden kitchen",
@@ -5018,13 +5249,14 @@
 "s": [
 "pretend"
 ],
-"n": 6
+"n": 6,
+"was": 30
 },
 {
 "id": "tl-TL4040012026",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "مطبخ خشب وردي مع غسالة",
 "en": "Pink wooden kitchen with washing machine",
@@ -5041,13 +5273,14 @@
 "s": [
 "pretend"
 ],
-"n": 7
+"n": 7,
+"was": 30
 },
 {
 "id": "tl-TL10162W2026",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "مطبخ خشب وردي كلاسيك",
 "en": "Classic pink wooden kitchen",
@@ -5064,13 +5297,14 @@
 "s": [
 "pretend"
 ],
-"n": 13
+"n": 13,
+"was": 25
 },
 {
 "id": "tl-TL10162PTL10162W",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "مطبخ خشب فاخر",
 "en": "Deluxe wooden kitchen",
@@ -5086,13 +5320,14 @@
 "s": [
 "pretend"
 ],
-"n": 13
+"n": 13,
+"was": 30
 },
 {
 "id": "tl-TL490592026",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "بيت عرائس خشب متعدد الطوابق",
 "en": "Multi-storey wooden dollhouse",
@@ -5108,13 +5343,14 @@
 "s": [
 "pretend"
 ],
-"n": 7
+"n": 7,
+"was": 35
 },
 {
 "id": "tl-922164",
 "cost": null,
 "fixed": true,
-"price": 17,
+"price": 16,
 "rsp": 17,
 "ar": "مطبخ بلاستيك كبير ملوّن",
 "en": "Large colourful plastic kitchen",
@@ -5131,13 +5367,14 @@
 "s": [
 "pretend"
 ],
-"n": 4
+"n": 4,
+"was": 17
 },
 {
 "id": "tl-922140",
 "cost": null,
 "fixed": true,
-"price": 17,
+"price": 16,
 "rsp": 17,
 "ar": "مطبخ بلاستيك أخضر",
 "en": "Green plastic kitchen",
@@ -5154,13 +5391,14 @@
 "s": [
 "pretend"
 ],
-"n": 4
+"n": 4,
+"was": 17
 },
 {
 "id": "tl-TL44004C2026",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "بيت عرائس خشب كبير",
 "en": "Large wooden dollhouse",
@@ -5176,13 +5414,14 @@
 "s": [
 "pretend"
 ],
-"n": 7
+"n": 7,
+"was": 30
 },
 {
 "id": "tl-7707S",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "ثعبان لاسلكي",
 "en": "RC snake",
@@ -5199,13 +5438,14 @@
 "s": [
 "rc"
 ],
-"n": 7
+"n": 7,
+"was": 12
 },
 {
 "id": "tl-CZ04",
 "cost": null,
 "fixed": true,
-"price": 11,
+"price": 10,
 "rsp": 11,
 "ar": "طائرة درون ٢ في ١ (تطير وتمشي)",
 "en": "2-in-1 drone car",
@@ -5222,13 +5462,14 @@
 "s": [
 "rc"
 ],
-"n": 5
+"n": 5,
+"was": 11
 },
 {
 "id": "tl-WL915A",
 "cost": null,
 "fixed": true,
-"price": 40,
+"price": 39,
 "rsp": 40,
 "ar": "قارب سريع لاسلكي W-09",
 "en": "RC speedboat W-09",
@@ -5244,13 +5485,14 @@
 "s": [
 "rc"
 ],
-"n": 4
+"n": 4,
+"was": 40
 },
 {
 "id": "tl-10208",
 "cost": null,
 "fixed": true,
-"price": 80,
+"price": 79,
 "rsp": 80,
 "ar": "وانيت سباق لاسلكي ٤×٤",
 "en": "RC 4x4 racing truck",
@@ -5266,13 +5508,14 @@
 "s": [
 "rc"
 ],
-"n": 9
+"n": 9,
+"was": 80
 },
 {
 "id": "tl-2104",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "قارب سريع لاسلكي",
 "en": "RC speedboat",
@@ -5288,13 +5531,14 @@
 "s": [
 "rc"
 ],
-"n": 10
+"n": 10,
+"was": 35
 },
 {
 "id": "tl-K144",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "جيب صحراوي لاسلكي",
 "en": "RC desert jeep",
@@ -5310,13 +5554,14 @@
 "s": [
 "rc"
 ],
-"n": 6
+"n": 6,
+"was": 10
 },
 {
 "id": "tl-WL912A",
 "cost": null,
 "fixed": true,
-"price": 23,
+"price": 22,
 "rsp": 23,
 "ar": "قارب لاسلكي للمسابح",
 "en": "RC pool boat",
@@ -5333,13 +5578,14 @@
 "s": [
 "rc"
 ],
-"n": 5
+"n": 5,
+"was": 23
 },
 {
 "id": "tl-WL916",
 "cost": null,
 "fixed": true,
-"price": 45,
+"price": 44,
 "rsp": 45,
 "ar": "قارب سريع لاسلكي ٢.٤ جيجا",
 "en": "RC 2.4GHz speedboat",
@@ -5355,13 +5601,14 @@
 "s": [
 "rc"
 ],
-"n": 5
+"n": 5,
+"was": 45
 },
 {
 "id": "tl-4DG2",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "طائرة ركاب لاسلكي",
 "en": "RC passenger plane",
@@ -5377,13 +5624,14 @@
 "s": [
 "rc"
 ],
-"n": 4
+"n": 4,
+"was": 12
 },
 {
 "id": "tl-919K3",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "سيارة حركات لاسلكي مع ساعة يد",
 "en": "RC stunt car with gesture watch",
@@ -5400,13 +5648,14 @@
 "s": [
 "rc"
 ],
-"n": 5
+"n": 5,
+"was": 9
 },
 {
 "id": "tl-2209H",
 "cost": null,
 "fixed": true,
-"price": 9,
+"price": 8,
 "rsp": 9,
 "ar": "طائرة درون كروية",
 "en": "Ball drone",
@@ -5423,13 +5672,14 @@
 "s": [
 "rc"
 ],
-"n": 4
+"n": 4,
+"was": 9
 },
 {
 "id": "tl-2205D",
 "cost": null,
 "fixed": true,
-"price": 10,
+"price": 9,
 "rsp": 10,
 "ar": "طائرة درون بإضاءة ملوّنة",
 "en": "Light-up quadcopter drone",
@@ -5446,13 +5696,14 @@
 "s": [
 "rc"
 ],
-"n": 5
+"n": 5,
+"was": 10
 },
 {
 "id": "tl-4DY7",
 "cost": null,
 "fixed": true,
-"price": 5.5,
+"price": 4.5,
 "rsp": 5.5,
 "ar": "سيارتين تصادم لاسلكي",
 "en": "RC bumper cars, set of 2",
@@ -5469,13 +5720,14 @@
 "s": [
 "rc"
 ],
-"n": 4
+"n": 4,
+"was": 5.5
 },
 {
 "id": "tl-4DG4",
 "cost": null,
 "fixed": true,
-"price": 8,
+"price": 7,
 "rsp": 8,
 "ar": "طائرة حربية لاسلكي",
 "en": "RC fighter jet",
@@ -5492,13 +5744,14 @@
 "s": [
 "rc"
 ],
-"n": 4
+"n": 4,
+"was": 8
 },
 {
 "id": "tl-685A14",
 "cost": null,
 "fixed": true,
-"price": 2.75,
+"price": 1.75,
 "rsp": 2.75,
 "ar": "سيارة جيب لاسلكي صغيرة",
 "en": "Small RC jeep",
@@ -5513,13 +5766,14 @@
 ],
 "s": [
 "rc"
-]
+],
+"was": 2.75
 },
 {
 "id": "tl-777274",
 "cost": null,
 "fixed": true,
-"price": 17,
+"price": 16,
 "rsp": 17,
 "ar": "طائرة درون لاسلكي مع حامل هاتف",
 "en": "RC plane drone with phone holder",
@@ -5536,13 +5790,14 @@
 "s": [
 "rc"
 ],
-"n": 6
+"n": 6,
+"was": 17
 },
 {
 "id": "tl-YDF999RD",
 "cost": null,
 "fixed": true,
-"price": 12,
+"price": 11,
 "rsp": 12,
 "ar": "وانيت لاسلكي",
 "en": "RC pickup truck",
@@ -5559,13 +5814,14 @@
 "s": [
 "rc"
 ],
-"n": 3
+"n": 3,
+"was": 12
 },
 {
 "id": "tl-DP110A",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "سكوتر دريفت",
 "en": "Drift scooter",
@@ -5580,13 +5836,14 @@
 ],
 "o": true,
 "k": "scooter",
-"n": 11
+"n": 11,
+"was": 35
 },
 {
 "id": "tl-LH00726",
 "cost": null,
 "fixed": true,
-"price": 43,
+"price": 42,
 "rsp": 43,
 "ar": "دراجة مقاس ٢٦ جبلية",
 "en": "Mountain bike, size 26",
@@ -5602,13 +5859,14 @@
 "o": true,
 "k": "bike",
 "age": "15+",
-"n": 5
+"n": 5,
+"was": 43
 },
 {
 "id": "tl-P10112",
 "cost": null,
 "fixed": true,
-"price": 19,
+"price": 18,
 "rsp": 19,
 "ar": "دراجة مقاس ١٢ أسود وأخضر",
 "en": "Bike size 12, black and green",
@@ -5624,13 +5882,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 8
+"n": 8,
+"was": 19
 },
 {
 "id": "tl-XS16",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ أحمر وأسود",
 "en": "Bike size 16, red and black",
@@ -5646,13 +5905,14 @@
 "o": true,
 "k": "bike",
 "age": "6+",
-"n": 3
+"n": 3,
+"was": 21
 },
 {
 "id": "tl-XS14",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٤ أخضر وأسود",
 "en": "Bike size 14, green and black",
@@ -5668,13 +5928,14 @@
 "o": true,
 "k": "bike",
 "age": "4+",
-"n": 4
+"n": 4,
+"was": 20
 },
 {
 "id": "tl-XS12",
 "cost": null,
 "fixed": true,
-"price": 19,
+"price": 18,
 "rsp": 19,
 "ar": "دراجة مقاس ١٢ برتقالي وأسود",
 "en": "Bike size 12, orange and black",
@@ -5690,13 +5951,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 19
 },
 {
 "id": "tl-LH16",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ أزرق",
 "en": "Bike size 16, blue",
@@ -5711,13 +5973,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "6+"
+"age": "6+",
+"was": 21
 },
 {
 "id": "tl-LH14",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٤ أحمر",
 "en": "Bike size 14, red",
@@ -5733,13 +5996,14 @@
 "o": true,
 "k": "bike",
 "age": "4+",
-"n": 2
+"n": 2,
+"was": 20
 },
 {
 "id": "tl-LH12",
 "cost": null,
 "fixed": true,
-"price": 19,
+"price": 18,
 "rsp": 19,
 "ar": "دراجة مقاس ١٢ أخضر وأسود",
 "en": "Bike size 12, green and black",
@@ -5755,13 +6019,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 3
+"n": 3,
+"was": 19
 },
 {
 "id": "tl-FT2516",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٦ أزرق بمسند ظهر",
 "en": "Bike size 16, blue, with backrest",
@@ -5776,13 +6041,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "6+"
+"age": "6+",
+"was": 20
 },
 {
 "id": "tl-FGRAMBO20",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "دراجة مقاس ٢٠ رياضية زرقاء",
 "en": "Sport bike size 20, blue",
@@ -5798,13 +6064,14 @@
 "o": true,
 "k": "bike",
 "age": "9+",
-"n": 2
+"n": 2,
+"was": 25
 },
 {
 "id": "tl-XXZ16",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ أزرق مع سلة",
 "en": "Bike size 16, blue, with basket",
@@ -5820,13 +6087,14 @@
 "o": true,
 "k": "bike",
 "age": "6+",
-"n": 3
+"n": 3,
+"was": 21
 },
 {
 "id": "tl-XXZ12",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٢ برتقالي ورمادي",
 "en": "Bike size 12, orange and grey",
@@ -5842,13 +6110,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 18
 },
 {
 "id": "tl-LS16",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ برتقالي وأسود",
 "en": "Bike size 16, orange and black",
@@ -5863,13 +6132,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "6+"
+"age": "6+",
+"was": 21
 },
 {
 "id": "tl-1605M16",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٦ أسود وأصفر",
 "en": "Bike size 16, black and yellow",
@@ -5885,13 +6155,14 @@
 "o": true,
 "k": "bike",
 "age": "6+",
-"n": 2
+"n": 2,
+"was": 18
 },
 {
 "id": "tl-KL16",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ رمادي",
 "en": "Bike size 16, grey",
@@ -5906,13 +6177,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "6+"
+"age": "6+",
+"was": 21
 },
 {
 "id": "tl-KL14",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٤ أحمر مع سلة",
 "en": "Bike size 14, red, with basket",
@@ -5927,13 +6199,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "4+"
+"age": "4+",
+"was": 20
 },
 {
 "id": "tl-KL12",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٢ أزرق مع سلة",
 "en": "Bike size 12, blue, with basket",
@@ -5949,13 +6222,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 18
 },
 {
 "id": "tl-TP2216",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٦ أزرق وأسود",
 "en": "Bike size 16, blue and black",
@@ -5970,13 +6244,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "5+"
+"age": "5+",
+"was": 21
 },
 {
 "id": "tl-SD12",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٢ أصفر",
 "en": "Bike size 12, yellow",
@@ -5991,13 +6266,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "3+"
+"age": "3+",
+"was": 18
 },
 {
 "id": "tl-LR14",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٤ (٤–٥ سنوات)",
 "en": "Bike size 14 (ages 4–5)",
@@ -6012,13 +6288,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "4+"
+"age": "4+",
+"was": 20
 },
 {
 "id": "tl-ABD1320",
 "cost": null,
 "fixed": true,
-"price": 25,
+"price": 24,
 "rsp": 25,
 "ar": "دراجة BMX مقاس ٢٠",
 "en": "BMX bike, size 20",
@@ -6033,13 +6310,14 @@
 ],
 "o": true,
 "k": "bike",
-"age": "8+"
+"age": "8+",
+"was": 25
 },
 {
 "id": "tl-LD06",
 "cost": null,
 "fixed": true,
-"price": 1.5,
+"price": 1,
 "rsp": 1.5,
 "ar": "ليت دراجة أمامي",
 "en": "Front bike light",
@@ -6054,13 +6332,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 7
+"n": 7,
+"was": 1.5
 },
 {
 "id": "tl-A30USB",
 "cost": null,
 "fixed": true,
-"price": 1.5,
+"price": 1,
 "rsp": 1.5,
 "ar": "ليت دراجة خلفي ليزر",
 "en": "Rear laser bike light",
@@ -6075,13 +6354,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 3
+"n": 3,
+"was": 1.5
 },
 {
 "id": "tl-LD15RED",
 "cost": null,
 "fixed": true,
-"price": 1.5,
+"price": 1,
 "rsp": 1.5,
 "ar": "ليت دراجة خلفي",
 "en": "Rear bike light",
@@ -6096,13 +6376,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 1.5
 },
 {
 "id": "tl-TX300",
 "cost": null,
 "fixed": true,
-"price": 2.5,
+"price": 1.5,
 "rsp": 2.5,
 "ar": "ليت دراجة أمامي بشحن USB",
 "en": "USB rechargeable front bike light",
@@ -6117,13 +6398,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 7
+"n": 7,
+"was": 2.5
 },
 {
 "id": "tl-LD109",
 "cost": null,
 "fixed": true,
-"price": 1.5,
+"price": 1,
 "rsp": 1.5,
 "ar": "ليت دراجة أمامي صغير",
 "en": "Small front bike light",
@@ -6138,13 +6420,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 3
+"n": 3,
+"was": 1.5
 },
 {
 "id": "tl-a11",
 "cost": null,
 "fixed": true,
-"price": 1.5,
+"price": 1,
 "rsp": 1.5,
 "ar": "ليت تاير دراجة",
 "en": "Bike wheel light",
@@ -6158,13 +6441,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 1.5
 },
 {
 "id": "tl-P11116",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٦ رياضية مع سلة",
 "en": "Sporty bike size 16 with basket",
@@ -6178,13 +6462,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 18
 },
 {
 "id": "tl-ABD0314",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٤ مع عجلات تدريب",
 "en": "Bike size 14 with training wheels",
@@ -6200,13 +6485,14 @@
 "o": true,
 "k": "bike",
 "age": "3+",
-"n": 2
+"n": 2,
+"was": 20
 },
 {
 "id": "tl-ABD0312",
 "cost": null,
 "fixed": true,
-"price": 19,
+"price": 18,
 "rsp": 19,
 "ar": "دراجة مقاس ١٢ رياضية",
 "en": "Sport bike size 12",
@@ -6221,13 +6507,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 19
 },
 {
 "id": "tl-TL202420",
 "cost": null,
 "fixed": true,
-"price": 30,
+"price": 29,
 "rsp": 30,
 "ar": "دراجة BMX مقاس ٢٠ رياضية",
 "en": "Sport BMX bike, size 20",
@@ -6242,13 +6529,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 30
 },
 {
 "id": "tl-ABD0116",
 "cost": null,
 "fixed": true,
-"price": 22,
+"price": 21,
 "rsp": 22,
 "ar": "دراجة مقاس ١٦ بعجلات تدريب",
 "en": "Bike size 16 with removable training wheels",
@@ -6262,13 +6550,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 22
 },
 {
 "id": "tl-ABD0114",
 "cost": null,
 "fixed": true,
-"price": 21,
+"price": 20,
 "rsp": 21,
 "ar": "دراجة مقاس ١٤ بعجلات تدريب",
 "en": "Bike size 14 with removable training wheels",
@@ -6282,13 +6571,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 21
 },
 {
 "id": "tl-ABD0112",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ١٢ بعجلات تدريب",
 "en": "Bike size 12 with removable training wheels",
@@ -6302,13 +6592,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 20
 },
 {
 "id": "tl-BAHLR20",
 "cost": null,
 "fixed": true,
-"price": 460,
+"price": 459,
 "rsp": 460,
 "ar": "دراجة مظلة ٦ أشخاص",
 "en": "6-person surrey bike with canopy",
@@ -6322,13 +6613,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 460
 },
 {
 "id": "tl-24MT21SP40H",
 "cost": null,
 "fixed": true,
-"price": 35,
+"price": 34,
 "rsp": 35,
 "ar": "دراجة همر مقاس ٢٤ قابلة للطي",
 "en": "Hummer folding bike, size 24",
@@ -6343,13 +6635,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 7
+"n": 7,
+"was": 35
 },
 {
 "id": "tl-PACIFIC20",
 "cost": null,
 "fixed": true,
-"price": 15,
+"price": 14,
 "rsp": 15,
 "ar": "دراجة مقاس ٢٠",
 "en": "Bike size 20",
@@ -6363,13 +6656,14 @@
 "درجات-هوائية-وسكوترات"
 ],
 "o": true,
-"k": "bike"
+"k": "bike",
+"was": 15
 },
 {
 "id": "tl-FHYH20",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة ٣ عجلات مقاس ٢٠ قابلة للطي",
 "en": "3-wheel folding bike, size 20",
@@ -6384,13 +6678,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 20
 },
 {
 "id": "tl-JLMF16",
 "cost": null,
 "fixed": true,
-"price": 22,
+"price": 21,
 "rsp": 22,
 "ar": "دراجة مقاس ١٦ حمراء مع سلة",
 "en": "Bike size 16, red, with basket",
@@ -6406,13 +6701,14 @@
 "o": true,
 "k": "bike",
 "age": "5+",
-"n": 2
+"n": 2,
+"was": 22
 },
 {
 "id": "tl-YDMLSX16",
 "cost": null,
 "fixed": true,
-"price": 18,
+"price": 17,
 "rsp": 18,
 "ar": "دراجة مقاس ١٦ متينة",
 "en": "Sturdy bike size 16",
@@ -6427,13 +6723,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 4
+"n": 4,
+"was": 18
 },
 {
 "id": "tl-PLDWHWT20",
 "cost": null,
 "fixed": true,
-"price": 20,
+"price": 19,
 "rsp": 20,
 "ar": "دراجة مقاس ٢٠ للشباب",
 "en": "Youth bike size 20",
@@ -6448,13 +6745,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 20
 },
 {
 "id": "tl-OYTS201920",
 "cost": null,
 "fixed": true,
-"price": 38,
+"price": 37,
 "rsp": 38,
 "ar": "دراجة بمقعدين مقاس ٢٠",
 "en": "2-seat bike, size 20",
@@ -6469,13 +6767,14 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 38
 },
 {
 "id": "tl-ZYFB002",
 "cost": null,
 "fixed": true,
-"price": 13,
+"price": 12,
 "rsp": 13,
 "ar": "دراجة ٣ عجلات بمظلة",
 "en": "3-wheel bike with canopy",
@@ -6490,6 +6789,7 @@
 ],
 "o": true,
 "k": "bike",
-"n": 2
+"n": 2,
+"was": 13
 }
 ]
