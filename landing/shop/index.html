@@ -9,7 +9,7 @@
 <meta name="description" content="فز ولعب: صالة ألعاب أطفال اقتصادية في الكويت. كل شي بـ ٢ و٣ و٥ و١٠ دنانير، والتوصيل لكل المناطق.">
 <meta name="theme-color" content="#D9692F">
 <meta property="og:title" content="فز ولعب · أرخص ألعاب الأطفال في الكويت">
-<meta property="og:description" content="عروض بدينارين و٣ و٥ و١٠ دنانير، وبراندات أصلية، وألعاب خارجية. التوصيل لكل مناطق الكويت.">
+<meta property="og:description" content="ألعاب أولاد وبنات وألعاب خارجية بأسعار حلوة. التوصيل لكل مناطق الكويت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700&display=swap">
@@ -395,11 +395,9 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   <div class="grid" id="grid"></div>
   <footer class="foot">
     <div class="foot-links">
-      <a href="/offers/"><span lang="ar">العروض</span><span lang="en">Deals</span></a>
       <a href="/boys/"><span lang="ar">الأولاد</span><span lang="en">Boys</span></a>
       <a href="/girls/"><span lang="ar">البنات</span><span lang="en">Girls</span></a>
       <a href="/outdoor/"><span lang="ar">ألعاب خارجية</span><span lang="en">Outdoor</span></a>
-      <a href="/brands/"><span lang="ar">البراندات</span><span lang="en">Brands</span></a>
       <a href="/play/"><span lang="ar">ألعاب مجانية لطفلك</span><span lang="en">Free games</span></a>
     </div>
     <p><span lang="ar">أسئلة؟</span><span lang="en">Questions?</span>
@@ -449,7 +447,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 <div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
   <div class="srch-top"><div class="wrap srch-bar">
     <span aria-hidden="true">🔍</span>
-    <input id="srch-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="دوّر على لعبة، براند، أو قسم…">
+    <input id="srch-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="دوّر على لعبة أو قسم…">
     <button type="button" class="pill-dark" id="srch-x"><span lang="ar">إلغاء</span><span lang="en">Cancel</span></button>
   </div></div>
   <div class="wrap srch-body"><div id="srch-sugg"></div><div id="srch-res"></div></div>
@@ -574,14 +572,12 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function tr(ar, en) { return lang === 'ar' ? ar : en; }
   var NAV = [
     { href: '/', v: 'home', ar: 'الرئيسية', en: 'Home' },
-    { href: '/offers/', v: 'offers', ar: 'العروض', en: 'Deals' },
     { href: '/boys/', v: 'boys', ar: 'الأولاد', en: 'Boys' },
     { href: '/girls/', v: 'girls', ar: 'البنات', en: 'Girls' },
     { href: '/outdoor/', v: 'outdoor', ar: 'ألعاب خارجية', en: 'Outdoor' },
-    { href: '/brands/', v: 'brands', ar: 'البراندات', en: 'Brands' },
     { href: '/shop/', v: 'all', ar: 'كل الألعاب', en: 'All toys' }
   ];
-  function isOn(n) { return VIEW === n.v || (n.v === 'brands' && VIEW.indexOf('brand:') === 0) || (n.v === 'offers' && VIEW.indexOf('offer:') === 0); }
+  function isOn(n) { return VIEW === n.v; }
 
   function renderChips() {
     var box = document.getElementById('chips'); box.textContent = '';
@@ -596,7 +592,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function viewInfo() {
     var b;
     if (VIEW === 'birthday') return { ar: 'سجّل عيد ميلاد طفلك', en: 'Add your child\'s birthday', lar: 'ونرسل له هدية أو خصم بيوم ميلاده 🎁', len: 'and we\'ll send a gift or a discount on the day 🎁' };
-    if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'ابحث، أو تصفّح حسب السعر والقسم والبراند.', len: 'Search, or browse by price, section and brand.' };
+    if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'ابحث، أو تصفّح حسب القسم.', len: 'Search, or browse by section.' };
     if (VIEW === 'offers') return { ar: 'العروض', en: 'Deals', lar: 'أسعار ثابتة: كل لعبة في القسم بنفس السعر.', len: 'Fixed prices: every toy in a section costs the same.' };
     if (VIEW === 'boys') return { ar: 'ألعاب الأولاد', en: 'Boys\' toys', lar: 'سيارات، وأبطال، ودراجات، وكل اللي يحبه الولد.', len: 'Cars, heroes, bikes and everything boys love.' };
     if (VIEW === 'girls') return { ar: 'ألعاب البنات', en: 'Girls\' toys', lar: 'دمى، وباربي، وبيت غابي، ومطابخ، وكل اللي تحبه البنت.', len: 'Dolls, Barbie, Gabby\'s Dollhouse, kitchens and more.' };
@@ -631,21 +627,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   }
   function collage(ids) { var c = el('div', 'collage'); ids.forEach(function (id) { if (byId[id]) c.appendChild(img(id)); }); return c; }
 
-  function tierTiles(withPics) {
-    var wrap = el('div', 'tiers');
-    TIERS.forEach(function (t) {
-      var a = el('a', 'tier t' + t); a.href = '/offers/' + t + '/';
-      var top = el('div', 'tier-top');
-      top.appendChild(el('span', 'n', digits(t)));
-      top.appendChild(el('span', 'u', tr(t === 2 ? 'دينار' : 'دنانير', 'KWD')));
-      a.appendChild(top);
-      if (withPics) a.appendChild(collage(P.filter(function (p) { return p.t === t; }).slice(0, 3).map(function (p) { return p.id; })));
-      a.appendChild(el('span', 'go', tr('تسوّق العرض', 'Shop the deal')));
-      wrap.appendChild(a);
-    });
-    return wrap;
-  }
-
   var CATS = [
     { href: '/boys/', cls: 'c-boys', ar: 'ألعاب الأولاد', en: 'Boys', pick: function (p) { return p.g.indexOf('b') >= 0; } },
     { href: '/girls/', cls: 'c-girls', ar: 'ألعاب البنات', en: 'Girls', pick: function (p) { return p.g.indexOf('g') >= 0; } },
@@ -664,18 +645,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     return wrap;
   }
 
-  function brandGrid(withPics) {
-    var wrap = el('div', withPics ? 'btiles' : 'bgrid');
-    BRANDS.forEach(function (b) {
-      var items = P.filter(function (p) { return p.b === b.slug; }); if (!items.length) return;
-      var a = el('a', withPics ? 'btile' : 'bcell'); a.href = '/brands/' + b.slug + '/'; a.setAttribute('aria-label', b[lang]);
-      a.appendChild(brandLogo(b, withPics ? 'tile' : 'small'));
-      if (withPics) { a.appendChild(collage(items.slice(0, 3).map(function (p) { return p.id; }))); a.appendChild(el('h3', null, b[lang])); }
-      wrap.appendChild(a);
-    });
-    return wrap;
-  }
-
   function trustStrip() {
     var s = el('div', 'trust');
     [['🚚', 'توصيل ٢ دينار لكل مناطق الكويت', '2 KWD delivery anywhere in Kuwait'], ['💳', 'كي نت أو كاش عند الاستلام', 'KNET or cash on delivery'], ['✅', 'ألعاب أصلية من وكلاء معتمدين', 'Genuine toys from authorised distributors'], ['💬', 'نرد عليك بالواتساب', 'We answer on WhatsApp']].forEach(function (t) {
@@ -686,7 +655,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   function searchBox() {
     var b = el('button', 'hsearch'); b.type = 'button';
-    b.appendChild(el('span', 'ic', '🔍')); b.appendChild(el('span', null, tr('دوّر على لعبة، براند، أو قسم…', 'Search a toy, brand or section…')));
+    b.appendChild(el('span', 'ic', '🔍')); b.appendChild(el('span', null, tr('دوّر على لعبة أو قسم…', 'Search a toy or section…')));
     b.addEventListener('click', function () { openSearch(); });
     return b;
   }
@@ -787,8 +756,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var c = el('article', 'card');
     var ph = el('button', 'ph'); ph.type = 'button'; ph.setAttribute('aria-label', tr('شوف ', 'View ') + p[lang]);
     ph.appendChild(img(p.id));
-    if (p.t) ph.appendChild(el('span', 'tier-tag t' + p.t, tr('عرض ', '') + (lang === 'ar' ? digits(p.t) + ' د.ك' : p.t + ' KWD deal')));
-    else if (p.b) { var b = brandOf(p.b); if (b) ph.appendChild(el('span', 'brand-tag', b[lang])); }
     if (p.was) ph.appendChild(el('span', 'badge save', tr('وفّر ', 'Save ') + fmt(p.was - p.price)));
     ph.addEventListener('click', function () { openQV(p.id); });
     c.appendChild(ph);
@@ -812,25 +779,14 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var hs = document.getElementById('hero-search'); hs.textContent = '';
     if (VIEW === 'home') hs.appendChild(searchBox());
     var crumb = document.getElementById('crumb'); crumb.textContent = '';
-    if (VIEW.indexOf('brand:') === 0 || VIEW.indexOf('offer:') === 0) {
-      var back = el('a', 'crumb', (lang === 'ar' ? '→ ' : '← ') + (VIEW.indexOf('brand:') === 0 ? tr('كل البراندات', 'All brands') : tr('كل العروض', 'All deals')));
-      back.href = VIEW.indexOf('brand:') === 0 ? '/brands/' : '/offers/'; crumb.appendChild(back);
-    }
     var grid = document.getElementById('grid'); grid.textContent = '';
     if (VIEW === 'birthday') return;
     if (VIEW === 'home') {
-      grid.appendChild(blockTitle(tr('تسوّق حسب السعر', 'Shop by price'), '/offers/', tr('كل العروض', 'All deals')));
-      grid.appendChild(tierTiles(false));
       grid.appendChild(blockTitle(tr('تسوّق حسب القسم', 'Shop by section')));
       grid.appendChild(catTiles());
-      var bg = brandGrid(false);
-      if (bg.children.length) { grid.appendChild(blockTitle(tr('البراندات', 'Brands'), '/brands/', tr('كل البراندات', 'All brands'))); grid.appendChild(bg); }
       grid.appendChild(trustStrip());
       return;
     }
-    if (VIEW === 'offers') { grid.appendChild(tierTiles(true)); grid.appendChild(trustStrip()); return; }
-    if (VIEW === 'brands') { var bt = brandGrid(true); grid.appendChild(bt.children.length ? bt : soonState()); return; }
-    if (VIEW.indexOf('brand:') === 0 && brandOf(VIEW.slice(6))) grid.appendChild(brandLogo(brandOf(VIEW.slice(6)), 'hero'));
     if (!baseList().length) { grid.appendChild(soonState()); return; }
     grid.appendChild(toolbar());
     var list = filtered(baseList());
@@ -857,8 +813,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       box.appendChild(th);
     }
     var tags = el('div', 'qv-tags');
-    if (p.t) tags.appendChild(el('span', 'tier-tag static t' + p.t, tr('عرض ', '') + (lang === 'ar' ? digits(p.t) + ' د.ك' : p.t + ' KWD deal')));
-    if (p.b && brandOf(p.b)) tags.appendChild(el('span', 'brand-tag static', brandOf(p.b)[lang]));
     if (p.o) tags.appendChild(el('span', 'kind-tag', tr('ألعاب خارجية', 'Outdoor')));
     box.appendChild(tags);
     box.appendChild(el('h2', 'qv-name', p[lang]));
@@ -870,7 +824,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (cart[p.id]) { var go = el('button', 'go', tr('راجع السلة', 'Review cart')); go.type = 'button'; go.addEventListener('click', function () { closeQV(); openCart(true); }); act.appendChild(go); }
     box.appendChild(act);
     box.appendChild(el('p', 'note', tr('التوصيل ٢ دينار لكل مناطق الكويت.', 'Delivery is 2 KWD anywhere in Kuwait.')));
-    var more = el('a', 'qv-more'); more.href = p.b ? '/brands/' + p.b + '/' : p.t ? '/offers/' + p.t + '/' : p.o ? '/outdoor/' : '/shop/';
+    var more = el('a', 'qv-more'); more.href = p.o ? '/outdoor/' : '/shop/';
     more.textContent = tr('ألعاب مشابهة', 'Similar toys') + (lang === 'ar' ? ' ←' : ' →'); box.appendChild(more);
     document.getElementById('qv').hidden = false; document.body.style.overflow = 'hidden';
   }
@@ -1182,7 +1136,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
       $('qv-bg').addEventListener('click', closeQV);
       document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!$('qv').hidden) closeQV(); else if (!$('srch').hidden) closeSearch(); });
     }
-    $('srch-in').placeholder = tr('دوّر على لعبة، براند، أو قسم…', 'Search a toy, brand or section…');
+    $('srch-in').placeholder = tr('دوّر على لعبة أو قسم…', 'Search a toy or section…');
   }
   var start = 'ar';
   try { start = localStorage.getItem('fp-lang') || ((navigator.language || 'ar').slice(0, 2) === 'ar' ? 'ar' : 'en'); } catch (e) {}

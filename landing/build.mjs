@@ -51,13 +51,9 @@ const page = (dir, view, title) => {
 };
 { const html = shopTpl.replace('data-view="all"', 'data-view="home"').replace(/<title>[^<]*<\/title>/, '<title>فز ولعب · أرخص ألعاب الأطفال في الكويت</title>'); writeFileSync(join(here, 'dist', 'index.html'), html); }
 page('birthday', 'birthday', 'عيد ميلاد طفلك');
-page('offers', 'offers', 'العروض');
 page('boys', 'boys', 'ألعاب الأولاد');
 page('girls', 'girls', 'ألعاب البنات');
 page('outdoor', 'outdoor', 'الألعاب الخارجية');
-page('brands', 'brands', 'البراندات');
-for (const b of BRANDS) page(join('brands', b.slug), 'brand:' + b.slug, b.ar);
-for (const t of [2, 3, 5, 10]) page(join('offers', String(t)), 'offer:' + t, t === 2 ? 'عروض الدينارين' : `عروض ${t} دنانير`);
 // Digital business card opened by the NFC card: /card/
 cpSync(join(here, 'card'), join(here, 'dist', 'card'), { recursive: true });
 // The Diwaniya party game is a standalone page served at /diwaniya/.
