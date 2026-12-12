@@ -10,7 +10,7 @@
       <span class="eyebrow">● {{ settings.hero_eyebrow }}</span>
       <h1 class="display">Wear<br>The <em>Game.</em></h1>
       <p>Football jerseys for real fans — national team, club and classic kits with your favorite player's name &amp; number, shipped across the USA.</p>
-      <div class="ctas"><a class="btn accent" href="{{ routes.collections_url }}/types?q=National%20Teams">Shop World Cup Kits</a><a class="btn ghost" href="{{ routes.collections_url }}/types?q=Classic%20Club%20Kits">Classic Kits</a></div>
+      <div class="ctas"><a class="btn accent" href="{{ routes.collections_url }}/all/national-new">Shop World Cup Kits</a><a class="btn ghost" href="{{ routes.collections_url }}/all/national-classic">Classic Kits</a></div>
       <div class="stats"><div><b>5–7</b><span>Day US delivery</span></div><div><b>{{ settings.hero_price }}</b><span>Black Friday price</span></div><div><b>30</b><span>Day returns</span></div></div>
     </div>
     <div class="hero-kits">
@@ -30,20 +30,8 @@
 </div></div>
 
 <section class="block"><div class="wrap">
-  <div class="sec-head"><div><h2 class="display">Shop The Collection</h2><p>Your country, your club, your era.</p></div><a class="more" href="{{ routes.collections_url }}/all">View all</a></div>
-  <div class="tiles">
-    {%- assign groups = 'National Teams|Club Kits|Classic Club Kits|Classic National Kits' | split: '|' -%}
-    {%- assign tags = 'World Cup 2026|Current Season|Previous Seasons|Past Tournaments' | split: '|' -%}
-    {%- assign first = true -%}
-    {%- for g in groups -%}
-      {%- assign list = all | where: 'type', g -%}
-      {%- if list.size > 0 -%}
-      <a class="tile {% if first %}big{% endif %}" href="{{ routes.collections_url }}/types?q={{ g | url_encode }}">
-        <div class="bg">{{ list.first.images.first | image_url: width: 900 | image_tag: class: 'photo', alt: g, loading: 'lazy' }}</div>
-        <small>{{ tags[forloop.index0] }} · {{ list.size }} kit{% if list.size != 1 %}s{% endif %}</small><h3>{{ g }}</h3><span class="go">Shop now {% render 'icon', name: 'arrow' %}</span></a>
-      {%- assign first = false -%}{%- endif -%}
-    {%- endfor -%}
-  </div>
+  <div class="sec-head"><div><h2 class="display">Shop By League</h2><p>Your league, your club, your country.</p></div><a class="more" href="{{ routes.collections_url }}/all">View all</a></div>
+  <div class="league-grid">{% render 'league-list', style: 'tiles' %}</div>
 </div></section>
 
 <div class="marquee"><div class="track">

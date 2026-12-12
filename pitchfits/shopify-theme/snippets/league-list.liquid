@@ -1,0 +1,28 @@
+{%- comment -%}
+  The PitchFits store sections. Products join a section through a tag (e.g. league-spain).
+  style: 'nav-clubs' | 'nav-national' | 'tiles' | 'chips'   active: current tag handle
+{%- endcomment -%}
+{%- liquid
+  assign clubs = 'league-england:England:Premier League clubs:ENG|league-spain:Spain:La Liga clubs:ESP|league-italy:Italy:Serie A clubs:ITA|league-germany:Germany:Bundesliga clubs:GER|league-france:France:Ligue 1 clubs:FRA|league-arab:Arab Leagues:Saudi, UAE, Qatar & more:ARB|league-other:Rest of World:Brazil, USA & more:ROW' | split: '|'
+  assign nationals = 'national-new:National Teams 2026:World Cup 2026 kits:NEW|national-classic:Classic National Teams:Past tournaments:OLD' | split: '|'
+  case style
+    when 'nav-clubs'
+      assign list = clubs
+    when 'nav-national'
+      assign list = nationals
+    else
+      assign list = clubs | concat: nationals
+  endcase
+-%}
+{%- for item in list -%}
+  {%- assign f = item | split: ':' -%}
+  {%- assign url = routes.collections_url | append: '/all/' | append: f[0] -%}
+  {%- case style -%}
+    {%- when 'tiles' -%}
+      <a class="league-tile" href="{{ url }}">{% render 'league-badge', handle: f[0] %}<b>{{ f[1] }}</b><small>{{ f[2] }}</small></a>
+    {%- when 'chips' -%}
+      <a href="{{ url }}" class="{% if active == f[0] %}on{% endif %}">{{ f[1] }}</a>
+    {%- else -%}
+      <a href="{{ url }}" class="league-link">{% render 'league-badge', handle: f[0] %}<span>{{ f[1] }}</span></a>
+  {%- endcase -%}
+{%- endfor -%}

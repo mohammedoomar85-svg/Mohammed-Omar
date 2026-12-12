@@ -23,7 +23,7 @@
   assign print_opt = product.options_with_values | where: 'name', 'Print' | first
 -%}
 <div class="wrap">
-  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.collections_url }}/types?q={{ product.type | url_encode }}">{{ product.type }}</a> / {{ product.title }}</div>
+  <div class="crumbs"><a href="{{ routes.root_url }}">Home</a> / {%- assign sect = '' -%}{%- for t in product.tags -%}{%- if t contains 'league-' or t contains 'national-' -%}{%- assign sect = t -%}{%- endif -%}{%- endfor -%}{%- if sect != '' -%}<a href="{{ routes.collections_url }}/all/{{ sect }}">{{ product.type }}</a>{%- else -%}<a href="{{ routes.collections_url }}/types?q={{ product.type | url_encode }}">{{ product.type }}</a>{%- endif -%} / {{ product.title }}</div>
   <div class="pdp" id="pdp">
     <div class="gallery">
       <div class="main has-photo"><div class="badges">{% if off > 0 %}<span class="badge sale">-{{ off }}%</span>{% endif %}{% if badge != '' %}<span class="badge hot">{{ badge }}</span>{% endif %}</div>

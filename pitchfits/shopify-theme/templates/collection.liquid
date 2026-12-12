@@ -1,19 +1,46 @@
 {%- liquid
+  assign tag = current_tags.first
   assign title = collection.title
-  if collection.handle == 'types' or collection.handle == 'vendors'
-    assign title = current_tags | default: collection.title
-  endif
+  assign sub = 'PitchFits'
   if collection.handle == 'all'
     assign title = 'All Jerseys'
+    assign sub = 'Every kit in the store'
   endif
+  case tag
+    when 'league-england'
+      assign title = 'England'
+      assign sub = 'Premier League clubs'
+    when 'league-spain'
+      assign title = 'Spain'
+      assign sub = 'La Liga clubs'
+    when 'league-italy'
+      assign title = 'Italy'
+      assign sub = 'Serie A clubs'
+    when 'league-germany'
+      assign title = 'Germany'
+      assign sub = 'Bundesliga clubs'
+    when 'league-france'
+      assign title = 'France'
+      assign sub = 'Ligue 1 clubs'
+    when 'league-arab'
+      assign title = 'Arab Leagues'
+      assign sub = 'Saudi, UAE, Qatar & more'
+    when 'league-other'
+      assign title = 'Rest of World'
+      assign sub = 'Brazil, USA & more'
+    when 'national-new'
+      assign title = 'National Teams 2026'
+      assign sub = 'World Cup 2026 kits'
+    when 'national-classic'
+      assign title = 'Classic National Teams'
+      assign sub = 'Past tournaments'
+  endcase
 -%}
-{%- assign q = '' -%}{%- if collection.handle == 'types' or collection.handle == 'vendors' -%}{%- assign q = collection.title -%}{%- endif -%}
-<section class="col-hero"><div class="wrap"><p class="hero-tag">{% if collection.handle == 'all' %}Every kit in the store{% else %}PitchFits{% endif %}</p><h1 class="display">{{ q | default: title }}</h1></div></section>
+<section class="col-hero"><div class="wrap league-hero">{% if tag %}{% render 'league-badge', handle: tag %}{% endif %}<div><p class="hero-tag">{{ sub }}</p><h1 class="display">{{ title }}</h1></div></div></section>
 <div class="wrap">
   <div class="toolbar"><div class="chips">
-    <a href="{{ routes.collections_url }}/all" class="{% if collection.handle == 'all' %}on{% endif %}">All</a>
-    {%- assign groups = 'National Teams|Club Kits|Classic Club Kits|Classic National Kits' | split: '|' -%}
-    {%- for g in groups -%}{%- assign n = collections.all.products | where: 'type', g -%}{%- if n.size > 0 -%}<a href="{{ routes.collections_url }}/types?q={{ g | url_encode }}" class="{% if q == g %}on{% endif %}">{{ g }}</a>{%- endif -%}{%- endfor -%}
+    <a href="{{ routes.collections_url }}/all" class="{% if collection.handle == 'all' and tag == blank %}on{% endif %}">All</a>
+    {% render 'league-list', style: 'chips', active: tag %}
   </div></div>
   {%- paginate collection.products by 48 -%}
   {%- assign teams = collection.products | map: 'vendor' | uniq | sort -%}
@@ -24,7 +51,7 @@
       {%- for s in sorts -%}{%- assign kv = s | split: ':' -%}<option value="{{ kv[0] }}" {% if collection.sort_by == kv[0] %}selected{% endif %}>{{ kv[1] }}</option>{%- endfor -%}
     </select></div>
   <div class="grid" id="colGrid" style="padding-bottom:40px">
-    {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- else -%}<p class="empty" style="grid-column:1/-1">No products here yet. <a href="{{ routes.collections_url }}/all" style="text-decoration:underline">See all jerseys</a></p>{%- endfor -%}
+    {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- else -%}<p class="empty" style="grid-column:1/-1">New kits for this section are coming soon. <a href="{{ routes.collections_url }}/all" style="text-decoration:underline">See all jerseys</a></p>{%- endfor -%}
   </div>
   {%- if paginate.pages > 1 -%}<div style="text-align:center;padding-bottom:60px">{{ paginate | default_pagination }}</div>{%- endif -%}
   {%- endpaginate -%}

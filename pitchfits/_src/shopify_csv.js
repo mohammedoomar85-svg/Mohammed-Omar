@@ -8,6 +8,19 @@ const { STORE, PRODUCTS } = window;
 const IMG_BASE = "https://pitchfits.mohammedoomar85.workers.dev/";
 const TYPE = { national: "National Teams", clubs: "Club Kits", "classic-clubs": "Classic Club Kits", "classic-national": "Classic National Kits" };
 const SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
+// Store sections (tags the theme reads). Add new clubs here.
+const TEAM_LEAGUE = {
+  "Real Madrid": "league-spain", "Barcelona": "league-spain", "Atletico Madrid": "league-spain",
+  "Manchester United": "league-england", "Manchester City": "league-england", "Liverpool": "league-england", "Arsenal": "league-england", "Chelsea": "league-england", "Tottenham": "league-england",
+  "Juventus": "league-italy", "AC Milan": "league-italy", "Inter Milan": "league-italy", "Napoli": "league-italy", "Roma": "league-italy",
+  "Bayern Munich": "league-germany", "Borussia Dortmund": "league-germany",
+  "Paris Saint-Germain": "league-france", "Marseille": "league-france",
+  "Al Nassr": "league-arab", "Al Hilal": "league-arab", "Al Ittihad": "league-arab", "Al Ahli": "league-arab",
+  "Santos": "league-other", "Inter Miami": "league-other"
+};
+const sectionOf = p => p.collections.includes("national") ? "national-new"
+  : p.collections.includes("classic-national") ? "national-classic"
+  : p.league || TEAM_LEAGUE[p.team] || "league-other";
 const PRINTS = [
   { value: "As Pictured", add: 0, code: "AP" },
   { value: "No Name/Number", add: 0, code: "BL" },
@@ -25,7 +38,7 @@ const money = n => n.toFixed(2);
 
 for (const p of PRODUCTS) {
   const type = TYPE[p.collections.find(c => TYPE[c])];
-  const tags = [`season:${p.season}`, p.print && `print-name:${p.print.name}`, p.print && `print-number:${p.print.number}`,
+  const tags = [sectionOf(p), `season:${p.season}`, p.print && `print-name:${p.print.name}`, p.print && `print-number:${p.print.number}`,
     p.badge && `badge:${p.badge}`, p.collections.includes("new") && "new", p.team].filter(Boolean).join(", ");
   const shown = p.print ? `<p>Shown with <strong>${p.print.name} #${p.print.number}</strong>. Choose "As pictured" to get it exactly like the photos, a clean jersey with no name or number, or your own name and number.</p>` : "";
   const body = shown + ((p.details || []).length ? "<ul>" + p.details.map(d => `<li>${d}</li>`).join("") + "</ul>" : "");
