@@ -21,7 +21,6 @@ const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.j
   if (p.was) o.was = p.was;
   if (p.b) o.b = p.b;
   if (p.o) o.o = 1;
-  if (p.car) o.c = 1; // cars section
   if (p.k) o.k = p.k;
   if (p.n > 1) o.n = p.n; // extra photos: p/<id>-2.jpg, p/<id>-3.jpg …
   if (p.age) o.age = p.age;
@@ -42,7 +41,6 @@ page('birthday', 'birthday', 'عيد ميلاد طفلك');
 page('boys', 'boys', 'ألعاب الأولاد');
 page('girls', 'girls', 'ألعاب البنات');
 page('outdoor', 'outdoor', 'الألعاب الخارجية');
-page('cars', 'cars', 'ألعاب السيارات');
 page('learning', 'learning', 'الألعاب التعليمية');
 // Digital business card opened by the NFC card: /card/
 cpSync(join(here, 'card'), join(here, 'dist', 'card'), { recursive: true });
