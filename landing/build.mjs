@@ -15,19 +15,6 @@ for (const f of ['favicon.svg', 'favicon.png', 'logo.png', 'apple-touch-icon.png
 cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
 
 // Store catalog: public fields only (our cost and the supplier source stay in catalog/products.json).
-const BRANDS = [
-  { slug: 'batman', bg: '#111111', fg: '#FFD200', logo: 'batman.png', ar: 'باتمان وأبطال DC', en: 'Batman & DC heroes' },
-  { slug: 'barbie', bg: '#E0218A', fg: '#FFFFFF', logo: 'barbie.png', ar: 'باربي', en: 'Barbie' },
-  { slug: 'gabby', bg: '#7B3FA0', fg: '#FFD1EC', logo: 'gabby.png', ar: 'بيت غابي', en: "Gabby's Dollhouse" },
-  { slug: 'pawpatrol', bg: '#1C4FA1', fg: '#FFFFFF', logo: 'pawpatrol.png', ar: 'باو باترول', en: 'Paw Patrol' },
-  { slug: 'stitch', bg: '#2F7FD0', fg: '#FFFFFF', logo: 'stitch.png', ar: 'ستيتش', en: 'Stitch' },
-  { slug: 'mario', bg: '#E52521', fg: '#FFFFFF', logo: 'mario.png', ar: 'سوبر ماريو', en: 'Super Mario' },
-  { slug: 'sonic', bg: '#1B4DB1', fg: '#FFD200', logo: 'sonic.png', ar: 'سونيك', en: 'Sonic' },
-  { slug: 'hellokitty', bg: '#FFFFFF', fg: '#E60033', logo: 'hellokitty.png', ar: 'هيلو كيتي وأصدقاؤها', en: 'Hello Kitty & friends' },
-  { slug: 'miraculous', bg: '#D7262E', fg: '#FFFFFF', logo: 'miraculous.png', ar: 'ميراكولس', en: 'Miraculous' },
-  { slug: 'godzilla', bg: '#16302A', fg: '#9BE15D', logo: 'godzilla.png', ar: 'غودزيلا وكونغ', en: 'Godzilla x Kong' },
-  { slug: 'monsterjam', bg: '#111111', fg: '#FF8A00', logo: 'monsterjam.png', ar: 'مونستر جام', en: 'Monster Jam' },
-];
 const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.json'), 'utf8')).map((p) => {
   const o = { id: p.id, ar: p.ar, en: p.en, price: p.price, g: p.g || 'bg' };
   if (p.t) o.t = p.t;
@@ -40,7 +27,7 @@ const products = JSON.parse(readFileSync(join(here, '..', 'catalog', 'products.j
   if (p.s && p.s.length) o.s = p.s; // toy sections (building, remote control …) for the filter chips
   return o;
 });
-writeFileSync(join(here, 'dist', 'shop', 'catalog.js'), 'window.FP_CATALOG = ' + JSON.stringify({ brands: BRANDS, products }) + ';\n');
+writeFileSync(join(here, 'dist', 'shop', 'catalog.js'), 'window.FP_CATALOG = ' + JSON.stringify({ products }) + ';\n');
 
 // One template, many store pages: each gets its own view and title.
 const shopTpl = readFileSync(join(here, 'shop', 'index.html'), 'utf8');

@@ -542,9 +542,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   // Every product sits in one price tier (2, 3, 5 or 10 KWD). `was` is the usual shop price, when we know it.
   // Our own cost is never put on this page.
   var DELIVERY = 2;
-  var TIERS = [2, 3, 5, 10];
-  var CAT = window.FP_CATALOG || { products: [], brands: [] };
-  var P = CAT.products, BRANDS = CAT.brands;
+  var CAT = window.FP_CATALOG || { products: [] };
+  var P = CAT.products;
   var VIEW = document.getElementById('page').getAttribute('data-view') || 'all';
   var KINDS = [
     { id: 'bike', ar: 'دراجات ولوازمها', en: 'Bikes & accessories' },
@@ -567,8 +566,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function tierName(t) { return lang === 'ar' ? (t === 2 ? 'عروض الدينارين' : 'عروض الـ ' + digits(t) + ' دنانير') : t + ' KWD deals'; }
-  function brandOf(slug) { for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i].slug === slug) return BRANDS[i]; return null; }
   function tr(ar, en) { return lang === 'ar' ? ar : en; }
   var NAV = [
     { href: '/', v: 'home', ar: 'الرئيسية', en: 'Home' },
@@ -590,35 +587,16 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   }
 
   function viewInfo() {
-    var b;
     if (VIEW === 'birthday') return { ar: 'سجّل عيد ميلاد طفلك', en: 'Add your child\'s birthday', lar: 'ونرسل له هدية أو خصم بيوم ميلاده 🎁', len: 'and we\'ll send a gift or a discount on the day 🎁' };
     if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'ابحث، أو تصفّح حسب القسم.', len: 'Search, or browse by section.' };
-    if (VIEW === 'offers') return { ar: 'العروض', en: 'Deals', lar: 'أسعار ثابتة: كل لعبة في القسم بنفس السعر.', len: 'Fixed prices: every toy in a section costs the same.' };
     if (VIEW === 'boys') return { ar: 'ألعاب الأولاد', en: 'Boys\' toys', lar: 'سيارات، وأبطال، ودراجات، وكل اللي يحبه الولد.', len: 'Cars, heroes, bikes and everything boys love.' };
     if (VIEW === 'girls') return { ar: 'ألعاب البنات', en: 'Girls\' toys', lar: 'دمى، وباربي، وبيت غابي، ومطابخ، وكل اللي تحبه البنت.', len: 'Dolls, Barbie, Gabby\'s Dollhouse, kitchens and more.' };
     if (VIEW === 'outdoor') return { ar: 'الألعاب الخارجية', en: 'Outdoor toys', lar: 'دراجات، وسكوترات، وسيارات شحن، وزحاليق، ومراجيح، وترامبولين.', len: 'Bikes, scooters, ride-on cars, slides, swings and trampolines.' };
-    if (VIEW === 'brands') return { ar: 'البراندات', en: 'Brands', lar: 'ألعاب أصلية من الوكلاء المعتمدين في الكويت.', len: 'Genuine toys from authorised distributors in Kuwait.' };
-    if (VIEW.indexOf('brand:') === 0 && (b = brandOf(VIEW.slice(6)))) return { ar: b.ar, en: b.en, lar: 'ألعاب ' + b.ar + ' الأصلية.', len: 'Genuine ' + b.en + ' toys.' };
-    if (VIEW.indexOf('offer:') === 0) { var t = +VIEW.slice(6); return { ar: t === 2 ? 'كل شي بدينارين' : 'كل شي بـ ' + digits(t) + ' دنانير', en: 'Everything at ' + t + ' KWD', lar: 'كل الألعاب في هالقسم بنفس السعر.', len: 'Every toy in this section costs the same.' }; }
     return { ar: 'كل الألعاب', en: 'All toys', lar: 'كل ألعاب المتجر في مكان واحد. استخدم الفلتر عشان تلقى اللي يناسبك.', len: 'Every toy in one place. Use the filters to find the right one.' };
   }
 
   function fmt(n) { var s = String(Math.round(n * 1000) / 1000); return lang === 'ar' ? digits(s) + ' د.ك' : s + ' KWD'; }
   function img(id, cls) { var i = el('img', cls); i.src = '/shop/p/' + id + '.jpg'; i.alt = ''; i.loading = 'lazy'; return i; }
-
-  // Brand logo: the official file in /shop/brands/<slug>.png when we have it, else the name on the brand's colours.
-  function brandLogo(b, cls) {
-    var box = el('div', 'blogo ' + (cls || ''));
-    box.style.setProperty('--bbg', b.bg || '#1B2A4A'); box.style.setProperty('--bfg', b.fg || '#fff');
-    box.appendChild(el('span', 'bname', b.en));
-    if (b.logo) {
-      var i = el('img'); i.alt = b.en; i.src = '/shop/brands/' + b.logo;
-      i.onload = function () { box.classList.add('has-img'); };
-      i.onerror = function () { i.remove(); };
-      box.appendChild(i);
-    }
-    return box;
-  }
 
   function blockTitle(text, href, more) {
     var h = el('div', 'btitle'); h.appendChild(el('h2', null, text));
@@ -680,8 +658,6 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (VIEW === 'boys') return P.filter(function (p) { return p.g.indexOf('b') >= 0; });
     if (VIEW === 'girls') return P.filter(function (p) { return p.g.indexOf('g') >= 0; });
     if (VIEW === 'outdoor') return P.filter(function (p) { return p.o; });
-    if (VIEW.indexOf('brand:') === 0) { var s = VIEW.slice(6); return P.filter(function (p) { return p.b === s; }); }
-    if (VIEW.indexOf('offer:') === 0) { var t = +VIEW.slice(6); return P.filter(function (p) { return p.t === t; }); }
     return P.slice();
   }
   function filtered(list) {
@@ -709,11 +685,10 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   }
   function toolbar() {
     var bar = el('div', 'toolbar');
-    var isOffer = VIEW.indexOf('offer:') === 0;
     if (VIEW === 'outdoor') bar.appendChild(chipRow(KINDS_ALL, 'kind'));
     var secRow = chipRow(SECS, 'sec'); if (secRow.children.length > 2) bar.appendChild(secRow);
-    if (!isOffer) bar.appendChild(chipRow(BANDS, 'band'));
-    if (!isOffer) {
+    bar.appendChild(chipRow(BANDS, 'band'));
+    {
       var sel = el('select', 'sort'); sel.setAttribute('aria-label', tr('ترتيب', 'Sort'));
       [['fit', 'الأنسب', 'Recommended'], ['low', 'الأرخص أولاً', 'Lowest price'], ['high', 'الأغلى أولاً', 'Highest price']].forEach(function (o) { var op = new Option(tr(o[1], o[2]), o[0]); sel.appendChild(op); });
       sel.value = state.sort; sel.addEventListener('change', function () { state.sort = sel.value; renderGrid(); });
@@ -836,7 +811,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function searchList(q) {
     var words = norm(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
     return P.filter(function (p) {
-      var b = brandOf(p.b), hay = norm(p.ar + ' ' + p.en + ' ' + (b ? b.ar + ' ' + b.en : '') + (p.o ? ' خارجيه outdoor' : '') + (p.t ? ' عرض عروض deal' : ''));
+      var hay = norm(p.ar + ' ' + p.en + (p.o ? ' خارجيه outdoor' : ''));
       return words.every(function (w) { return hay.indexOf(w) >= 0 || (SYN[w] && p.g.indexOf(SYN[w]) >= 0); });
     });
   }
