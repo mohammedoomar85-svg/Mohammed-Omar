@@ -80,7 +80,7 @@
       <header class="header">
         <div class="wrap">
           <button class="icon-btn menu-btn" data-open="mnav" aria-label="Menu">${I.menu}</button>
-          <a href="index.html" class="logo">PITCH<b>FITS</b></a>
+          <a href="index.html" class="logo">PITCHFITS</a>
           <nav class="nav">${navLinks}
             <div class="dd"><a href="collection.html?c=classic">Classic Kits ▾</a>
               <div class="dd-menu"><a href="collection.html?c=classic-clubs">Classic Club Kits</a><a href="collection.html?c=classic-national">Classic National Kits</a></div></div>
@@ -96,7 +96,7 @@
         <div class="search-bar"><div class="wrap"><form action="collection.html"><input name="q" type="search" placeholder="Search teams, players, seasons..." autocomplete="off"></form></div></div>
       </header>
       <div class="mnav" id="mnav"><div class="shade" data-close></div><div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="logo">PITCH<b>FITS</b></span><button class="icon-btn" data-close aria-label="Close">${I.close}</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="logo">PITCHFITS</span><button class="icon-btn" data-close aria-label="Close">${I.close}</button></div>
         ${navLinks}<a href="collection.html?c=classic-clubs">Classic Club Kits</a><a href="collection.html?c=classic-national">Classic National Kits</a>
         <a href="index.html#custom">Customize</a><a href="collection.html?c=sale" style="color:var(--sale)">Sale</a>
       </div></div>`;
@@ -108,7 +108,7 @@
       </div></section>
       <footer class="footer"><div class="wrap">
         <div class="cols">
-          <div><div class="logo">PITCH<b>FITS</b></div><p>Football jerseys for fans across the USA. Club, national team and classic kits, delivered to your door.</p>
+          <div><div class="logo">PITCHFITS</div><p>Football jerseys for fans across the USA. Club, national team and classic kits, delivered to your door.</p>
             <div class="social"><a href="${S.instagram}" aria-label="Instagram">${I.ig}</a><a href="${S.tiktok}" aria-label="TikTok">${I.tt}</a></div></div>
           <div><h4>Shop</h4><a href="collection.html?c=new">New Arrivals</a>${P.some(p => p.collections.includes("clubs")) ? `<a href="collection.html?c=clubs">Club Kits</a>` : ""}<a href="collection.html?c=national">National Teams</a><a href="collection.html?c=classic-clubs">Classic Club Kits</a><a href="collection.html?c=classic-national">Classic National Kits</a><a href="collection.html?c=sale">Sale</a></div>
           <div><h4>Help</h4><a href="track.html">Track Your Order</a><a href="shipping.html">Shipping Policy</a><a href="returns.html">Returns &amp; Refunds</a><a href="size-guide.html">Size Guide</a><a href="faq.html">FAQ</a></div>
