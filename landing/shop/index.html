@@ -305,6 +305,13 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .cat-row b { font-family: var(--font-display); font-size: 1.15rem; }
 .cat-row .arrow { font-weight: 800; font-size: 1.2rem; }
 .c-boys { background: var(--sea); } .c-girls { background: var(--coral); } .c-out { background: var(--leaf); } .c-all { background: var(--plum); }
+.c-cars { background: var(--sun); color: #2B1D14; } .c-learn { background: var(--leaf); }
+.cats .cat { align-items: center; justify-content: center; text-align: center; padding: 18px 10px 16px; gap: 10px; }
+.cat-logo { width: 96px; height: 96px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }
+.cat-logo svg { width: 70px; height: 70px; }
+.c-boys .cat-logo { color: var(--sea); } .c-girls .cat-logo { color: var(--coral); } .c-cars .cat-logo { color: var(--coral); } .c-learn .cat-logo { color: var(--leaf); }
+.cat-name { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; }
+@media (max-width: 640px) { .cat-logo { width: 84px; height: 84px; } .cat-logo svg { width: 60px; height: 60px; } .cat-name { font-size: 1.1rem; } }
 .bgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .bcell { text-decoration: none; border-radius: 18px; border: 2px solid var(--line); padding: 4px; background: var(--surface); }
 .bcell .blogo.small { width: 100%; height: 64px; }
@@ -397,7 +404,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     <div class="foot-links">
       <a href="/boys/"><span lang="ar">الأولاد</span><span lang="en">Boys</span></a>
       <a href="/girls/"><span lang="ar">البنات</span><span lang="en">Girls</span></a>
-      <a href="/outdoor/"><span lang="ar">ألعاب خارجية</span><span lang="en">Outdoor</span></a>
+      <a href="/cars/"><span lang="ar">ألعاب السيارات</span><span lang="en">Cars</span></a>
+      <a href="/learning/"><span lang="ar">ألعاب تعليمية</span><span lang="en">Learning</span></a>
       <a href="/play/"><span lang="ar">ألعاب مجانية لطفلك</span><span lang="en">Free games</span></a>
     </div>
     <p><span lang="ar">أسئلة؟</span><span lang="en">Questions?</span>
@@ -571,7 +579,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     { href: '/', v: 'home', ar: 'الرئيسية', en: 'Home' },
     { href: '/boys/', v: 'boys', ar: 'الأولاد', en: 'Boys' },
     { href: '/girls/', v: 'girls', ar: 'البنات', en: 'Girls' },
-    { href: '/outdoor/', v: 'outdoor', ar: 'ألعاب خارجية', en: 'Outdoor' },
+    { href: '/cars/', v: 'cars', ar: 'السيارات', en: 'Cars' },
+    { href: '/learning/', v: 'learning', ar: 'تعليمية', en: 'Learning' },
     { href: '/shop/', v: 'all', ar: 'كل الألعاب', en: 'All toys' }
   ];
   function isOn(n) { return VIEW === n.v; }
@@ -591,6 +600,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (VIEW === 'home') return { ar: 'ألعاب أطفال بأرخص الأسعار في الكويت', en: 'Kids\' toys at the lowest prices in Kuwait', lar: 'ابحث، أو تصفّح حسب القسم.', len: 'Search, or browse by section.' };
     if (VIEW === 'boys') return { ar: 'ألعاب الأولاد', en: 'Boys\' toys', lar: 'سيارات، وأبطال، ودراجات، وكل اللي يحبه الولد.', len: 'Cars, heroes, bikes and everything boys love.' };
     if (VIEW === 'girls') return { ar: 'ألعاب البنات', en: 'Girls\' toys', lar: 'دمى، وباربي، وبيت غابي، ومطابخ، وكل اللي تحبه البنت.', len: 'Dolls, Barbie, Gabby\'s Dollhouse, kitchens and more.' };
+    if (VIEW === 'cars') return { ar: 'ألعاب السيارات', en: 'Car toys', lar: 'سيارات شحن، ولاسلكي، ومضامير، وشاحنات، ودراجات نارية.', len: 'Ride-on cars, remote control, tracks, trucks and motorbikes.' };
+    if (VIEW === 'learning') return { ar: 'الألعاب التعليمية', en: 'Learning toys', lar: 'مكعبات وتركيب، ورسم وتلوين، وبيانو، وألعاب تنمّي مهارات طفلك.', len: 'Building blocks, drawing, pianos and toys that grow skills.' };
     if (VIEW === 'outdoor') return { ar: 'الألعاب الخارجية', en: 'Outdoor toys', lar: 'دراجات، وسكوترات، وسيارات شحن، وزحاليق، ومراجيح، وترامبولين.', len: 'Bikes, scooters, ride-on cars, slides, swings and trampolines.' };
     return { ar: 'كل الألعاب', en: 'All toys', lar: 'كل ألعاب المتجر في مكان واحد. استخدم الفلتر عشان تلقى اللي يناسبك.', len: 'Every toy in one place. Use the filters to find the right one.' };
   }
@@ -605,20 +616,27 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   }
   function collage(ids) { var c = el('div', 'collage'); ids.forEach(function (id) { if (byId[id]) c.appendChild(img(id)); }); return c; }
 
+  var ICONS = {
+    boys: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="17" fill="#FFD9B8"/><path d="M14 31c0-11 8-18 18-18s18 7 18 18H14z" fill="currentColor"/><path d="M44 31h11c1 0 2 1 1 2-2 2-6 3-12 3z" fill="currentColor"/><circle cx="26" cy="38" r="2.4" fill="#2B1D14"/><circle cx="38" cy="38" r="2.4" fill="#2B1D14"/><path d="M26 45q6 5 12 0" stroke="#2B1D14" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>',
+    girls: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="34" r="7" fill="currentColor"/><circle cx="51" cy="34" r="7" fill="currentColor"/><circle cx="32" cy="35" r="17" fill="#FFD9B8"/><path d="M15 33c0-11 7-19 17-19s17 8 17 19c-6-1-12-5-15-10-3 5-10 9-19 10z" fill="currentColor"/><path d="M40 12l7-5v10zM40 12l-7-5v10z" fill="#FFCC3D"/><circle cx="40" cy="12" r="2.5" fill="#FFCC3D"/><circle cx="26" cy="38" r="2.4" fill="#2B1D14"/><circle cx="38" cy="38" r="2.4" fill="#2B1D14"/><path d="M26 45q6 5 12 0" stroke="#2B1D14" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="43" r="2.2" fill="#F7A1A1"/><circle cx="42" cy="43" r="2.2" fill="#F7A1A1"/></svg>',
+    cars: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40v-6c0-2 1-3 3-4l6-2 6-8c1-1 2-2 4-2h12c2 0 3 1 4 2l7 8h4c3 0 5 2 5 5v7c0 1-1 2-2 2H10c-1 0-2-1-2-2z" fill="currentColor"/><path d="M25 21h7v8H19zM35 21h5l6 8H35z" fill="#DCEBFA"/><circle cx="20" cy="42" r="7" fill="#2B1D14"/><circle cx="20" cy="42" r="3" fill="#fff"/><circle cx="46" cy="42" r="7" fill="#2B1D14"/><circle cx="46" cy="42" r="3" fill="#fff"/><rect x="51" y="33" width="5" height="3" rx="1.5" fill="#FFCC3D"/></svg>',
+    learning: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="34" width="22" height="22" rx="4" fill="currentColor"/><rect x="33" y="34" width="22" height="22" rx="4" fill="#3D8FDF"/><rect x="20" y="10" width="22" height="22" rx="4" fill="#EF3B3B"/><text x="18" y="51" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">ب</text><text x="44" y="51" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">ت</text><text x="31" y="27" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tajawal, sans-serif">أ</text></svg>'
+  };
+  function isCar(p) { return !!p.c; }
+  function isLearning(p) { var s = p.s || []; return s.indexOf('edu') >= 0 || s.indexOf('build') >= 0; }
   var CATS = [
-    { href: '/boys/', cls: 'c-boys', ar: 'ألعاب الأولاد', en: 'Boys', pick: function (p) { return p.g.indexOf('b') >= 0; } },
-    { href: '/girls/', cls: 'c-girls', ar: 'ألعاب البنات', en: 'Girls', pick: function (p) { return p.g.indexOf('g') >= 0; } },
-    { href: '/outdoor/', cls: 'c-out', ar: 'ألعاب خارجية', en: 'Outdoor', pick: function (p) { return p.o; } },
-    { href: '/shop/', cls: 'c-all', ar: 'كل الألعاب', en: 'All toys', pick: function () { return true; } }
+    { href: '/boys/', v: 'boys', cls: 'c-boys', ar: 'ألعاب أولاد', en: 'Boys' },
+    { href: '/girls/', v: 'girls', cls: 'c-girls', ar: 'ألعاب بنات', en: 'Girls' },
+    { href: '/cars/', v: 'cars', cls: 'c-cars', ar: 'ألعاب سيارات', en: 'Cars' },
+    { href: '/learning/', v: 'learning', cls: 'c-learn', ar: 'ألعاب تعليمية', en: 'Learning' }
   ];
   function catTiles() {
     var wrap = el('div', 'cats');
     CATS.forEach(function (c) {
       var a = el('a', 'cat ' + c.cls); a.href = c.href;
-      var ids = P.filter(c.pick).slice(0, 3).map(function (p) { return p.id; });
-      if (ids.length) a.appendChild(collage(ids));
-      var row = el('div', 'cat-row'); row.appendChild(el('b', null, c[lang])); row.appendChild(el('span', 'arrow', lang === 'ar' ? '←' : '→'));
-      a.appendChild(row); wrap.appendChild(a);
+      var logo = el('span', 'cat-logo'); logo.innerHTML = ICONS[c.v]; a.appendChild(logo);
+      a.appendChild(el('b', 'cat-name', c[lang]));
+      wrap.appendChild(a);
     });
     return wrap;
   }
@@ -657,6 +675,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (VIEW === 'boys') return P.filter(function (p) { return p.g.indexOf('b') >= 0; });
     if (VIEW === 'girls') return P.filter(function (p) { return p.g.indexOf('g') >= 0; });
     if (VIEW === 'outdoor') return P.filter(function (p) { return p.o; });
+    if (VIEW === 'cars') return P.filter(isCar);
+    if (VIEW === 'learning') return P.filter(isLearning);
     return P.slice();
   }
   function filtered(list) {
@@ -798,7 +818,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     if (cart[p.id]) { var go = el('button', 'go', tr('راجع السلة', 'Review cart')); go.type = 'button'; go.addEventListener('click', function () { closeQV(); openCart(true); }); act.appendChild(go); }
     box.appendChild(act);
     box.appendChild(el('p', 'note', tr('التوصيل ٢ دينار لكل مناطق الكويت.', 'Delivery is 2 KWD anywhere in Kuwait.')));
-    var more = el('a', 'qv-more'); more.href = p.o ? '/outdoor/' : '/shop/';
+    var more = el('a', 'qv-more'); more.href = p.c ? '/cars/' : isLearning(p) ? '/learning/' : p.g === 'g' ? '/girls/' : p.g === 'b' ? '/boys/' : '/shop/';
     more.textContent = tr('ألعاب مشابهة', 'Similar toys') + (lang === 'ar' ? ' ←' : ' →'); box.appendChild(more);
     document.getElementById('qv').hidden = false; document.body.style.overflow = 'hidden';
   }
@@ -810,7 +830,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   function searchList(q) {
     var words = norm(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
     return P.filter(function (p) {
-      var hay = norm(p.ar + ' ' + p.en + (p.o ? ' خارجيه outdoor' : ''));
+      var hay = norm(p.ar + ' ' + p.en + (p.o ? ' خارجيه outdoor' : '') + (p.c ? ' سيارات سياره cars car' : '') + (isLearning(p) ? ' تعليميه تعليمي learning' : ''));
       return words.every(function (w) { return hay.indexOf(w) >= 0 || (SYN[w] && p.g.indexOf(SYN[w]) >= 0); });
     });
   }
