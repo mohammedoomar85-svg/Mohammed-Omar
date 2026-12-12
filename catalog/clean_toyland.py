@@ -14,6 +14,7 @@ TEMPLATE = 'catalog/toyland-mark.png'
 
 def main():
     src, out = sys.argv[1], sys.argv[2]
+    no_dots = '--no-dots' in sys.argv  # photos from the website have no slider dots
     img = cv2.imread(src)
     h, w = img.shape[:2]
     mask = np.zeros((h, w), np.uint8)
@@ -44,7 +45,7 @@ def main():
     band[int(h * 0.82):, int(w * 0.28):int(w * 0.72)] = True
     dot &= band
     rows = dot.sum(1)
-    if rows.max() > 20:
+    if rows.max() > 20 and not no_dots:
         y = int(rows.argmax())
         strip = np.zeros_like(dot)
         strip[max(0, y - 22):y + 22] = True
@@ -52,9 +53,10 @@ def main():
         mask |= cv2.dilate(dm, np.ones((9, 9), np.uint8))
 
     clean = cv2.inpaint(img, mask, 6, cv2.INPAINT_TELEA)
-    clean[:28] = 255  # screenshot edge: bits of the page above the photo
+    if not no_dots:
+        clean[:28] = 255  # screenshot edge: bits of the page above the photo
     cv2.imwrite(out, clean)
-    print(out, 'logo score %.2f' % score, 'dots row', int(rows.argmax()) if rows.max() > 20 else None)
+    print(out, 'logo score %.2f' % score, 'dots row', int(rows.argmax()) if rows.max() > 20 and not no_dots else None)
 
 
 if __name__ == '__main__':
