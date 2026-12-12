@@ -392,6 +392,37 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 .qv-th[aria-pressed="true"] { border-color: var(--sea-deep); }
 .qv-th img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .qv-age { margin: 0; color: var(--muted); font-weight: 700; }
+/* Phone sizes: small iPhones / Galaxy (320-390px) and folded phones (280px) */
+.cat-name { white-space: nowrap; }
+@media (max-width: 400px) {
+  .logo .wordmark { height: 54px; }
+  .subnav { top: calc(77px + env(safe-area-inset-top)); }
+  .icon-btn, #lang-btn { width: 36px; min-width: 36px; height: 36px; font-size: .95rem; padding: 0; }
+  .cart-btn { padding: 5px 9px; border-radius: 12px; }
+  .actions { gap: 6px; }
+  .vhero h1 { font-size: 1.4rem; }
+  .cats:not(.prices) .cat-logo { width: 70px; height: 70px; }
+  .cats:not(.prices) .cat-name { font-size: clamp(.78rem, 3.7vw, .95rem); }
+  .cats.prices .cat-logo { width: 74px; height: 74px; }
+  .price-logo strong { font-size: 1.35rem; }
+  .cats.prices .cat-name { font-size: .95rem; }
+  .grid-in { gap: 10px; }
+  .card { border-radius: 18px; }
+  .card .body { padding: 10px 10px 12px; }
+  .card h3 { font-size: .9rem; }
+  .add { padding: 5px 10px; font-size: .88rem; }
+  .sortw .sort { font-size: .88rem; padding: 7px 8px; }
+}
+@media (max-width: 340px) {
+  .wrap { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+  .logo .wordmark { height: 44px; }
+  .subnav { top: calc(67px + env(safe-area-inset-top)); }
+  .top .wrap { gap: 6px; }
+  .cats:not(.prices) .cat-logo { width: 58px; height: 58px; }
+  .cats:not(.prices) .cat-name { font-size: .74rem; }
+  .card .body { padding: 8px; }
+  .price-row { flex-wrap: wrap; }
+}
 </style>
 </head>
 <body>
