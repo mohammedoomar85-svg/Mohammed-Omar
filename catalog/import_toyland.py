@@ -40,7 +40,7 @@ def photos(pid, urls, work):
         out = 'catalog/photos/%s%s.jpg' % (pid, '' if done == 0 else '-%d' % (done + 1))
         try:
             subprocess.run([sys.executable, 'catalog/clean_toyland.py', raw, tmp, '--no-dots'], check=True, capture_output=True)
-            h = subprocess.run([sys.executable, '-c', 'from PIL import Image,sys;print(Image.open(sys.argv[1]).height)', tmp],
+            h = subprocess.run([sys.executable, '-c', 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).height)', tmp],
                                capture_output=True, text=True, check=True).stdout.strip()
             subprocess.run([sys.executable, 'catalog/brand_photo.py', tmp, out, h], check=True, capture_output=True, env=ENV)
             done += 1
@@ -53,8 +53,9 @@ def main():
     scraped, work = json.load(open(sys.argv[1])), sys.argv[2]
     for d in ('raw', 'clean'): os.makedirs(os.path.join(work, d), exist_ok=True)
     cat = json.load(open('catalog/products.json'))
-    have = {norm(p.get('src', {}).get('name')) for p in cat} | {norm(p['en']) for p in cat}
-    have_ar = {p['ar'] for p in cat} | {'سيارة جيب دز'}
+    have = set()  # matching is done before this script (see the skip list)
+    _unused = {norm(p.get('src', {}).get('name')) for p in cat} | {norm(p['en']) for p in cat}
+    have_ar = set()
     new = []
     for s in scraped:
         if NURSERY & set(s['cats']) or not s['ar'] or not s['price'] or not s['imgs']:

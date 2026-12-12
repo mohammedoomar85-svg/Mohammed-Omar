@@ -694,7 +694,18 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   // ---- Listing pages: filters and sort ----
   var BANDS = [{ id: 'all', ar: 'كل الأسعار', en: 'All prices' }, { id: 'u5', max: 5, ar: 'أقل من ٥', en: 'Under 5' }, { id: 'm10', min: 5, max: 10, ar: '٥ – ١٠', en: '5 – 10' }, { id: 'm25', min: 10, max: 25, ar: '١٠ – ٢٥', en: '10 – 25' }, { id: 'o25', min: 25, ar: 'أكثر من ٢٥', en: 'Over 25' }];
   var KINDS_ALL = [{ id: 'all', ar: 'الكل', en: 'All' }].concat(KINDS);
-  var state = { band: 'all', kind: 'all', sort: 'fit' };
+  // Toy sections, so a long list is easy to browse. Only sections that have toys in the current page show.
+  var SECS = [
+    { id: 'all', ar: 'كل الأنواع', en: 'All types' },
+    { id: 'build', ar: 'تركيب ومكعبات', en: 'Building' },
+    { id: 'edu', ar: 'ألعاب تعليمية', en: 'Learning' },
+    { id: 'pretend', ar: 'بيوت ومطابخ', en: 'Houses & kitchens' },
+    { id: 'rc', ar: 'تحكم عن بعد', en: 'Remote control' },
+    { id: 'charge', ar: 'سيارات شحن', en: 'Electric ride-ons' },
+    { id: 'group', ar: 'ألعاب جماعية', en: 'Family games' },
+    { id: 'balloon', ar: 'بالونات وحفلات', en: 'Balloons & parties' }
+  ];
+  var state = { band: 'all', kind: 'all', sec: 'all', sort: 'fit' };
 
   function baseList() {
     if (VIEW === 'boys') return P.filter(function (p) { return p.g.indexOf('b') >= 0; });
@@ -708,6 +719,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var band = BANDS.filter(function (b) { return b.id === state.band; })[0];
     var out = list.filter(function (p) {
       if (VIEW === 'outdoor' && state.kind !== 'all' && p.k !== state.kind) return false;
+      if (state.sec !== 'all' && (p.s || []).indexOf(state.sec) < 0) return false;
       if (band && band.id !== 'all') { if (band.min != null && p.price < band.min) return false; if (band.max != null && p.price >= band.max) return false; }
       return true;
     });
@@ -719,6 +731,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var row = el('div', 'frow');
     items.forEach(function (it) {
       if (it.id !== 'all' && key === 'kind' && !baseList().some(function (p) { return p.k === it.id; })) return;
+      if (it.id !== 'all' && key === 'sec' && !baseList().some(function (p) { return (p.s || []).indexOf(it.id) >= 0; })) return;
       var b = el('button', 'fchip', it[lang]); b.type = 'button'; b.setAttribute('aria-pressed', state[key] === it.id ? 'true' : 'false');
       b.addEventListener('click', function () { state[key] = it.id; renderGrid(); });
       row.appendChild(b);
@@ -729,6 +742,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     var bar = el('div', 'toolbar');
     var isOffer = VIEW.indexOf('offer:') === 0;
     if (VIEW === 'outdoor') bar.appendChild(chipRow(KINDS_ALL, 'kind'));
+    var secRow = chipRow(SECS, 'sec'); if (secRow.children.length > 2) bar.appendChild(secRow);
     if (!isOffer) bar.appendChild(chipRow(BANDS, 'band'));
     if (!isOffer) {
       var sel = el('select', 'sort'); sel.setAttribute('aria-label', tr('ترتيب', 'Sort'));
@@ -748,7 +762,7 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   }
   function emptyState() {
     var d = el('div', 'empty-s'); d.appendChild(el('p', null, tr('ما في ألعاب بهالفلتر. جرّب سعر ثاني.', 'No toys match this filter. Try another price.')));
-    var b = el('button', 'fchip', tr('شيل الفلتر', 'Clear filters')); b.type = 'button'; b.addEventListener('click', function () { state.band = 'all'; state.kind = 'all'; renderGrid(); }); d.appendChild(b);
+    var b = el('button', 'fchip', tr('شيل الفلتر', 'Clear filters')); b.type = 'button'; b.addEventListener('click', function () { state.band = 'all'; state.kind = 'all'; state.sec = 'all'; renderGrid(); }); d.appendChild(b);
     return d;
   }
 
