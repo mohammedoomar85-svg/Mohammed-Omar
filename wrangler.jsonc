@@ -10,5 +10,10 @@
   },
   "assets": {
     "directory": "./landing/dist"
-  }
+  },
+  // Our own domain (bought at GoDaddy, DNS on Cloudflare). Cloudflare makes the DNS records and the https certificate.
+  "routes": [
+    { "pattern": "fizwalaab.com", "custom_domain": true },
+    { "pattern": "www.fizwalaab.com", "custom_domain": true }
+  ]
 }
