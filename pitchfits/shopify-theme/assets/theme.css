@@ -528,3 +528,8 @@ details.acc p, details.acc ul { color: #444; font-size: 14px; margin: 12px 0 0; 
 .league-tile small { align-self: start; }
 @media (max-width: 860px) { .league-grid .league-tile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .league-tile { row-gap: 2px; }
+
+/* league logos (uploaded images) */
+.league-logo { object-fit: contain; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+.league-tile .league-logo { width: 56px; height: 56px; }
+.league-hero .league-logo { border-color: transparent; }

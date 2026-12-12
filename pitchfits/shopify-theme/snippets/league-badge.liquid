@@ -1,4 +1,7 @@
-{%- comment -%} PitchFits league badges: our own flag-colour roundels (no official league logos). Usage: render 'league-badge', handle: 'league-england' {%- endcomment -%}
+{%- comment -%} PitchFits league badges: league logos from theme assets (league-*.png); national sections use drawn star roundels. Usage: render 'league-badge', handle: 'league-england' {%- endcomment -%}
+{%- if handle contains 'league-' -%}
+<img class="league-badge league-logo" src="{{ handle | append: '.png' | asset_url }}" alt="" width="64" height="64" loading="lazy">
+{%- else -%}
 <svg class="league-badge" viewBox="0 0 64 64" aria-hidden="true">
   <defs><clipPath id="lb-{{ handle }}"><circle cx="32" cy="32" r="30"/></clipPath></defs>
   <g clip-path="url(#lb-{{ handle }})">
@@ -17,3 +20,4 @@
   </g>
   <circle cx="32" cy="32" r="30" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>
 </svg>
+{%- endif -%}
