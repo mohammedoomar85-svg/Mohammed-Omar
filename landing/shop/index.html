@@ -414,9 +414,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   .card .body { padding: 8px; }
   .price-row { flex-wrap: wrap; }
 }
-/* Free-delivery ticker, home page only */
-.promo { display: none; direction: ltr; background: #1FA855; color: #fff; overflow: hidden; border-bottom: 3px solid var(--block); }
-.page[data-view="home"] .promo { display: block; }
+/* Free-delivery ticker, on every store page */
+.promo { display: block; direction: ltr; background: #1FA855; color: #fff; overflow: hidden; border-bottom: 3px solid var(--block); }
 .promo-track { display: flex; width: max-content; direction: ltr; animation: promo-move 28s linear infinite; }
 .promo-g { display: flex; flex: none; }
 .promo-i { flex: none; padding: 9px 28px; font-family: var(--font-display); font-weight: 800; font-size: 1rem; white-space: nowrap; direction: rtl; }
