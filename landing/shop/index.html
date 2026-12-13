@@ -438,7 +438,9 @@ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
 /* header */
 header.top { background: #fff; border-bottom: 0; box-shadow: 0 1px 0 var(--line); position: sticky; top: 0; z-index: 15; }
-header.top .wordmark { height: 38px; width: auto; }
+header.top .wordmark { height: 68px; width: auto; display: block; }
+header.top > .wrap:first-child { padding-block: 6px 8px; }
+@media (max-width: 340px) { header.top .wordmark { height: 56px; } }
 header.top .icon-btn, header.top .lang, header.top #lang-btn, header.top #open-cart { background: #fff; border: 1px solid var(--line); box-shadow: none; color: var(--ink); border-radius: 12px; }
 header.top #open-cart { background: var(--brand); color: #fff; border-color: var(--brand); }
 header.top .wa-top { display: none !important; }
@@ -914,6 +916,13 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
     sec.appendChild(blockTitle(title, href, tr('شوف الكل', 'See all')));
     var row = el('div', 'hrow rail-row');
     list.slice(0, 10).forEach(function (p) { row.appendChild(card(p)); });
+    // iPhone Safari may never load lazy photos inside a sideways row: first 3 load now, the rest on first scroll/touch.
+    var imgs = row.querySelectorAll('.ph img'), rest = [];
+    imgs.forEach(function (im, i) { im.removeAttribute('loading'); if (i >= 3) { im.dataset.src = im.src; im.removeAttribute('src'); rest.push(im); } });
+    var loadRest = function () { rest.forEach(function (im) { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } }); rest = []; };
+    row.addEventListener('scroll', loadRest, { passive: true, once: true });
+    row.addEventListener('touchstart', loadRest, { passive: true, once: true });
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { setTimeout(loadRest, 1500); io.disconnect(); } }); io.observe(row); }
     sec.appendChild(row);
     return sec;
   }
@@ -1159,7 +1168,7 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
     var N = p.n > 1 ? p.n : 1, cur = 0, th = null, dots = null;
     for (var k = 1; k <= N; k++) {
       var sl = el('div', 'qv-slide'); var im = el('img'); im.alt = '';
-      im.src = '/shop/p/' + p.id + (k > 1 ? '-' + k : '') + '.jpg'; if (k > 2) im.loading = 'lazy';
+      im.src = '/shop/p/' + p.id + (k > 1 ? '-' + k : '') + '.jpg'; im.decoding = 'async';
       sl.appendChild(im); track.appendChild(sl);
     }
     box.appendChild(ph);
@@ -1180,7 +1189,7 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
       for (var t = 1; t <= N; t++) (function (t) {
         var b = el('button', 'qv-th'); b.type = 'button'; b.setAttribute('aria-label', tr('صورة ', 'Photo ') + t);
         b.setAttribute('aria-pressed', t === 1 ? 'true' : 'false');
-        var i = el('img'); i.src = '/shop/p/' + p.id + (t > 1 ? '-' + t : '') + '.jpg'; i.alt = ''; i.loading = 'lazy'; b.appendChild(i);
+        var i = el('img'); i.src = '/shop/p/' + p.id + (t > 1 ? '-' + t : '') + '.jpg'; i.alt = ''; i.decoding = 'async'; b.appendChild(i);
         b.addEventListener('click', function () { stop(); go(t - 1); });
         th.appendChild(b);
       })(t);

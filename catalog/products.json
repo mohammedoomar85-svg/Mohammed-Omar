@@ -749,7 +749,7 @@
 "id": "tl-671B",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "سيارة فضاء صاروخ مع رائد فضاء",
 "en": "Rocket space car with astronaut",
@@ -764,13 +764,13 @@
 ],
 "age": "3+",
 "n": 3,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-868E18",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "طقم أواني شاي للتلوين مع ألوان",
 "en": "Paint-your-own tea set with paints",
@@ -791,13 +791,13 @@
 "edu"
 ],
 "n": 5,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-868E32",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "طقم أواني شاي أبيض للتلوين",
 "en": "White paint-your-own tea set",
@@ -818,13 +818,13 @@
 "edu"
 ],
 "n": 2,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-868E16",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.75,
 "ar": "طقم أواني شاي للتلوين ١٥ قطعة",
 "en": "Paint-your-own tea set, 15 pieces",
@@ -845,7 +845,7 @@
 "edu"
 ],
 "n": 4,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-MH176",
@@ -939,7 +939,7 @@
 "id": "tl-ZC7108",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "مسدس طلقات فلين أزرق",
 "en": "Blue foam dart blaster",
@@ -954,7 +954,7 @@
 ],
 "age": "7+",
 "n": 4,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-zc7097",
@@ -2953,7 +2953,7 @@
 "id": "tl-GN5027B8",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.25,
 "ar": "عروسة جينا",
 "en": "Jenna fashion doll",
@@ -2972,7 +2972,7 @@
 "pretend"
 ],
 "n": 4,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-WX1623",
@@ -3641,7 +3641,7 @@
 "id": "tl-FC25S2",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "كرة قدم",
 "en": "Football",
@@ -3660,13 +3660,13 @@
 "s": [
 "group"
 ],
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-g707",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "كرة سلة",
 "en": "Basketball",
@@ -3686,7 +3686,7 @@
 "s": [
 "group"
 ],
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-tlg09",
@@ -4453,7 +4453,7 @@
 "id": "tl-868E19",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 2,
 "ar": "طقم شاي للتلوين ١٥ قطعة",
 "en": "Paint-your-own tea set, 15 pieces",
@@ -4472,7 +4472,7 @@
 "edu"
 ],
 "n": 4,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-AC7656",
@@ -6317,7 +6317,7 @@
 "id": "tl-LD06",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.5,
 "ar": "ليت دراجة أمامي",
 "en": "Front bike light",
@@ -6333,13 +6333,13 @@
 "o": true,
 "k": "bike",
 "n": 7,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-A30USB",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.5,
 "ar": "ليت دراجة خلفي ليزر",
 "en": "Rear laser bike light",
@@ -6355,13 +6355,13 @@
 "o": true,
 "k": "bike",
 "n": 3,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-LD15RED",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.5,
 "ar": "ليت دراجة خلفي",
 "en": "Rear bike light",
@@ -6377,7 +6377,7 @@
 "o": true,
 "k": "bike",
 "n": 2,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-TX300",
@@ -6405,7 +6405,7 @@
 "id": "tl-LD109",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.5,
 "ar": "ليت دراجة أمامي صغير",
 "en": "Small front bike light",
@@ -6421,13 +6421,13 @@
 "o": true,
 "k": "bike",
 "n": 3,
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-a11",
 "cost": null,
 "fixed": true,
-"price": 1,
+"price": 1.5,
 "rsp": 1.5,
 "ar": "ليت تاير دراجة",
 "en": "Bike wheel light",
@@ -6442,7 +6442,7 @@
 ],
 "o": true,
 "k": "bike",
-"was": 1.5
+"was": 2
 },
 {
 "id": "tl-P11116",
