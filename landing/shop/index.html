@@ -570,6 +570,16 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
 .qv { z-index: 80 !important; } .bd-modal { z-index: 90 !important; }
 .qv-price .price { color: var(--ink) !important; }
 .qv-more { color: var(--brand) !important; }
+
+/* 25% discount */
+.off-badge { position: absolute; top: 8px; inset-inline-start: 8px; background: #EF3B3B; color: #fff; font-weight: 800; font-size: .78rem; padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(239,59,59,.3); pointer-events: none; }
+.card .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card .price { color: #EF3B3B !important; }
+.card .was, .qv-price .was { color: var(--muted); font-size: .85rem; font-weight: 600; text-decoration: line-through; margin: 0; }
+.qv-price .price { color: #EF3B3B !important; }
+.qv-price .was { font-size: 1.05rem; }
+.off-pill { background: #FFE3E3; color: #D92D2D; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; }
+.qv-card > * { flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -588,7 +598,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
   <div class="wrap top-search"><button class="tsearch" id="top-search" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span lang="ar">دوّر على لعبة…</span><span lang="en">Search toys…</span></button></div>
 </header>
 
-<div class="promo" aria-label="توصيل مجاني لكل طلب من ٢٠ دينار وفوق"><div class="promo-track" aria-hidden="true"><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span></span><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span></span></div></div>
+<div class="promo" aria-label="خصم ٢٥٪ على كل الألعاب، وتوصيل مجاني لكل طلب من ٢٠ دينار وفوق"><div class="promo-track" aria-hidden="true"><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🔥 خصم ٢٥٪ على كل الألعاب</span><span lang="en">🔥 25% off every toy</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🔥 خصم ٢٥٪ على كل الألعاب</span><span lang="en">🔥 25% off every toy</span></span></span><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🔥 خصم ٢٥٪ على كل الألعاب</span><span lang="en">🔥 25% off every toy</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🔥 خصم ٢٥٪ على كل الألعاب</span><span lang="en">🔥 25% off every toy</span></span></span></div></div>
 
 <section class="vhero">
   <span class="floater f1" aria-hidden="true"></span><span class="floater f2" aria-hidden="true"></span><span class="floater f3" aria-hidden="true"></span>
@@ -1033,11 +1043,13 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     ph.addEventListener('click', function () { openQV(p.id); });
     top.appendChild(ph);
     var ctl = el('div', 'ph-ctl'); ctl.appendChild(qtyControl(p, true)); top.appendChild(ctl);
+    if (p.was) top.appendChild(el('span', 'off-badge', tr('خصم ٢٥٪', '25% OFF')));
     c.appendChild(top);
     var body = el('div', 'body');
     var h = el('h3', null, p[lang]); h.addEventListener('click', function () { openQV(p.id); }); body.appendChild(h);
     var row = el('div', 'price-row');
     row.appendChild(el('span', 'price', fmt(p.price)));
+    if (p.was) row.appendChild(el('s', 'was', fmt(p.was)));
     body.appendChild(row);
     c.appendChild(body);
     return c;
@@ -1120,7 +1132,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     box.appendChild(el('h2', 'qv-name', p[lang]));
     if (p.age) box.appendChild(el('p', 'qv-age', tr('العمر: ', 'Ages: ') + (p.age.indexOf('-') > 0 ? (lang === 'ar' ? 'من ' + digits(p.age.split('-')[0]) + ' إلى ' + digits(p.age.split('-')[1]) + ' سنوات' : p.age + ' years') : (lang === 'ar' ? digits(parseInt(p.age, 10)) + '+ سنوات' : p.age + ' years'))));
     var pr = el('div', 'qv-price'); pr.appendChild(el('span', 'price', fmt(p.price)));
-    if (p.was) { pr.appendChild(el('s', 'was', lang === 'ar' ? digits(p.was) : String(p.was))); pr.appendChild(el('span', 'badge save static', tr('وفّر ', 'Save ') + fmt(p.was - p.price))); }
+    if (p.was) { pr.appendChild(el('s', 'was', fmt(p.was))); pr.appendChild(el('span', 'off-pill', tr('خصم ٢٥٪', '25% OFF'))); }
     box.appendChild(pr);
     var act = el('div', 'qv-act'); act.appendChild(qtyControl(p));
     if (cart[p.id]) { var go = el('button', 'go', tr('راجع السلة', 'Review cart')); go.type = 'button'; go.addEventListener('click', function () { closeQV(); openCart(true); }); act.appendChild(go); }
