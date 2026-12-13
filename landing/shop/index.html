@@ -437,7 +437,7 @@ html, body { background: var(--bg); color: var(--ink); }
 body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
 /* header */
-header.top { background: #fff; border-bottom: 0; box-shadow: 0 1px 0 var(--line); position: sticky; top: 0; z-index: 40; }
+header.top { background: #fff; border-bottom: 0; box-shadow: 0 1px 0 var(--line); position: sticky; top: 0; z-index: 15; }
 header.top .wordmark { height: 38px; width: auto; }
 header.top .icon-btn, header.top .lang, header.top #lang-btn, header.top #open-cart { background: #fff; border: 1px solid var(--line); box-shadow: none; color: var(--ink); border-radius: 12px; }
 header.top #open-cart { background: var(--brand); color: #fff; border-color: var(--brand); }
@@ -542,7 +542,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
 .install-x { position: absolute; top: 4px; inset-inline-end: 6px; background: none; border: 0; color: var(--muted); font-size: .9rem; cursor: pointer; padding: 4px; }
 
 /* bottom tab bar */
-.tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+.tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 16; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
 .tab { background: none; border: 0; font: inherit; color: #8A8F9C; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; font-weight: 700; text-decoration: none; padding: 4px 0; cursor: pointer; min-width: 0; }
 .tab svg { width: 25px; height: 25px; }
 .tab[aria-current="page"] { color: var(--brand); }
@@ -551,6 +551,25 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
 .tab-count[hidden] { display: none; }
 @media (min-width: 900px) { .tabbar { inset-inline: auto; left: 50%; transform: translateX(-50%); width: 520px; bottom: 14px; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(31,36,48,.12); } }
 @media (display-mode: standalone) { header.top { padding-top: env(safe-area-inset-top); } }
+
+/* product photo slider */
+.qv-ph { position: relative; display: block !important; overflow: hidden; padding: 0 !important; }
+.qv-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; direction: ltr; }
+.qv-track::-webkit-scrollbar { display: none; }
+.qv-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: grid; place-items: center; }
+.qv-slide img { width: 86%; height: 90%; object-fit: contain; }
+.qv-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; direction: ltr; }
+.qv-dots i { width: 7px; height: 7px; border-radius: 999px; background: #D6D8DE; transition: width .25s, background .25s; }
+.qv-dots i.on { width: 20px; background: var(--brand); }
+/* no arrows: customers swipe */ .qv-nav { display: none !important; position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.92); color: var(--ink); font-size: 1.5rem; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0 0 3px; box-shadow: 0 2px 8px rgba(31,36,48,.12); }
+.qv-prev { left: 8px; } .qv-next { right: 8px; }
+.qv-thumbs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; direction: ltr; }
+.qv-thumbs::-webkit-scrollbar { display: none; }
+.qv-th { flex: none; }
+.qv-th[aria-pressed="true"] { border-color: var(--brand) !important; }
+.qv { z-index: 80 !important; } .bd-modal { z-index: 90 !important; }
+.qv-price .price { color: var(--ink) !important; }
+.qv-more { color: var(--brand) !important; }
 </style>
 </head>
 <body>
@@ -1058,18 +1077,42 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     var p = byId[id]; if (!p) return; qvId = id;
     var box = document.getElementById('qv-card'); box.textContent = '';
     var x = el('button', 'x qv-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', tr('إغلاق', 'Close')); x.addEventListener('click', closeQV); box.appendChild(x);
-    var ph = el('div', 'qv-ph'); var big = img(p.id); ph.appendChild(big); box.appendChild(ph);
-    if (p.n > 1) {
-      var th = el('div', 'qv-thumbs');
-      for (var k = 1; k <= p.n; k++) (function (k) {
-        var src = '/shop/p/' + p.id + (k > 1 ? '-' + k : '') + '.jpg';
-        var b = el('button', 'qv-th'); b.type = 'button'; b.setAttribute('aria-label', tr('صورة ', 'Photo ') + k);
-        if (k === 1) b.setAttribute('aria-pressed', 'true');
-        var i = el('img'); i.src = src; i.alt = ''; b.appendChild(i);
-        b.addEventListener('click', function () { big.src = src; th.querySelectorAll('.qv-th').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); });
+    var ph = el('div', 'qv-ph');
+    var track = el('div', 'qv-track'); ph.appendChild(track);
+    var N = p.n > 1 ? p.n : 1, cur = 0, th = null, dots = null;
+    for (var k = 1; k <= N; k++) {
+      var sl = el('div', 'qv-slide'); var im = el('img'); im.alt = '';
+      im.src = '/shop/p/' + p.id + (k > 1 ? '-' + k : '') + '.jpg'; if (k > 2) im.loading = 'lazy';
+      sl.appendChild(im); track.appendChild(sl);
+    }
+    box.appendChild(ph);
+    function mark(i) {
+      cur = i;
+      if (dots) dots.querySelectorAll('i').forEach(function (d, j) { d.className = j === i ? 'on' : ''; });
+      if (th) th.querySelectorAll('.qv-th').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); if (j === i && x.scrollIntoView) { var r = th.scrollLeft; x.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (th.scrollLeft !== r) {} } });
+    }
+    function go(i) { i = (i + N) % N; track.scrollTo({ left: track.children[i].offsetLeft - track.offsetLeft * 0, behavior: 'smooth' }); mark(i); }
+    if (N > 1) {
+      dots = el('div', 'qv-dots'); for (var d = 0; d < N; d++) dots.appendChild(el('i', d ? '' : 'on')); ph.appendChild(dots);
+      var st; track.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () {
+        var w = track.clientWidth, best = 0, bd = 1e9;
+        for (var j = 0; j < N; j++) { var dd = Math.abs(track.children[j].offsetLeft - track.scrollLeft); if (dd < bd) { bd = dd; best = j; } }
+        if (best !== cur) mark(best);
+      }, 80); }, { passive: true });
+      th = el('div', 'qv-thumbs');
+      for (var t = 1; t <= N; t++) (function (t) {
+        var b = el('button', 'qv-th'); b.type = 'button'; b.setAttribute('aria-label', tr('صورة ', 'Photo ') + t);
+        b.setAttribute('aria-pressed', t === 1 ? 'true' : 'false');
+        var i = el('img'); i.src = '/shop/p/' + p.id + (t > 1 ? '-' + t : '') + '.jpg'; i.alt = ''; i.loading = 'lazy'; b.appendChild(i);
+        b.addEventListener('click', function () { stop(); go(t - 1); });
         th.appendChild(b);
-      })(k);
+      })(t);
       box.appendChild(th);
+      // Moves by itself every 3 seconds until the customer touches it.
+      var auto = setInterval(function () { if (document.getElementById('qv').hidden || qvId !== p.id) { clearInterval(auto); return; } go(cur + 1); }, 3000);
+      function stop() { clearInterval(auto); }
+      track.addEventListener('touchstart', stop, { passive: true }); track.addEventListener('mousedown', stop);
+      qvTimer = auto;
     }
     var tags = el('div', 'qv-tags');
     if (p.o) tags.appendChild(el('span', 'kind-tag', tr('ألعاب خارجية', 'Outdoor')));
@@ -1087,7 +1130,8 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     more.textContent = tr('ألعاب مشابهة', 'Similar toys') + (lang === 'ar' ? ' ←' : ' →'); box.appendChild(more);
     document.getElementById('qv').hidden = false; document.body.style.overflow = 'hidden';
   }
-  function closeQV() { qvId = null; document.getElementById('qv').hidden = true; document.body.style.overflow = ''; }
+  var qvTimer = null;
+  function closeQV() { clearInterval(qvTimer); qvId = null; document.getElementById('qv').hidden = true; document.body.style.overflow = ''; }
 
   // ---- Search ----
   function norm(t) { return String(t || '').toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي'); }
