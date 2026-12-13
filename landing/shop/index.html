@@ -952,6 +952,9 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
       return r[0].pushManager.getSubscription().then(function (old) { return old || r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(r[1].publicKey) }); });
     }).then(function (sub) { return pushSave(sub); });
   }
+  // Keep the free Supabase project awake: one tiny request per visitor per day (it pauses after a week with no traffic).
+  (function () { var k = 'fp-ping', last = 0; try { last = +localStorage.getItem(k) || 0; } catch (e) {}
+    if (Date.now() - last > 864e5) { try { localStorage.setItem(k, String(Date.now())); } catch (e) {} setTimeout(function () { pushCall({ action: 'key' }).catch(function () {}); }, 4000); } })();
   var pushOn = false;
   if (pushOK && Notification.permission === 'granted') {
     navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
