@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>إرسال إشعار · فز ولعب</title>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* One narrow column: login, then subscriber count, the message form with a live preview, and recent sends. */
+:root {
+  --bg: #F4F5F7; --surface: #fff; --ink: #1F2430; --muted: #6E7380; --line: #ECEDF1;
+  --brand: #E0692B; --brand-d: #C4561C; --brand-soft: #FFEDE2; --ok: #1FA855; --bad: #D92D2D;
+  --font-display: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; }
+.wrap { max-width: 520px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+h1, h2 { font-family: var(--font-display); margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.1rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: env(safe-area-inset-top); }
+.top img { height: 40px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+label { font-weight: 700; font-size: .95rem; display: block; margin-bottom: 6px; }
+input, textarea, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+textarea { min-height: 90px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: transparent; }
+.hint { color: var(--muted); font-size: .82rem; margin-top: 4px; display: flex; justify-content: space-between; }
+button { font: inherit; cursor: pointer; }
+.primary { background: var(--brand); color: #fff; border: 0; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(224,105,43,.25); }
+.primary:active { background: var(--brand-d); }
+.primary:disabled { opacity: .6; cursor: default; }
+.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+.err { color: var(--bad); font-weight: 700; min-height: 1.2em; }
+.count { flex-direction: row; align-items: center; gap: 14px; }
+.count b { font-family: var(--font-display); font-size: 2.2rem; color: var(--brand); line-height: 1; }
+.count span { color: var(--muted); }
+.ideas { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.ideas button { flex: none; background: var(--brand-soft); color: var(--brand-d); border: 0; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: .85rem; }
+.preview { background: #E9EAEE; border-radius: 18px; padding: 12px; }
+.note { background: rgba(255,255,255,.92); border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.note img { width: 38px; height: 38px; border-radius: 9px; flex: none; }
+.note div { min-width: 0; }
+.note small { color: var(--muted); font-size: .75rem; }
+.note b { display: block; font-size: .95rem; overflow-wrap: anywhere; }
+.note p { margin: 2px 0 0; font-size: .9rem; color: #3A3F4B; overflow-wrap: anywhere; }
+.result { border-radius: 12px; padding: 12px; font-weight: 700; }
+.result.ok { background: #E6F6EC; color: #157A3E; }
+.result.bad { background: #FDEAEA; color: var(--bad); }
+.log { display: flex; flex-direction: column; gap: 10px; }
+.log div { border-top: 1px solid var(--line); padding-top: 10px; }
+.log div:first-child { border-top: 0; padding-top: 0; }
+.log b { display: block; }
+.log small { color: var(--muted); }
+.empty { color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>إرسال إشعار</h1>
+    <img src="/logo.png" alt="فز ولعب">
+  </header>
+
+  <section id="login-view" hidden>
+    <form id="login-form" class="card" novalidate>
+      <h2>دخول</h2>
+      <div><label for="password">كلمة سر الإشعارات</label><input id="password" type="password" autocomplete="current-password" dir="ltr"></div>
+      <span class="err" id="login-err"></span>
+      <button class="primary" type="submit" id="login-btn">دخول</button>
+    </form>
+  </section>
+
+  <section id="app-view" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="card count"><b id="subs">–</b><span>جهاز مشترك بالإشعارات</span></div>
+
+    <form class="card" id="send-form" novalidate>
+      <h2>رسالة جديدة</h2>
+      <div class="ideas" id="ideas" aria-label="أفكار جاهزة"></div>
+      <div>
+        <label for="title">العنوان</label>
+        <input id="title" maxlength="60" placeholder="مثال: 🔥 وصلت ألعاب جديدة!">
+        <div class="hint"><span>قصير وواضح</span><span id="title-n">٠/٦٠</span></div>
+      </div>
+      <div>
+        <label for="body">الرسالة</label>
+        <textarea id="body" maxlength="180" placeholder="مثال: ألعاب أولاد وبنات بأسعار تبدأ من دينار، والتوصيل مجاني من ٢٠ دينار."></textarea>
+        <div class="hint"><span>اختياري</span><span id="body-n">٠/١٨٠</span></div>
+      </div>
+      <div>
+        <label for="url">لما العميل يضغط الإشعار يفتح</label>
+        <select id="url">
+          <option value="/">الصفحة الرئيسية</option>
+          <option value="/shop/">كل الألعاب</option>
+          <option value="/boys/">ألعاب الأولاد</option>
+          <option value="/girls/">ألعاب البنات</option>
+          <option value="/learning/">الألعاب التعليمية</option>
+          <option value="/shop/?price=u5">ألعاب أقل من ٥ دنانير</option>
+          <option value="/shop/?price=m10">ألعاب من ٥ إلى ١٠ دنانير</option>
+          <option value="/birthday/">عيد ميلاد طفلك</option>
+        </select>
+      </div>
+      <div>
+        <label>شكل الإشعار</label>
+        <div class="preview"><div class="note"><img src="/icon-192.png" alt=""><div><small>فز ولعب · الحين</small><b id="pv-title">العنوان يطلع هني</b><p id="pv-body"></p></div></div></div>
+      </div>
+      <span class="err" id="send-err"></span>
+      <div class="result" id="result" hidden></div>
+      <button class="primary" type="submit" id="send-btn">إرسال للكل 🔔</button>
+    </form>
+
+    <div class="card">
+      <h2>آخر الإشعارات</h2>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="ghost" id="refresh-btn" type="button">تحديث</button>
+      <button class="ghost" id="logout-btn" type="button">خروج</button>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var FN = 'https://mxocmwkxnihenqmfhjcc.supabase.co/functions/v1/push';
+  var STORE = 'fp-notify-pass';
+  var IDEAS = [
+    ['🔥 وصلت ألعاب جديدة!', 'تشكيلة جديدة للأولاد والبنات، شوفها قبل لا تخلص.', '/shop/'],
+    ['🚚 التوصيل مجاني', 'لكل طلب من ٢٠ دينار وفوق، لكل مناطق الكويت.', '/'],
+    ['🎁 ألعاب أقل من ٥ دنانير', 'هدايا حلوة وأسعار ما تتفوت.', '/shop/?price=u5'],
+    ['🎂 عيد ميلاد طفلك قريب؟', 'سجّل تاريخه ونرسل لك هدية أو خصم.', '/birthday/'],
+    ['🧠 ألعاب تعليمية', 'يلعب ويتعلم: تركيب وحروف وأرقام.', '/learning/']
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var D = function (s) { return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var fmt = new Intl.DateTimeFormat('ar-KW', { timeZone: 'Asia/Kuwait', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  var pass = null;
+  function save(p) { pass = p; try { p ? localStorage.setItem(STORE, p) : localStorage.removeItem(STORE); } catch (e) {} }
+  function show(v) { $('login-view').hidden = v !== 'login'; $('app-view').hidden = v !== 'app'; }
+  async function call(body) {
+    body.password = pass;
+    var r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    var j = await r.json().catch(function () { return {}; });
+    if (r.status === 401) { var e = new Error('not admin'); e.auth = true; throw e; }
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  }
+  function preview() {
+    var t = $('title').value.trim(), b = $('body').value.trim();
+    $('pv-title').textContent = t || 'العنوان يطلع هني';
+    $('pv-body').textContent = b;
+    $('title-n').textContent = D($('title').value.length) + '/٦٠';
+    $('body-n').textContent = D($('body').value.length) + '/١٨٠';
+  }
+  async function refresh() {
+    try {
+      var s = await call({ action: 'stats' });
+      $('subs').textContent = D(s.count);
+      var log = $('log'); log.textContent = '';
+      if (!s.log.length) { var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'للحين ما أرسلت أي إشعار.'; log.appendChild(e); }
+      s.log.forEach(function (r) {
+        var d = document.createElement('div');
+        var b = document.createElement('b'); b.textContent = r.title;
+        var sm = document.createElement('small'); sm.textContent = fmt.format(new Date(r.created_at)) + ' · وصل لـ ' + D(r.sent) + ' جهاز' + (r.failed ? ' · ما وصل لـ ' + D(r.failed) : '');
+        d.appendChild(b); if (r.body) { var p = document.createElement('small'); p.style.display = 'block'; p.textContent = r.body; d.appendChild(p); } d.appendChild(sm);
+        log.appendChild(d);
+      });
+      show('app');
+    } catch (e) {
+      if (e.auth) { save(null); show('login'); $('login-err').textContent = 'كلمة السر غلط.'; }
+      else { show('app'); $('subs').textContent = '؟'; }
+    }
+  }
+  IDEAS.forEach(function (i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = i[0];
+    b.addEventListener('click', function () { $('title').value = i[0]; $('body').value = i[1]; $('url').value = i[2]; preview(); });
+    $('ideas').appendChild(b);
+  });
+  $('title').addEventListener('input', preview); $('body').addEventListener('input', preview);
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('login-err').textContent = ''; $('login-btn').disabled = true;
+    save($('password').value); await refresh();
+    $('login-btn').disabled = false;
+  });
+  $('send-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('send-err').textContent = ''; $('result').hidden = true;
+    var title = $('title').value.trim(), body = $('body').value.trim(), url = $('url').value;
+    if (!title) { $('send-err').textContent = 'اكتب عنوان الإشعار.'; $('title').focus(); return; }
+    if (!confirm('بترسل هالإشعار لكل المشتركين (' + $('subs').textContent + ' جهاز). متأكد؟')) return;
+    $('send-btn').disabled = true; $('send-btn').textContent = 'جاري الإرسال…';
+    try {
+      var r = await call({ action: 'send', title: title, body: body, url: url });
+      var el = $('result'); el.hidden = false; el.className = 'result ok';
+      el.textContent = '✅ انرسل! وصل لـ ' + D(r.sent) + ' جهاز' + (r.failed ? '، وما وصل لـ ' + D(r.failed) + ' (غالباً حذفوا التطبيق).' : '.');
+      $('title').value = ''; $('body').value = ''; preview(); refresh();
+    } catch (err) {
+      if (err.auth) { save(null); show('login'); }
+      var el2 = $('result'); el2.hidden = false; el2.className = 'result bad'; el2.textContent = 'ما انرسل، جرّب مرة ثانية.';
+    }
+    $('send-btn').disabled = false; $('send-btn').textContent = 'إرسال للكل 🔔';
+  });
+  $('refresh-btn').addEventListener('click', refresh);
+  $('logout-btn').addEventListener('click', function () { save(null); show('login'); });
+  try { pass = localStorage.getItem(STORE); } catch (e) {}
+  preview();
+  if (pass) refresh(); else show('login');
+})();
+</script>
+</body>
+</html>

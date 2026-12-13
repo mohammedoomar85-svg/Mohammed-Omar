@@ -11,6 +11,7 @@ mkdirSync(join(here, 'dist'), { recursive: true });
 // The admin dashboard is already a full page.
 copyFileSync(join(here, 'admin.html'), join(here, 'dist', 'admin.html'));
 copyFileSync(join(here, 'privacy.html'), join(here, 'dist', 'privacy.html'));
+copyFileSync(join(here, 'notify.html'), join(here, 'dist', 'notify.html')); // send notifications (admin login)
 for (const f of ['favicon.svg', 'favicon.png', 'logo.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) copyFileSync(join(here, f), join(here, 'dist', f));
 cpSync(join(here, 'shop'), join(here, 'dist', 'shop'), { recursive: true });
 

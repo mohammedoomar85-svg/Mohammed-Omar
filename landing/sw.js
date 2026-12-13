@@ -1,5 +1,5 @@
 // Fizz & Play web app: works offline with the last pages and photos seen.
-var V = 'fp-v1';
+var V = 'fp-v2';
 var CORE = ['/', '/shop/', '/shop/catalog.js', '/logo.png', '/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -28,5 +28,23 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(caches.match(req).then(function (m) {
     var net = fetch(req).then(function (r) { return put(req, r); }).catch(function () { return m; });
     return m || net;
+  }));
+});
+
+// Notifications sent from the Fizz & Play send page (/notify).
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'فز ولعب', {
+    body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png', dir: 'auto', lang: 'ar',
+    data: { url: d.url || '/' }, tag: 'fp-' + Date.now()
+  }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) { var c = list[i]; if (c.url.indexOf(self.location.origin) === 0 && 'navigate' in c) return c.focus().then(function () { return c.navigate(url); }); }
+    return self.clients.openWindow(url);
   }));
 });

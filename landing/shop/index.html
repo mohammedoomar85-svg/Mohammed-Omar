@@ -441,7 +441,7 @@ header.top { background: #fff; border-bottom: 0; box-shadow: 0 1px 0 var(--line)
 header.top .wordmark { height: 38px; width: auto; }
 header.top .icon-btn, header.top .lang, header.top #lang-btn, header.top #open-cart { background: #fff; border: 1px solid var(--line); box-shadow: none; color: var(--ink); border-radius: 12px; }
 header.top #open-cart { background: var(--brand); color: #fff; border-color: var(--brand); }
-header.top .wa-top { color: #1FA855; display: inline-grid; place-items: center; }
+header.top .wa-top { display: none !important; }
 header.top #search-btn { display: none; }
 .top-search { padding-top: 0; padding-bottom: 10px; }
 .tsearch { width: 100%; display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--muted); font: inherit; font-size: 1rem; cursor: text; text-align: start; }
@@ -462,7 +462,9 @@ header.top #search-btn { display: none; }
 .page[data-view="home"] .vhero { display: none !important; }
 .page[data-view="home"] .subnav { display: none !important; }
 .subnav { background: var(--bg) !important; border: 0 !important; box-shadow: none !important; position: static !important; }
-header.top #open-cart, header.top #lang-btn { display: none !important; }
+header.top #open-cart { display: none !important; }
+header.top #lang-btn { display: inline-flex !important; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px !important; border: 1.5px solid var(--brand) !important; color: var(--brand) !important; background: #fff !important; font-weight: 800; font-size: .92rem; white-space: nowrap; }
+header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
 
 /* chips */
 .chip, #chips a, #chips button { background: #fff !important; border: 1px solid var(--line) !important; box-shadow: none !important; color: var(--ink) !important; border-radius: 999px !important; }
@@ -546,6 +548,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
 .tab { background: none; border: 0; font: inherit; color: #8A8F9C; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; font-weight: 700; text-decoration: none; padding: 4px 0; cursor: pointer; min-width: 0; }
 .tab svg { width: 25px; height: 25px; }
 .tab[aria-current="page"] { color: var(--brand); }
+.tab-wa { color: #1FA855; }
 .tab-ic { position: relative; display: inline-grid; }
 .tab-count { position: absolute; top: -4px; inset-inline-end: -9px; background: var(--brand); color: #fff; border-radius: 999px; font-size: .68rem; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 4px; border: 2px solid #fff; }
 .tab-count[hidden] { display: none; }
@@ -580,6 +583,9 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
 .qv-price .was { font-size: 1.05rem; }
 .off-pill { background: #FFE3E3; color: #D92D2D; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; }
 .qv-card > * { flex-shrink: 0; }
+
+.notif { background: linear-gradient(135deg, #FFF4EC, #fff); border-color: #FFD9C2; }
+.notif-ic { font-size: 1.9rem; width: 46px; text-align: center; flex: none; }
 </style>
 </head>
 <body>
@@ -591,7 +597,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     <div class="actions">
       <button class="icon-btn" id="search-btn" type="button" aria-label="بحث"><span aria-hidden="true">🔍</span></button>
       <a class="icon-btn wa-top" href="https://wa.me/96555803175" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
-      <button class="pill" id="lang-btn" type="button" aria-label="English / العربية"><span lang="ar">EN</span><span lang="en">ع</span></button>
+      <button class="pill" id="lang-btn" type="button" aria-label="English / العربية"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span lang="ar">English</span><span lang="en">العربية</span></button>
       <button class="cart-btn" id="open-cart" type="button"><span aria-hidden="true">🛒</span><span class="cart-word" lang="ar">السلة</span><span class="cart-word" lang="en">Cart</span><span class="count" id="count">0</span></button>
     </div>
   </div>
@@ -632,7 +638,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
   <a class="tab" href="/shop/" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span lang="ar">كل الألعاب</span><span lang="en">All toys</span></a>
   <button class="tab" type="button" id="tab-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="ar">بحث</span><span lang="en">Search</span></button>
   <button class="tab" type="button" id="tab-cart"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b class="tab-count" id="tab-count" hidden>0</b></span><span lang="ar">السلة</span><span lang="en">Cart</span></button>
-  <button class="tab" type="button" id="tab-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span lang="ar">English</span><span lang="en">العربية</span></button>
+  <a class="tab tab-wa" href="https://wa.me/96555803175" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a>
 </nav>
 <div class="bar" id="bar" hidden>
   <div class="wrap">
@@ -922,11 +928,66 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
     var c = el('div', 'install');
     var ic = el('img', 'install-ic'); ic.src = '/icon-192.png'; ic.alt = ''; c.appendChild(ic);
     var t = el('div', 'install-t');
-    t.appendChild(el('b', null, tr('حمّل تطبيق فز ولعب', 'Get the Fizz & Play app')));
+    t.appendChild(el('b', null, tr('حمّل تطبيق فز ولعب', 'Get the Fizz & Play app') + (ios ? tr(' وتوصلك العروض 🔔', ' and get our deals 🔔') : '')));
     t.appendChild(el('span', null, ios ? tr('اضغط زر المشاركة ⬆️ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»', 'Tap Share ⬆️ below, then "Add to Home Screen"') : tr('يفتح من شاشة جوالك مثل أي تطبيق', 'Opens from your home screen like any app')));
     c.appendChild(t);
     if (!ios) { var b = el('button', 'install-go', tr('تثبيت', 'Install')); b.type = 'button'; b.addEventListener('click', function () { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; renderGrid(); }); }); c.appendChild(b); }
     var x = el('button', 'install-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', tr('إغلاق', 'Close')); x.addEventListener('click', function () { try { localStorage.setItem('fp-install-x', '1'); } catch (e) {} c.remove(); }); c.appendChild(x);
+    return c;
+  }
+
+  // ---- Notifications (web push) ----
+  var PUSH_FN = 'https://mxocmwkxnihenqmfhjcc.supabase.co/functions/v1/push';
+  var pushOK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function pushCall(body) {
+    return fetch(PUSH_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('push ' + r.status); return r.json(); });
+  }
+  function b64u(s) { var p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function pushSave(sub) { return pushCall({ action: 'subscribe', sub: sub.toJSON(), lang: lang }); }
+  function pushEnable() {
+    return Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') throw new Error('denied');
+      return Promise.all([navigator.serviceWorker.ready, pushCall({ action: 'key' })]);
+    }).then(function (r) {
+      return r[0].pushManager.getSubscription().then(function (old) { return old || r[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(r[1].publicKey) }); });
+    }).then(function (sub) { return pushSave(sub); });
+  }
+  var pushOn = false;
+  if (pushOK && Notification.permission === 'granted') {
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return;
+      pushOn = true; if (VIEW === 'home') renderGrid();
+      // Refresh the saved subscription once a day (keeps the list clean and up to date).
+      var last = 0; try { last = +localStorage.getItem('fp-push-t') || 0; } catch (e) {}
+      if (Date.now() - last > 864e5) pushSave(sub).then(function () { try { localStorage.setItem('fp-push-t', String(Date.now())); } catch (e) {} }).catch(function () {});
+    }).catch(function () {});
+  }
+  function pushCard() {
+    if (!pushOK || pushOn || Notification.permission === 'denied') return null;
+    try { if (localStorage.getItem('fp-push-x')) return null; } catch (e) {}
+    var c = el('div', 'install notif');
+    c.appendChild(el('span', 'notif-ic', '🔔'));
+    var t = el('div', 'install-t');
+    t.appendChild(el('b', null, tr('خلك أول من يعرف!', 'Be the first to know!')));
+    t.appendChild(el('span', null, tr('فعّل الإشعارات وتوصلك العروض والألعاب الجديدة', 'Turn on notifications for deals and new toys')));
+    c.appendChild(t);
+    var b = el('button', 'install-go', tr('فعّل', 'Turn on')); b.type = 'button';
+    b.addEventListener('click', function () {
+      b.disabled = true; b.textContent = '…';
+      pushEnable().then(function () {
+        pushOn = true; c.textContent = ''; c.appendChild(el('span', 'notif-ic', '✅'));
+        var d = el('div', 'install-t'); d.appendChild(el('b', null, tr('تم! بتوصلك عروضنا أول بأول', "Done! You'll get our deals first"))); c.appendChild(d);
+        setTimeout(function () { c.remove(); }, 4000);
+      }).catch(function (e) {
+        b.disabled = false; b.textContent = tr('فعّل', 'Turn on');
+        if (Notification.permission === 'denied') { c.remove(); }
+        else alert(tr('ما قدرنا نفعّل الإشعارات، جرّب مرة ثانية.', "Couldn't turn on notifications, please try again."));
+      });
+    });
+    c.appendChild(b);
+    var x = el('button', 'install-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', tr('إغلاق', 'Close'));
+    x.addEventListener('click', function () { try { localStorage.setItem('fp-push-x', '1'); } catch (e) {} c.remove(); });
+    c.appendChild(x);
     return c;
   }
 
@@ -1070,6 +1131,7 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
       grid.appendChild(promoBanners());
       grid.appendChild(priceTiles());
       var inst = installCard(); if (inst) grid.appendChild(inst);
+      var nc = pushCard(); if (nc) grid.appendChild(nc);
       grid.appendChild(rail(tr('ألعاب أولاد', 'Boys\' toys'), '/boys/', P.filter(function (p) { return p.g.indexOf('b') >= 0; })));
       grid.appendChild(rail(tr('ألعاب بنات', 'Girls\' toys'), '/girls/', P.filter(function (p) { return p.g.indexOf('g') >= 0; })));
       grid.appendChild(rail(tr('ألعاب تعليمية', 'Learning toys'), '/learning/', P.filter(isLearning)));
@@ -1431,7 +1493,6 @@ header.top #open-cart, header.top #lang-btn { display: none !important; }
       $('top-search').addEventListener('click', openSearch);
       $('tab-search').addEventListener('click', openSearch);
       $('tab-cart').addEventListener('click', function () { openCart(true); });
-      $('tab-lang').addEventListener('click', function () { setLang(lang === 'ar' ? 'en' : 'ar'); });
       $('srch-x').addEventListener('click', closeSearch);
       $('srch-in').addEventListener('input', renderSearch);
       $('qv-bg').addEventListener('click', closeQV);
