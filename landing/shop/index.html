@@ -414,6 +414,15 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
   .card .body { padding: 8px; }
   .price-row { flex-wrap: wrap; }
 }
+/* Free-delivery ticker, home page only */
+.promo { display: none; direction: ltr; background: #1FA855; color: #fff; overflow: hidden; border-bottom: 3px solid var(--block); }
+.page[data-view="home"] .promo { display: block; }
+.promo-track { display: flex; width: max-content; direction: ltr; animation: promo-move 28s linear infinite; }
+.promo-g { display: flex; flex: none; }
+.promo-i { flex: none; padding: 9px 28px; font-family: var(--font-display); font-weight: 800; font-size: 1rem; white-space: nowrap; direction: rtl; }
+.promo-i + .promo-i::before { content: "★"; margin-inline-end: 28px; color: var(--sun); }
+@keyframes promo-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .promo-track { animation-duration: 80s; } }
 </style>
 </head>
 <body>
@@ -429,6 +438,8 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
     </div>
   </div>
 </header>
+
+<div class="promo" aria-label="توصيل مجاني لكل طلب من ٢٠ دينار وفوق"><div class="promo-track" aria-hidden="true"><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span></span><span class="promo-g"><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span><span class="promo-i"><span lang="ar">🚚 توصيل مجاني لكل طلب من ٢٠ دينار وفوق</span><span lang="en">🚚 Free delivery on every order of 20 KWD or more</span></span></span></div></div>
 
 <section class="vhero">
   <span class="floater f1" aria-hidden="true"></span><span class="floater f2" aria-hidden="true"></span><span class="floater f3" aria-hidden="true"></span>
