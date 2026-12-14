@@ -55,7 +55,7 @@ ul.pts { margin: 0 0 8px; padding-right: 20px; } ul.pts li { line-height: 1.75; 
 /* portraits */
 .mug { position: relative; background: #fff; padding: 8px 8px 30px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.15); }
 .mug svg, .mug img.photo { display: block; width: 100%; height: auto; aspect-ratio: 300/380; object-fit: cover; }
-.mug .plate { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: 'Courier Prime'; font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+.mug .plate { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: 'Courier Prime'; font-weight: 700; font-size: 11px; letter-spacing: 0.5px; white-space: nowrap; }
 
 /* Q&A transcript */
 .qa { font-size: 14.2px; line-height: 1.8; }

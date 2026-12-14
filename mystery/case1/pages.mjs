@@ -158,7 +158,7 @@ export function people() {
   const sheet = (keys, title, n) => page(`<div class="pad">
     ${head(title, 'م/٠٠' + n)}
     <div style="display:flex;flex-direction:column;gap:4mm;margin-top:1mm">${keys.map((k) => personCard(k)).join('')}</div>
-    ${foot(3, 1)}
+    ${foot(3, 1).replace('دليل ٣', 'دليل ٣ (' + ar(n) + '/٢)')}
   </div>`);
   return sheet(['badr', 'ramadan', 'nawal'], 'الضحية والشاهد والزوجة', 1) + sheet(['khalid', 'reem', 'talal'], 'ملفات المشتبه بهم', 2);
 }
