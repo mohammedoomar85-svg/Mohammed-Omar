@@ -1,0 +1,132 @@
+{
+ "name": "قيد التحقيق 108 — افتتاح قصير",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 84,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#07090d",
+  "ink": "#f2efe6",
+  "acc": "#f2c200",
+  "clay": "#b3261e",
+  "hi": "#ffd84d",
+  "mut": "#8a919c",
+  "onAcc": "#07090d",
+  "paper": "#efe9da",
+  "navy": "#14213d"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {
+  "nasser": "assets/nasser.jpg",
+  "mohammed": "assets/mohammed.jpg",
+  "haya": "assets/haya.jpg",
+  "sami": "assets/sami.jpg",
+  "waleed": "assets/waleed.jpg",
+  "jasim": "assets/jasim.jpg",
+  "study": "assets/study.jpg",
+  "window": "assets/window.jpg"
+ },
+ "post": {
+  "grain": 0.05,
+  "vignette": 0.3
+ },
+ "timing": {
+  "keepOriginal": true,
+  "snap": "none"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "file": "scenes/open.js",
+   "lines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "victim",
+   "file": "scenes/victim.js",
+   "lines": [
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "found",
+   "file": "scenes/found.js",
+   "lines": [
+    "l6",
+    "l7",
+    "l8",
+    "l9"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "police",
+   "file": "scenes/police.js",
+   "lines": [
+    "l10"
+   ],
+   "transition": {
+    "type": "push",
+    "dur": 0.45,
+    "dir": "up"
+   }
+  },
+  {
+   "id": "five",
+   "file": "scenes/five.js",
+   "lines": [
+    "l11",
+    "l12",
+    "l13"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "q",
+   "file": "scenes/q.js",
+   "lines": [
+    "l14",
+    "l15"
+   ],
+   "transition": {
+    "type": "crossfade",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "lines": [
+    "l16"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.6,
+    "color": "#000"
+   }
+  }
+ ]
+}
