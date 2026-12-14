@@ -62,10 +62,3 @@ Photorealistic forensic photo at night from a narrow outdoor side passage of an 
 ```
 Photorealistic forensic photo, top-down angle, a small carved wooden side table in a traditional Kuwaiti diwaniya hall, a pair of folded gold-rimmed reading glasses lying next to a brass tray with an Arabic dallah coffee pot, small white finjan cups and a plate of dates, a yellow evidence marker number 5, police camera flash, documentary style, no text, no watermark
 ```
-
-### c108-hall.jpg — صورة جاسم في القاعة (٢٢:٠٦)
-```
-Candid smartphone photo, slightly tilted and a little blurry, inside a warm traditional Kuwaiti diwaniya hall at night with floor cushions and a long red sofa, a 38-year-old Kuwaiti woman with light freckles in a deep burgundy hijab and cream cardigan carrying a brass tray of Arabic coffee cups, a 47-year-old bald Arab man with a thick black-and-grey beard and a dark denim apron sitting on the sofa holding a coffee cup, a round wall clock in the background clearly showing 10:06, a small side table with reading glasses on it, no other people, realistic indoor lighting, no text, no watermark
-```
-
-> نصيحة: في صورة القاعة ارفع صورتي هيا وسامي كمرجع (Character reference) عشان الوجوه تطابق صورهم.

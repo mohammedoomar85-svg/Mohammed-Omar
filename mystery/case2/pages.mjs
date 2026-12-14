@@ -2,7 +2,7 @@
 // Same look as case 107 (lib/style.css); all text in Fusha.
 import * as S from './story.mjs';
 import { ar, seal, stamp, fingerprint, barcode, silhouette, slot } from '../lib/art.mjs';
-import { floorPlan108, sceneStudy, sceneBookends, sceneWindow, sceneGlasses, sceneHall } from './art.mjs';
+import { floorPlan108, sceneStudy, sceneBookends, sceneWindow, sceneGlasses } from './art.mjs';
 
 const { CASE, PEOPLE } = S;
 const digits = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -81,7 +81,7 @@ export function rules() {
         <li>لا تفتحوا أي ظرف قبل وقته، فمتعة اللعبة في الاكتشاف.</li>
       </ul>
     </div>
-    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية.</span><span>محتويات الملف: ٣ ظروف + ١٢ صورة + ٦ تلميحات</span></div>
+    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة + ٦ تلميحات</span></div>
   </div>`);
 }
 
@@ -98,7 +98,7 @@ export function letter() {
     <div style="margin-top:6mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10mm;padding:8px 12px;font-family:Plex;font-size:12px">
-        ${['① رسالة التكليف', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٧ صور', '④ محاضر الإفادات (٦)', '⑤ مخطط البيت', '⑥ سجل قفل المكتب', '⑦ دفتر البوابة', '⑧ صورة من هاتف جاسم', '⑨ صور مسرح الحادث (٤)', '⑩ محادثات هاتف الضحية', '⑪ سجل مكالمات وليد', '⑫ إيصال المقهى', '⑬ كشف جرد المكتبة'].map((t) => `<div>☐ ${t}</div>`).join('')}
+        ${['① رسالة التكليف', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٧ صور', '④ محاضر الإفادات (٦)', '⑤ مخطط البيت', '⑥ سجل قفل المكتب', '⑦ دفتر البوابة', '⑧ وصف صورة من هاتف جاسم', '⑨ صور مسرح الحادث (٤)', '⑩ محادثات هاتف الضحية', '⑪ سجل مكالمات وليد', '⑫ إيصال المقهى', '⑬ كشف جرد المكتبة'].map((t) => `<div>☐ ${t}</div>`).join('')}
       </div>
     </div>
     ${foot(1, 1)}
@@ -235,26 +235,37 @@ export function gateBook() {
 
 export function hallPhoto() {
   const H = S.HALLPHOTO;
-  return page(`<div class="pad kraftbg">
-    ${head('صورة من هاتف جاسم حمود', 'ص/٠١')}
-    <div class="print" style="transform:rotate(-1deg);margin:4mm 6mm 0">${slot('c108-hall', sceneHall())}<div class="cap"><span>${H.when} — ${H.device}</span><b>${H.file}</b></div><div class="tape" style="top:-10px;right:12%;transform:rotate(-8deg)"></div></div>
-    <div style="background:#fff;padding:7mm 8mm;margin:8mm 6mm 0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(.8deg)">
-      <div style="font-family:Plex;font-weight:700;color:var(--navy);font-size:15px">بيانات الصورة (مستخرجة من الملف الأصلي)</div>
-      <table class="fields" style="margin:4px 0 0">
+  return page(`<div class="pad">
+    ${head('محضر وصف صورة من هاتف جاسم حمود', 'ص/٠١')}
+    <p style="font-size:14.5px;line-height:1.9;margin-top:4mm">قدّم السيد جاسم حمود هاتفه طوعاً، وفيه صورة التقطها في القاعة ليلة الحادث. احتُفظ بالصورة الأصلية في ملف الأدلة الرقمية، ودُوّن وصفها وبياناتها في هذا المحضر.</p>
+    <div style="display:flex;gap:6mm;align-items:stretch;margin:4mm 0">
+      <div style="width:52mm;flex:none;background:#0f1720;color:#d7e3ea;border-radius:6px;padding:5mm;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.9;direction:ltr;text-align:left">
+        <div style="color:#7fd1a8">EXIF DATA</div>File: ${H.file}<br>Date: 2026:01:15<br>Time: 22:06:41<br>Camera: rear, 26mm<br>Flash: off<br>GPS: (removed)</div>
+      <table class="fields" style="flex:1;margin:0">
         <tr><td class="k">وقت الالتقاط</td><td class="ltr" style="text-align:right">${H.when}</td></tr>
-        <tr><td class="k">يظهر في الصورة</td><td>${H.inPhoto.join(' · ')}</td></tr>
-        <tr><td class="k">ملاحظة</td><td>${H.note}</td></tr>
+        <tr><td class="k">الجهاز</td><td>${H.device}</td></tr>
+        <tr><td class="k">يظهر في الصورة</td><td><b>${H.inPhoto.join('<br>')}</b></td></tr>
+        <tr><td class="k">لا يظهر في الصورة</td><td>جاسم حمود نفسه (هو من التقطها)، ولم يظهر غيره من الحاضرين.</td></tr>
       </table>
     </div>
+    <div class="sec">وصف الصورة</div>
+    <ul class="pts" style="font-size:14px">
+      <li>الصورة ملتقطة من وسط القاعة باتجاه الأريكة الحمراء.</li>
+      <li>هيا علي واقفة تحمل صينية القهوة، وسامي محمد جالس على الأريكة يمسك فنجاناً.</li>
+      <li>في الخلفية ساعة الجدار، وعقاربها تشير إلى العاشرة وست دقائق، بما يطابق وقت الالتقاط.</li>
+      <li>تظهر الطاولة الجانبية، وعليها نظارة قراءة بجوار صينية القهوة.</li>
+      <li>الصورة غير معدّلة، وتاريخها يطابق سجل الهاتف (فحص الفني الرقمي).</li>
+    </ul>
+    <div class="sig"><div>محرر المحضر<span class="hand">المحقق</span></div><div>${stamp('دليل رقمي', { size: 16, rot: -5, color: '#14213d' })}</div></div>
     ${foot(8, 1)}
-  </div>`, 'kraftbg');
+  </div>`);
 }
 
 export function scenePhotos() {
   const pr = (key, art, n, cap, rot, w = '74%') => `<div class="print" style="width:${w};margin:0 auto;transform:rotate(${rot}deg)">${slot(key, art)}<div class="cap"><span>${cap}</span><b>#${n}</b></div><div class="tape" style="top:-10px;right:40%;transform:rotate(${-rot * 2}deg)"></div></div>`;
   return page(`<div class="pad kraftbg" style="gap:6mm">
     ${head('صور مسرح الحادث (١/٢)', 'ص/٠٢')}
-    ${pr('c108-study', sceneStudy(), 'IMG_0518', 'المكتب كما وُجد — ٢٣:٠٢. ① المكتب ② الجثة ④ النافذة', -0.8)}
+    ${pr('c108-study', sceneStudy(), 'IMG_0518', 'المكتب كما وُجد — ٢٣:٠٢. حامل المخطوطة فارغ، والنافذة مفتوحة', -0.8)}
     ${pr('c108-bookends', sceneBookends(), 'IMG_0524', '③ مسندا الكتب على الرف خلف المكتب', 1)}
     ${foot(9, 1)}
   </div>`, 'kraftbg') + page(`<div class="pad kraftbg" style="gap:6mm">

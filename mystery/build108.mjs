@@ -28,7 +28,7 @@ const stPages = Object.keys(S.STATEMENTS).map((k, i) => ({ title: 'إفادة ' 
 const E1 = [
   { title: 'رسالة المقدّم', html: P.letter() }, { title: 'البلاغ والمعاينة', html: P.report() }, { title: 'ملفات الأشخاص', html: P.people() }, ...stPages,
   { title: 'مخطط البيت', html: P.plan() }, { title: 'سجل قفل المكتب', html: P.lockLog() }, { title: 'دفتر البوابة', html: P.gateBook() },
-  { title: 'صورة من هاتف جاسم', html: P.hallPhoto() }, { title: 'صور مسرح الحادث', html: P.scenePhotos() }, { title: 'محادثات هاتف الضحية', html: P.chats() },
+  { title: 'وصف صورة من هاتف جاسم', html: P.hallPhoto() }, { title: 'صور مسرح الحادث', html: P.scenePhotos() }, { title: 'محادثات هاتف الضحية', html: P.chats() },
   { title: 'سجل مكالمات وليد', html: P.callLog() }, { title: 'إيصال المقهى', html: P.receipt() }, { title: 'كشف الجرد', html: P.inventory() },
 ];
 const E2 = [

@@ -1,7 +1,7 @@
-// Photo prints (10×15 cm) for case 108: 7 portraits and 5 scene photos. Same layout as case 107.
+// Photo prints (10×15 cm) for case 108: 7 portraits and 4 scene photos. Same layout as case 107.
 import { CASE, PEOPLE } from './story.mjs';
 import { slot, silhouette } from '../lib/art.mjs';
-import { sceneStudy, sceneBookends, sceneWindow, sceneGlasses, sceneHall } from './art.mjs';
+import { sceneStudy, sceneBookends, sceneWindow, sceneGlasses } from './art.mjs';
 export { PRINT_CSS } from '../case1/prints.mjs';
 
 const scene = (key, art, img, cap, ev) => `<section class="pr l">
@@ -29,10 +29,9 @@ export const PRINTS = [
   ['09-bookends', () => scene('c108-bookends', sceneBookends(), 'IMG_0524', 'مسندا الكتب على الرف خلف المكتب', '٩')],
   ['10-window', () => scene('c108-window', sceneWindow(), 'IMG_0531', 'حوض الزرع تحت نافذة المكتب — ٢٣:١٠', '٩')],
   ['11-glasses', () => scene('c108-glasses', sceneGlasses(), 'IMG_0540', 'الطاولة الجانبية في القاعة: نظارة الضحية', '٩')],
-  ['12-hall', () => scene('c108-hall', sceneHall(), 'IMG_2214', 'من هاتف جاسم حمود — 22:06:41', '٨')],
 ];
 export const PHOTO_TITLES = { '01-nasser': 'ناصر راكان (الضحية)', '02-anwar': 'أنور منصور (الحارس)', '03-mohammed': 'محمد ناصر', '04-haya': 'هيا علي', '05-sami': 'سامي محمد',
-  '06-waleed': 'وليد عبدالله', '07-jasim': 'جاسم حمود', '08-study': 'المكتب كما وُجد', '09-bookends': 'مسندا الكتب', '10-window': 'تحت النافذة', '11-glasses': 'نظارة الضحية في القاعة', '12-hall': 'صورة جاسم 22:06' };
+  '06-waleed': 'وليد عبدالله', '07-jasim': 'جاسم حمود', '08-study': 'المكتب كما وُجد', '09-bookends': 'مسندا الكتب', '10-window': 'تحت النافذة', '11-glasses': 'نظارة الضحية في القاعة' };
 
 // A4 sheets for a copy shop: portraits on pages 1–2, scenes on 3–4.
 export function printSheets() {
