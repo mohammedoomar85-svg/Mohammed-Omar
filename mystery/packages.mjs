@@ -1,4 +1,4 @@
-// What we sell: one list feeds the sales page (site), the tier stickers on the envelopes and PRICING.md.
+// What we sell: one list feeds the sales page, the tier stickers on the envelopes and PRICING.md.
 // Prices in Kuwaiti dinars. `was` is the crossed-out price shown next to bundle prices.
 export const WHATSAPP = '96555803175';
 export const WHATSAPP_SHOWN = '+965 5580 3175';
@@ -15,7 +15,7 @@ export const PACKAGES = [
     id: 'envelope', name: 'ملف القضية', badge: 'الأوفر', color: '#c9a974',
     price: '5.900', was: '',
     for: 'القضية كاملة داخل ظرف ملف سري مختوم',
-    items: ['ظرف «ملف القضية» بغلاف القضية', 'ظرفين سريين داخله: المختبر والحل', '١٧ ورقة أدلة + ١١ صورة', 'دخول موقع المختبر والتلميحات'],
+    items: ['ظرف «ملف القضية» بغلاف القضية', 'ظرفين سريين داخله: المختبر والحل', '١٧ ورقة أدلة + ١١ صورة', '٦ كروت تلميحات'],
     delivery: 'توصيل داخل الكويت ١ د.ك',
     sticker: { top: 'ملف', big: '١٠٧', bottom: 'القضية' },
   },

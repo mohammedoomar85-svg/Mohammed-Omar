@@ -52,10 +52,9 @@ const giftFront = () => `<div style="position:absolute;inset:0;background:${INK}
 const thankCard = () => `<div style="position:absolute;inset:0;background:#fdfcf8;font-family:Plex;padding:11mm 10mm;display:flex;flex-direction:column;text-align:center;align-items:center">
   ${seal(46)}
   <div style="font-weight:700;font-size:22px;color:#14213d;margin-top:4mm">شكراً أيها المحقق</div>
-  <p style="font-size:13.5px;line-height:1.9;margin:3mm 0 0">هذي اللعبة مصنوعة بالكويت، ورقة ورقة. إذا حلّيتوا القضية، صوّروا لوحة تحقيقكم أو نجومكم على الموقع، وشاركونا.</p>
-  <div style="background:#14213d;color:#fff;border-radius:6px;padding:7px 12px;margin-top:5mm;font-size:13px;line-height:1.7">⭐ تقييمكم يفرق معنا وايد<br>قولوا لنا كم نجمة طلعت لكم!</div>
+  <p style="font-size:13.5px;line-height:1.9;margin:3mm 0 0">هذي اللعبة مصنوعة بالكويت، ورقة ورقة. إذا حلّيتوا القضية، صوّروا لوحة تحقيقكم وشاركونا.</p>
+  <div style="background:#14213d;color:#fff;border-radius:6px;padding:7px 12px;margin-top:5mm;font-size:13px;line-height:1.7">رأيكم يفرق معنا وايد<br>قولوا لنا شلون كانت الليلة!</div>
   <div style="margin-top:auto;font-size:12.5px;color:#14213d">للطلبات والاستفسار — واتساب<br><b class="mono ltr" style="font-size:15px">${WHATSAPP_SHOWN}</b></div>
-  <div class="mono" style="font-size:10px;color:#b3261e;margin-top:2mm">tahqeeq.fizwalaab.com</div>
 </div>`;
 export const cards = () => a6grid([giftFront(), giftFront(), thankCard(), thankCard()]);
 
@@ -66,9 +65,9 @@ export function diwaniyaKit() {
     <p style="margin-top:6mm">إنت المضيف. ما تلعب، إنت تدير الليلة. عندك ٤ ملفات من نفس القضية، ملف لكل فريق (من ٢ إلى ٦ أشخاص).</p>
     ${[['قبل الليلة', 'وزّع الملفات مقفلة على ٤ طاولات. علّق الشريط الأصفر. جهّز مؤقت على الشاشة (١٢٠ دقيقة).'],
        ['البداية (٥ دقايق)', 'اقرأ بصوت عالي أول فقرة من رسالة المقدّم. كل فريق يختار اسم لفريقه ويكتبه بلوحة النتائج.'],
-       ['الجولة ١ — الظرف ١', 'الفرق تحقق. أول فريق يختار «كوب الكرك» على الموقع ياخذ ٣ نقاط، الثاني ٢، والثالث ١.'],
-       ['الجولة ٢ — الظرف ٢', 'الفرق تكمل. كل تلميح يفتحه الفريق ينقص نقطة. كل اتهام غلط ينقص نقطتين.'],
-       ['الاتهام النهائي', 'أول فريق يحل صح ياخذ ١٠ نقاط، الثاني ٧، الثالث ٥، الرابع ٣. الموقع يعطي النجوم، وكل نجمة بنقطة.'],
+       ['الجولة ١ — الظرف ١', 'الفرق تحقق. كل فريق يكتب الدليل اللي يبي يرسله للمختبر ويعطيه لك. أول فريق يختار «كوب الكرك» ياخذ ٣ نقاط، الثاني ٢، والثالث ١.'],
+       ['الجولة ٢ — الظرف ٢', 'الفرق تكمل. كل كرت تلميح يفتحه الفريق ينقص نقطة. الاتهام يقولونه لك بصوت واطي، وكل اتهام غلط ينقص نقطتين.'],
+       ['الاتهام النهائي', 'أول فريق يحل صح ياخذ ١٠ نقاط، الثاني ٧، الثالث ٥، الرابع ٣. إنت عندك الظرف ٣ وتعرف الجواب.'],
        ['الختام', 'اقرأ بصوت عالي «ماذا حدث» من الظرف ٣، وأعلن الفائز. صوّر الفريق الفائز مع الشريط!']]
       .map(([t, d], i) => `<div style="display:flex;gap:10px;margin-top:4mm;background:#f3f1ea;border-right:5px solid #14213d;padding:8px 12px"><b style="font-family:Plex;color:#b3261e;font-size:24px;width:24px">${'١٢٣٤٥٦'[i]}</b><div><b style="font-family:Plex;color:#14213d">${t}</b><div style="font-size:14px;line-height:1.7">${d}</div></div></div>`).join('')}
     <div class="docfoot"><span>قيد التحقيق — ليلة الديوانية</span><span>${CASE.code}</span></div>
@@ -76,8 +75,8 @@ export function diwaniyaKit() {
   const board = `<section class="page land paper"><div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #14213d;padding-bottom:6px"><b style="font-family:Plex;font-size:30px;color:#14213d">لوحة النتائج</b><span style="font-family:Plex;color:#b3261e;font-weight:700">ليلة الديوانية · القضية ${CASE.no}</span></div>
     <table class="fields board" style="margin-top:6mm;font-family:Plex;table-layout:fixed"><style>.board td.k{width:auto;text-align:center}</style>
-      <tr><td class="k">الفريق</td><td class="k">الجولة ١ (المختبر)</td><td class="k">التلميحات (−١)</td><td class="k">اتهام غلط (−٢)</td><td class="k">الاتهام النهائي</td><td class="k">النجوم</td><td class="k" style="background:#14213d;color:#fff">المجموع</td></tr>
-      ${'<tr style="height:26mm"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(4)}
+      <tr><td class="k">الفريق</td><td class="k">الجولة ١ (المختبر)</td><td class="k">التلميحات (−١)</td><td class="k">اتهام غلط (−٢)</td><td class="k">الاتهام النهائي</td><td class="k" style="background:#14213d;color:#fff">المجموع</td></tr>
+      ${'<tr style="height:26mm"><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(4)}
     </table>
     <div style="display:flex;gap:10mm;align-items:center;margin-top:auto;font-family:Plex;color:#14213d"><b style="font-size:20px">🏆 الفريق الفائز:</b><div style="flex:1;border-bottom:2px solid #14213d;height:12mm"></div></div>
   </div></section>`;

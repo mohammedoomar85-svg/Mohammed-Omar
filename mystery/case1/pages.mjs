@@ -23,7 +23,7 @@ function portrait(key, w = 100) {
 }
 
 // ---------- envelope labels ----------
-export function envelopeLabels(qr) {
+export function envelopeLabels() {
   const lab = (n, t, sub, warn) => `
     <div class="env-label">
       <div class="el-top"><span class="mono">${CASE.code}</span>${seal(46, '#1a1a1a')}<span class="mono">ENV-${n}</span></div>
@@ -43,14 +43,14 @@ export function envelopeLabels(qr) {
       .el-w{font-family:Plex;font-weight:700;font-size:13px;color:#fff;background:#b3261e;padding:3px 14px;margin-top:4mm;border-radius:3px}
     </style>
     ${lab(1, 'ملف القضية', 'البلاغ · المشتبه بهم · الإفادات · مسرح الحادث · الأدلة', 'ابدأوا من هنا')}
-    ${lab(2, 'نتائج المختبر', 'الطب الشرعي · المختبر · أوراق من لابتوب الضحية', 'لا تفتحوه إلا لما يطلب منكم الموقع')}
-    ${lab(3, 'الحل', 'الحقيقة الكاملة وخط الزمن', 'لا تفتحوه قبل ما تقدمون اتهامكم')}
+    ${lab(2, 'نتائج المختبر', 'الطب الشرعي · المختبر · أوراق من لابتوب الضحية', 'لا تفتحوه إلا لما تتفقون: أي دليل ترسلونه للمختبر؟')}
+    ${lab(3, 'الحل', 'الحقيقة الكاملة وخط الزمن', 'لا تفتحوه إلا لما تتفقون على اتهامكم: مين؟ شلون؟ ليش؟')}
     <div class="center muted" style="font-family:Plex;font-size:10px">اطبع على ورق ستيكر A4 وقص على الخطوط. يُلصق على ظرف بحجم C4.</div>
   </div>`);
 }
 
 // ---------- envelope 1 ----------
-export function letter(qr, site) {
+export function letter() {
   return page(`<div class="pad">
     ${head('', 'ت/٠٠١')}
     <div class="abs" style="top:46mm;left:16mm">${stamp('سري', { size: 30, rot: -12 })}</div>
@@ -60,7 +60,6 @@ export function letter(qr, site) {
     <div style="font-size:16px;line-height:2.05">${S.LETTER.map((p, i) => `<p style="font-size:16px;${i === 0 ? 'font-weight:700' : ''}">${p}</p>`).join('')}</div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
       <div><div class="hand" style="font-size:34px">سعود الراشد</div><div style="font-family:Plex;font-size:13px">${CASE.chief}<br><span class="muted">رئيس ${CASE.unit}</span></div></div>
-      <div class="center" style="font-family:Plex;font-size:11px;color:var(--navy)"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div style="margin-top:4px">موقع المباحث</div><div class="mono ltr" style="font-size:10px">${site}</div></div>
     </div>
     <div style="margin-top:8mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
@@ -72,13 +71,13 @@ export function letter(qr, site) {
   </div>`);
 }
 
-export function rules(qr, site) {
+export function rules() {
   const steps = [
     ['افتحوا الظرف ١', 'اقرأوا رسالة المقدّم، والبلاغ، وملفات المشتبه بهم. وزّعوا الأوراق على الطاولة.'],
     ['حققوا', 'اقرأوا الإفادات، وقارنوا الأوقات مع دفتر البوابة والفواتير والرسايل. رتبوا الأوراق والصور على الطاولة حسب الوقت.'],
-    ['المختبر', 'لما تعرفون شنو لازم ينفحص، ادخلوا الموقع واختاروا الدليل. إذا كان صح، بيقول لكم تفتحون الظرف ٢.'],
-    ['الاتهام', 'على الموقع، اختاروا مَن وكيف وليش. لازم الثلاثة يكونون صح. عندكم محاولات غير محدودة، بس كل محاولة غلط تتسجل في تقييمكم.'],
-    ['الحل', 'الموقع يكشف لكم القصة كاملة. والظرف ٣ فيه الحل مطبوع إذا تبون تتأكدون بدون إنترنت.'],
+    ['المختبر', 'تقدرون ترسلون دليل واحد بس من مسرح الحادث للمختبر: هاتف الضحية، أو كوب الكرك، أو النعال، أو المنشفة. اتفقوا عليه وقولوه بصوت عالي، وبعدين افتحوا الظرف ٢. أول ورقة فيه تقول لكم إذا اختياركم صح.'],
+    ['الاتهام', 'لما تخلصون الظرف ٢، اتفقوا على اتهامكم وقولوه بصوت عالي: مَن قتل بدر؟ وكيف؟ وليش؟ لازم الثلاثة يكونون صح.'],
+    ['الحل', 'افتحوا الظرف ٣ وشوفوا إذا اتهامكم صح: فيه القصة كاملة وخط الزمن.'],
   ];
   return page(`<div class="pad">
     <div class="center" style="margin-top:4mm">${seal(84)}</div>
@@ -92,19 +91,18 @@ export function rules(qr, site) {
         <div style="font-family:Plex;font-weight:700;font-size:30px;color:var(--red);line-height:1;width:30px;text-align:center">${ar(i + 1)}</div>
         <div><div style="font-family:Plex;font-weight:700;font-size:16px;color:var(--navy)">${t}</div><div style="font-size:14px;line-height:1.75">${d}</div></div></div>`).join('')}
     </div>
-    <div style="display:flex;gap:6mm;margin-top:6mm;align-items:center">
-      <div style="flex:1">
+    <div style="margin-top:6mm">
+      <div>
         <div class="sec">نصايح المحقق</div>
         <ul class="pts">
           <li>ما في دليل زايد بالصدفة، بس مو كل دليل يأشر على القاتل.</li>
           <li>الأوقات هي مفتاح القضية: رتبوها بالدقيقة.</li>
-          <li>إذا علقتوا، في الموقع ٦ تلميحات بالترتيب. استخدموها وحدة وحدة.</li>
+          <li>إذا علقتوا، عندكم ٦ كروت تلميحات مطوية. افتحوها بالترتيب، وحدة وحدة.</li>
           <li>لا تفتحون أي ظرف قبل وقته، المتعة كلها في الاكتشاف.</li>
         </ul>
       </div>
-      <div class="center" style="font-family:Plex;font-size:11px"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div class="mono ltr" style="font-size:10px;margin-top:3px">${site}</div></div>
     </div>
-    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة</span></div>
+    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة + ٦ تلميحات</span></div>
   </div>`);
 }
 
@@ -359,11 +357,12 @@ export function lab() {
   const L = S.LAB, b = L.bottle.label;
   return page(`<div class="pad">
     ${head('تقرير المختبر الجنائي', 'م.ج/٢٠٢٥/١١٨٧', '<br>تاريخ التقرير: <b>15/11/2025</b>')}
+    <div style="background:#14213d;color:#fff;padding:2.5mm 5mm;font-family:Plex;font-size:13px;line-height:1.7;margin-bottom:2mm"><b style="color:#f2c200">رد المختبر:</b> إذا أرسلتوا <b>كوب الكرك</b>، أحسنتوا: هذا الدليل اللي فتح القضية. وإذا أرسلتوا غيره، ما لقينا فيه شي مهم، فحللنا الكوب بدالكم.</div>
     <div class="sec">الأدلة المرسلة من مسرح الحادث</div>
     <table class="fields">${L.items.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
     <div class="sec">دليل إضافي — بطلب المحقق</div>
     <p style="margin-bottom:6px">بعد ظهور «زولبيديم» في الكوب، تم البحث في الشاليه عن أي مصدر للدواء. عُثر على العلبة التالية في ${L.bottle.from}:</p>
-    <div class="print" style="width:66%;margin:1mm auto 3mm;transform:rotate(-.8deg)">${slot('lab-pills', scenePills())}<div class="cap"><span>علبة الدواء ومحتواها بعد العد</span><b>LAB-22</b></div></div>
+    <div class="print" style="width:52%;margin:1mm auto 2mm;transform:rotate(-.8deg)">${slot('lab-pills', scenePills())}<div class="cap"><span>علبة الدواء ومحتواها بعد العد</span><b>LAB-22</b></div></div>
     <table class="fields">
       <tr><td class="k">ملصق الصيدلية</td><td>${b.pharmacy} — المريضة: <b>${b.patient}</b> — ${b.drug} — الكمية المصروفة: ${b.qty} — الجرعة: ${b.dose} — تاريخ الصرف: <b>${b.date}</b> — ${b.doctor}</td></tr>
       <tr><td class="k">عدد الأقراص الموجودة</td><td><b>${L.bottle.count}</b></td></tr>
@@ -439,6 +438,19 @@ export function registry() {
   </div>`, '');
 }
 
+// ---------- hint cards: cut out, fold on the dashed line, open in order ----------
+export function hints() {
+  const card = (h, i) => `<div style="height:84mm;border:.3mm solid #999;display:flex;flex-direction:column">
+    <div style="height:42mm;background:#14213d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;font-family:Plex">
+      ${seal(30, '#f2c200')}<b style="font-size:24px">تلميح ${ar(i + 1)}</b><span style="font-size:11px;opacity:.85">افتحوه بس إذا علقتوا</span></div>
+    <div style="height:42mm;border-top:.4mm dashed #999;padding:4mm 5mm;font-size:13px;line-height:1.75;display:flex;align-items:center">${h}</div>
+  </div>`;
+  return page(`<div class="pad" style="padding-top:12mm">
+    <div style="display:flex;justify-content:space-between;font-family:Plex;font-size:11px;color:var(--muted);margin-bottom:3mm"><span>كروت التلميحات — قصوا على الخط، واطووا على الخط المتقطع بحيث يكون الرقم برّا.</span><span>${CASE.code}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm">${S.HINTS.map(card).join('')}</div>
+  </div>`);
+}
+
 // ---------- envelope 3 ----------
 export function solution() {
   const X = S.SOLUTION;
@@ -469,29 +481,5 @@ export function solution() {
     </ul>
     <div class="center" style="margin-top:auto;font-family:Plex;font-size:22px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة بانتظاركم…</div>
     ${foot(16, 3)}
-  </div>`);
-}
-
-// ---------------- offline host sheet (play-test without the website) ----------------
-// The host knows the solution and plays the part of the website: lab check, hints, accusation.
-export function hostSheet() {
-  const opt = (list, ok) => list.map(([k, t]) => `<li style="${k === ok ? 'font-weight:700;color:#1f7a3a' : ''}">${t}${k === ok ? ' ✔' : ''}</li>`).join('');
-  const F = S.FINAL;
-  const box = (title, body) => `<div style="background:#f3f1ea;border-right:5px solid var(--navy);padding:8px 12px;margin-top:3mm"><b style="font-family:Plex;color:var(--navy);font-size:14px">${title}</b><div style="font-size:12.5px;line-height:1.65">${body}</div></div>`;
-  return page(`<div class="pad">
-    ${head('ورقة المضيف — تجربة بدون موقع', 'تجربة')}
-    <div style="color:#b3261e;font-weight:700;font-family:Plex">سري: لا يشوفها غير المضيف. إنت اليوم «الموقع».</div>
-    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، والظرف ١ مع الصور الـ ١١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
-    ${box('المرحلة ١ — المختبر', `اسألهم: <b>${S.STAGE1.q}</b><br>${S.STAGE1.options.map(([k, t]) => k === S.STAGE1.answer ? `<b style="color:#1f7a3a">${t} ✔</b>` : t).join(' · ')}<br>
-      <b>إذا غلط</b> قل لهم: «${S.STAGE1.wrong}»<br><b>إذا صح:</b> عطهم <b>الظرف ٢</b>.`)}
-    ${box('التلميحات — وحدة وحدة وبالترتيب، بس إذا طلبوها', `<ol style="margin:3px 0">${S.HINTS.map((h) => `<li>${h}</li>`).join('')}</ol>`)}
-    ${box('المرحلة ٢ — الاتهام', `لازم يقولون الثلاثة مع بعض. إذا واحد منهم غلط، قل «الاتهام مرفوض» بس، لا تقول أي واحد غلط.
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:2px">
-        <div><b>${F.who.q}</b><ul style="margin:0">${opt(F.who.options, F.answer.who)}</ul></div>
-        <div><b>${F.how.q}</b><ul style="margin:0">${opt(F.how.options, F.answer.how)}</ul></div>
-        <div><b>${F.why.q}</b><ul style="margin:0">${opt(F.why.options, F.answer.why)}</ul></div>
-      </div>إذا الثلاثة صح: عطهم <b>الظرف ٣</b> وخلهم يقرون الحل بصوت عالي.`)}
-    ${box('سجّل للتجربة', 'كم دقيقة لين المختبر؟ ______ &nbsp; كم دقيقة لين الحل؟ ______ &nbsp; كم تلميح؟ ______ &nbsp; كم اتهام غلط؟ ______<br>وين علقوا؟ ________________________________________ &nbsp; وش عجبهم؟ ________________________________')}
-    <div class="docfoot"><span>قيد التحقيق — ورقة المضيف</span><span>${CASE.code}</span></div>
   </div>`);
 }

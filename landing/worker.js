@@ -2,7 +2,7 @@
 //   fizwalaab.com (and www, workers.dev)  → the kids' store, files at the root of landing/dist
 //   mnoyfooz.com (and mnoyfooz.fizwalaab.com) → «منو يفوز؟» games site, files in landing/dist/mnoyfooz/
 //   www.mnoyfooz.com                      → redirects to mnoyfooz.com
-//   tahqeeq.fizwalaab.com                 → «قيد التحقيق» case website (QR codes in the printed boxes), files in landing/dist/tahqeeq/
+//   tahqeeq.fizwalaab.com                 → «قيد التحقيق» sales page, files in landing/dist/tahqeeq/
 const SUB = 'mnoyfooz.';
 const PREFIX = '/mnoyfooz';
 const CASE_SUB = 'tahqeeq.';

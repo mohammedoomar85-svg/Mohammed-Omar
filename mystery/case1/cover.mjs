@@ -29,7 +29,7 @@ export function boxFront() {
 }
 
 export function boxBack() {
-  const items = ['ظرفين سريين: المختبر والحل', '١٧ ورقة أدلة: محاضر، إفادات، رسايل، فواتير، تقارير', '١١ صورة: المشتبه بهم ومسرح الحادث', 'مخطط الشاليه', 'موقع تفاعلي للمختبر والاتهام والتلميحات'];
+  const items = ['ظرفين سريين: المختبر والحل', '١٧ ورقة أدلة: محاضر، إفادات، رسايل، فواتير، تقارير', '١١ صورة: المشتبه بهم ومسرح الحادث', 'مخطط الشاليه', '٦ كروت تلميحات'];
   return `<section class="page" style="width:${W}mm;height:${H}mm;background:#0d1118;color:#fff;direction:rtl">
     <div style="position:absolute;left:12mm;bottom:10mm;opacity:.6">${fingerprint(240, '#f2c200', 0.12)}</div>
     <div style="position:absolute;inset:20mm 24mm;display:grid;grid-template-columns:1.2fr 1fr;gap:14mm">
