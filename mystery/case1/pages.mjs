@@ -9,7 +9,7 @@ const esc = (s) => s; // story text is ours and may hold <b>
 const head = (title, ref, extra = '') => `
   <div class="lh">
     ${seal(70)}
-    <div class="t"><b>${CASE.unit}</b><span>${CASE.unitEn} · قسم التحقيقات الجنائية</span></div>
+    <div class="t"><b>${CASE.unit}</b><span>${CASE.unitEn} · قسم القضايا الخاصة</span></div>
     <div class="meta">رقم الملف: <b>${CASE.code}</b><br>المرجع: <b>${ref}</b>${extra}</div>
   </div>
   ${title ? `<h1 class="doc-title">${title}</h1>` : ''}`;
@@ -19,7 +19,7 @@ const page = (body, cls = 'paper') => `<section class="page ${cls}">${body}</sec
 
 function portrait(key, w = 100) {
   const p = PEOPLE[key];
-  return `<div class="mug" style="width:${w}%">${slot(p.photo, silhouette(p.sex))}<div class="plate">SCU-107 · ${p.photo.toUpperCase()}</div></div>`;
+  return `<div class="mug" style="width:${w}%">${slot(p.photo, silhouette(p.sex))}<div class="plate">CID-107 · ${p.photo.toUpperCase()}</div></div>`;
 }
 
 // ---------- envelope labels ----------
@@ -60,7 +60,7 @@ export function letter(qr, site) {
     <div style="font-size:16px;line-height:2.05">${S.LETTER.map((p, i) => `<p style="font-size:16px;${i === 0 ? 'font-weight:700' : ''}">${p}</p>`).join('')}</div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
       <div><div class="hand" style="font-size:34px">سعود الراشد</div><div style="font-family:Plex;font-size:13px">${CASE.chief}<br><span class="muted">رئيس ${CASE.unit}</span></div></div>
-      <div class="center" style="font-family:Plex;font-size:11px;color:var(--navy)"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div style="margin-top:4px">موقع الوحدة</div><div class="mono ltr" style="font-size:10px">${site}</div></div>
+      <div class="center" style="font-family:Plex;font-size:11px;color:var(--navy)"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div style="margin-top:4px">موقع المباحث</div><div class="mono ltr" style="font-size:10px">${site}</div></div>
     </div>
     <div style="margin-top:8mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
@@ -243,7 +243,7 @@ export function gateBook() {
     </table>
     <div style="display:flex;justify-content:space-between;margin-top:6mm;font-family:Plex;font-size:12px;color:#2c4a7a">
       <div>الحارس المناوب: رمضان عبدالحميد <span class="hand" style="font-size:22px">رمضان</span></div>
-      <div>${stamp('نسخة مطابقة للأصل', { size: 15, rot: -4, color: '#14213d', sub: 'وحدة الملفات الخاصة' })}</div>
+      <div>${stamp('نسخة مطابقة للأصل', { size: 15, rot: -4, color: '#14213d', sub: 'المباحث الجنائية' })}</div>
     </div>
     ${foot(7, 1)}
   </div>`, '');
@@ -371,7 +371,7 @@ export function forensic() {
       </div>
     </div>
     <div style="background:#fbeaea;border:1.5px solid var(--red);padding:10px 12px;font-size:14.5px;line-height:1.85"><b class="red" style="font-family:Plex">الخلاصة:</b> ${F.conclusion}</div>
-    <div class="sig"><div>الطبيب الشرعي: د. منيرة الخالد<span class="hand">منيرة الخالد</span></div><div>${stamp('الطب الشرعي', { size: 15, rot: -5, color: '#14213d', sub: 'نسخة الوحدة' })}</div></div>
+    <div class="sig"><div>الطبيب الشرعي: د. منيرة الخالد<span class="hand">منيرة الخالد</span></div><div>${stamp('الطب الشرعي', { size: 15, rot: -5, color: '#14213d', sub: 'نسخة المباحث' })}</div></div>
     ${foot(11, 2)}
   </div>`);
 }
@@ -399,7 +399,7 @@ export function lab() {
 export function email() {
   const E = S.EMAIL;
   return page(`<div class="pad" style="background:#eef1f5">
-    <div style="font-family:Plex;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:3mm"><span>طباعة من لابتوب الضحية — تم استخراجها بواسطة الوحدة</span><span class="mono">SCU-107 / LAPTOP-01</span></div>
+    <div style="font-family:Plex;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:3mm"><span>طباعة من لابتوب الضحية — تم استخراجها بواسطة المباحث</span><span class="mono">CID-107 / LAPTOP-01</span></div>
     <div style="background:#fff;border:1px solid #c9d1dc;box-shadow:0 8px 24px rgba(0,0,0,.12);flex:1;display:flex;flex-direction:column">
       <div style="background:#1f3b63;color:#fff;font-family:Plex;padding:8px 14px;display:flex;justify-content:space-between;font-size:13px"><span>✉ البريد — مسودات</span><span class="mono" style="font-size:11px">sanbouk-kw.com</span></div>
       <div style="padding:6mm 9mm;font-family:Plex">
@@ -454,7 +454,7 @@ export function registry() {
         <tr><td class="k">النشاط</td><td>${R.activity}</td></tr>
         <tr><td class="k">عدد العمال المسجلين</td><td>${R.employees}</td></tr>
       </table>
-      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:end">${barcode('CR488120', 170, 30)}<div class="muted" style="font-family:Plex;font-size:11px">طُلب المستخرج بتاريخ ١٥/١١/٢٠٢٥ بطلب من الوحدة</div></div>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:end">${barcode('CR488120', 170, 30)}<div class="muted" style="font-family:Plex;font-size:11px">طُلب المستخرج بتاريخ ١٥/١١/٢٠٢٥ بطلب من المباحث الجنائية</div></div>
     </div>
     ${foot(15, 2)}
   </div>`, '');

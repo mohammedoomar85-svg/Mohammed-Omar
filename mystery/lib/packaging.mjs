@@ -18,7 +18,7 @@ function tierSticker(p, d = 78) {
     </div></div>`;
 }
 const secretSeal = (d = 40) => `<div style="width:${d}mm;height:${d}mm;border-radius:50%;background:#8e1b14;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5mm #b3261e,inset 0 0 0 2.2mm #8e1b14,inset 0 0 0 2.6mm #d9493d">
-  <div style="text-align:center;color:#ffe9e6;font-family:Plex;line-height:1.1"><div style="font-size:21px;font-weight:700">سري</div><div style="font-size:8.5px">لا يُفتح إلا بواسطة<br>المحقق</div><div class="mono" style="font-size:7px;letter-spacing:2px;margin-top:2px">SCU · ${CASE.no.replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))}</div></div></div>`;
+  <div style="text-align:center;color:#ffe9e6;font-family:Plex;line-height:1.1"><div style="font-size:21px;font-weight:700">سري</div><div style="font-size:8.5px">لا يُفتح إلا بواسطة<br>المحقق</div><div class="mono" style="font-size:7px;letter-spacing:2px;margin-top:2px">CID · ${CASE.no.replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))}</div></div></div>`;
 const evidenceLabel = () => `<div style="width:84mm;height:42mm;background:#fff;border:2px solid #111;font-family:Plex;display:flex;flex-direction:column">
   <div style="background:#b3261e;color:#fff;font-weight:700;font-size:17px;padding:2px 8px;display:flex;justify-content:space-between"><span>دليل جنائي</span><span class="mono" style="font-size:12px">EVIDENCE</span></div>
   <div style="padding:4px 8px;font-size:11.5px;line-height:1.7;flex:1">

@@ -68,7 +68,7 @@ function ruler(x, y, len = 220, rot = 0) {
 
 // ---------------- seal of the (fictional) unit ----------------
 export function seal(size = 96, color = '#14213d') {
-  const ring = 'وحدة الملفات الخاصة • قسم التحقيقات • ';
+  const ring = 'المباحث الجنائية • قسم القضايا الخاصة • ';
   return `<svg width="${size}" height="${size}" viewBox="0 0 200 200">
     <defs><path id="sealRing" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
     <circle cx="100" cy="100" r="96" fill="none" stroke="${color}" stroke-width="5"/>
@@ -80,7 +80,7 @@ export function seal(size = 96, color = '#14213d') {
       <line x1="11" y1="11" x2="32" y2="32" stroke-width="9"/>
       <path d="M-18 -6 a12 12 0 0 1 12 -12" stroke-width="3"/>
     </g>
-    <text x="100" y="178" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="11" fill="${color}" letter-spacing="2">S·C·U</text>
+    <text x="100" y="178" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="11" fill="${color}" letter-spacing="2">C·I·D</text>
   </svg>`;
 }
 
@@ -99,7 +99,7 @@ export function fingerprint(size = 160, color = '#000', op = 0.08) {
   return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 160 192" style="opacity:${op}">${p}</svg>`;
 }
 
-export function barcode(text = 'SCU107', w = 160, h = 34) {
+export function barcode(text = 'CID107', w = 160, h = 34) {
   let x = 0, bars = '', seed = [...text].reduce((a, c) => a + c.charCodeAt(0), 7);
   while (x < w) {
     seed = (seed * 9301 + 49297) % 233280;
@@ -261,7 +261,7 @@ export function scenePoolTable() {
     <rect width="900" height="600" fill="url(#flash)"/>
     ${marker(250, 130, 1, 1.4)}${marker(640, 300, 4, 1.4)}
     ${ruler(470, 560, 300, -4)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">SCU-107 · IMG_0412 · 14/11/2025 07:52</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0412 · 14/11/2025 07:52</text>`);
 }
 
 // 2: the pool from the deck, wide (night, after recovery).
@@ -291,7 +291,7 @@ export function scenePool() {
     <!-- markers -->
     ${marker(560, 330, 2, 1.1)}${marker(650, 500, 3, 1.3)}${marker(820, 290, 1, 1)}
     <rect x="0" y="0" width="900" height="600" fill="#081018" opacity=".15"/>
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">SCU-107 · IMG_0398 · 14/11/2025 07:44</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0398 · 14/11/2025 07:44</text>`);
 }
 
 // 3: kitchen sink: three washed mugs.
@@ -313,7 +313,7 @@ export function sceneSink() {
     ${[...Array(40)].map((_, i) => `<circle cx="${130 + ((i * 97) % 640)}" cy="${100 + ((i * 53) % 400)}" r="${1 + (i % 3)}" fill="#fff" opacity=".5"/>`).join('')}
     ${marker(150, 470, 5, 1.2)}
     ${ruler(560, 540, 240, 0)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">SCU-107 · IMG_0427 · 14/11/2025 08:05</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0427 · 14/11/2025 08:05</text>`);
 }
 
 // 4: pill bottle (lab photo, white sweep).
@@ -346,7 +346,7 @@ export function scenePills() {
     ${pills}
     ${marker(820, 160, 6, 1.2)}
     ${ruler(500, 540, 320, 0)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#222" opacity=".8">SCU-107 · LAB-22 · 15/11/2025 · COUNT 18</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#222" opacity=".8">CID-107 · LAB-22 · 15/11/2025 · COUNT 18</text>`);
 }
 
 // 5: macro of the gold sequin from under the fingernails.

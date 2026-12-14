@@ -27,7 +27,7 @@ const mug = (key) => {
   return `<section class="pr p">
   <div class="ph" style="top:5mm;left:7mm;width:87.6mm;height:111mm">${slot(p.photo, silhouette(p.sex))}</div>
   <div style="position:absolute;top:119mm;left:7mm;right:7mm;background:#14213d;color:#fff;text-align:center;padding:2.5mm 2mm">
-    <div style="font-family:'Courier Prime';font-weight:700;letter-spacing:2px;font-size:11px;color:#f2c200">SCU-107 · ${p.photo.toUpperCase()}</div>
+    <div style="font-family:'Courier Prime';font-weight:700;letter-spacing:2px;font-size:11px;color:#f2c200">CID-107 · ${p.photo.toUpperCase()}</div>
     <div style="font-weight:700;font-size:15px;margin-top:1mm">${p.name}</div>
     <div style="font-size:10px;opacity:.8">${p.role}</div>
   </div>
