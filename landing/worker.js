@@ -1,12 +1,16 @@
 // Front door for the main worker. Two sites share it:
 //   fizwalaab.com (and www, workers.dev)  → the kids' store, files at the root of landing/dist
-//   mnoyfooz.fizwalaab.com                → «منو يفوز؟» games site, files in landing/dist/mnoyfooz/
+//   mnoyfooz.com (and mnoyfooz.fizwalaab.com) → «منو يفوز؟» games site, files in landing/dist/mnoyfooz/
+//   www.mnoyfooz.com                      → redirects to mnoyfooz.com
 const SUB = 'mnoyfooz.';
 const PREFIX = '/mnoyfooz';
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'www.mnoyfooz.com') {
+      return Response.redirect('https://mnoyfooz.com' + url.pathname + url.search, 301);
+    }
     if (url.hostname.startsWith(SUB)) {
       const inner = new URL(url);
       inner.pathname = PREFIX + url.pathname;
