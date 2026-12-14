@@ -5,7 +5,7 @@ import { ar, seal, scenePool, slot, fingerprint } from '../lib/art.mjs';
 const W = 326, H = 236; // mm incl. bleed
 export const BOX_SIZE = { width: `${W}mm`, height: `${H}mm` };
 
-const tape = (text, top, rot) => `<div style="position:absolute;left:-30mm;right:-30mm;top:${top};transform:rotate(${rot}deg);background:#f2c200;color:#111;font-family:Kufi;font-weight:700;font-size:19px;letter-spacing:2px;white-space:nowrap;overflow:hidden;padding:5px 0;box-shadow:0 4px 14px rgba(0,0,0,.5);border-top:3px solid #111;border-bottom:3px solid #111">${(text + ' ◆ ').repeat(14)}</div>`;
+const tape = (text, top, rot) => `<div style="position:absolute;left:-30mm;right:-30mm;top:${top};transform:rotate(${rot}deg);background:#f2c200;color:#111;font-family:Plex;font-weight:700;font-size:19px;letter-spacing:2px;white-space:nowrap;overflow:hidden;padding:5px 0;box-shadow:0 4px 14px rgba(0,0,0,.5);border-top:3px solid #111;border-bottom:3px solid #111">${(text + ' ◆ ').repeat(14)}</div>`;
 
 export function boxFront() {
   return `<section class="page" style="width:${W}mm;height:${H}mm;background:#07090d;direction:rtl">
@@ -15,10 +15,10 @@ export function boxFront() {
     ${tape('مسرح جريمة — ممنوع الاقتراب', '158mm', -4)}
     <div style="position:absolute;top:22mm;right:22mm;width:170mm;color:#fff">
       <div style="display:flex;align-items:center;gap:10px">${seal(58, '#f2c200')}<div style="font-family:Courier Prime;letter-spacing:6px;color:#f2c200;font-size:14px">UNDER INVESTIGATION</div></div>
-      <div style="font-family:Kufi;font-weight:700;font-size:92px;line-height:1.05;margin-top:6mm;text-shadow:0 6px 30px rgba(0,0,0,.6)">قيد التحقيق</div>
+      <div style="font-family:Plex;font-weight:700;font-size:92px;line-height:1.05;margin-top:6mm;text-shadow:0 6px 30px rgba(0,0,0,.6)">قيد التحقيق</div>
       <div style="display:flex;align-items:center;gap:12px;margin-top:4mm">
         <span style="background:#b3261e;color:#fff;font-family:Plex;font-weight:700;padding:5px 12px;font-size:16px">القضية ${CASE.no}</span>
-        <span style="font-family:Kufi;font-size:40px;font-weight:600">«${CASE.title}»</span>
+        <span style="font-family:Plex;font-size:40px;font-weight:600">«${CASE.title}»</span>
       </div>
       <div style="font-family:Plex;font-size:19px;opacity:.85;margin-top:5mm">${CASE.tagline}</div>
     </div>
@@ -35,7 +35,7 @@ export function boxBack() {
     <div style="position:absolute;left:12mm;bottom:10mm;opacity:.6">${fingerprint(240, '#f2c200', 0.12)}</div>
     <div style="position:absolute;inset:20mm 24mm;display:grid;grid-template-columns:1.2fr 1fr;gap:14mm">
       <div>
-        <div style="font-family:Kufi;font-weight:700;font-size:52px;color:#f2c200">«${CASE.title}»</div>
+        <div style="font-family:Plex;font-weight:700;font-size:52px;color:#f2c200">«${CASE.title}»</div>
         <p style="font-family:Plex;font-size:20px;line-height:2;color:#e8e8e8;margin-top:6mm">ليلة خميس في شاليه بالخيران. عشا، وخلافات، وأربعة ضيوف. وفي الصبح، صاحب الشاليه ميت في مسبحه.<br>الشرطة تقول «غرق عرضي».<br>إنتو تعرفون إن أحد الحاضرين يكذب.</p>
         <p style="font-family:Plex;font-size:20px;line-height:2;color:#e8e8e8">افتحوا الملف، واقرأوا الإفادات، وقارنوا دفتر البوابة بالفواتير والرسايل، وأرسلوا الأدلة للمختبر.<br><b style="color:#fff">مَن قتل بدر الحمدان؟ كيف؟ وليش؟</b></p>
       </div>

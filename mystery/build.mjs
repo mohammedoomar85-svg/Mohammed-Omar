@@ -35,17 +35,17 @@ function solutionHtml() {
   return `<div class="verdict"><div class="stars">__STARS__</div><div class="muted" style="color:#98a0ae;font-size:13px">__SCORE__</div>
       <div class="big">${X.verdict}</div></div>
     <div class="sol">
-      <h2 style="font-family:Kufi;margin:18px 0 6px">ماذا حدث</h2><ol>${X.story.map((s) => `<li>${s}</li>`).join('')}</ol>
-      <h2 style="font-family:Kufi;margin:18px 0 6px">لماذا ليس الآخرون</h2><table>${X.cleared.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
-      <h2 style="font-family:Kufi;margin:18px 0 10px">الخط الزمني</h2><div class="tl">${X.timeline.map(([t, e]) => `<div class="${/ريم/.test(e) ? 'r' : ''}"><b>${t.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</b> ${e}</div>`).join('')}</div>
-      <p style="text-align:center;font-family:Kufi;font-size:20px;color:#f2c200;margin-top:24px">شكراً أيها المحققون. القضية القادمة بانتظاركم…</p>
+      <h2 style="font-family:Plex;margin:18px 0 6px">ماذا حدث</h2><ol>${X.story.map((s) => `<li>${s}</li>`).join('')}</ol>
+      <h2 style="font-family:Plex;margin:18px 0 6px">لماذا ليس الآخرون</h2><table>${X.cleared.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+      <h2 style="font-family:Plex;margin:18px 0 10px">الخط الزمني</h2><div class="tl">${X.timeline.map(([t, e]) => `<div class="${/ريم/.test(e) ? 'r' : ''}"><b>${t.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</b> ${e}</div>`).join('')}</div>
+      <p style="text-align:center;font-family:Plex;font-size:20px;color:#f2c200;margin-top:24px">شكراً أيها المحققون. القضية القادمة بانتظاركم…</p>
     </div>`;
 }
 
 async function buildSite() {
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(join(DIST, '107'), { recursive: true });
-  copyFonts(NM, join(DIST, 'fonts'), ['Plex', 'Kufi', 'Courier Prime']);
+  copyFonts(NM, join(DIST, 'fonts'), ['Plex', 'Courier Prime']);
   const radios = (name, opts) => opts.map(([v, t]) => `<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('');
   const F = S.FINAL;
   const finalHtml = ['who', 'how', 'why'].map((k) => `<div class="q">${F[k].q}</div><div class="opts">${radios(k, F[k].options)}</div>`).join('');
@@ -56,7 +56,7 @@ async function buildSite() {
     fin: await seal([F.answer.who, F.answer.how, F.answer.why].join('|'), solutionHtml()),
   };
   const html = readFileSync(join(here, 'site', 'template.html'), 'utf8')
-    .replace('/*FONTS*/', fontCss('/fonts', ['Plex', 'Kufi', 'Courier Prime']))
+    .replace('/*FONTS*/', fontCss('/fonts', ['Plex', 'Courier Prime']))
     .replace('__S1Q__', S.STAGE1.q)
     .replace('__S1OPTS__', radios('s1', S.STAGE1.options))
     .replace('__FINAL__', finalHtml)

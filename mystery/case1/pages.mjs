@@ -37,8 +37,8 @@ export function envelopeLabels(qr) {
       .env-label{border:2px solid #1a1a1a;border-radius:4px;height:82mm;padding:8mm 10mm;position:relative;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
       .env-label::after{content:'';position:absolute;inset:3mm;border:1px solid #1a1a1a;border-radius:2px;pointer-events:none}
       .el-top{position:absolute;top:6mm;left:9mm;right:9mm;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-      .el-n{font-family:Kufi;font-size:20px;color:#b3261e;letter-spacing:1px;margin-top:6mm}
-      .el-t{font-family:Kufi;font-weight:700;font-size:40px;color:#14213d;line-height:1.2}
+      .el-n{font-family:Plex;font-size:20px;color:#b3261e;letter-spacing:1px;margin-top:6mm}
+      .el-t{font-family:Plex;font-weight:700;font-size:40px;color:#14213d;line-height:1.2}
       .el-s{font-family:Plex;font-size:14px;color:#444;margin-top:2mm}
       .el-w{font-family:Plex;font-weight:700;font-size:13px;color:#fff;background:#b3261e;padding:3px 14px;margin-top:4mm;border-radius:3px}
     </style>
@@ -82,14 +82,14 @@ export function rules(qr, site) {
   ];
   return page(`<div class="pad">
     <div class="center" style="margin-top:4mm">${seal(84)}</div>
-    <div class="center" style="font-family:Kufi;font-size:42px;color:var(--navy);font-weight:700;margin-top:4px">قيد التحقيق</div>
+    <div class="center" style="font-family:Plex;font-size:42px;color:var(--navy);font-weight:700;margin-top:4px">قيد التحقيق</div>
     <div class="center mono" style="letter-spacing:6px;font-size:12px;color:var(--red)">UNDER INVESTIGATION</div>
     <h1 class="doc-title" style="margin-top:6mm">طريقة اللعب</h1>
     <div class="doc-sub">القضية ${CASE.no}: «${CASE.title}» · ${CASE.players} · ${CASE.time} · العمر ${CASE.age}</div>
     <p style="text-align:center;font-size:15px;margin:0 8mm 6mm">إنتو فريق محققين. عندكم ملف حقيقي فيه كل الأوراق، وما في أحد بيعطيكم الجواب. اقرأوا، قارنوا، وارسموا الخط الزمني. القاتل كذب في مكان ما، ودوركم تلقونه.</p>
     <div style="display:grid;gap:4mm">
       ${steps.map(([t, d], i) => `<div style="display:flex;gap:12px;align-items:flex-start;background:#f3f1ea;border-right:5px solid var(--navy);padding:10px 14px">
-        <div style="font-family:Kufi;font-weight:700;font-size:30px;color:var(--red);line-height:1;width:30px;text-align:center">${ar(i + 1)}</div>
+        <div style="font-family:Plex;font-weight:700;font-size:30px;color:var(--red);line-height:1;width:30px;text-align:center">${ar(i + 1)}</div>
         <div><div style="font-family:Plex;font-weight:700;font-size:16px;color:var(--navy)">${t}</div><div style="font-size:14px;line-height:1.75">${d}</div></div></div>`).join('')}
     </div>
     <div style="display:flex;gap:6mm;margin-top:6mm;align-items:center">
@@ -225,12 +225,12 @@ export function gateBook() {
     <style>
       .ledger{width:100%;border-collapse:collapse;background:repeating-linear-gradient(#fbf8ef 0 33px,#bcd0e6 33px 34px);font-family:Plex}
       .ledger th{background:#2c4a7a;color:#fff;font-size:12px;padding:6px;border:1px solid #2c4a7a}
-      .ledger td{height:34px;border-left:1px solid #d99;padding:0 8px;font-family:Marhey;color:#1d3c8a;font-size:15px;white-space:nowrap}
+      .ledger td{height:34px;border-left:1px solid #d99;padding:0 8px;font-family:Plex;color:#1d3c8a;font-size:15px;white-space:nowrap}
       .ledger td:first-child{font-family:'Courier Prime';font-weight:700;font-size:15px;direction:ltr;text-align:center}
       .ledger tr.hl td{}
     </style>
     <div style="display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid #2c4a7a;padding-bottom:6px;margin-bottom:8px">
-      <div style="font-family:Kufi;font-weight:700;font-size:26px;color:#2c4a7a">مجمع لؤلؤة الخيران</div>
+      <div style="font-family:Plex;font-weight:700;font-size:26px;color:#2c4a7a">مجمع لؤلؤة الخيران</div>
       <div style="font-family:Plex;font-size:13px;color:#2c4a7a;text-align:left">دفتر حركة البوابة الرئيسية<br><span class="hand" style="font-size:20px">ليلة الخميس ١٣ → الجمعة ١٤ نوفمبر</span></div>
     </div>
     <table class="ledger">
@@ -296,7 +296,7 @@ export function receipts() {
   const K = S.RECEIPTS.khalid, T = S.RECEIPTS.talal;
   const line = (it) => `<tr><td>${it[0]}</td><td class="c">${it[1]}</td><td class="n">${it[2]}</td></tr>`;
   const r = (x, extra, rot) => `<div class="rcpt" style="transform:rotate(${rot}deg)">
-    <div class="center" style="font-family:Kufi;font-weight:700;font-size:20px">${x.shop}</div>
+    <div class="center" style="font-family:Plex;font-weight:700;font-size:20px">${x.shop}</div>
     <div class="center" style="font-size:11px">${x.branch}</div>
     <div class="dash"></div>
     ${extra}
@@ -333,7 +333,7 @@ export function worksheet() {
   const rows = S.SUSPECTS.map((k) => PEOPLE[k]);
   return page(`<div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--navy);padding-bottom:6px">
-      <div style="font-family:Kufi;font-weight:700;font-size:28px;color:var(--navy)">ورقة المحقق</div><div class="mono" style="color:var(--red)">${CASE.code}</div></div>
+      <div style="font-family:Plex;font-weight:700;font-size:28px;color:var(--navy)">ورقة المحقق</div><div class="mono" style="color:var(--red)">${CASE.code}</div></div>
     <table class="fields" style="margin-top:6mm">
       <tr><td class="k" style="width:18%">المشتبه به</td><td class="k" style="width:27%">الدافع</td><td class="k" style="width:27%">أين كان (١٢:٤٥ – ١:١٥)؟</td><td class="k">تناقضات / ملاحظات</td></tr>
       ${rows.map((p) => `<tr style="height:24mm"><td><b style="font-family:Plex">${p.name}</b></td><td></td><td></td><td></td></tr>`).join('')}
@@ -422,7 +422,7 @@ export function bank() {
   const B = S.BANK;
   return page(`<div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #0b5d3b;padding-bottom:6px">
-      <div style="font-family:Kufi;font-weight:700;font-size:26px;color:#0b5d3b">${B.bank}</div>
+      <div style="font-family:Plex;font-weight:700;font-size:26px;color:#0b5d3b">${B.bank}</div>
       <div style="font-family:Plex;font-size:12px;text-align:left">كشف حساب<br><span class="mono">Statement of Account</span></div>
     </div>
     <table class="fields" style="margin-top:4mm"><tr><td class="k">الحساب</td><td>${B.account}</td></tr><tr><td class="k">الفترة</td><td>${B.period}</td></tr></table>
@@ -442,7 +442,7 @@ export function registry() {
     <div class="center" style="border:3px double #6b4f1d;padding:6mm 8mm;flex:1;display:flex;flex-direction:column;position:relative">
       <div class="abs" style="inset:0;display:grid;place-items:center;pointer-events:none">${fingerprint(300, '#6b4f1d', 0.05)}</div>
       <div style="font-family:Plex;font-size:12px;color:#6b4f1d">مستخرج إلكتروني — بوابة البيانات التجارية</div>
-      <div style="font-family:Kufi;font-weight:700;font-size:30px;color:#6b4f1d;margin:3mm 0">شهادة بيانات سجل تجاري</div>
+      <div style="font-family:Plex;font-weight:700;font-size:30px;color:#6b4f1d;margin:3mm 0">شهادة بيانات سجل تجاري</div>
       <div class="mono" style="font-size:12px;letter-spacing:2px;color:#6b4f1d">COMMERCIAL REGISTRATION EXTRACT</div>
       <table class="fields" style="margin-top:8mm;text-align:right">
         <tr><td class="k">اسم الشركة</td><td><b>${R.name}</b></td></tr>
@@ -488,7 +488,7 @@ export function solution() {
       <li><b>الدليل المادي:</b> ترتر ذهبي تحت أظافر الضحية، من عباءة ريم المطرزة (صورة الحفلة).</li>
       <li><b>الدافع:</b> «الخط الذهبي» مملوكة لفراس عادل النجار، أخو ريم. والتحويلات معتمدة بصلاحيتها.</li>
     </ul>
-    <div class="center" style="margin-top:auto;font-family:Kufi;font-size:22px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة بانتظاركم…</div>
+    <div class="center" style="margin-top:auto;font-family:Plex;font-size:22px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة بانتظاركم…</div>
     ${foot(16, 3)}
   </div>`);
 }

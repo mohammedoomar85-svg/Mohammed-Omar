@@ -2,7 +2,7 @@
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: 'Naskh', 'Plex', serif; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Plex', sans-serif; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 :root { --navy: #14213d; --red: #b3261e; --kraft: #c9a974; --ink: #1a1a1a; --muted: #5b6170; --line: #d8d4ca; --gold: #c9a227; }
 
 .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; direction: rtl; }
@@ -41,8 +41,8 @@ ul.pts { margin: 0 0 8px; padding-right: 20px; } ul.pts li { line-height: 1.75; 
 .abs { position: absolute; }
 
 /* handwriting */
-.hand { font-family: 'Ruqaa'; color: #1d3c8a; }
-.marker-note { font-family: 'Marhey'; color: var(--red); }
+.hand { font-family:Plex; font-weight: 600; color: #1d3c8a; }
+.marker-note { font-family:Plex; color: var(--red); }
 
 /* photo prints */
 .print { background: #fff; padding: 9px 9px 34px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 22px rgba(0,0,0,.18); position: relative; }
