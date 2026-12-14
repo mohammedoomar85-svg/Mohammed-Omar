@@ -1,102 +1,35 @@
-// Store catalog: what the page shows for each product. The site sells «قيد التحقيق» only.
-// The price shown here is only a fallback: the page loads live prices from Supabase (fzk_products),
-// and orders are always priced by the database. Add a product here AND in fzk_products with the same id.
-//
-// kind:  'digital'  → played in the browser, the buyer gets a code after paying
-//        'physical' → delivered inside Kuwait (case products also give a code for the digital edition)
-// play:  the case page the code opens
-// draft: true      → hidden from the public store; visible with ?preview=1 for testing
-// The old games (اضمن، سؤال المليون…) are in fazz-kbar/archive/ and are not built.
+// Store catalog: what the page shows for each product. The site sells «قيد التحقيق» cases.
+// Every case is one product: the printed case file delivered in Kuwait, plus a code for the
+// digital edition (pages, photos, videos). Prices shown here are a fallback: the page loads live
+// prices from Supabase (fzk_products) and orders are priced by the database.
+// Add a new case here AND in fzk_products with the same id (and opens = the case number).
+// play: the case page the code opens · draft: true → hidden unless ?preview=1
 window.CATALOG = [
   {
-    id: '107-digital',
-    kind: 'digital',
-    name: 'القضية 107 · النسخة الرقمية',
-    tagline: '«ليلة الخيران» كاملة على الجوال أو الشاشة، تلعبونها الحين',
-    price: 3.9,
-    play: '/play/107/',
-    img: '/img/case107/digital.jpg',
-    players: '1 – 6',
-    minutes: '90 – 150',
-    color: ['#07090d', '#f2c200'],
-    about:
-      'بدر الحمدان، صاحب مطاعم «سنبوك»، لقوه ميت في قاع مسبح شاليهه بالخيران صباح الجمعة. الشرطة كتبت «غرق عرضي»، ' +
-      'بس ليلة الخميس كان معاه أربعة، وكل واحد عنده سبب. الملف عندكم: إفادات، صور، رسايل، فواتير، وتقارير. اكتشفوا مَن قتله، وشلون، وليش.',
-    features: [
-      'كل أوراق القضية وصورها داخل ملف رقمي تكبّرونه وتقلبونه',
-      'المختبر: أرسلوا الدليل الصح ويفتح لكم الظرف الثاني',
-      '6 تلميحات تفتحونها بالترتيب إذا علقتوا',
-      'الاتهام: مَن، وشلون، وليش. وبعدها الحل كامل',
-      'فيديو افتتاح القضية وفيديو طريقة اللعب',
-      'الكود يشتغل على 4 أجهزة',
-    ],
-    howto: [
-      'بعد الدفع يوصلك كود القضية على صفحة الطلب وعلى الواتساب.',
-      'افتح القضية على الجوال أو اللابتوب أو التلفزيون وحط الكود.',
-      'شغّلوا فيديو الافتتاح، وابدأوا التحقيق.',
-    ],
-  },
-  {
-    id: '107-envelope',
+    id: '107-case',
     kind: 'physical',
-    name: 'القضية 107 · ملف القضية',
-    tagline: 'القضية كاملة داخل ظرف ملف سري مختوم، توصلكم للبيت',
+    name: 'القضية 107 · «ليلة الخيران»',
+    tagline: 'ملف القضية مطبوع يوصلكم للبيت، ومعاه كود القضية على الجوال',
     price: 5.9,
     play: '/play/107/',
     img: '/img/case107/envelope.jpg',
     players: '1 – 6',
     minutes: '90 – 150',
-    color: ['#14213d', '#c9a974'],
-    about: 'ملف قضية حقيقي بين يديكم: أوراق تقرونها، وصور تحطونها على الطاولة، وظروف سرية ما تنفتح إلا بوقتها. وفوقها كود النسخة الرقمية هدية.',
+    color: ['#14213d', '#f2c200'],
+    about:
+      'بدر الحمدان، صاحب مطاعم «سنبوك»، لقوه ميت في قاع مسبح شاليهه بالخيران صباح الجمعة. الشرطة كتبت «غرق عرضي»، ' +
+      'بس ليلة الخميس كان معاه أربعة، وكل واحد عنده سبب. الملف عندكم: إفادات، صور، رسايل، فواتير، وتقارير. اكتشفوا مَن قتله، وشلون، وليش.',
     features: [
-      'ظرف «ملف القضية» بغلاف القضية',
-      'ظرفين سريين داخله: المختبر والحل',
-      '17 ورقة أدلة و11 صورة',
+      'ملف القضية مطبوع: 17 ورقة أدلة و11 صورة',
+      'ظرفين سريين: المختبر والحل',
       '6 كروت تلميحات',
-      'هدية: كود النسخة الرقمية مع الفيديوهات',
+      'كود القضية: الأوراق والصور على الجوال، وفيديو الافتتاح وفيديو طريقة اللعب',
+      'الكود يشتغل على 4 أجهزة',
     ],
-    howto: ['نوصل لكم الملف داخل الكويت خلال يوم إلى يومين عمل.', 'كود النسخة الرقمية يطلع على صفحة الطلب بعد الدفع.'],
-  },
-  {
-    id: '107-gift',
-    kind: 'physical',
-    name: 'القضية 107 · نسخة هدية',
-    tagline: 'هدية لشخص يحب الغموض: ملف القضية بتغليف مسرح جريمة',
-    price: 7.9,
-    play: '/play/107/',
-    img: '/img/case107/gift.jpg',
-    players: '1 – 6',
-    minutes: '90 – 150',
-    color: ['#7a1712', '#e0453a'],
-    about: 'نفس ملف القضية، ملفوف بشريط «مسرح جريمة»، ومعاه كيس أدلة وبطاقة إهداء باسم اللي بتهديه. التوصيل مجاني.',
-    features: [
-      'ملف القضية كامل وبطاقة شكر',
-      'شريط «مسرح جريمة» يلف الظرف',
-      'كيس أدلة فيه الترترة الذهبية',
-      'بطاقة إهداء باسم المُهدى إليه (اكتب الاسم في الملاحظات)',
-      'هدية: كود النسخة الرقمية',
+    howto: [
+      'بعد الدفع يطلع كود القضية على صفحة طلبك ويوصلك على الواتساب.',
+      'نوصل لكم الملف المطبوع داخل الكويت خلال يوم إلى يومين عمل.',
+      'شغّلوا فيديو الافتتاح، وافتحوا الظرف الأول.',
     ],
-    howto: ['اكتب اسم المُهدى إليه في ملاحظات الطلب.', 'نوصلها داخل الكويت، والتوصيل مجاني.'],
-  },
-  {
-    id: '107-diwaniya',
-    kind: 'physical',
-    name: 'القضية 107 · ليلة الديوانية',
-    tagline: 'تحدي بين 4 فرق على نفس القضية: ديوانية، شركة، أو حفلة',
-    price: 19.9,
-    oldPrice: 23.6,
-    play: '/play/107/',
-    img: '/img/case107/diwaniya.jpg',
-    players: '8 – 24',
-    minutes: '120 – 150',
-    color: ['#0f2a4a', '#6aa9ff'],
-    about: '4 ملفات من نفس القضية، ملف لكل فريق، ودليل للمضيف ولوحة نتائج. الفريق اللي يحلها أول وصح يفوز.',
-    features: [
-      '4 ملفات من نفس القضية، ملف لكل فريق',
-      'دليل المضيف ولوحة النتائج',
-      'شريط «مسرح جريمة» لتزيين المكان',
-      'هدية: كود النسخة الرقمية مع الفيديوهات',
-    ],
-    howto: ['نوصلها داخل الكويت، والتوصيل مجاني.', 'المضيف يقرأ دليله قبل الليلة بيوم.'],
   },
 ];

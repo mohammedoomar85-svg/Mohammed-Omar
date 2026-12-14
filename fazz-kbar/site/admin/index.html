@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحة قيد التحقيق</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/brand/icon-32.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="/style.css">
 <style>
 main { padding-block: 20px 40px; }
@@ -41,7 +41,7 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/"><img class="logo-img" src="/img/brand/mnoyfooz-logo.png" alt="" width="58" height="46"><span><b>منو يفوز؟</b><small>لوحة الإدارة</small></span></a>
+  <a class="logo" href="/"><img class="logo-img" src="/img/brand/logo.svg" alt="" width="44" height="44"><span><b>قيد التحقيق</b><small>لوحة الإدارة</small></span></a>
   <button class="btn btn-ghost" id="logout" type="button" style="margin-inline-start:auto" hidden>خروج</button>
 </div></header>
 
@@ -264,7 +264,7 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
   });
   $('g-make').addEventListener('click', async function () {
     var n = Number($('g-dev').value) || 4; this.disabled = true;
-    var r = await sb.rpc('fzk_make_code', { p_product: '107-digital', p_label: $('g-label').value.trim(), p_devices: n });
+    var r = await sb.rpc('fzk_make_code', { p_product: '107-case', p_label: $('g-label').value.trim(), p_devices: n });
     this.disabled = false;
     if (r.error) return alert('ما قدرنا نسوي الكود: ' + r.error.message);
     $('g-out').innerHTML = codeBox(r.data, $('g-label').value.trim()); $('g-label').value = ''; loadCodes();

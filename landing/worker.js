@@ -1,6 +1,6 @@
 // Front door for the main worker. Two sites share it:
 //   fizwalaab.com (and www, workers.dev)  → the kids' store, files at the root of landing/dist
-//   mnoyfooz.com (and mnoyfooz.fizwalaab.com) → «منو يفوز؟» games site, files in landing/dist/mnoyfooz/
+//   mnoyfooz.com (and mnoyfooz.fizwalaab.com) → «قيد التحقيق» site (built from fazz-kbar/), files in landing/dist/mnoyfooz/
 //   www.mnoyfooz.com                      → redirects to mnoyfooz.com
 //   tahqeeq.fizwalaab.com                 → the same site as mnoyfooz (it now sells «قيد التحقيق» only)
 const SUB = 'mnoyfooz.';

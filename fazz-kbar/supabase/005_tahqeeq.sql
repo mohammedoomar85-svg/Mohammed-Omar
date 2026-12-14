@@ -2,25 +2,23 @@
 -- Run after 001–004 in Supabase → SQL Editor. Safe to run again.
 -- What it does:
 --   1. hides the old games and bundles (their rows stay, so old orders and codes still read fine)
---   2. adds the case 107 products; printed editions also give a code for the digital edition
+--   2. adds the case 107 product: the printed file, delivered, with a code for the digital edition
 --   3. keys for the encrypted case files, and fzk_case_open() that hands them to a valid code
 --   4. admin tools: the owner's code (opens every case on many devices) and codes for friends
---   5. delivery: 1 KD, free from 7.900 KD
+--   5. delivery: 1 KD, free from 7.900 KD (two cases or more)
 
 -- 1) Old games and bundles off the store ---------------------------------------------------------
-update public.fzk_products set active = false where id not like '107-%';
+update public.fzk_products set active = false where id <> '107-case';  -- when you add case 108, add it here too
 update public.fzk_bundles set active = false;
 
 -- 2) Case products ---------------------------------------------------------------------------------
--- opens: the case a code from this product opens. Digital and printed editions both get a code.
+-- opens: the case a code from this product opens.
 alter table public.fzk_products add column if not exists opens text;
 alter table public.fzk_codes add column if not exists label text;  -- 'owner', or a note like «ربع الديوانية»
 
+-- One product per case: the printed case file, delivered, plus a code for the digital edition.
 insert into public.fzk_products (id, kind, name_ar, price_kwd, old_price_kwd, active, stock, sort, opens) values
-  ('107-digital',  'digital',  'القضية 107 · النسخة الرقمية', 3.900, null,   true, null, 1, '107'),
-  ('107-envelope', 'physical', 'القضية 107 · ملف القضية',    5.900, null,   true, null, 2, '107'),
-  ('107-gift',     'physical', 'القضية 107 · نسخة هدية',     7.900, null,   true, null, 3, '107'),
-  ('107-diwaniya', 'physical', 'القضية 107 · ليلة الديوانية', 19.900, 23.600, true, null, 4, '107')
+  ('107-case', 'physical', 'القضية 107 · «ليلة الخيران»', 5.900, null, true, null, 1, '107')
 on conflict (id) do update set name_ar = excluded.name_ar, opens = excluded.opens;  -- prices you set stay
 
 -- 3) Keys for the encrypted case files (pages, photos, videos). Only fzk_case_open reads them. ----
@@ -100,7 +98,7 @@ begin
   select code into v_code from public.fzk_codes where label = 'owner' and not revoked order by created_at limit 1;
   if v_code is null then
     v_code := public.fzk_new_code();
-    insert into public.fzk_codes (code, product_id, max_devices, label) values (v_code, '107-digital', 100, 'owner');
+    insert into public.fzk_codes (code, product_id, max_devices, label) values (v_code, '107-case', 100, 'owner');
   end if;
   return v_code;
 end;
