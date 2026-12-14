@@ -75,7 +75,7 @@ export function letter(qr, site) {
 export function rules(qr, site) {
   const steps = [
     ['افتحوا الظرف ١', 'اقرأوا رسالة المقدّم، والبلاغ، وملفات المشتبه بهم. وزّعوا الأوراق على الطاولة.'],
-    ['حققوا', 'اقرأوا الإفادات، وقارنوا الأوقات مع دفتر البوابة والفواتير والرسايل. استخدموا ورقة المحقق لتسجيل الملاحظات.'],
+    ['حققوا', 'اقرأوا الإفادات، وقارنوا الأوقات مع دفتر البوابة والفواتير والرسايل. رتبوا الأوراق والصور على الطاولة حسب الوقت.'],
     ['المختبر', 'لما تعرفون شنو لازم ينفحص، ادخلوا الموقع واختاروا الدليل. إذا كان صح، بيقول لكم تفتحون الظرف ٢.'],
     ['الاتهام', 'على الموقع، اختاروا مَن وكيف وليش. لازم الثلاثة يكونون صح. عندكم محاولات غير محدودة، بس كل محاولة غلط تتسجل في تقييمكم.'],
     ['الحل', 'الموقع يكشف لكم القصة كاملة. والظرف ٣ فيه الحل مطبوع إذا تبون تتأكدون بدون إنترنت.'],
@@ -104,7 +104,7 @@ export function rules(qr, site) {
       </div>
       <div class="center" style="font-family:Plex;font-size:11px"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div class="mono ltr" style="font-size:10px;margin-top:3px">${site}</div></div>
     </div>
-    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الملف: ٣ ظروف + ورقة المحقق</span></div>
+    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة</span></div>
   </div>`);
 }
 
@@ -327,27 +327,6 @@ export function receipts() {
   </div>`, 'kraftbg');
 }
 
-// Investigator's worksheet (not evidence).
-export function worksheet() {
-  const rows = S.SUSPECTS.map((k) => PEOPLE[k]);
-  return page(`<div class="pad">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--navy);padding-bottom:6px">
-      <div style="font-family:Plex;font-weight:700;font-size:28px;color:var(--navy)">ورقة المحقق</div><div class="mono" style="color:var(--red)">${CASE.code}</div></div>
-    <div style="font-family:Plex;font-size:13px;color:var(--muted);margin-top:3mm">هذي ورقتكم إنتو: فاضية عشان تكتبون فيها وإنتو تحققون. اكتبوا اللي تلقونه عن كل مشتبه به، ورتبوا الأحداث على الخط الزمني بالدقيقة، وبالأخير اكتبوا اتهامكم.</div>
-    <table class="fields" style="margin-top:4mm">
-      <tr><td class="k" style="width:18%">المشتبه به</td><td class="k" style="width:27%">الدافع</td><td class="k" style="width:27%">وينه وقت الوفاة؟</td><td class="k">تناقضات / ملاحظات</td></tr>
-      ${rows.map((p) => `<tr style="height:21mm"><td><b style="font-family:Plex">${p.name}</b></td><td></td><td></td><td></td></tr>`).join('')}
-    </table>
-    <div class="sec">الخط الزمني</div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:0 8mm">
-      ${['٢١:٠٠', '٢٢:٠٠', '٢٣:٠٠', '٢٣:٣٠', '٢٣:٤٥', '٠٠:٠٠', '٠٠:١٥', '٠٠:٣٠', '٠٠:٤٥', '٠٠:٥٠', '٠٠:٥٥', '٠١:٠٠', '٠١:٠٥', '٠١:١٠', '٠١:٢٠', '٠١:٣٠'].map((t) => `<div style="display:flex;gap:8px;border-bottom:1px solid #ccc;height:10mm;align-items:end;padding-bottom:2px"><b class="mono" style="color:var(--navy);width:44px">${t.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</b></div>`).join('')}
-    </div>
-    <div class="sec" style="margin-top:6mm">اتهامنا</div>
-    <table class="fields"><tr style="height:12mm"><td class="k">مَن؟</td><td></td></tr><tr style="height:12mm"><td class="k">كيف؟</td><td></td></tr><tr style="height:12mm"><td class="k">ليش؟</td><td></td></tr></table>
-    <div class="docfoot"><span>قيد التحقيق</span><span>اطبعوا نسخة لكل اثنين</span><span>ورقة عمل</span></div>
-  </div>`);
-}
-
 // ---------- envelope 2 ----------
 export function forensic() {
   const F = S.FORENSIC;
@@ -502,7 +481,7 @@ export function hostSheet() {
   return page(`<div class="pad">
     ${head('ورقة المضيف — تجربة بدون موقع', 'تجربة')}
     <div style="color:#b3261e;font-weight:700;font-family:Plex">سري: لا يشوفها غير المضيف. إنت اليوم «الموقع».</div>
-    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، وورقتين محقق، والظرف ١ مع الصور الـ ١١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
+    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، والظرف ١ مع الصور الـ ١١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
     ${box('المرحلة ١ — المختبر', `اسألهم: <b>${S.STAGE1.q}</b><br>${S.STAGE1.options.map(([k, t]) => k === S.STAGE1.answer ? `<b style="color:#1f7a3a">${t} ✔</b>` : t).join(' · ')}<br>
       <b>إذا غلط</b> قل لهم: «${S.STAGE1.wrong}»<br><b>إذا صح:</b> عطهم <b>الظرف ٢</b>.`)}
     ${box('التلميحات — وحدة وحدة وبالترتيب، بس إذا طلبوها', `<ol style="margin:3px 0">${S.HINTS.map((h) => `<li>${h}</li>`).join('')}</ol>`)}

@@ -98,7 +98,7 @@ async function buildPdfs() {
   const doc = (body) => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
   const parts = {
-    'case107-0-rules-and-worksheet': P.rules(qr, site) + P.worksheet() + P.envelopeLabels(qr),
+    'case107-0-rules-and-labels': P.rules(qr, site) + P.envelopeLabels(qr),
     'case107-1-envelope1': P.letter(qr, site) + P.report() + P.people() + P.statements() + P.plan() + P.gateBook() + P.chats() + P.receipts(),
     'case107-2-envelope2': P.forensic() + P.lab() + P.email() + P.bank() + P.registry(),
     'case107-3-solution': P.solution(),
