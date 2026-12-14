@@ -75,3 +75,7 @@ ul.pts { margin: 0 0 8px; padding-right: 20px; } ul.pts li { line-height: 1.75; 
 .red { color: var(--red); }
 .cut { border: 1.5px dashed #999; }
 .scissors { position: absolute; font-size: 14px; color: #999; }
+/* three people cards per page */
+.pcard .fields { font-size: 12.5px; margin: 5px 0 !important; } .pcard .fields td { padding: 4px 8px; }
+.pcard ul.pts li { font-size: 13px; line-height: 1.6; margin: 0; }
+.pcard > div:last-child > div:nth-child(2) { font-size: 22px !important; }

@@ -138,8 +138,8 @@ export function report() {
 
 function personCard(key, big = false) {
   const p = PEOPLE[key];
-  return `<div class="pcard" style="display:flex;gap:7mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:7mm;position:relative">
-    <div style="width:${big ? 56 : 52}mm;flex:none">${portrait(key)}</div>
+  return `<div class="pcard" style="display:flex;gap:6mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:5mm 6mm;position:relative">
+    <div style="width:${big ? 40 : 37}mm;flex:none">${portrait(key)}</div>
     <div style="flex:1">
       <div style="font-family:Plex;font-size:12px;color:var(--red);font-weight:700;letter-spacing:.5px">${p.role}</div>
       <div style="font-family:Plex;font-weight:700;font-size:26px;color:var(--navy);line-height:1.3">${p.name}</div>
@@ -157,10 +157,10 @@ function personCard(key, big = false) {
 export function people() {
   const sheet = (keys, title, n) => page(`<div class="pad">
     ${head(title, 'م/٠٠' + n)}
-    <div style="display:flex;flex-direction:column;gap:7mm;margin-top:4mm">${keys.map((k) => personCard(k)).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:4mm;margin-top:1mm">${keys.map((k) => personCard(k)).join('')}</div>
     ${foot(3, 1)}
   </div>`);
-  return sheet(['badr', 'ramadan'], 'الضحية والشاهد', 1) + sheet(['nawal', 'khalid'], 'ملفات المشتبه بهم (١/٢)', 2) + sheet(['reem', 'talal'], 'ملفات المشتبه بهم (٢/٢)', 3);
+  return sheet(['badr', 'ramadan', 'nawal'], 'الضحية والشاهد والزوجة', 1) + sheet(['khalid', 'reem', 'talal'], 'ملفات المشتبه بهم', 2);
 }
 
 export function statements() {
