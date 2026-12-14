@@ -49,11 +49,15 @@ nav.tabs button.lock { opacity: .45; }
 /* viewer */
 #viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
 #viewer[hidden] { display: none; }
-#viewer .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0c0f15; }
-#viewer .bar b { flex: 1; font-size: 15px; }
-#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 40px; height: 40px; font-size: 17px; }
+#viewer .bar { display: flex; align-items: center; gap: 6px; padding: 10px 10px; background: #0c0f15; }
+#viewer .bar b { flex: 1; font-size: 14px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 38px; height: 40px; font-size: 17px; flex: none; }
 #viewer .sc { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
 #viewer img { display: block; margin: 0 auto; width: calc(100% * var(--z, 1)); max-width: none; }
+#viewer .bar #v-m { min-width: 64px; font-weight: 700; font-size: 14px; padding: 0 10px; background: var(--gold, #f2c200); color: #111; }
+#v-txt { white-space: pre-wrap; direction: rtl; text-align: right; background: #f6f2e8; color: #14181f; font-size: calc(19px * var(--z, 1)); line-height: 1.95; padding: 22px 18px 60px; max-width: 760px; margin: 0 auto; min-height: 100%; font-family: 'Tajawal', system-ui, sans-serif; }
+#v-txt[hidden], #v-img[hidden] { display: none; }
+#v-txt { white-space: normal; } #v-txt p { margin: 0 0 10px; } #v-txt h3 { margin: 0 0 14px; font-size: 1.25em; color: #14213d; } #v-txt b { color: #14213d; }
 /* gate */
 #gate { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 20%, #182235, #07090d 70%); display: grid; place-items: center; padding: 18px; }
 #gate[hidden] { display: none; }
@@ -96,8 +100,8 @@ nav.tabs button.lock { opacity: .45; }
 </nav>
 
 <div id="viewer" hidden>
-  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
-  <div class="sc" id="v-sc"><img id="v-img" alt=""></div>
+  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-m" type="button"></button><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
+  <div class="sc" id="v-sc"><img id="v-img" alt=""><div id="v-txt" hidden></div></div>
 </div>
 
 <script src="/config.js"></script>
@@ -239,16 +243,25 @@ nav.tabs button.lock { opacity: .45; }
   // ---- viewer
   var V = { part: null, list: null, i: 0, z: 1 };
   function view(part, list, i) { V.part = part; V.list = list; V.i = i; V.z = 1; $('viewer').hidden = false; show(); }
+  // Documents have their text too (d.x): «نص» shows it large and readable, «الأصل» shows the paper.
+  var textMode = get('text', innerWidth < 760);
   function show() {
-    var d = V.list[V.i]; $('v-t').textContent = d.t; $('v-img').src = ''; $('v-img').style.setProperty('--z', V.z);
-    img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; });
+    var d = V.list[V.i], t = !!(d.x && textMode);
+    $('v-t').textContent = d.t; $('v-m').hidden = !d.x; $('v-m').textContent = textMode ? '🖼 الأصل' : '🔤 نص';
+    $('v-img').hidden = t; $('v-txt').hidden = !t; $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z);
+    if (t) { $('v-txt').innerHTML = d.x.split('\n').map(function (l, k) {
+        var m = /^([^:·]{1,26})(:|  ·  )(.*)$/.exec(l);   // «وليد: …» and «الوقت · …»: the name or key in bold
+        return k === 0 ? '<h3>' + esc(l) + '</h3>' : '<p>' + (m ? '<b>' + esc(m[1]) + (m[2] === ':' ? ':' : ' —') + '</b> ' + esc(m[3]) : esc(l)) + '</p>';
+      }).join(''); $('v-sc').scrollTop = 0; }
+    else { $('v-img').src = ''; img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; }); }
     state.seen[d.f] = 1; save();
   }
+  $('v-m').onclick = function () { textMode = !textMode; put('text', textMode); V.z = 1; show(); };
   $('v-x').onclick = function () { $('viewer').hidden = true; renderFile(); renderPhotos(); };
   $('v-n').onclick = function () { if (V.i < V.list.length - 1) { V.i++; show(); } };
   $('v-p').onclick = function () { if (V.i > 0) { V.i--; show(); } };
-  $('v-zi').onclick = function () { V.z = Math.min(3, V.z + 0.5); $('v-img').style.setProperty('--z', V.z); };
-  $('v-zo').onclick = function () { V.z = Math.max(1, V.z - 0.5); $('v-img').style.setProperty('--z', V.z); };
+  $('v-zi').onclick = function () { V.z = Math.min(3, V.z + 0.25); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
+  $('v-zo').onclick = function () { V.z = Math.max(0.75, V.z - 0.25); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
 
   // ---- tabs
   function tab(t) { document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t); });

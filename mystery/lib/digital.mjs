@@ -33,11 +33,11 @@ async function seal(keyB64, bytes) {
 }
 
 // parts: { e1: { pages: [{title, html}], photos: [{title, file}], data: {...} }, e2: {...}, sol: {...} }
-export async function buildDigital({ browser, doc, here, out, dist, caseId, parts }) {
+export async function buildDigital({ browser, doc, here, out, dist, caseId, parts, scale = 1.6, withText = false }) {
   const keys = caseKeys(here, caseId)[caseId];
   const dir = join(dist, 'play', caseId, 'data');
   mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ deviceScaleFactor: 1.6, viewport: { width: 900, height: 900 } });
+  const ctx = await browser.newContext({ deviceScaleFactor: scale, viewport: { width: 900, height: 900 } });
   const pg = await ctx.newPage();
   const tmp = join(out, '_dig.html');
   let total = 0;
@@ -53,7 +53,18 @@ export async function buildDigital({ browser, doc, here, out, dist, caseId, part
       const count = await secs.count();
       for (let i = 0; i < count; i++) {
         const jpg = await secs.nth(i).screenshot({ type: 'jpeg', quality: 72 });
-        manifest.pages.push({ t: count > 1 ? `${title} (${i + 1})` : title, f: await put(jpg) });
+        const entry = { t: count > 1 ? `${title} (${i + 1})` : title, f: await put(jpg) };
+        // withText: the page's words too, so the player can show them as large readable text on a phone.
+        if (withText) entry.x = (await secs.nth(i).evaluate((el) => {
+          // Letterhead, footer, drawings and photo plates are decoration: keep the words only.
+          const c = el.cloneNode(true);
+          c.querySelectorAll('.lh, .docfoot, svg, .plate, style, .tape').forEach((n) => n.remove());
+          c.querySelectorAll('.ph-bar, .ph-back, .ph-av').forEach((n) => n.remove());
+          c.querySelectorAll('.bub').forEach((n) => n.prepend(n.classList.contains('out') ? '⬅ مُرسلة: ' : '➡ واردة: '));
+          c.style.cssText = 'position:absolute;left:-9999px;top:0;width:794px'; document.body.appendChild(c);
+          const t = c.innerText; c.remove(); return t;
+        })).replace(/\t+/g, '  ·  ').replace(/[ \u00a0]*\n[ \u00a0]*/g, '\n').replace(/:\n/g, ': ').replace(/\n{3,}/g, '\n\n').trim();
+        manifest.pages.push(entry);
       }
     }
     for (const { title, file } of P.photos || []) {

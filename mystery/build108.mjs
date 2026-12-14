@@ -68,7 +68,7 @@ await lab.evaluate(() => document.fonts.ready);
 for (let i = 0; i < PRINTS.length; i++) await lab.locator('section.pr').nth(i).screenshot({ path: join(pdir, PRINTS[i][0] + '.jpg'), type: 'jpeg', quality: 92, scale: 'device' });
 console.log(`  out/photo-prints-108/ (${PRINTS.length} JPG)`);
 
-await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '108', parts: {
+await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '108', scale: 2.4, withText: true, parts: {
   e1: { pages: E1, photos: PRINTS.map(([k]) => ({ title: PHOTO_TITLES[k] || k, file: join(pdir, k + '.jpg') })), videos: [],
     data: { title: S.CASE.title, hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong, done: S.STAGE1.done }, final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
   e2: { pages: E2 },
