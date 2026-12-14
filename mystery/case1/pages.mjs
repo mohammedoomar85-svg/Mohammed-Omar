@@ -333,9 +333,10 @@ export function worksheet() {
   return page(`<div class="pad">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--navy);padding-bottom:6px">
       <div style="font-family:Plex;font-weight:700;font-size:28px;color:var(--navy)">ورقة المحقق</div><div class="mono" style="color:var(--red)">${CASE.code}</div></div>
-    <table class="fields" style="margin-top:6mm">
-      <tr><td class="k" style="width:18%">المشتبه به</td><td class="k" style="width:27%">الدافع</td><td class="k" style="width:27%">أين كان (١٢:٤٥ – ١:١٥)؟</td><td class="k">تناقضات / ملاحظات</td></tr>
-      ${rows.map((p) => `<tr style="height:24mm"><td><b style="font-family:Plex">${p.name}</b></td><td></td><td></td><td></td></tr>`).join('')}
+    <div style="font-family:Plex;font-size:13px;color:var(--muted);margin-top:3mm">هذي ورقتكم إنتو: فاضية عشان تكتبون فيها وإنتو تحققون. اكتبوا اللي تلقونه عن كل مشتبه به، ورتبوا الأحداث على الخط الزمني بالدقيقة، وبالأخير اكتبوا اتهامكم.</div>
+    <table class="fields" style="margin-top:4mm">
+      <tr><td class="k" style="width:18%">المشتبه به</td><td class="k" style="width:27%">الدافع</td><td class="k" style="width:27%">وينه وقت الوفاة؟</td><td class="k">تناقضات / ملاحظات</td></tr>
+      ${rows.map((p) => `<tr style="height:21mm"><td><b style="font-family:Plex">${p.name}</b></td><td></td><td></td><td></td></tr>`).join('')}
     </table>
     <div class="sec">الخط الزمني</div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:0 8mm">
@@ -343,7 +344,7 @@ export function worksheet() {
     </div>
     <div class="sec" style="margin-top:6mm">اتهامنا</div>
     <table class="fields"><tr style="height:12mm"><td class="k">مَن؟</td><td></td></tr><tr style="height:12mm"><td class="k">كيف؟</td><td></td></tr><tr style="height:12mm"><td class="k">ليش؟</td><td></td></tr></table>
-    <div class="docfoot"><span>قيد التحقيق</span><span>اطبعوا نسخ إضافية من الموقع</span><span>ورقة عمل</span></div>
+    <div class="docfoot"><span>قيد التحقيق</span><span>اطبعوا نسخة لكل اثنين</span><span>ورقة عمل</span></div>
   </div>`);
 }
 

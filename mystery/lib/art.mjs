@@ -22,6 +22,19 @@ export function photoFile(key) {
   return null;
 }
 
+// Repeat a tile as plain vector shapes, clipped to a region. Chrome turns SVG pattern fills
+// into huge uncompressed images in the PDF, so the drawings never use them.
+let clipN = 0;
+function tiles(x, y, w, h, tw, th, tile, clip = '') {
+  const id = 'tc' + (++clipN);
+  let out = '';
+  for (let ty = Math.floor(y / th) * th; ty < y + h; ty += th)
+    for (let tx = Math.floor(x / tw) * tw; tx < x + w; tx += tw) out += tile(tx, ty);
+  return `<clipPath id="${id}">${clip || `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`}</clipPath><g clip-path="url(#${id})">${out}</g>`;
+}
+const gridT = (x, y) => `<path d="M${x + 20} ${y}H${x}V${y + 20}"/>`;
+const waveT = (x, y, w, a) => `<path d="M${x} ${y + a} q${w / 4} ${-a} ${w / 2} 0 t${w / 2} 0"/>`;
+
 // Film grain + flash falloff shared by the drawn "photos".
 const grain = (id) => `
   <filter id="g${id}" x="0" y="0" width="100%" height="100%">
@@ -121,7 +134,7 @@ export function silhouette(sex, w = 300, h = 380, label = '') {
       <linearGradient id="fg${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262d"/><stop offset=".35" stop-color="#0f1115"/><stop offset="1" stop-color="#07080a"/></linearGradient>
       <radialGradient id="sp${id}" cx="50%" cy="35%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     </defs>
-    <g filter="url(#g${id})">
+    <g>
       <rect width="300" height="380" fill="url(#bg${id})"/>
       <rect width="300" height="380" fill="url(#sp${id})"/>
       ${board}
@@ -146,23 +159,19 @@ export function floorPlan() {
   const door = (x, y, r, a = 0) => `<g transform="translate(${x} ${y}) rotate(${a})"><line x1="0" y1="0" x2="${r}" y2="0" stroke="#fff" stroke-width="8"/><path d="M0 0 L0 ${-r} A${r} ${r} 0 0 1 ${r} 0" fill="none" stroke="#14213d" stroke-width="1.4"/><line x1="0" y1="0" x2="0" y2="${-r}" stroke="#14213d" stroke-width="2"/></g>`;
   return `<svg viewBox="0 0 1000 1240" width="100%">
     <defs>
-      <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#9fb3d1" stroke-width=".5"/></pattern>
-      <pattern id="water" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q6 0 12 6 T24 6" fill="none" stroke="#5aa6c8" stroke-width="1.4"/></pattern>
-      <pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#c8a678"/><circle cx="6" cy="5" r=".7" fill="#c8a678"/></pattern>
-      <pattern id="deck" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="40" height="14" fill="#f4ede0"/><line x1="0" y1="14" x2="40" y2="14" stroke="#d9cdb4"/></pattern>
     </defs>
     <rect width="1000" height="1240" fill="#f7f9fc"/>
-    <rect width="1000" height="1240" fill="url(#grid)"/>
+    <g fill="none" stroke="#9fb3d1" stroke-width=".5">${tiles(0, 0, 1000, 1240, 20, 20, gridT)}</g>
     <!-- sea + beach -->
-    <rect x="0" y="0" width="1000" height="90" fill="#cfe6f1"/><rect x="0" y="0" width="1000" height="90" fill="url(#water)"/>
+    <rect x="0" y="0" width="1000" height="90" fill="#cfe6f1"/><g fill="none" stroke="#5aa6c8" stroke-width="1.4">${tiles(0, 0, 1000, 90, 24, 12, (x, y) => waveT(x, y, 24, 6))}</g>
     ${label(500, 52, 'البحر', 22, 'fill="#2b6d8c"')}
-    <rect x="0" y="90" width="1000" height="80" fill="#f3e6cf"/><rect x="0" y="90" width="1000" height="80" fill="url(#sand)"/>
+    <rect x="0" y="90" width="1000" height="80" fill="#f3e6cf"/><g fill="#c8a678">${tiles(0, 90, 1000, 80, 8, 8, (x, y) => `<circle cx="${x + 2}" cy="${y + 2}" r=".9"/><circle cx="${x + 6}" cy="${y + 5}" r=".7"/>`)}</g>
     <line x1="40" y1="170" x2="960" y2="170" stroke="#14213d" stroke-width="3" stroke-dasharray="2 8"/>
     ${label(500, 140, 'سور + شبك (لا يوجد مدخل من البحر)', 14, 'font-weight="500"')}
     <!-- deck + pool -->
-    <rect x="80" y="190" width="840" height="330" fill="url(#deck)" stroke="#14213d" stroke-width="2"/>
+    <rect x="80" y="190" width="840" height="330" fill="#f4ede0"/><g stroke="#d9cdb4">${tiles(80, 190, 840, 330, 840, 14, (x, y) => `<line x1="80" y1="${y + 14}" x2="920" y2="${y + 14}"/>`)}</g><rect x="80" y="190" width="840" height="330" fill="none" stroke="#14213d" stroke-width="2"/>
     <rect x="300" y="230" width="420" height="200" rx="10" fill="#bfe1ef" stroke="#14213d" stroke-width="4"/>
-    <rect x="300" y="230" width="420" height="200" rx="10" fill="url(#water)"/>
+    <g fill="none" stroke="#5aa6c8" stroke-width="1.4">${tiles(300, 230, 420, 200, 24, 12, (x, y) => waveT(x, y, 24, 6), '<rect x="300" y="230" width="420" height="200" rx="10"/>')}</g>
     <line x1="560" y1="230" x2="560" y2="430" stroke="#14213d" stroke-dasharray="6 6"/>
     ${label(430, 340, 'الجهة الضحلة ١٫٢م', 13)}${label(640, 340, 'الجهة العميقة ٢٫٢م', 13)}
     <!-- body position -->
@@ -216,7 +225,7 @@ export function floorPlan() {
 
 // ---------------- evidence photos (drawn) ----------------
 function photoFrame(id, w, h, body) {
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid slice"><defs>${grain(id)}</defs><g filter="url(#g${id})">${body}<rect width="${w}" height="${h}" fill="url(#v${id})"/></g></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid slice"><defs>${grain(id)}</defs><g>${body}<rect width="${w}" height="${h}" fill="url(#v${id})"/></g></svg>`;
 }
 
 // 1: poolside table, top-down, night flash.
@@ -224,13 +233,12 @@ export function scenePoolTable() {
   const id = 'pt';
   return photoFrame(id, 900, 600, `
     <defs>
-      <pattern id="tile" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#cbbfa9"/><rect x="1" y="1" width="88" height="88" fill="#d8cdb8"/></pattern>
       <radialGradient id="flash" cx="45%" cy="45%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
       <radialGradient id="top" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#d9d9d4"/></radialGradient>
       <radialGradient id="tea" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#c79a63"/><stop offset="1" stop-color="#8d6239"/></radialGradient>
       <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#0c0e12"/></linearGradient>
     </defs>
-    <rect width="900" height="600" fill="url(#tile)"/>
+    <rect width="900" height="600" fill="#cbbfa9"/><g fill="#d8cdb8">${tiles(0, 0, 900, 600, 90, 90, (x, y) => `<rect x="${x + 1}" y="${y + 1}" width="88" height="88"/>`)}</g>
     <ellipse cx="430" cy="300" rx="330" ry="250" fill="#000" opacity=".25"/>
     <circle cx="420" cy="290" r="250" fill="url(#top)" stroke="#a9a9a3" stroke-width="6"/>
     <!-- mug -->
@@ -264,17 +272,15 @@ export function scenePool() {
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1424"/><stop offset="1" stop-color="#1b2b44"/></linearGradient>
       <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0e6"/><stop offset="1" stop-color="#0b6f99"/></linearGradient>
       <radialGradient id="lamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e9fbff" stop-opacity=".9"/><stop offset="1" stop-color="#3fd0e6" stop-opacity="0"/></radialGradient>
-      <pattern id="ripple" width="60" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 Q15 0 30 9 T60 9" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/></pattern>
-      <pattern id="dk" width="70" height="20" patternUnits="userSpaceOnUse"><rect width="70" height="20" fill="#5b4b3a"/><line x1="0" y1="19" x2="70" y2="19" stroke="#3c3126" stroke-width="2"/></pattern>
     </defs>
     <rect width="900" height="600" fill="url(#sky)"/>
     <rect x="0" y="0" width="900" height="150" fill="#0a111d"/>
     <path d="M0 150 L900 150 L900 165 L0 165 Z" fill="#23324a"/>
     ${[...Array(9)].map((_, i) => `<line x1="${40 + i * 105}" y1="70" x2="${40 + i * 105}" y2="150" stroke="#3b4a63" stroke-width="3"/>`).join('')}
     <line x1="0" y1="80" x2="900" y2="80" stroke="#3b4a63" stroke-width="2"/>
-    <polygon points="0,600 900,600 900,200 0,200" fill="url(#dk)"/>
+    <rect x="0" y="200" width="900" height="400" fill="#5b4b3a"/><g stroke="#3c3126" stroke-width="2">${tiles(0, 200, 900, 400, 900, 20, (x, y) => `<line x1="0" y1="${y + 19}" x2="900" y2="${y + 19}"/>`)}</g>
     <polygon points="110,560 800,560 690,250 220,250" fill="url(#pool)" stroke="#d8e6ea" stroke-width="8"/>
-    <polygon points="110,560 800,560 690,250 220,250" fill="url(#ripple)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2">${tiles(110, 250, 690, 310, 60, 18, (x, y) => waveT(x, y, 60, 9), '<polygon points="110,560 800,560 690,250 220,250"/>')}</g>
     <ellipse cx="455" cy="470" rx="120" ry="40" fill="url(#lamp)"/>
     <ellipse cx="300" cy="330" rx="60" ry="18" fill="url(#lamp)" opacity=".6"/>
     <!-- lounger + table silhouettes -->
