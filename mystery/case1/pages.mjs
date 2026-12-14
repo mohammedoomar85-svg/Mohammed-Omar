@@ -65,7 +65,7 @@ export function letter(qr, site) {
     <div style="margin-top:8mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10mm;padding:8px 12px;font-family:Plex;font-size:12.5px">
-        ${['① رسالة التكليف', '② محضر البلاغ والمعاينة', '③ ملفات الضحية والمشتبه بهم', '④ محاضر الإفادات (٥)', '⑤ مخطط الشاليه', '⑥ صور مسرح الحادث', '⑦ دفتر حركة البوابة', '⑧ صورة من هاتف طلال', '⑨ محادثات هاتف الضحية', '⑩ فواتير المشتبه بهم'].map((t) => `<div>☐ ${t}</div>`).join('')}
+        ${['① رسالة التكليف', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٦ صور', '④ محاضر الإفادات (٥)', '⑤ مخطط الشاليه', '⑥ صور مسرح الحادث (٤ صور)', '⑦ دفتر حركة البوابة', '⑧ صورة من هاتف طلال (صورة)', '⑨ محادثات هاتف الضحية', '⑩ فواتير المشتبه بهم'].map((t) => `<div>☐ ${t}</div>`).join('')}
       </div>
     </div>
     ${foot(1, 1)}
@@ -136,10 +136,9 @@ export function report() {
   </div>`);
 }
 
-function personCard(key, big = false) {
+function personCard(key) {
   const p = PEOPLE[key];
-  return `<div class="pcard" style="display:flex;gap:6mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:5mm 6mm;position:relative">
-    <div style="width:${big ? 40 : 37}mm;flex:none">${portrait(key)}</div>
+  return `<div class="pcard" style="display:flex;gap:6mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:4mm 5mm;position:relative">
     <div style="flex:1">
       <div style="font-family:Plex;font-size:12px;color:var(--red);font-weight:700;letter-spacing:.5px">${p.role}</div>
       <div style="font-family:Plex;font-weight:700;font-size:26px;color:var(--navy);line-height:1.3">${p.name}</div>
@@ -155,12 +154,13 @@ function personCard(key, big = false) {
 }
 
 export function people() {
-  const sheet = (keys, title, n) => page(`<div class="pad">
-    ${head(title, 'م/٠٠' + n)}
-    <div style="display:flex;flex-direction:column;gap:4mm;margin-top:1mm">${keys.map((k) => personCard(k)).join('')}</div>
-    ${foot(3, 1).replace('دليل ٣', 'دليل ٣ (' + ar(n) + '/٢)')}
+  // The portraits are separate photo prints (see prints.mjs), so the cards are text only.
+  return page(`<div class="pad">
+    ${head('ملفات الأشخاص', 'م/٠٠١')}
+    <div class="muted" style="font-family:Plex;font-size:12px;margin:-2mm 0 3mm">صور الأشخاص مرفقة منفصلة (٦ صور). المشتبه بهم: نوال، خالد، ريم، طلال.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">${['badr', 'ramadan', 'nawal', 'khalid', 'reem', 'talal'].map((k) => personCard(k)).join('')}</div>
+    ${foot(3, 1)}
   </div>`);
-  return sheet(['badr', 'ramadan', 'nawal'], 'الضحية والشاهد والزوجة', 1) + sheet(['khalid', 'reem', 'talal'], 'ملفات المشتبه بهم', 2);
 }
 
 export function statements() {
@@ -189,7 +189,7 @@ export function plan() {
     ${head('مخطط الشاليه رقم ١٤ ومسرح الحادث', 'خ/٠١')}
     <div style="height:196mm;display:flex;justify-content:center;border:1px solid #9fb3d1;background:#f7f9fc">${floorPlan().replace('width="100%"', 'height="100%"')}</div>
     <div style="display:flex;gap:8mm;font-family:Plex;font-size:12px;margin-top:4mm;flex-wrap:wrap">
-      <span>① طاولة المسبح: الكوب والهاتف</span><span>② مكان الجثة (الجهة العميقة)</span><span>③ النعال عند حافة المسبح</span>
+      <span>① كوب الكرك على طاولة المسبح</span><span>② مكان الجثة (الجهة العميقة، ٢٫٢ م)</span><span>③ النعال، وحدة مقلوبة، ٤٠ سم من الحافة</span><span>④ هاتف الضحية (غير مقفول)</span><span>⑤ ثلاثة أكواب مغسولة في مجلى المطبخ</span>
       <span><b class="red">- - -</b> سيارة لم تكن موجودة صباحاً</span><span>الرسم ليس بمقياس رسم دقيق</span>
     </div>
     ${foot(5, 1)}
@@ -502,7 +502,7 @@ export function hostSheet() {
   return page(`<div class="pad">
     ${head('ورقة المضيف — تجربة بدون موقع', 'تجربة')}
     <div style="color:#b3261e;font-weight:700;font-family:Plex">سري: لا يشوفها غير المضيف. إنت اليوم «الموقع».</div>
-    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، وورقتين محقق، والظرف ١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
+    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، وورقتين محقق، والظرف ١ مع الصور الـ ١١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
     ${box('المرحلة ١ — المختبر', `اسألهم: <b>${S.STAGE1.q}</b><br>${S.STAGE1.options.map(([k, t]) => k === S.STAGE1.answer ? `<b style="color:#1f7a3a">${t} ✔</b>` : t).join(' · ')}<br>
       <b>إذا غلط</b> قل لهم: «${S.STAGE1.wrong}»<br><b>إذا صح:</b> عطهم <b>الظرف ٢</b>.`)}
     ${box('التلميحات — وحدة وحدة وبالترتيب، بس إذا طلبوها', `<ol style="margin:3px 0">${S.HINTS.map((h) => `<li>${h}</li>`).join('')}</ol>`)}

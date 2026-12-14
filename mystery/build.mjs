@@ -12,6 +12,7 @@ import { fontCssPrint, fontCss, copyFonts } from './lib/fonts.mjs';
 import * as S from './case1/story.mjs';
 import * as P from './case1/pages.mjs';
 import { envelopeCover } from './case1/cover.mjs';
+import { PRINTS, PRINT_CSS, printSheets } from './case1/prints.mjs';
 import { PACKAGES, CASES, WHATSAPP_SHOWN, waLink } from './packages.mjs';
 import { stickerSheet, cards, diwaniyaKit, badges } from './lib/packaging.mjs';
 import { scenePool, photoFile } from './lib/art.mjs';
@@ -98,7 +99,7 @@ async function buildPdfs() {
 
   const parts = {
     'case107-0-rules-and-worksheet': P.rules(qr, site) + P.worksheet() + P.envelopeLabels(qr),
-    'case107-1-envelope1': P.letter(qr, site) + P.report() + P.people() + P.statements() + P.plan() + P.scenePhotos() + P.gateBook() + P.partyPhoto() + P.chats() + P.receipts(),
+    'case107-1-envelope1': P.letter(qr, site) + P.report() + P.people() + P.statements() + P.plan() + P.gateBook() + P.chats() + P.receipts(),
     'case107-2-envelope2': P.forensic() + P.lab() + P.email() + P.bank() + P.registry(),
     'case107-3-solution': P.solution(),
   };
@@ -115,6 +116,18 @@ async function buildPdfs() {
   };
   for (const [name, html] of Object.entries(parts)) await render(name, html);
   // Packaging for sale (see PRICING.md).
+  // Loose photo prints, 10×15 cm: one PDF to check, and a 300 dpi JPG per print for the photo lab.
+  await render('case107-4-photo-prints', `<style>${PRINT_CSS}</style>` + PRINTS.map(([, f]) => f()).join(''));
+  const pdir = join(OUT, 'photo-prints');
+  rmSync(pdir, { recursive: true, force: true });
+  mkdirSync(pdir, { recursive: true });
+  writeFileSync(tmp, doc(`<style>${PRINT_CSS}</style>` + PRINTS.map(([, f]) => f()).join('')));
+  const lab = await (await browser.newContext({ deviceScaleFactor: 300 / 96, viewport: { width: 700, height: 700 } })).newPage(); // 300 dpi
+  await lab.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
+  await lab.evaluate(() => document.fonts.ready);
+  for (let i = 0; i < PRINTS.length; i++) await lab.locator('section.pr').nth(i).screenshot({ path: join(pdir, PRINTS[i][0] + '.jpg'), type: 'jpeg', quality: 92, scale: 'device' });
+  console.log(`  out/photo-prints/ (${PRINTS.length} JPG)`);
+  await render('case107-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
   await render('test-host-sheet', P.hostSheet());
   await render('pack-1-envelope-cover', envelopeCover());
   await render('pack-2-stickers', stickerSheet());
