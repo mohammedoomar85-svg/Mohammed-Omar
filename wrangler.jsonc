@@ -1,21 +1,26 @@
-// Cloudflare Workers config for the website (static files only).
+// Cloudflare Workers config for the website (static files, plus landing/worker.js to pick the site by host name).
 // `wrangler deploy` runs the build below, then uploads landing/dist:
 //   /        landing page        /admin   dashboard        /play/   the games (Expo web build)
 //   /diwaniya/   Diwaniya party game (standalone page)
+// mnoyfooz.fizwalaab.com serves the «منو يفوز؟» games site (fazz-kbar/), copied into landing/dist/mnoyfooz.
 {
   "name": "mohammed-omar",
   "compatibility_date": "2025-06-01",
+  "main": "landing/worker.js",
   "build": {
     "command": "cd app && npm ci --no-audit --no-fund && EXPO_OFFLINE=1 npx expo export -p web --output-dir ../landing/dist/play && cd .. && node landing/build.mjs"
   },
   "assets": {
-    "directory": "./landing/dist"
+    "directory": "./landing/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   // Our own domain (bought at GoDaddy, DNS on Cloudflare). Cloudflare makes the DNS records and the https certificate.
   // Keep the old workers.dev address working too (printed boxes and old links use it).
   "workers_dev": true,
   "routes": [
     { "pattern": "fizwalaab.com", "custom_domain": true },
-    { "pattern": "www.fizwalaab.com", "custom_domain": true }
+    { "pattern": "www.fizwalaab.com", "custom_domain": true },
+    { "pattern": "mnoyfooz.fizwalaab.com", "custom_domain": true }
   ]
 }

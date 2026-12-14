@@ -1,6 +1,7 @@
 // Builds the public site for hosting (Cloudflare Pages).
 // The home page and every store page are built from landing/shop/index.html.
 // Usage: node landing/build.mjs   → landing/dist/
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,4 +51,7 @@ mkdirSync(join(here, 'dist', 'diwaniya'), { recursive: true });
 copyFileSync(join(here, '..', 'diwaniya', 'index.html'), join(here, 'dist', 'diwaniya', 'index.html'));
 // supabase-js browser build (MIT), served next to the game so the referee link doesn't depend on a CDN.
 copyFileSync(join(here, '..', 'diwaniya', 'supabase.js'), join(here, 'dist', 'diwaniya', 'supabase.js'));
+// «منو يفوز؟» games site (fazz-kbar/), served on mnoyfooz.fizwalaab.com by landing/worker.js.
+execFileSync(process.execPath, [join(here, '..', 'fazz-kbar', 'build.mjs')], { stdio: 'inherit' });
+cpSync(join(here, '..', 'fazz-kbar', 'dist'), join(here, 'dist', 'mnoyfooz'), { recursive: true });
 console.log('Built landing/dist: index.html, admin.html, privacy.html, shop/ (shop page and photos), diwaniya/ (party game)');
