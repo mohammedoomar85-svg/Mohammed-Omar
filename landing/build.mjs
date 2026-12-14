@@ -54,4 +54,7 @@ copyFileSync(join(here, '..', 'diwaniya', 'supabase.js'), join(here, 'dist', 'di
 // «منو يفوز؟» games site (fazz-kbar/), served on mnoyfooz.fizwalaab.com by landing/worker.js.
 execFileSync(process.execPath, [join(here, '..', 'fazz-kbar', 'build.mjs')], { stdio: 'inherit' });
 cpSync(join(here, '..', 'fazz-kbar', 'dist'), join(here, 'dist', 'mnoyfooz'), { recursive: true });
+// «قيد التحقيق» case website (mystery/), served on tahqeeq.fizwalaab.com by landing/worker.js. PDFs are built separately.
+execFileSync(process.execPath, [join(here, '..', 'mystery', 'build.mjs'), '--no-pdf'], { stdio: 'inherit' });
+cpSync(join(here, '..', 'mystery', 'dist'), join(here, 'dist', 'tahqeeq'), { recursive: true });
 console.log('Built landing/dist: index.html, admin.html, privacy.html, shop/ (shop page and photos), diwaniya/ (party game)');

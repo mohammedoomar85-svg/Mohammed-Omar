@@ -1,0 +1,76 @@
+/* Shared print styles for «قيد التحقيق» case files. A4, RTL. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Naskh', 'Plex', serif; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --navy: #14213d; --red: #b3261e; --kraft: #c9a974; --ink: #1a1a1a; --muted: #5b6170; --line: #d8d4ca; --gold: #c9a227; }
+
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; direction: rtl; }
+.page.land { width: 297mm; height: 210mm; }
+.pad { padding: 16mm 16mm 14mm; height: 100%; display: flex; flex-direction: column; }
+.paper { background: #fdfcf8; }
+.paper::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 10%, rgba(201,169,116,.08), transparent 60%), radial-gradient(ellipse at 90% 90%, rgba(120,100,60,.08), transparent 55%); pointer-events: none; }
+.kraftbg { background: #c9a974 radial-gradient(ellipse at 30% 20%, #d8bc8a, #b8955c 80%); }
+
+/* letterhead */
+.lh { display: flex; align-items: center; gap: 14px; border-bottom: 3px double var(--navy); padding-bottom: 10px; margin-bottom: 14px; }
+.lh .t { flex: 1; font-family: 'Plex'; color: var(--navy); }
+.lh .t b { display: block; font-size: 19px; font-weight: 700; }
+.lh .t span { font-size: 12px; color: var(--muted); letter-spacing: .3px; }
+.lh .meta { font-family: 'Plex'; font-size: 11px; text-align: left; color: var(--navy); line-height: 1.7; direction: rtl; }
+.lh .meta b { font-family: 'Courier Prime'; }
+.docfoot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-family: 'Plex'; font-size: 9.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+.fiction { font-size: 8.5px; color: #8a8f99; }
+
+h1, h2, h3 { font-family: 'Plex'; color: var(--navy); margin: 0; }
+h1.doc-title { font-size: 24px; text-align: center; margin: 4px 0 2px; letter-spacing: .5px; }
+.doc-sub { text-align: center; font-family: 'Plex'; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+p { margin: 0 0 9px; line-height: 1.85; font-size: 14.5px; }
+
+/* field table (official forms) */
+.fields { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 12px; }
+.fields td { border: 1px solid #b9b4a8; padding: 6px 9px; vertical-align: top; line-height: 1.6; }
+.fields td.k { width: 26%; background: #eef1f6; font-family: 'Plex'; font-weight: 600; color: var(--navy); font-size: 12.5px; }
+.sec { font-family: 'Plex'; font-weight: 700; color: #fff; background: var(--navy); font-size: 12.5px; padding: 4px 10px; margin: 10px 0 6px; display: inline-block; }
+ul.pts { margin: 0 0 8px; padding-right: 20px; } ul.pts li { line-height: 1.75; font-size: 14px; margin-bottom: 2px; }
+
+/* stamps */
+.stamp { display: inline-block; font-family: 'Plex'; font-weight: 700; color: var(--c); border: 3.5px solid var(--c); padding: 4px 14px; border-radius: 6px; transform: rotate(var(--r)); opacity: .82; letter-spacing: 1px; text-align: center; line-height: 1.1;
+  mix-blend-mode: multiply; white-space: nowrap; }
+.stamp small { display: block; font-size: .42em; letter-spacing: .5px; font-weight: 600; }
+.abs { position: absolute; }
+
+/* handwriting */
+.hand { font-family: 'Ruqaa'; color: #1d3c8a; }
+.marker-note { font-family: 'Marhey'; color: var(--red); }
+
+/* photo prints */
+.print { background: #fff; padding: 9px 9px 34px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 22px rgba(0,0,0,.18); position: relative; }
+.print svg, .print img.photo { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.print .cap { position: absolute; bottom: 8px; right: 12px; left: 12px; font-family: 'Plex'; font-size: 11.5px; color: #333; display: flex; justify-content: space-between; }
+.print .cap b { font-family: 'Courier Prime'; color: var(--red); }
+.tape { position: absolute; width: 90px; height: 24px; background: rgba(240,230,190,.75); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+
+/* portraits */
+.mug { position: relative; background: #fff; padding: 8px 8px 30px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.15); }
+.mug svg, .mug img.photo { display: block; width: 100%; height: auto; aspect-ratio: 300/380; object-fit: cover; }
+.mug .plate { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-family: 'Courier Prime'; font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+
+/* Q&A transcript */
+.qa { font-size: 14.2px; line-height: 1.8; }
+.qa .q, .qa .a { display: grid; grid-template-columns: 64px 1fr; gap: 8px; margin-bottom: 4px; }
+.qa .q { color: var(--navy); font-family: 'Plex'; font-weight: 600; font-size: 13.5px; margin-top: 8px; }
+.qa .who { font-family: 'Plex'; font-weight: 700; font-size: 12px; color: var(--muted); padding-top: 3px; }
+.qa .a .who { color: var(--red); }
+.sig { display: flex; justify-content: space-between; margin-top: 16px; font-family: 'Plex'; font-size: 12px; color: var(--muted); }
+.sig .hand { font-size: 24px; display: block; margin-top: 2px; }
+
+/* utility */
+.row { display: flex; gap: 14px; } .col { flex: 1; min-width: 0; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.mono { font-family: 'Courier Prime'; }
+.red { color: var(--red); }
+.cut { border: 1.5px dashed #999; }
+.scissors { position: absolute; font-size: 14px; color: #999; }

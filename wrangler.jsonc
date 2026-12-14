@@ -8,7 +8,7 @@
   "compatibility_date": "2025-06-01",
   "main": "landing/worker.js",
   "build": {
-    "command": "cd app && npm ci --no-audit --no-fund && EXPO_OFFLINE=1 npx expo export -p web --output-dir ../landing/dist/play && cd .. && node landing/build.mjs"
+    "command": "cd mystery && npm ci --no-audit --no-fund && cd ../app && npm ci --no-audit --no-fund && EXPO_OFFLINE=1 npx expo export -p web --output-dir ../landing/dist/play && cd .. && node landing/build.mjs"
   },
   "assets": {
     "directory": "./landing/dist",
@@ -21,6 +21,7 @@
   "routes": [
     { "pattern": "fizwalaab.com", "custom_domain": true },
     { "pattern": "www.fizwalaab.com", "custom_domain": true },
-    { "pattern": "mnoyfooz.fizwalaab.com", "custom_domain": true }
+    { "pattern": "mnoyfooz.fizwalaab.com", "custom_domain": true },
+    { "pattern": "tahqeeq.fizwalaab.com", "custom_domain": true }
   ]
 }
