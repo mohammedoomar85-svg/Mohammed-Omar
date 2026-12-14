@@ -38,7 +38,7 @@
 1. في Supabase افتح **SQL Editor**، وشغّل بالترتيب: `supabase/001_store.sql`، `002_physical.sql`، `003_bundles.sql`، `004_batch2.sql`، `005_tahqeeq.sql`.
 2. شغّل `mystery/out/case-keys.sql` (مفاتيح القضية، يطلع من البناء).
 3. من **Authentication → Users** سوِّ حساب بإيميل وكلمة سر، وبعدها شغّل سطر `fzk_admins` اللي في آخر `001_store.sql` بإيميلك.
-4. النشر: `node landing/build.mjs` وبعدها `npx wrangler deploy` من جذر المستودع.
+4. النشر: `node mystery/build.mjs` (إذا تغيّرت القضية)، بعدها `node fazz-kbar/build.mjs` و `node fazz-kbar/deploy/deploy.mjs`. يرفع الملفات المتغيرة بس، ويربط tahqeeq.fizwalaab.com و mnoyfooz.fizwalaab.com بالـ worker «tahqeeq».
 
 ## إضافة قضية جديدة
 1. القضية في `mystery/` (مثل `case1/`)، وتضيفها في `buildDigital` بـ `mystery/build.mjs` برقمها.
@@ -51,4 +51,4 @@
 
 ## الدومين
 
-الموقع ينبني داخل الموقع الرئيسي (`landing/build.mjs` ينسخه في `landing/dist/mnoyfooz`)، و`landing/worker.js` يعرضه على mnoyfooz.fizwalaab.com و tahqeeq.fizwalaab.com.
+الموقع worker مستقل اسمه «tahqeeq» على Cloudflare، مربوط بـ tahqeeq.fizwalaab.com و mnoyfooz.fizwalaab.com. موقع الأطفال (fizwalaab.com) ما يتأثر فيه.

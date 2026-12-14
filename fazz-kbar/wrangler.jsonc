@@ -1,8 +1,9 @@
-// Cloudflare Workers config for the Fizz & Play adults store (static files only), separate from the Fizz & Play site.
-// Deploy from this folder:  cd fazz-kbar && npx wrangler deploy
+// Not used for the live site: wrangler's asset upload fails from the cloud sessions, so the site is
+// deployed by deploy/deploy.mjs (files in KV + deploy/worker.js) as the worker «tahqeeq».
+// Kept for a local «npx wrangler dev» preview of dist/.
 {
-  "name": "fazz-kbar",
+  "name": "tahqeeq-local",
   "compatibility_date": "2025-06-01",
   "build": { "command": "node build.mjs" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

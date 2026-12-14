@@ -2,7 +2,7 @@
 // `wrangler deploy` runs the build below, then uploads landing/dist:
 //   /        landing page        /admin   dashboard        /play/   the games (Expo web build)
 //   /diwaniya/   Diwaniya party game (standalone page)
-// mnoyfooz.fizwalaab.com serves the «منو يفوز؟» games site (fazz-kbar/), copied into landing/dist/mnoyfooz.
+// The «قيد التحقيق» site (fazz-kbar/) is its own worker now: see fazz-kbar/deploy/.
 {
   "name": "mohammed-omar",
   "compatibility_date": "2025-06-01",
@@ -20,8 +20,8 @@
   "workers_dev": true,
   "routes": [
     { "pattern": "fizwalaab.com", "custom_domain": true },
-    { "pattern": "www.fizwalaab.com", "custom_domain": true },
-    { "pattern": "mnoyfooz.fizwalaab.com", "custom_domain": true },
-    { "pattern": "tahqeeq.fizwalaab.com", "custom_domain": true }
+    { "pattern": "www.fizwalaab.com", "custom_domain": true }
+    // mnoyfooz.fizwalaab.com and tahqeeq.fizwalaab.com belong to the worker «tahqeeq»
+    // («قيد التحقيق» site, deployed by fazz-kbar/deploy/deploy.mjs). Don't add them back here.
   ]
 }
