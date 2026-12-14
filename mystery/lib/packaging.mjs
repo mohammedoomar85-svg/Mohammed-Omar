@@ -29,7 +29,7 @@ const evidenceLabel = () => `<div style="width:84mm;height:42mm;background:#fff;
 export function stickerSheet() {
   return `<section class="page" style="background:#fff"><div class="pad" style="padding:10mm;gap:6mm">
     <div style="font-family:Plex;font-size:11px;color:#777">ورقة ستيكرات A4 — قص على الحواف. الدوائر الكبيرة: ستيكر الباقة يلصق على زاوية الظرف.</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;justify-items:center">${PACKAGES.map((p) => tierSticker(p, 58)).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;justify-items:center">${PACKAGES.filter((p) => p.sticker).map((p) => tierSticker(p, 58)).join('')}</div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;justify-items:center">${secretSeal().repeat(4)}</div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;justify-items:center">${evidenceLabel().repeat(2)}</div>
   </div></section>`;

@@ -6,3 +6,7 @@ out/photo-prints/
 print-jpg/
 case107-print-pages.zip
 case107-print.pdf
+.case-keys.json
+out/case-keys.sql
+out/digital/
+out/_dig.html
