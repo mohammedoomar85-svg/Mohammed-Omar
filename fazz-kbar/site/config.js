@@ -5,7 +5,7 @@ window.FZK = {
   SB_KEY: 'sb_publishable_NgFczrw5qNiMZN_VDpdeQg_0wcG4wxD',
   // Store WhatsApp number with country code, digits only.
   WHATSAPP: '96555803175',
-  // Delivery inside Kuwait: 1 KD, free from 7.900 KD (two cases or more). The database applies the same rule.
-  DELIVERY_KWD: 1,
+  // Delivery inside Kuwait: 2 KD, free from 7.900 KD (two cases or more). The database applies the same rule.
+  DELIVERY_KWD: 2,
   FREE_DELIVERY_FROM_KWD: 7.9,
 };

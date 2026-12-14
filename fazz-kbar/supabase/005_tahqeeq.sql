@@ -5,7 +5,7 @@
 --   2. adds the case 107 product: the printed file, delivered, with a code for the digital edition
 --   3. keys for the encrypted case files, and fzk_case_open() that hands them to a valid code
 --   4. admin tools: the owner's code (opens every case on many devices) and codes for friends
---   5. delivery: 1 KD, free from 7.900 KD (two cases or more)
+--   5. delivery: 2 KD, free from 7.900 KD (two cases or more)
 
 -- 1) Old games and bundles off the store ---------------------------------------------------------
 update public.fzk_products set active = false where id <> '107-case';  -- when you add case 108, add it here too
@@ -189,7 +189,7 @@ begin
     if coalesce(trim(p->>'area'), '') = '' or coalesce(trim(p->>'address'), '') = '' then
       raise exception 'address required';
     end if;
-    v_del := case when v_sub >= 7.9 then 0 else 1 end;  -- printed cases: 1 KD, free from 7.900
+    v_del := case when v_sub >= 7.9 then 0 else 2 end;  -- printed cases: 2 KD, free from 7.900
   elsif p->>'pay_method' = 'cash' then
     raise exception 'cash only for delivered orders';
   end if;
