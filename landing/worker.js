@@ -2,11 +2,10 @@
 //   fizwalaab.com (and www, workers.dev)  → the kids' store, files at the root of landing/dist
 //   mnoyfooz.com (and mnoyfooz.fizwalaab.com) → «منو يفوز؟» games site, files in landing/dist/mnoyfooz/
 //   www.mnoyfooz.com                      → redirects to mnoyfooz.com
-//   tahqeeq.fizwalaab.com                 → «قيد التحقيق» sales page, files in landing/dist/tahqeeq/
+//   tahqeeq.fizwalaab.com                 → the same site as mnoyfooz (it now sells «قيد التحقيق» only)
 const SUB = 'mnoyfooz.';
 const PREFIX = '/mnoyfooz';
 const CASE_SUB = 'tahqeeq.';
-const CASE_PREFIX = '/tahqeeq';
 
 export default {
   async fetch(request, env) {
@@ -14,7 +13,7 @@ export default {
     if (url.hostname === 'www.mnoyfooz.com') {
       return Response.redirect('https://mnoyfooz.com' + url.pathname + url.search, 301);
     }
-    const sub = url.hostname.startsWith(SUB) ? PREFIX : url.hostname.startsWith(CASE_SUB) ? CASE_PREFIX : null;
+    const sub = url.hostname.startsWith(SUB) || url.hostname.startsWith(CASE_SUB) ? PREFIX : null;
     if (sub) {
       const PREFIX = sub;
       const inner = new URL(url);
@@ -37,9 +36,6 @@ export default {
     // The games site is only served on its own subdomain.
     if (url.pathname === PREFIX || url.pathname.startsWith(PREFIX + '/')) {
       return Response.redirect('https://mnoyfooz.fizwalaab.com' + (url.pathname.slice(PREFIX.length) || '/') + url.search, 302);
-    }
-    if (url.pathname === CASE_PREFIX || url.pathname.startsWith(CASE_PREFIX + '/')) {
-      return Response.redirect('https://tahqeeq.fizwalaab.com' + (url.pathname.slice(CASE_PREFIX.length) || '/') + url.search, 302);
     }
     return env.ASSETS.fetch(request);
   },

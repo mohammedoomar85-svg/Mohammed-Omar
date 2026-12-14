@@ -2,7 +2,7 @@
 // Usage (from mystery/):  npm install && node build.mjs [--no-pdf] [--png]
 //   out/                 PDFs for the printer (see README.md)
 //   dist/                sales page with the packages (served by landing/worker.js)
-import { mkdirSync, readFileSync, writeFileSync, rmSync, cpSync, existsSync, copyFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -36,8 +36,7 @@ async function buildSite() {
       <h3>${p.name}</h3><div class="for">${p.for}</div>
       <div class="price">${p.price} <small>د.ك</small></div><div class="was">${p.was ? p.was + ' د.ك' : ''}</div>
       <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul><div class="del">🚚 ${p.delivery}</div>
-      ${p.product ? `<button class="order" type="button" data-product="${p.product}" data-name="${p.name}" data-price="${p.price}" data-digital="${p.digital ? 1 : ''}">اطلب «${p.name}»</button>`
-        : `<a class="order" href="${waLink(`السلام عليكم، أبي أطلب «${p.name}» من قيد التحقيق (${p.price} د.ك).\nالاسم:\nالمنطقة:`)}" target="_blank" rel="noopener">اطلب «${p.name}» بالواتساب</a>`}</div>`).join('');
+      <a class="order" href="${waLink(`السلام عليكم، أبي أطلب «${p.name}» من قيد التحقيق (${p.price} د.ك).\nالاسم:\nالمنطقة:`)}" target="_blank" rel="noopener">اطلب «${p.name}»</a></div>`).join('');
   const cs = CASES.map((c) => `<div class="cs ${c.ready ? 'ready' : ''}"><b>القضية ${c.no}</b><h3>${c.ready ? '«' + c.title + '»' : c.title}</h3><p>${c.line}</p></div>`).join('');
   const sales = readFileSync(join(here, 'site', 'sales.html'), 'utf8')
     .replace('/*FONTS*/', fontCss('/fonts', ['Plex', 'Courier Prime']))
@@ -47,16 +46,7 @@ async function buildSite() {
     .replace('__WA_GENERAL__', waLink('السلام عليكم، عندي سؤال عن لعبة «قيد التحقيق»'))
     .replace('__WA_SHOWN__', WHATSAPP_SHOWN);
   writeFileSync(join(DIST, 'index.html'), sales);
-  // Store pages: checkout script, order page, admin, the digital case player. They share config.js.
-  for (const f of ['config.js', 'store.js', 'order', 'admin', 'play']) cpSync(join(here, 'site', f), join(DIST, f), { recursive: true });
-  copyFileSync(join(here, '..', 'diwaniya', 'supabase.js'), join(DIST, 'admin', 'supabase.js'));
-  const fc = fontCss('/fonts', ['Plex', 'Courier Prime']);
-  for (const f of ['order/index.html', 'admin/index.html', 'play/107/index.html']) writeFileSync(join(DIST, f), readFileSync(join(DIST, f), 'utf8').replace('/*FONTS*/', fc));
-  // Encrypted case files come from the last full build (out/digital); a --no-pdf build reuses them.
-  const dig = join(OUT, 'digital', 'play', '107', 'data');
-  if (existsSync(dig)) cpSync(dig, join(DIST, 'play', '107', 'data'), { recursive: true });
-  else console.log('  ⚠ no out/digital yet: run a full build so the digital case has its files');
-  console.log('Built dist/ (store, order/, admin/, play/107/)');
+  console.log('Built dist/ (sales page)');
 }
 
 // ---------------- PDFs ----------------
@@ -97,7 +87,8 @@ async function buildPdfs() {
   await lab.evaluate(() => document.fonts.ready);
   for (let i = 0; i < PRINTS.length; i++) await lab.locator('section.pr').nth(i).screenshot({ path: join(pdir, PRINTS[i][0] + '.jpg'), type: 'jpeg', quality: 92, scale: 'device' });
   console.log(`  out/photo-prints/ (${PRINTS.length} JPG)`);
-  // Digital edition: the same pages and photos, encrypted (see lib/digital.mjs).
+  // Digital edition: the same pages, photos and the two videos, encrypted (see lib/digital.mjs).
+  // The store (fazz-kbar/build.mjs) copies out/digital/play/107/data into its /play/107/.
   const PHOTO_T = { '01-badr': 'بدر الحمدان (الضحية)', '02-ramadan': 'رمضان (الحارس)', '03-nawal': 'نوال', '04-khalid': 'خالد', '05-reem': 'ريم', '06-talal': 'طلال',
     '07-body': 'الجثة قبل الانتشال', '08-pool': 'المسبح', '09-table': 'طاولة المسبح', '10-sink': 'مجلى المطبخ', '11-talal-phone': 'صورة من هاتف طلال' };
   const st = Object.keys(S.STATEMENTS).map((k) => ({ title: 'إفادة ' + S.PEOPLE[k].short, html: P.statements().split('<section').filter(Boolean).map((x) => '<section' + x)[Object.keys(S.STATEMENTS).indexOf(k)] }));
@@ -105,11 +96,11 @@ async function buildPdfs() {
     e1: { pages: [{ title: 'رسالة المقدّم', html: P.letter() }, { title: 'البلاغ', html: P.report() }, { title: 'ملفات الأشخاص', html: P.people() }, ...st,
         { title: 'مخطط الشاليه', html: P.plan() }, { title: 'دفتر البوابة', html: P.gateBook() }, { title: 'محادثات هاتف الضحية', html: P.chats() }, { title: 'الفواتير', html: P.receipts() }],
       photos: PRINTS.map(([k]) => ({ title: PHOTO_T[k] || k, file: join(pdir, k + '.jpg') })),
+      videos: [{ title: 'افتتاح القضية', file: join(here, 'video', 'case107-opening-short.mp4') }, { title: 'طريقة اللعب', file: join(here, 'video', 'case107-how-to-play.mp4') }].filter((v) => existsSync(v.file)),
       data: { hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong }, final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
     e2: { pages: [{ title: 'تقرير المختبر', html: P.lab() }, { title: 'تقرير الطب الشرعي', html: P.forensic() }, { title: 'إيميل من لابتوب الضحية', html: P.email() }, { title: 'كشف الحساب', html: P.bank() }, { title: 'السجل التجاري', html: P.registry() }] },
     sol: { pages: [{ title: 'الحل', html: P.solution() }], data: { answer: S.FINAL.answer } },
   } });
-  cpSync(join(OUT, 'digital', 'play', '107', 'data'), join(DIST, 'play', '107', 'data'), { recursive: true });
 
   await render('case107-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
   await render('test-print-all', Object.values(parts).join(''));

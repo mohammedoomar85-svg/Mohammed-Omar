@@ -51,10 +51,8 @@ mkdirSync(join(here, 'dist', 'diwaniya'), { recursive: true });
 copyFileSync(join(here, '..', 'diwaniya', 'index.html'), join(here, 'dist', 'diwaniya', 'index.html'));
 // supabase-js browser build (MIT), served next to the game so the referee link doesn't depend on a CDN.
 copyFileSync(join(here, '..', 'diwaniya', 'supabase.js'), join(here, 'dist', 'diwaniya', 'supabase.js'));
-// «منو يفوز؟» games site (fazz-kbar/), served on mnoyfooz.fizwalaab.com by landing/worker.js.
+// «منو يفوز؟» site (fazz-kbar/), now «قيد التحقيق» only, served on mnoyfooz.fizwalaab.com and tahqeeq.fizwalaab.com by landing/worker.js.
+// The case files come from the last full «node mystery/build.mjs».
 execFileSync(process.execPath, [join(here, '..', 'fazz-kbar', 'build.mjs')], { stdio: 'inherit' });
 cpSync(join(here, '..', 'fazz-kbar', 'dist'), join(here, 'dist', 'mnoyfooz'), { recursive: true });
-// «قيد التحقيق» sales page (mystery/), served on tahqeeq.fizwalaab.com by landing/worker.js. PDFs are built separately.
-execFileSync(process.execPath, [join(here, '..', 'mystery', 'build.mjs'), '--no-pdf'], { stdio: 'inherit' });
-cpSync(join(here, '..', 'mystery', 'dist'), join(here, 'dist', 'tahqeeq'), { recursive: true });
 console.log('Built landing/dist: index.html, admin.html, privacy.html, shop/ (shop page and photos), diwaniya/ (party game)');

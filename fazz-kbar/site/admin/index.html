@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة منو يفوز؟</title>
+<title>لوحة قيد التحقيق</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/brand/icon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
@@ -59,6 +59,7 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
       <h1>الطلبات</h1>
       <div class="tabs" id="view-tabs">
         <button type="button" data-view="orders" aria-pressed="true">الطلبات</button>
+        <button type="button" data-view="cases" aria-pressed="false">القضايا والأكواد</button>
         <button type="button" data-view="products" aria-pressed="false">المنتجات</button>
       </div>
       <button class="btn btn-ghost" id="reload" type="button">تحديث</button>
@@ -70,12 +71,34 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
       <div class="orders" id="orders"></div>
     </section>
 
+    <section id="v-cases" hidden>
+      <div class="card" style="margin-bottom:12px">
+        <h2 style="font-size:1.3rem">كودك أنت</h2>
+        <p class="note" style="margin:4px 0 12px">كود المالك يفتح كل القضايا وفيديوهاتها على 100 جهاز. جرّبها مع ربعك: كل واحد يفتح الرابط من جواله.</p>
+        <div id="owner"><button class="btn btn-main" id="owner-btn" type="button">اعرض كودي</button></div>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <h2 style="font-size:1.3rem">كود مجاني لشخص</h2>
+        <p class="note" style="margin:4px 0 12px">لهدية أو تجربة أو مسابقة. يفتح القضية مثل كود الزبون.</p>
+        <div class="two" style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
+          <div class="field"><label for="g-label">لمين؟</label><input id="g-label" maxlength="60" placeholder="مثلاً: ربع الديوانية"></div>
+          <div class="field"><label for="g-dev">كم جهاز</label><input id="g-dev" inputmode="numeric" value="4"></div>
+        </div>
+        <button class="btn btn-brand" id="g-make" type="button" style="margin-top:10px">سوّ كود</button>
+        <div id="g-out"></div>
+      </div>
+      <div class="card scroll">
+        <h2 style="font-size:1.3rem;margin-bottom:8px">الأكواد اللي سويتها</h2>
+        <table><thead><tr><th>الكود</th><th>لمين</th><th>الأجهزة</th><th>شغّال</th></tr></thead><tbody id="mcodes"></tbody></table>
+      </div>
+    </section>
+
     <section id="v-products" hidden>
       <div class="card scroll">
         <table><thead><tr><th>المنتج</th><th>النوع</th><th>السعر د.ك</th><th>قبل الخصم</th><th>المخزون</th><th>ظاهر</th><th></th></tr></thead><tbody id="prods"></tbody></table>
-        <h3 style="margin:18px 0 8px">الباقات</h3>
-        <table><thead><tr><th>الباقة</th><th>عدد الألعاب</th><th>السعر د.ك</th><th>قبل الخصم</th><th>ظاهرة</th><th></th></tr></thead><tbody id="bunds"></tbody></table>
-        <p class="note">المخزون فاضي = ما ينحسب (للألعاب الرقمية). لإضافة منتج جديد أضفه في catalog.js وفي جدول fzk_products بنفس الرمز.</p>
+        <details style="margin-top:18px"><summary class="note">باقات الألعاب القديمة (مخفية)</summary>
+        <table><thead><tr><th>الباقة</th><th>عدد الألعاب</th><th>السعر د.ك</th><th>قبل الخصم</th><th>ظاهرة</th><th></th></tr></thead><tbody id="bunds"></tbody></table></details>
+        <p class="note">المخزون فاضي = ما ينحسب. الألعاب القديمة موجودة هنا بس مخفية (ظاهر مطفي)، لا تشغّلها لأن صفحاتها انشالت من الموقع. لإضافة قضية جديدة أضفها في catalog.js وفي جدول fzk_products بنفس الرمز.</p>
       </div>
     </section>
   </div>
@@ -114,9 +137,9 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
   async function load() {
     var o = await sb.from('fzk_orders').select('*, fzk_order_items(*)').order('created_at', { ascending: false }).limit(300);
     orders = o.data || [];
-    var c = await sb.from('fzk_codes').select('code,product_id,order_id,uses,devices,revoked').not('order_id', 'is', null);
+    var c = await sb.from('fzk_codes').select('code,product_id,order_id,uses,devices,max_devices,revoked').not('order_id', 'is', null);
     codes = {}; (c.data || []).forEach(function (x) { (codes[x.order_id] = codes[x.order_id] || []).push(x); });
-    renderOrders(); loadProducts(); loadBundles();
+    renderOrders(); loadProducts(); loadBundles(); loadCodes();
   }
 
   function renderOrders() {
@@ -140,9 +163,9 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
   function card(o) {
     var its = o.fzk_order_items || [], cs = codes[o.id] || [];
     var link = location.origin + '/order/?t=' + o.token;
-    var payMsg = 'هلا ' + o.name + '، شكراً لطلبك من منو يفوز؟ (' + o.number + ').\nالإجمالي: ' + kwd(o.total) + '\nرابط الدفع KNET: \nبعد الدفع تقدر تتابع طلبك هنا: ' + link;
+    var payMsg = 'هلا ' + o.name + '، شكراً لطلبك من قيد التحقيق (' + o.number + ').\nالإجمالي: ' + kwd(o.total) + '\nرابط الدفع KNET: \nبعد الدفع تقدر تتابع طلبك هنا: ' + link;
     var codeMsg = 'هلا ' + o.name + '، تم تأكيد الدفع لطلبك ' + o.number + ' 🎉\n' +
-      cs.map(function (c) { return c.product_id + ': ' + c.code; }).join('\n') + '\nافتح ألعابك من هنا: ' + link;
+      cs.map(function (c) { return 'كود القضية: ' + c.code; }).join('\n') + '\nافتح القضية من هنا: ' + link;
     var acts = [];
     if (o.status === 'new') acts.push('<button class="btn btn-main" data-st="paid" data-id="' + o.id + '">تم الدفع' + (its.some(function (i) { return i.kind === 'digital'; }) ? ' (يطلع الأكواد)' : '') + '</button>');
     if (o.has_physical && o.status === 'paid') acts.push('<button class="btn btn-brand" data-st="shipped" data-id="' + o.id + '">مع المندوب</button>');
@@ -158,7 +181,7 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
       '<br><b>' + kwd(o.total) + '</b> · ' + (o.pay_method === 'knet' ? 'KNET' : 'كاش') + (Number(o.delivery) ? ' · شامل توصيل ' + kwd(o.delivery) : '') + '</div>' +
       '<div>' + (o.has_physical ? esc([o.governorate, o.area, o.address].filter(Boolean).join('، ')) : '<span class="note">بدون توصيل</span>') +
       (o.notes ? '<br><span class="note">ملاحظة: ' + esc(o.notes) + '</span>' : '') +
-      (cs.length ? '<div class="codes">' + cs.map(function (c) { return esc(c.code) + ' · ' + c.devices.length + '/3' + (c.revoked ? ' ✕' : ''); }).join('<br>') + '</div>' : '') + '</div></div>' +
+      (cs.length ? '<div class="codes">' + cs.map(function (c) { return esc(c.code) + ' · ' + c.devices.length + '/' + c.max_devices + (c.revoked ? ' ✕' : ''); }).join('<br>') + '</div>' : '') + '</div></div>' +
       '<div class="o-acts">' + acts.join('') + '</div></article>';
   }
   $('filters').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderOrders(); } });
@@ -220,7 +243,48 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
   $('view-tabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-view]'); if (!b) return;
     document.querySelectorAll('#view-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    $('v-orders').hidden = b.dataset.view !== 'orders'; $('v-products').hidden = b.dataset.view !== 'products';
+    ['orders', 'cases', 'products'].forEach(function (v) { $('v-' + v).hidden = b.dataset.view !== v; });
+  });
+  // Cases: the owner's code, free codes, and the list of codes made by hand.
+  function playUrl(code) { return location.origin + '/play/107/?code=' + encodeURIComponent(code); }
+  function codeBox(code, note) {
+    var url = playUrl(code);
+    return '<div class="code" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:var(--bg-2);margin-top:10px">' +
+      '<div>' + (note ? '<div class="note">' + esc(note) + '</div>' : '') + '<b class="codes" style="font-size:1.3rem">' + esc(code) + '</b></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn btn-main" target="_blank" rel="noopener" href="' + esc(url) + '">افتح القضية 107</a>' +
+      '<button class="btn btn-ghost" type="button" data-copy="' + esc(url) + '">انسخ الرابط</button>' +
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('افتح القضية 107 «ليلة الخيران» من هنا:\n' + url) + '">واتساب</a></div></div>';
+  }
+  $('owner-btn').addEventListener('click', async function () {
+    this.disabled = true;
+    var r = await sb.rpc('fzk_owner_code');
+    if (r.error) { this.disabled = false; return alert('ما قدرنا نجيب الكود. تأكد إنك شغّلت ملف 005_tahqeeq.sql.\n' + r.error.message); }
+    $('owner').innerHTML = codeBox(r.data, 'كود المالك · كل القضايا');
+    loadCodes();
+  });
+  $('g-make').addEventListener('click', async function () {
+    var n = Number($('g-dev').value) || 4; this.disabled = true;
+    var r = await sb.rpc('fzk_make_code', { p_product: '107-digital', p_label: $('g-label').value.trim(), p_devices: n });
+    this.disabled = false;
+    if (r.error) return alert('ما قدرنا نسوي الكود: ' + r.error.message);
+    $('g-out').innerHTML = codeBox(r.data, $('g-label').value.trim()); $('g-label').value = ''; loadCodes();
+  });
+  async function loadCodes() {
+    var r = await sb.from('fzk_codes').select('code,label,devices,max_devices,revoked,created_at').is('order_id', null).order('created_at', { ascending: false }).limit(200);
+    $('mcodes').innerHTML = (r.data || []).filter(function (c) { return c.code !== 'FK-TEST-2026'; }).map(function (c) {
+      return '<tr><td class="codes">' + esc(c.code) + '</td><td>' + esc(c.label === 'owner' ? 'أنت (المالك)' : c.label || '') + '</td>' +
+        '<td class="num">' + c.devices.length + '/' + c.max_devices + '</td>' +
+        '<td><input type="checkbox" style="width:auto;min-width:0" data-rev="' + esc(c.code) + '"' + (c.revoked ? '' : ' checked') + '></td></tr>';
+    }).join('') || '<tr><td colspan="4" class="note">ما فيه أكواد.</td></tr>';
+  }
+  $('mcodes').addEventListener('change', async function (e) {
+    var b = e.target.closest('[data-rev]'); if (!b) return;
+    var r = await sb.from('fzk_codes').update({ revoked: !b.checked }).eq('code', b.dataset.rev);
+    if (r.error) { alert(r.error.message); b.checked = !b.checked; }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    try { navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'تم النسخ'; } catch (x) {}
   });
   boot();
 })();

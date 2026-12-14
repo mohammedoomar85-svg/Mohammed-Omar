@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>القضية ١٠٧ · ليلة الخيران · قيد التحقيق</title>
+<title>القضية 107 · ليلة الخيران · قيد التحقيق</title>
+<link rel="icon" href="/img/brand/icon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Tajawal:wght@400;500;700;800&display=swap">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07090d">
 <style>
-/*FONTS*/
 :root { --bg: #07090d; --card: #11151d; --line: #262c38; --ink: #eef0f4; --muted: #98a0ae; --gold: #f2c200; --red: #b3261e; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Plex, system-ui, sans-serif; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Tajawal, Tahoma, system-ui, sans-serif; }
 button { font: inherit; cursor: pointer; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 90px; }
 header { display: flex; align-items: center; gap: 10px; padding: 6px 0 14px; }
@@ -42,6 +45,7 @@ nav.tabs button.lock { opacity: .45; }
 .hint { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; line-height: 1.9; }
 .hint b { color: var(--gold); }
 .lockbox { text-align: center; padding: 30px 16px; } .lockbox .ic { font-size: 44px; }
+.vid video { width: 100%; max-height: 75vh; border-radius: 12px; background: #000; display: block; }
 /* viewer */
 #viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
 #viewer[hidden] { display: none; }
@@ -64,12 +68,12 @@ nav.tabs button.lock { opacity: .45; }
 <div id="gate">
   <form novalidate>
     <div style="font-size:48px">🔍</div>
-    <h1>القضية ١٠٧ — «ليلة الخيران»</h1>
+    <h1>القضية 107: «ليلة الخيران»</h1>
     <p>اكتب كود القضية. يوصلك على الواتساب وفي صفحة طلبك بعد الدفع.</p>
     <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" aria-label="كود القضية">
     <div class="e" id="gerr" role="alert"></div>
     <button class="go" type="submit">افتح الملف</button>
-    <p style="margin-top:14px">ما عندك كود؟ <a href="/#packages">اشترِ القضية</a></p>
+    <p style="margin-top:14px">ما عندك كود؟ <a href="/#games">اشترِ القضية</a></p>
   </form>
 </div>
 
@@ -77,6 +81,7 @@ nav.tabs button.lock { opacity: .45; }
   <header><div class="t"><small>CID-107</small>ليلة الخيران</div><a href="/">قيد التحقيق</a></header>
   <section id="t-file"></section>
   <section id="t-photos" hidden></section>
+  <section id="t-video" hidden></section>
   <section id="t-lab" hidden></section>
   <section id="t-hints" hidden></section>
   <section id="t-accuse" hidden></section>
@@ -84,6 +89,7 @@ nav.tabs button.lock { opacity: .45; }
 
 <nav class="tabs" id="tabs" hidden>
   <button data-t="file" aria-current="true"><span>📁</span>الملف</button>
+  <button data-t="video"><span>🎬</span>الفيديو</button>
   <button data-t="photos"><span>📷</span>الصور</button>
   <button data-t="lab"><span>🔬</span>المختبر</button>
   <button data-t="hints"><span>💡</span>التلميحات</button>
@@ -99,15 +105,15 @@ nav.tabs button.lock { opacity: .45; }
 <script>
 (function () {
   'use strict';
-  var CASE = '107', BASE = 'data/', LS = 'qt-' + CASE + '-';
+  var CASE = '107', BASE = 'data/', LS = 'case-' + CASE + '-';
   var $ = function (id) { return document.getElementById(id); };
   var get = function (k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var put = function (k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var device = (function () { var d; try { d = localStorage.getItem('qt-device'); } catch (e) {}
-    if (!d) { d = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem('qt-device', d); } catch (e) {} } return d; })();
+  var device = (function () { var d; try { d = localStorage.getItem('fzk-device'); } catch (e) {}
+    if (!d) { d = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem('fzk-device', d); } catch (e) {} } return d; })();
 
-  // ---- decryption: each file is iv(12) + AES-GCM ciphertext, key per part from qt_open
+  // ---- decryption: each file is iv(12) + AES-GCM ciphertext, key per part from fzk_case_open
   var KEYS = {}, cache = {};
   function key(part) { return KEYS[part] instanceof CryptoKey ? Promise.resolve(KEYS[part]) :
     crypto.subtle.importKey('raw', Uint8Array.from(atob(KEYS[part]), function (c) { return c.charCodeAt(0); }), 'AES-GCM', false, ['decrypt']).then(function (k) { return (KEYS[part] = k); }); }
@@ -121,9 +127,14 @@ nav.tabs button.lock { opacity: .45; }
   var img = function (part, f) { return urls[f] ? Promise.resolve(urls[f]) : open(part, f).then(function (b) { return (urls[f] = URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))); }); };
 
   // ---- gate
-  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية ثانية.', 'too many devices': 'الكود انفتح على ٤ أجهزة. كلمنا على الواتساب.' };
+  var C = window.FZK;
+  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية ثانية.', 'too many devices': 'الكود انفتح على 4 أجهزة. كلمنا على الواتساب لو تبي تغيّر جهاز.', 'case not ready': 'القضية ما جهزت على السيرفر للحين. كلمنا على الواتساب.' };
+  function rpc(fn, body) {
+    return fetch(C.SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: C.SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'error'); e.server = true; throw e; } return j; }); });
+  }
   function unlock(code) {
-    return QT.rpc('qt_open', { p_code: code, p_case: CASE, p_device: device }).then(function (k) {
+    return rpc('fzk_case_open', { p_code: code, p_case: CASE, p_device: device }).then(function (k) {
       if (!k || !k.e1) throw Object.assign(new Error('no keys'), { server: true });
       KEYS = k; put('code', code); return json('e1');
     });
@@ -146,7 +157,7 @@ nav.tabs button.lock { opacity: .45; }
     var p = state.lab === E1.lab.answer ? json('e2').then(function (x) { E2 = x; }) : Promise.resolve();
     p.then(renderAll);
   }
-  function renderAll() { renderFile(); renderPhotos(); renderLab(); renderHints(); renderAccuse(); }
+  function renderAll() { renderFile(); renderVideo(); renderPhotos(); renderLab(); renderHints(); renderAccuse(); }
 
   function docGrid(part, list, cls) {
     return '<div class="docs">' + list.map(function (d, i) {
@@ -160,12 +171,26 @@ nav.tabs button.lock { opacity: .45; }
   function renderFile() {
     var r = $('t-file');
     r.innerHTML = '<div class="tape">مسرح جريمة — ممنوع الاقتراب — مسرح جريمة</div>' +
-      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">اقرأوا رسالة المقدّم أول، وبعدين كل الأوراق والصور. قارنوا الأوقات وارسموا خط زمني. ' +
+      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">شغّلوا فيديو <b>الافتتاح</b> من تبويب الفيديو، وبعدين اقرأوا رسالة المقدّم أول، وبعدين كل الأوراق والصور. قارنوا الأوقات وارسموا خط زمني. ' +
       'لما تتفقون على دليل واحد، أرسلوه <b>للمختبر</b> ويفتح لكم الظرف ٢. ولما تعرفون مَن وشلون وليش، روحوا <b>للاتهام</b>.</p></div>' +
       '<div class="sec">الظرف ١ — ' + E1.pages.length + ' ورقة</div>' + docGrid('e1', E1.pages) +
       (E2 ? '<div class="sec">الظرف ٢ — ' + E2.pages.length + ' أوراق</div>' + docGrid('e2', E2.pages)
           : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مقفول</b><p class="muted">ينفتح لما ترسلون الدليل الصح للمختبر.</p></div>');
     thumbs(r);
+  }
+  // Videos: decrypted only when tapped (they are a few MB each).
+  function renderVideo() {
+    var r = $('t-video'), V = E1.videos || [];
+    r.innerHTML = '<div class="sec">الفيديو</div>' + (V.length ? V.map(function (v, i) {
+      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '"><button class="go" data-v="' + i + '">▶ شغّل</button></div></div>'; }).join('')
+      : '<div class="card"><p class="muted">ما فيه فيديو لهالقضية.</p></div>');
+    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () {
+      var i = +b.dataset.v, box = $('vid-' + i); b.disabled = true; b.textContent = 'جاري التحميل…';
+      open('e1', V[i].f).then(function (buf) {
+        var u = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
+        box.innerHTML = '<video controls autoplay playsinline src="' + u + '"></video>';
+      }).catch(function () { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; });
+    }; });
   }
   function renderPhotos() { var r = $('t-photos'); r.innerHTML = '<div class="sec">صور القضية — ' + E1.photos.length + ' صورة</div>' + docGrid('e1', E1.photos, 'ph'); thumbs(r); }
 
@@ -228,7 +253,7 @@ nav.tabs button.lock { opacity: .45; }
 
   // ---- tabs
   function tab(t) { document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t); });
-    ['file', 'photos', 'lab', 'hints', 'accuse'].forEach(function (k) { $('t-' + k).hidden = k !== t; }); scrollTo(0, 0); }
+    ['file', 'video', 'photos', 'lab', 'hints', 'accuse'].forEach(function (k) { $('t-' + k).hidden = k !== t; }); scrollTo(0, 0); }
   document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { tab(b.dataset.t); }; });
 
   // ---- boot: a code in the link or one saved on this device
