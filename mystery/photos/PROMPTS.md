@@ -43,11 +43,6 @@ Photorealistic portrait of a 58-year-old Egyptian security guard, thick grey mou
 
 ---
 
-## party.jpg — صورة الحفلة (دليل مهم: اللبس لازم يبين)
-```
-Candid smartphone photo taken at night inside a Kuwaiti chalet majlis with floor cushions and warm lamp light, four adults sitting together after dinner, from right to left: a 49-year-old Kuwaiti man in white dishdasha and red shemagh looking annoyed; a 46-year-old Kuwaiti woman in a plain beige jalabiya and beige hijab; a 54-year-old Kuwaiti man in white dishdasha with white ghutra and black agal holding a cup of tea; a 34-year-old Kuwaiti woman in a black abaya with clearly visible shiny gold sequin embroidery on both sleeves and a black hijab, small table with karak tea cups and dates, slightly grainy phone photo, realistic, no text, no watermark
-```
-
 ## scene-pool.jpg — المسبح بالليل
 ```
 Forensic crime scene photograph at night of a private beach chalet swimming pool in Kuwait, underwater pool lights glowing turquoise, wooden deck, a white lounger and a small round side table, a pair of men's black sandals near the pool edge with one flipped over, yellow numbered evidence markers 1, 2 and 3 on the deck, harsh camera flash, wet tiles, empty and quiet, realistic police documentation photo, no people, no text, no watermark
@@ -83,7 +78,7 @@ Forensic crime scene photograph at night of a private beach chalet swimming pool
 Close-up crop from a candid smartphone photo taken at night in a Kuwaiti chalet majlis, the sleeve and cuff of a woman's black abaya resting on a floor cushion, rows of small round shiny gold sequins embroidered along the cuff and sleeve edge, her hand holding a small glass cup of karak tea, warm lamp light, slightly grainy and soft like a digital zoom of a phone photo, realistic, face not visible, no text, no watermark
 ```
 
-## box-hero.jpg — صورة غلاف الصندوق
+## box-hero.jpg — صورة الغلاف (اختيارية: بدونها يُستخدم scene-pool.jpg)
 ```
 Cinematic night photo of an empty private chalet swimming pool by the sea in Kuwait, glowing turquoise underwater lights, dark sky, a white mug left on a small table by the pool, a single black sandal at the edge of the water, eerie quiet mood, film noir lighting, wide shot, lots of dark empty space on the left side for a title, photorealistic, no people, no text, no watermark
 ```

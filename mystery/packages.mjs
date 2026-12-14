@@ -1,4 +1,4 @@
-// What we sell: one list feeds the sales page (site), the tier stickers on the boxes and PRICING.md.
+// What we sell: one list feeds the sales page (site), the tier stickers on the envelopes and PRICING.md.
 // Prices in Kuwaiti dinars. `was` is the crossed-out price shown next to bundle prices.
 export const WHATSAPP = '96555803175';
 export const WHATSAPP_SHOWN = '+965 5580 3175';
@@ -14,24 +14,16 @@ export const PACKAGES = [
   {
     id: 'envelope', name: 'ملف القضية', badge: 'الأوفر', color: '#c9a974',
     price: '5.900', was: '',
-    for: 'القضية كاملة داخل ظرف ملف سري، بدون صندوق',
-    items: ['ظرف «ملف القضية» مختوم', 'ظرفين سريين داخله: المختبر والحل', '٢٣ ورقة أدلة + ورقتين محقق', 'دخول موقع المختبر والتلميحات'],
+    for: 'القضية كاملة داخل ظرف ملف سري مختوم',
+    items: ['ظرف «ملف القضية» بغلاف القضية', 'ظرفين سريين داخله: المختبر والحل', '٢٣ ورقة أدلة + ورقتين محقق', 'دخول موقع المختبر والتلميحات'],
     delivery: 'توصيل داخل الكويت ١ د.ك',
     sticker: { top: 'ملف', big: '١٠٧', bottom: 'القضية' },
   },
   {
-    id: 'box', name: 'صندوق القضية', badge: '', color: '#f2c200',
+    id: 'gift', name: 'نسخة هدية', badge: 'الأكثر طلباً', color: '#e0453a',
     price: '7.900', was: '',
-    for: 'نفس القضية في صندوق مطبوع، يصلح للرف والتجميع',
-    items: ['صندوق مطبوع بتصميم القضية', '٣ ظروف سرية: ٢٣ ورقة أدلة', 'ورقتين محقق + بطاقة شكر', 'دخول موقع المختبر والتلميحات'],
-    delivery: 'توصيل داخل الكويت ١ د.ك',
-    sticker: { top: 'القضية', big: '١٠٧', bottom: 'صندوق' },
-  },
-  {
-    id: 'gift', name: 'صندوق هدية', badge: 'الأكثر طلباً', color: '#e0453a',
-    price: '9.900', was: '',
     for: 'هدية عيد ميلاد، تخرّج، أو مفاجأة لشخص يحب الغموض',
-    items: ['كل محتويات «صندوق القضية»', 'شريط «مسرح جريمة» يلف الصندوق', 'كيس أدلة فيه الترترة الذهبية', 'بطاقة إهداء باسم المُهدى إليه'],
+    items: ['ملف القضية كامل + بطاقة شكر', 'شريط «مسرح جريمة» يلف الظرف', 'كيس أدلة فيه الترترة الذهبية', 'بطاقة إهداء باسم المُهدى إليه'],
     delivery: 'توصيل مجاني داخل الكويت',
     sticker: { top: 'نسخة', big: 'هدية', bottom: 'قيد التحقيق' },
   },

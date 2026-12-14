@@ -104,7 +104,7 @@ export function rules(qr, site) {
       </div>
       <div class="center" style="font-family:Plex;font-size:11px"><div style="border:1.5px solid var(--navy);padding:6px;background:#fff">${qr}</div><div class="mono ltr" style="font-size:10px;margin-top:3px">${site}</div></div>
     </div>
-    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الصندوق: ٣ ظروف + ورقة المحقق</span></div>
+    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية. أي تشابه مع الواقع صدفة.</span><span>محتويات الملف: ٣ ظروف + ورقة المحقق</span></div>
   </div>`);
 }
 
@@ -250,21 +250,14 @@ export function gateBook() {
 }
 
 export function partyPhoto() {
-  const id = 'party';
-  const drawn = `<svg viewBox="0 0 900 600" width="100%"><defs><radialGradient id="pw" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#e9d3ad"/><stop offset="1" stop-color="#5a4128"/></radialGradient></defs>
-    <rect width="900" height="600" fill="url(#pw)"/>
-    ${['khalid', 'nawal', 'badr', 'reem'].map((k, i) => `<g transform="translate(${40 + i * 210} 70) scale(.62)">${silhouette(PEOPLE[k].sex, 300, 380).replace('<svg', '<svg x="0" y="0"')}</g>`).join('')}
-    <text x="450" y="560" text-anchor="middle" font-family="Plex" font-size="22" fill="#fff" opacity=".7">ضع صورة الحفلة هنا: photos/party.jpg</text></svg>`;
   return page(`<div class="pad kraftbg">
     ${head('صورة من هاتف طلال السعيد', 'ص/٠٣')}
-    <div class="print" style="transform:rotate(-1.5deg);margin:6mm 4mm">${slot('party', drawn)}<div class="cap"><span>الخميس ١٣/١١ — ٩:٣١ م — مجلس الشاليه</span><b>IMG_7731</b></div><div class="tape" style="top:-10px;right:10%;transform:rotate(-8deg)"></div><div class="tape" style="top:-10px;left:10%;transform:rotate(6deg)"></div></div>
-    <div style="display:flex;gap:7mm;align-items:center;margin:2mm 4mm 0">
-    <div style="background:#fff;padding:7mm 8mm;flex:1;margin:0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(1deg)">
-      <div style="font-family:Plex;font-weight:700;color:var(--navy);font-size:15px">من اليمين لليسار (حسب إفادة طلال):</div>
-      <p style="margin:4px 0 0">خالد (دشداشة بيضاء) · نوال (جلابية بيج سادة) · بدر (دشداشة بيضاء) · ريم (عباءة سوداء بتطريز ذهبي لامع على الأكمام). طلال هو اللي صوّر.</p>
+    <div class="print" style="transform:rotate(-1.2deg);margin:4mm 6mm 0">${slot('sleeve', sceneSequin())}<div class="cap"><span>الخميس ١٣/١١ — ٩:٣١ م — مجلس الشاليه (مقطع مكبّر من الصورة)</span><b>IMG_7731</b></div><div class="tape" style="top:-10px;right:12%;transform:rotate(-8deg)"></div><div class="tape" style="top:-10px;left:12%;transform:rotate(6deg)"></div></div>
+    <div style="background:#fff;padding:7mm 8mm;margin:8mm 10mm 0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(1deg)">
+      <div style="font-family:Plex;font-weight:700;color:var(--navy);font-size:15px">ملاحظة المحقق:</div>
+      <p style="margin:4px 0 0">طلال صوّر الحاضرين بالمجلس بعد العشا، والصورة الأصلية طلعت مهزوزة ومظلمة. هذا المقطع الوحيد الواضح فيها: كمّ ريم وهي ماسكة كوب الكرك.</p>
+      <p style="margin:6px 0 0"><b>لبس الحاضرين (حسب إفادة طلال):</b> خالد دشداشة بيضاء · نوال جلابية بيج سادة · بدر دشداشة بيضاء · ريم عباءة سوداء بتطريز ذهبي لامع على الأكمام.</p>
       <div class="marker-note" style="font-size:20px;margin-top:6px;transform:rotate(-2deg)">ركّز على اللبس!</div>
-    </div>
-    ${photoFile('sleeve') ? `<div class="print" style="width:44%;margin:0;flex:none;transform:rotate(-1deg)">${slot('sleeve', '')}<div class="cap"><span>تكبير من نفس الصورة — كم ريم</span><b>ZOOM ×4</b></div><div class="tape" style="top:-10px;right:40%;transform:rotate(4deg)"></div></div>` : ''}
     </div>
     ${foot(8, 1)}
   </div>`, 'kraftbg');
@@ -491,7 +484,7 @@ export function solution() {
     <ul class="pts">
       <li><b>الكذبة:</b> ريم قالت إنها طلعت ١٢:١٥، ودفتر البوابة يقول ١:٠٩، وطلال شاف سيارتها ١٢:٤٥.</li>
       <li><b>الوسيلة:</b> ريم سوت كوب بدر لحاله، ودخلت حمام نوال (وأنكرت). نقص من العلبة ٨ أقراص.</li>
-      <li><b>الدليل المادي:</b> ترتر ذهبي تحت أظافر الضحية، من عباءة ريم المطرزة (صورة الحفلة).</li>
+      <li><b>الدليل المادي:</b> ترتر ذهبي تحت أظافر الضحية، من عباءة ريم المطرزة (صورة هاتف طلال).</li>
       <li><b>الدافع:</b> «الخط الذهبي» مملوكة لفراس عادل النجار، أخو ريم. والتحويلات معتمدة بصلاحيتها.</li>
     </ul>
     <div class="center" style="margin-top:auto;font-family:Plex;font-size:22px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة بانتظاركم…</div>

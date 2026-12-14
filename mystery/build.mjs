@@ -11,9 +11,9 @@ import QRCode from 'qrcode';
 import { fontCssPrint, fontCss, copyFonts } from './lib/fonts.mjs';
 import * as S from './case1/story.mjs';
 import * as P from './case1/pages.mjs';
-import { boxFront, boxBack, BOX_SIZE } from './case1/box.mjs';
+import { envelopeCover } from './case1/cover.mjs';
 import { PACKAGES, CASES, WHATSAPP_SHOWN, waLink } from './packages.mjs';
-import { lidWrap, WRAP_SIZE, stickerSheet, cards, diwaniyaKit, badges } from './lib/packaging.mjs';
+import { stickerSheet, cards, diwaniyaKit, badges } from './lib/packaging.mjs';
 import { scenePool, photoFile } from './lib/art.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -66,7 +66,7 @@ async function buildSite() {
     .replace('__DATA__', JSON.stringify(data));
   writeFileSync(join(DIST, '107', 'index.html'), html);
   // Root: the sales page with the packages.
-  const hero = photoFile('box-hero');
+  const hero = photoFile('box-hero') || photoFile('scene-pool');
   if (hero) writeFileSync(join(DIST, 'hero.jpg'), Buffer.from(hero.split(',')[1], 'base64'));
   else writeFileSync(join(DIST, 'hero.svg'), '<?xml version="1.0" encoding="UTF-8"?>' + scenePool().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
   const pk = PACKAGES.map((p) => `<div class="p ${p.badge ? 'hot' : ''}" style="--c:${p.color}">${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
@@ -114,9 +114,8 @@ async function buildPdfs() {
     console.log('  out/' + name + '.pdf');
   };
   for (const [name, html] of Object.entries(parts)) await render(name, html);
-  await render('case107-box-lid', `<style>@page{size:${BOX_SIZE.width} ${BOX_SIZE.height};margin:0}</style>` + boxFront() + boxBack(), BOX_SIZE);
   // Packaging for sale (see PRICING.md).
-  await render('pack-1-lid-wrap', `<style>@page{size:${WRAP_SIZE.width} ${WRAP_SIZE.height};margin:0}</style>` + lidWrap(), WRAP_SIZE);
+  await render('pack-1-envelope-cover', envelopeCover());
   await render('pack-2-stickers', stickerSheet());
   await render('pack-3-gift-and-thanks-cards', cards());
   await render('pack-4-diwaniya-kit', diwaniyaKit());
@@ -127,7 +126,7 @@ async function buildPdfs() {
     const prev = join(OUT, 'preview');
     mkdirSync(prev, { recursive: true });
     const all = Object.values(parts).join('');
-    writeFileSync(tmp, doc(all + boxFront() + boxBack() + lidWrap() + stickerSheet() + cards() + diwaniyaKit() + badges()));
+    writeFileSync(tmp, doc(all + envelopeCover() + stickerSheet() + cards() + diwaniyaKit() + badges()));
     await pg.setViewportSize({ width: 1240, height: 1754 });
     await pg.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
     await pg.evaluate(() => document.fonts.ready);
