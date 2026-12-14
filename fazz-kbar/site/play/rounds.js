@@ -17,18 +17,18 @@
   var css = document.createElement('style');
   css.textContent =
     '#fzk-rounds{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:16px;overflow:auto;' +
-    'background:var(--bg,#0d1822);color:var(--ink,#f2ebe0);font-family:Tajawal,Tahoma,sans-serif;direction:rtl}' +
+    'background:var(--bg,#150a3a);color:var(--ink,#f5f1ff);font-family:Tajawal,Tahoma,sans-serif;direction:rtl}' +
     '#fzk-rounds .box{width:min(460px,100%);text-align:center}' +
-    '#fzk-rounds h1{font-family:"Reem Kufi",Tajawal,sans-serif;font-size:1.7rem;margin:0 0 6px}' +
+    '#fzk-rounds h1{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:1.7rem;margin:0 0 6px}' +
     '#fzk-rounds p{opacity:.75;margin:0 0 18px;line-height:1.6}' +
     '#fzk-rounds .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}' +
     '#fzk-rounds a{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:16px;text-decoration:none;' +
-    'font:800 1.5rem Tajawal,Tahoma,sans-serif;background:#f07a55;color:#1a0b05}' +
+    'font:800 1.5rem Tajawal,Tahoma,sans-serif;background:#ffc93c;color:#2a0b7a}' +
     '#fzk-rounds a.done{background:rgba(127,127,127,.25);color:inherit}' +
     '#fzk-rounds a.done::after{content:"✓";position:absolute;top:4px;left:8px;font-size:.9rem}' +
     '#fzk-rounds .back{display:inline-block;margin-top:18px;color:inherit;opacity:.75;font-size:1rem;background:none;aspect-ratio:auto}' +
     '#fzk-round-chip{position:fixed;bottom:12px;left:12px;z-index:50;padding:8px 14px;border-radius:999px;border:0;cursor:pointer;' +
-    'font:700 .95rem Tajawal,Tahoma,sans-serif;background:#f07a55;color:#1a0b05;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
+    'font:700 .95rem Tajawal,Tahoma,sans-serif;background:#ffc93c;color:#2a0b7a;box-shadow:0 4px 14px rgba(0,0,0,.25)}';
   document.head.appendChild(css);
 
   function url(n) {

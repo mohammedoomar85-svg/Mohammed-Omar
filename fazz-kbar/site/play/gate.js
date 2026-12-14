@@ -17,15 +17,15 @@
   var css = document.createElement('style');
   css.textContent =
     '#fzk-gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;' +
-    'background:#0d1822;color:#f2ebe0;font-family:Tajawal,Tahoma,sans-serif;direction:rtl}' +
-    '#fzk-gate .box{width:min(420px,100%);background:#182a39;border:1px solid #24384a;border-radius:20px;padding:24px;text-align:center}' +
-    '#fzk-gate h1{font-family:"Reem Kufi",Tajawal,sans-serif;font-size:1.6rem;margin:0 0 6px}' +
-    '#fzk-gate p{color:#a3b0bb;margin:0 0 16px;line-height:1.6}' +
-    '#fzk-gate input{width:100%;min-height:52px;border-radius:12px;border:1px solid #24384a;background:#0d1822;color:#f2ebe0;' +
+    'background:#150a3a;color:#f5f1ff;font-family:Tajawal,Tahoma,sans-serif;direction:rtl}' +
+    '#fzk-gate .box{width:min(420px,100%);background:#26175f;border:1px solid #3a2a80;border-radius:20px;padding:24px;text-align:center}' +
+    '#fzk-gate h1{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:1.6rem;margin:0 0 6px}' +
+    '#fzk-gate p{color:#b6abde;margin:0 0 16px;line-height:1.6}' +
+    '#fzk-gate input{width:100%;min-height:52px;border-radius:12px;border:1px solid #3a2a80;background:#150a3a;color:#f5f1ff;' +
     'font:700 1.3rem ui-monospace,Menlo,Consolas,monospace;text-align:center;letter-spacing:.08em;direction:ltr;text-transform:uppercase}' +
     '#fzk-gate button,#fzk-gate a.buy{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;' +
     'font:700 1rem Tajawal,Tahoma,sans-serif;cursor:pointer;text-decoration:none;line-height:48px}' +
-    '#fzk-gate button{background:#f07a55;color:#1a0b05}#fzk-gate a.buy{background:#24384a;color:#f2ebe0}' +
+    '#fzk-gate button{background:#ffc93c;color:#2a0b7a}#fzk-gate a.buy{background:#3a2a80;color:#f5f1ff}' +
     '#fzk-gate .e{color:#f08a5d;font-weight:700;min-height:1.6em;margin:10px 0 0}';
   document.head.appendChild(css);
 

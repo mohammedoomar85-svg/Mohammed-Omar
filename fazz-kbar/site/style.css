@@ -1,20 +1,20 @@
-/* منو يفوز؟ · adults games site — shared styles. Night-sea navy, sand and coral. */
+/* منو يفوز؟ · adults games site — shared styles. Logo purple and yellow. */
 :root {
-  --bg: #fbf6ee; --bg-2: #f3eadb; --card: #ffffff; --ink: #142433; --muted: #5d6b78;
-  --line: #e6dccb; --brand: #0f4c5c; --brand-ink: #ffffff; --accent: #e2643f; --accent-ink: #ffffff;
-  --gold: #c8912a; --ok: #1f7a4d; --warn: #b5481f; --shadow: 0 6px 24px rgba(20, 36, 51, .08);
-  --f-display: "Reem Kufi", "Tajawal", Tahoma, sans-serif;
+  --bg: #f7f3ff; --bg-2: #ede5ff; --card: #ffffff; --ink: #1c0f4a; --muted: #5f5685;
+  --line: #e1d7fb; --brand: #5520e0; --brand-ink: #ffffff; --accent: #ffc93c; --accent-ink: #2a0b7a;
+  --gold: #d99a00; --ok: #1f7a4d; --warn: #b5481f; --shadow: 0 6px 24px rgba(42, 11, 122, .10);
+  --f-display: "Baloo Bhaijaan 2", "Tajawal", Tahoma, sans-serif;
   --f-body: "Tajawal", Tahoma, "Segoe UI", sans-serif;
   --r: 16px; color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d1822; --bg-2: #13212e; --card: #182a39; --ink: #f2ebe0; --muted: #a3b0bb;
-  --line: #24384a; --brand: #3fa7b8; --brand-ink: #06141c; --accent: #f07a55; --accent-ink: #1a0b05;
-  --gold: #e0b45a; --ok: #5cc48d; --warn: #f08a5d; --shadow: 0 6px 24px rgba(0, 0, 0, .3); color-scheme: dark; } }
+  --bg: #150a3a; --bg-2: #1e1150; --card: #26175f; --ink: #f5f1ff; --muted: #b6abde;
+  --line: #3a2a80; --brand: #9a7bff; --brand-ink: #12063a; --accent: #ffc93c; --accent-ink: #2a0b7a;
+  --gold: #ffc93c; --ok: #5cc48d; --warn: #f08a5d; --shadow: 0 6px 24px rgba(0, 0, 0, .35); color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0d1822; --bg-2: #13212e; --card: #182a39; --ink: #f2ebe0; --muted: #a3b0bb;
-  --line: #24384a; --brand: #3fa7b8; --brand-ink: #06141c; --accent: #f07a55; --accent-ink: #1a0b05;
-  --gold: #e0b45a; --ok: #5cc48d; --warn: #f08a5d; --shadow: 0 6px 24px rgba(0, 0, 0, .3); color-scheme: dark; }
+  --bg: #150a3a; --bg-2: #1e1150; --card: #26175f; --ink: #f5f1ff; --muted: #b6abde;
+  --line: #3a2a80; --brand: #9a7bff; --brand-ink: #12063a; --accent: #ffc93c; --accent-ink: #2a0b7a;
+  --gold: #ffc93c; --ok: #5cc48d; --warn: #f08a5d; --shadow: 0 6px 24px rgba(0, 0, 0, .35); color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
