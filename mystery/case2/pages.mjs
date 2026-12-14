@@ -239,8 +239,6 @@ export function hallPhoto() {
     ${head('محضر وصف صورة من هاتف جاسم حمود', 'ص/٠١')}
     <p style="font-size:14.5px;line-height:1.9;margin-top:4mm">قدّم السيد جاسم حمود هاتفه طوعاً، وفيه صورة التقطها في القاعة ليلة الحادث. احتُفظ بالصورة الأصلية في ملف الأدلة الرقمية، ودُوّن وصفها وبياناتها في هذا المحضر.</p>
     <div style="display:flex;gap:6mm;align-items:stretch;margin:4mm 0">
-      <div style="width:52mm;flex:none;background:#0f1720;color:#d7e3ea;border-radius:6px;padding:5mm;font-family:'Courier Prime',monospace;font-size:12px;line-height:1.9;direction:ltr;text-align:left">
-        <div style="color:#7fd1a8">EXIF DATA</div>File: ${H.file}<br>Date: 2026:01:15<br>Time: 22:06:41<br>Camera: rear, 26mm<br>Flash: off<br>GPS: (removed)</div>
       <table class="fields" style="flex:1;margin:0">
         <tr><td class="k">وقت الالتقاط</td><td class="ltr" style="text-align:right">${H.when}</td></tr>
         <tr><td class="k">الجهاز</td><td>${H.device}</td></tr>
