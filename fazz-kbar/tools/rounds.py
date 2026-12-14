@@ -2,6 +2,7 @@
 """Question bank for the games, split into 10 rounds.
 
   python3 tools/rounds.py init     # one time: old data + new_a/new_b -> tools/bank.json
+  python3 tools/rounds.py add-fiaat # one time: add the categories board (new_c.py)
   python3 tools/rounds.py js       # bank.json -> site/play/<game>/rounds-data.js
   python3 tools/rounds.py xlsx     # bank.json -> tools/questions.xlsx (to edit)
   python3 tools/rounds.py import F # edited xlsx F -> bank.json, then run js
@@ -92,6 +93,19 @@ def init():
     save(bank)
 
 
+def add_fiaat():
+    """Add the categories board game (new_c.py) to bank.json; other games are left as they are."""
+    sys.path.insert(0, HERE)
+    import new_c
+    bank, rnd, rows = load(), random.Random(2027), []
+    for cat, tiers in new_c.FIAAT_NEW.items():
+        for pts, lst in tiers.items():
+            for r, x in deal(lst, 1, rnd):
+                rows.append({'r': r, 'cat': cat, 'pts': pts, 'q': x[0], 'a': x[1]})
+    bank['fiaat'] = rows
+    save(bank)
+
+
 def save(bank):
     for g in bank:
         bank[g].sort(key=lambda x: x['r'])
@@ -137,6 +151,13 @@ def build_js():
             if x['kind'] == 'act': act.setdefault(x['cat'], []).append(x['w'])
         tam.append({'act': act, 'say': [[x['w'], x['ban']] for x in rr if x['kind'] == 'say']})
     data['tamtheel'] = ('TAMTHEEL_ROUNDS', tam)
+    fi = []
+    for rr in by_round(b.get('fiaat', [])):
+        cats = {}
+        for x in rr:
+            cats.setdefault(x['cat'], []).append([x['pts'], x['q'], x['a']])
+        fi.append([{'name': k, 'q': sorted(v, key=lambda y: y[0])} for k, v in cats.items()])
+    data['fiaat'] = ('FIAAT_ROUNDS', fi)
     for g, (var, rounds) in data.items():
         path = os.path.join(PLAY, g, 'rounds-data.js')
         with open(path, 'w', encoding='utf8') as f:
@@ -160,6 +181,7 @@ SHEETS = [
     ('لا تقول المعروف', 'maaroof', ['الموضوع', 'الأجوبة المعروفة (بينها ، )']),
     ('رتبها صح', 'rattib', ['السؤال', 'الترتيب الصح (بينها ، )']),
     ('مثلها وقولها', 'tamtheel', ['النوع', 'الفئة', 'الكلمة', 'الكلمات الممنوعة (بينها ، )']),
+    ('لوحة الفئات', 'fiaat', ['الفئة', 'النقاط', 'السؤال', 'الجواب']),
 ]
 TIER = {'easy': 'سهل', 'medium': 'متوسط', 'hard': 'صعب'}
 KIND = {'act': 'تمثيل', 'say': 'شرح'}
@@ -174,6 +196,7 @@ def to_cells(g, x):
     if g == 'maaroof': return [x['p'], SEP.join(x['a'])]
     if g == 'rattib': return [x['q'], SEP.join(x['a'])]
     if g == 'tamtheel': return [KIND[x['kind']], x['cat'], x['w'], SEP.join(x['ban'])]
+    if g == 'fiaat': return [x['cat'], x['pts'], x['q'], x['a']]
 
 
 def split(s):
@@ -189,6 +212,7 @@ def from_cells(g, r, c, big_cats):
     if g == 'laeb': return {'r': r, 'n': s(c[0]), 'c': split(c[1])}
     if g == 'maaroof': return {'r': r, 'p': s(c[0]), 'a': split(c[1])}
     if g == 'rattib': return {'r': r, 'q': s(c[0]), 'a': split(c[1])}
+    if g == 'fiaat': return {'r': r, 'cat': s(c[0]), 'pts': int(c[1]), 'q': s(c[2]), 'a': s(c[3])}
     if g == 'tamtheel': return {'r': r, 'kind': {v: k for k, v in KIND.items()}[s(c[0])], 'cat': s(c[1]), 'w': s(c[2]), 'ban': split(c[3])}
 
 
@@ -219,6 +243,7 @@ def build_xlsx():
         'لعبة «حروف الديرة»: الجواب لازم يبدا بالحرف (ما نحسب «ال»)، وكل حرف له سؤال واحد بكل جولة.',
         'لعبة «سؤال المليون»: كل جولة فيها 5 سهل و5 متوسط و5 صعب.',
         'صفحة «الديوانية» للاطلاع والتعديل يدوي؛ تعديلاتها ما ترجع للعبة تلقائياً، أرسلها لي وأنا أركبها.',
+        'لعبة «لوحة الفئات»: كل فئة لها 3 أسئلة بكل جولة: 200 سهل، 400 متوسط، 600 صعب. تقدر تضيف فئة جديدة بنفس الطريقة.',
         'لما تخلص، أرسل الملف وأنا أرجعه للموقع.',
     ]
     for i, t in enumerate(lines, 1):
@@ -292,6 +317,7 @@ def import_xlsx(path):
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'init': init()
+    elif cmd == 'add-fiaat': add_fiaat()
     elif cmd == 'js': build_js()
     elif cmd == 'xlsx': build_xlsx()
     elif cmd == 'import': import_xlsx(sys.argv[2])

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة الفئات · منو يفوز؟</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/games/fiaat.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/play/game.css">
+<script src="/config.js"></script>
+<script src="/play/gate.js" data-product="fiaat"></script>
+<style>
+.board { display: grid; gap: 10px; }
+.col-h { font-family: var(--f-display); font-weight: 800; text-align: center; padding: 10px 6px; border-radius: 14px;
+  background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; min-height: 64px; line-height: 1.25; font-size: clamp(.95rem, 2.2vw, 1.3rem); }
+.cell { min-height: 72px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); cursor: pointer;
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(1.3rem, 3.4vw, 2.2rem); color: var(--gold); }
+.cell:disabled { cursor: default; opacity: .45; font-size: 1rem; color: var(--muted); }
+.cell.a:disabled { border-color: var(--teamA); background: color-mix(in srgb, var(--teamA) 22%, var(--card)); opacity: 1; color: var(--ink); }
+.cell.b:disabled { border-color: var(--teamB); background: color-mix(in srgb, var(--teamB) 22%, var(--card)); opacity: 1; color: var(--ink); }
+.qv { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 98%, transparent); display: grid; place-items: center; padding: 16px; overflow: auto; }
+.qbox { width: min(820px, 100%); display: flex; flex-direction: column; gap: 16px; text-align: center; }
+.qmeta { color: var(--muted); font-weight: 700; }
+.qtext { font-size: clamp(1.4rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.45; }
+.qans { font-family: var(--f-display); font-size: clamp(1.4rem, 4vw, 2.4rem); color: var(--gold); min-height: 1.4em; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.btn-a { background: var(--teamA); color: #1a1410; } .btn-b { background: var(--teamB); color: #06180e; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar"><h1>لوحة الفئات</h1><button class="theme-t" id="theme" type="button" aria-label="تبديل الألوان">◐</button></div>
+  <div class="teams">
+    <div class="team a" id="ta"><input id="na" value="الفريق البرتقالي" aria-label="اسم الفريق الأول"><span class="score num" id="sa">0</span></div>
+    <div class="team b" id="tb"><input id="nb" value="الفريق الأخضر" aria-label="اسم الفريق الثاني"><span class="score num" id="sb">0</span></div>
+  </div>
+  <div class="muted center" id="turn" aria-live="polite"></div>
+  <div class="board" id="board"></div>
+  <p class="muted center" style="margin:0">الفريق اللي عليه الدور يختار فئة ونقاط. جاوب صح ياخذ النقاط. غلط؟ الفريق الثاني يقدر يسرق السؤال. 200 سهل، 400 متوسط، 600 صعب.</p>
+  <div class="card center" id="end" hidden><h2 id="end-t"></h2><p class="muted" id="end-s"></p><a class="btn btn-main" id="again" href="#">الجولة الجاية</a></div>
+</div>
+
+<div class="qv" id="qv" hidden>
+  <div class="qbox">
+    <div class="qmeta" id="q-meta"></div>
+    <div class="qtext" id="q-text"></div>
+    <div class="clock num" id="q-clock"></div>
+    <div class="qans" id="q-ans" aria-live="polite"></div>
+    <div class="acts">
+      <button class="btn" id="q-show" type="button">اكشف الجواب</button>
+      <button class="btn btn-a" id="q-a" type="button"></button>
+      <button class="btn btn-b" id="q-b" type="button"></button>
+      <button class="btn" id="q-none" type="button">محد جاوب</button>
+    </div>
+  </div>
+</div>
+
+<script src="/play/fiaat/rounds-data.js"></script>
+<script src="/play/rounds.js" data-game="fiaat" data-var="FIAAT" data-used="fzk-fiaat-board"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var theme = get('fzk-theme', 'dark'); document.documentElement.dataset.theme = theme;
+  $('theme').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; set('fzk-theme', theme); };
+
+  var CATS = window.FIAAT || [], SECS = 30;
+  // Board state survives a reload within the same round: {done: {"c-i": "a"|"b"|"-"}, score, turn}.
+  var st = get('fzk-fiaat-board', null);
+  if (!st || st.r !== window.FZK_ROUND) st = { r: window.FZK_ROUND, done: {}, score: [0, 0], turn: 0 };
+  var cur, tick, left;
+  function save() { set('fzk-fiaat-board', st); }
+  function names() { return [$('na').value.trim() || 'الفريق الأول', $('nb').value.trim() || 'الفريق الثاني']; }
+
+  function draw() {
+    var n = CATS.length, rows = Math.max.apply(null, CATS.map(function (c) { return c.q.length; }));
+    var b = $('board'); b.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)'; b.innerHTML = '';
+    CATS.forEach(function (c) { var h = document.createElement('div'); h.className = 'col-h'; h.textContent = c.name; b.appendChild(h); });
+    for (var row = 0; row < rows; row++) (function (i) { CATS.forEach(function (c, ci) {
+      var q = c.q[i], k = ci + '-' + i, btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'cell';
+      if (!q) { btn.disabled = true; b.appendChild(btn); return; }
+      var d = st.done[k];
+      btn.textContent = d ? (d === '-' ? '—' : names()[d === 'a' ? 0 : 1] + ' +' + q[0]) : q[0];
+      if (d) { btn.disabled = true; if (d !== '-') btn.classList.add(d); }
+      else btn.onclick = function () { openQ(ci, i); };
+      b.appendChild(btn);
+    }); })(row);
+    $('sa').textContent = st.score[0]; $('sb').textContent = st.score[1];
+    $('ta').classList.toggle('on', st.turn === 0); $('tb').classList.toggle('on', st.turn === 1);
+    $('turn').textContent = 'الدور على: ' + names()[st.turn];
+    var total = CATS.reduce(function (s, c) { return s + c.q.length; }, 0);
+    if (Object.keys(st.done).length >= total) finish();
+  }
+  function openQ(ci, i) {
+    var q = CATS[ci].q[i]; cur = { k: ci + '-' + i, pts: q[0] };
+    $('q-meta').textContent = CATS[ci].name + ' · ' + q[0] + ' نقطة · يجاوب ' + names()[st.turn];
+    $('q-text').textContent = q[1]; $('q-ans').textContent = ''; $('q-ans').dataset.a = q[2];
+    $('q-a').textContent = 'صح لـ ' + names()[0]; $('q-b').textContent = 'صح لـ ' + names()[1];
+    $('qv').hidden = false; left = SECS; clock(); clearInterval(tick);
+    tick = setInterval(function () { left--; clock(); if (left <= 0) clearInterval(tick); }, 1000);
+  }
+  function clock() { $('q-clock').textContent = left > 0 ? left : 'خلص الوقت'; $('q-clock').classList.toggle('low', left <= 5); }
+  $('q-show').onclick = function () { $('q-ans').textContent = $('q-ans').dataset.a; clearInterval(tick); };
+  function close(who) {
+    clearInterval(tick);
+    st.done[cur.k] = who;
+    if (who === 'a') st.score[0] += cur.pts; else if (who === 'b') st.score[1] += cur.pts;
+    st.turn = 1 - st.turn; save(); $('qv').hidden = true; draw();
+  }
+  $('q-a').onclick = function () { close('a'); };
+  $('q-b').onclick = function () { close('b'); };
+  $('q-none').onclick = function () { close('-'); };
+  function finish() {
+    var s = st.score, n = names();
+    $('end-t').textContent = s[0] === s[1] ? 'تعادل!' : 'فاز ' + n[s[0] > s[1] ? 0 : 1] + '!';
+    $('end-s').textContent = n[0] + ' ' + s[0] + ' · ' + n[1] + ' ' + s[1];
+    var r = window.FZK_ROUND || 1; $('again').href = location.pathname + '?r=' + (r % 10 + 1);
+    $('end').hidden = false;
+  }
+  $('na').oninput = $('nb').oninput = draw;
+  draw();
+})();
+</script>
+</body>
+</html>

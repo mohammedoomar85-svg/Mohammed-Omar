@@ -1,15 +1,15 @@
 /* Shared look for Fizz & Play adults party games: big-screen friendly, night palette by default. */
 :root {
-  --bg: #150a3a; --bg-2: #1e1150; --card: #26175f; --ink: #f5f1ff; --muted: #b6abde; --line: #3a2a80;
-  --brand: #9a7bff; --brand-ink: #12063a; --accent: #ffc93c; --accent-ink: #2a0b7a; --gold: #ffc93c;
-  --ok: #5cc48d; --bad: #ef5d5d; --teamA: #f07a55; --teamB: #4cc38a;
+  --bg: #1a1410; --bg-2: #2e2219; --card: #251c16; --ink: #f7ede4; --muted: #bfae9f; --line: #3e2f24;
+  --brand: #5aa5ec; --brand-ink: #0c0806; --accent: #f08a24; --accent-ink: #1a1410; --gold: #ffcc3d;
+  --ok: #5cc48d; --bad: #ef5d5d; --teamA: #f08a24; --teamB: #4cc38a;
   --f-display: "Baloo Bhaijaan 2", "Tajawal", Tahoma, sans-serif; --f-body: "Tajawal", Tahoma, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f7f3ff; --bg-2: #ede5ff; --card: #ffffff; --ink: #1c0f4a; --muted: #5f5685; --line: #e1d7fb;
-  --brand: #5520e0; --brand-ink: #ffffff; --accent: #ffc93c; --accent-ink: #2a0b7a; --gold: #d99a00;
-  --ok: #1f7a4d; --bad: #c0392b; --teamA: #e2643f; --teamB: #1f8a5a; color-scheme: light;
+  --bg: #fff8f0; --bg-2: #ffebdc; --card: #ffffff; --ink: #2b1d14; --muted: #6b5a4e; --line: #f0dccb;
+  --brand: #3d8fdf; --brand-ink: #ffffff; --accent: #d9692f; --accent-ink: #ffffff; --gold: #e0a400;
+  --ok: #1f7a4d; --bad: #c0392b; --teamA: #d9692f; --teamB: #1f8a5a; color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
