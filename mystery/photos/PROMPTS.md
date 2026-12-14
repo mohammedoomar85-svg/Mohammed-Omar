@@ -73,6 +73,16 @@ Forensic laboratory photo on a white background of an amber plastic prescription
 Macro microscope photograph of a single tiny round shiny gold sequin with a center hole, tangled with a few black polyester fibers, on a dark background, extreme close-up, shallow depth of field, forensic laboratory evidence photo, realistic, no text, no watermark
 ```
 
+## scene-body.jpg — جثة بدر في المسبح (قبل الانتشال)
+```
+Forensic crime scene photograph at night of a private beach chalet swimming pool in Kuwait, a fully clothed middle-aged man in a white dishdasha floating face down in the deep end, barefoot, seen from the pool deck at a respectful distance, no visible face, no blood, no injuries, underwater pool lights glowing turquoise, a pair of men's black sandals at the pool edge with one flipped over, a small round white side table with a white mug in the background, yellow numbered evidence markers 2 and 3 on the wet wooden deck, yellow police tape in the foreground slightly out of focus, harsh camera flash, cold quiet mood, realistic police documentation photo, non-graphic, no text, no watermark
+```
+
+## sleeve.jpg — تكبير أكمام عباية ريم (من صورة الحفلة)
+```
+Close-up crop from a candid smartphone photo taken at night in a Kuwaiti chalet majlis, the sleeve and cuff of a woman's black abaya resting on a floor cushion, rows of small round shiny gold sequins embroidered along the cuff and sleeve edge, her hand holding a small glass cup of karak tea, warm lamp light, slightly grainy and soft like a digital zoom of a phone photo, realistic, face not visible, no text, no watermark
+```
+
 ## box-hero.jpg — صورة غلاف الصندوق
 ```
 Cinematic night photo of an empty private chalet swimming pool by the sea in Kuwait, glowing turquoise underwater lights, dark sky, a white mug left on a small table by the pool, a single black sandal at the edge of the water, eerie quiet mood, film noir lighting, wide shot, lots of dark empty space on the left side for a title, photorealistic, no people, no text, no watermark
