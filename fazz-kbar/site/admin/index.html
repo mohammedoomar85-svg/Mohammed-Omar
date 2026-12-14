@@ -81,6 +81,7 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
         <h2 style="font-size:1.3rem">كود مجاني لشخص</h2>
         <p class="note" style="margin:4px 0 12px">لهدية أو تجربة أو مسابقة. يفتح القضية مثل كود الزبون.</p>
         <div class="two" style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
+          <div class="field"><label for="g-case">القضية</label><select id="g-case"><option value="107">107 · ليلة الخيران</option><option value="108">108 · المخطوطة الأخيرة</option></select></div>
           <div class="field"><label for="g-label">لمين؟</label><input id="g-label" maxlength="60" placeholder="مثلاً: ربع الديوانية"></div>
           <div class="field"><label for="g-dev">كم جهاز</label><input id="g-dev" inputmode="numeric" value="4"></div>
         </div>
@@ -246,28 +247,30 @@ td input { width: 100%; min-width: 70px; padding: 6px 8px; border: 1px solid var
     ['orders', 'cases', 'products'].forEach(function (v) { $('v-' + v).hidden = b.dataset.view !== v; });
   });
   // Cases: the owner's code, free codes, and the list of codes made by hand.
-  function playUrl(code) { return location.origin + '/play/107/?code=' + encodeURIComponent(code); }
-  function codeBox(code, note) {
-    var url = playUrl(code);
+  var CASES = { '107': 'ليلة الخيران', '108': 'المخطوطة الأخيرة' };
+  function playUrl(code, id) { return location.origin + '/play/' + id + '/?code=' + encodeURIComponent(code); }
+  function codeBox(code, note, ids) {
+    ids = ids || ['107']; var url = playUrl(code, ids[0]);
     return '<div class="code" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:var(--bg-2);margin-top:10px">' +
       '<div>' + (note ? '<div class="note">' + esc(note) + '</div>' : '') + '<b class="codes" style="font-size:1.3rem">' + esc(code) + '</b></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn btn-main" target="_blank" rel="noopener" href="' + esc(url) + '">افتح القضية 107</a>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' + ids.map(function (id) { return '<a class="btn btn-main" target="_blank" rel="noopener" href="' + esc(playUrl(code, id)) + '">افتح القضية ' + id + '</a>'; }).join('') +
       '<button class="btn btn-ghost" type="button" data-copy="' + esc(url) + '">انسخ الرابط</button>' +
-      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('افتح القضية 107 «ليلة الخيران» من هنا:\n' + url) + '">واتساب</a></div></div>';
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('افتح القضية ' + ids[0] + ' «' + CASES[ids[0]] + '» من هنا:\n' + url) + '">واتساب</a></div></div>';
   }
   $('owner-btn').addEventListener('click', async function () {
     this.disabled = true;
     var r = await sb.rpc('fzk_owner_code');
     if (r.error) { this.disabled = false; return alert('ما قدرنا نجيب الكود. تأكد إنك شغّلت ملف 005_tahqeeq.sql.\n' + r.error.message); }
-    $('owner').innerHTML = codeBox(r.data, 'كود المالك · كل القضايا');
+    $('owner').innerHTML = codeBox(r.data, 'كود المالك · كل القضايا', ['107', '108']);
     loadCodes();
   });
   $('g-make').addEventListener('click', async function () {
     var n = Number($('g-dev').value) || 4; this.disabled = true;
-    var r = await sb.rpc('fzk_make_code', { p_product: '107-case', p_label: $('g-label').value.trim(), p_devices: n });
+    var cs = $('g-case').value;
+    var r = await sb.rpc('fzk_make_code', { p_product: cs + '-case', p_label: $('g-label').value.trim(), p_devices: n });
     this.disabled = false;
     if (r.error) return alert('ما قدرنا نسوي الكود: ' + r.error.message);
-    $('g-out').innerHTML = codeBox(r.data, $('g-label').value.trim()); $('g-label').value = ''; loadCodes();
+    $('g-out').innerHTML = codeBox(r.data, $('g-label').value.trim(), [cs]); $('g-label').value = ''; loadCodes();
   });
   async function loadCodes() {
     var r = await sb.from('fzk_codes').select('code,label,devices,max_devices,revoked,created_at').is('order_id', null).order('created_at', { ascending: false }).limit(200);

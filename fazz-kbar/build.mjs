@@ -18,9 +18,9 @@ copyFileSync(sbjs, join(dist, 'admin', 'supabase.js'));
 
 // The «قيد التحقيق» cases: encrypted pages, photos and videos come from the mystery build
 // (node mystery/build.mjs, full build with PDFs). Without them the case page opens but has nothing to show.
-for (const id of ['107']) {
+for (const id of ['107', '108']) {
   const data = join(repo, 'mystery', 'out', 'digital', 'play', id, 'data');
   if (existsSync(data)) cpSync(data, join(dist, 'play', id, 'data'), { recursive: true });
   else console.warn(`⚠ no encrypted files for case ${id}: run «node mystery/build.mjs» first`);
 }
-console.log('Built fazz-kbar/dist: store, order/, admin/, play/107/');
+console.log('Built fazz-kbar/dist: store, order/, admin/, play/107/, play/108/');

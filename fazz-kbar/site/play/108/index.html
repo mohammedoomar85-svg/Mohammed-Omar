@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القضية 108 · المخطوطة الأخيرة · قيد التحقيق</title>
+<link rel="icon" href="/img/brand/icon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Tajawal:wght@400;500;700;800&display=swap">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<style>
+:root { --bg: #07090d; --card: #11151d; --line: #262c38; --ink: #eef0f4; --muted: #98a0ae; --gold: #f2c200; --red: #b3261e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Tajawal, Tahoma, system-ui, sans-serif; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 90px; }
+header { display: flex; align-items: center; gap: 10px; padding: 6px 0 14px; }
+header .t { font-weight: 700; font-size: 18px; line-height: 1.3; }
+header .t small { display: block; color: var(--gold); font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 3px; }
+header a { margin-inline-start: auto; color: var(--muted); font-size: 14px; }
+.tape { background: var(--gold); color: #111; font-weight: 700; padding: 5px 0; text-align: center; transform: rotate(-1deg); margin: 0 -20px 18px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+h2 { font-size: 20px; margin: 0 0 8px; } .muted { color: var(--muted); line-height: 1.8; margin: 0; }
+nav.tabs { position: fixed; bottom: 0; inset-inline: 0; z-index: 5; display: flex; background: #0c0f15; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav.tabs button { flex: 1; background: none; border: 0; color: var(--muted); padding: 10px 2px 12px; font-size: 12.5px; font-weight: 700; position: relative; }
+nav.tabs button span { display: block; font-size: 20px; }
+nav.tabs button[aria-current="true"] { color: var(--gold); }
+nav.tabs button.lock { opacity: .45; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.doc { background: #f3efe4; color: #1b1b1b; border: 0; border-radius: 10px; padding: 0; overflow: hidden; text-align: start; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.doc .im { aspect-ratio: 3/4; background: #d9d3c4 center top/cover; }
+.doc.ph .im { aspect-ratio: 1; background-position: center; }
+.doc b { display: block; padding: 8px 10px; font-size: 13.5px; line-height: 1.4; }
+.doc.seen b::after { content: ' ✓'; color: #2a7a3b; }
+.sec { color: var(--gold); font-weight: 700; margin: 18px 0 10px; font-size: 15px; }
+.opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.opts label { display: flex; gap: 10px; align-items: center; background: #07090d; border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; line-height: 1.6; }
+.opts input { accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+.go { width: 100%; background: var(--gold); color: #111; border: 0; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 16px; }
+.go.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
+.msg { border-radius: 12px; padding: 12px 14px; margin-top: 12px; line-height: 1.8; }
+.msg.bad { background: #2a0f0c; border: 1px solid #5a1d16; } .msg.good { background: #0f2a1b; border: 1px solid #1d5a35; }
+.hint { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; line-height: 1.9; }
+.hint b { color: var(--gold); }
+.lockbox { text-align: center; padding: 30px 16px; } .lockbox .ic { font-size: 44px; }
+.vid video { width: 100%; max-height: 75vh; border-radius: 12px; background: #000; display: block; }
+/* viewer */
+#viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
+#viewer[hidden] { display: none; }
+#viewer .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0c0f15; }
+#viewer .bar b { flex: 1; font-size: 15px; }
+#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 40px; height: 40px; font-size: 17px; }
+#viewer .sc { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+#viewer img { display: block; margin: 0 auto; width: calc(100% * var(--z, 1)); max-width: none; }
+/* gate */
+#gate { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 20%, #182235, #07090d 70%); display: grid; place-items: center; padding: 18px; }
+#gate[hidden] { display: none; }
+#gate form { width: min(420px, 100%); text-align: center; }
+#gate h1 { font-size: 28px; margin: 10px 0 4px; } #gate p { color: var(--muted); line-height: 1.8; }
+#gate input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #07090d; color: var(--ink); font: 700 22px 'Courier Prime', ui-monospace, monospace; text-align: center; letter-spacing: 2px; direction: ltr; text-transform: uppercase; margin: 8px 0; }
+#gate .e { color: #ff8a7a; min-height: 1.6em; font-weight: 700; }
+#gate a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div id="gate">
+  <form novalidate>
+    <div style="font-size:48px">🔍</div>
+    <h1>القضية 108: «المخطوطة الأخيرة»</h1>
+    <p>اكتبوا كود القضية. يصلكم على الواتساب وفي صفحة الطلب بعد الدفع.</p>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" aria-label="كود القضية">
+    <div class="e" id="gerr" role="alert"></div>
+    <button class="go" type="submit">افتح الملف</button>
+    <p style="margin-top:14px">ليس لديكم كود؟ <a href="/">اطلبوا القضية</a></p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header><div class="t"><small>CID-108</small>المخطوطة الأخيرة</div><a href="/">قيد التحقيق</a></header>
+  <section id="t-file"></section>
+  <section id="t-photos" hidden></section>
+  <section id="t-video" hidden></section>
+  <section id="t-lab" hidden></section>
+  <section id="t-hints" hidden></section>
+  <section id="t-accuse" hidden></section>
+</div>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-t="file" aria-current="true"><span>📁</span>الملف</button>
+  <button data-t="photos"><span>📷</span>الصور</button>
+  <button data-t="lab"><span>🔬</span>المختبر</button>
+  <button data-t="hints"><span>💡</span>التلميحات</button>
+  <button data-t="accuse"><span>⚖️</span>الاتهام</button>
+</nav>
+
+<div id="viewer" hidden>
+  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
+  <div class="sc" id="v-sc"><img id="v-img" alt=""></div>
+</div>
+
+<script src="/config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CASE = '108', BASE = 'data/', LS = 'case-' + CASE + '-';
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var put = function (k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var device = (function () { var d; try { d = localStorage.getItem('fzk-device'); } catch (e) {}
+    if (!d) { d = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem('fzk-device', d); } catch (e) {} } return d; })();
+
+  // ---- decryption: each file is iv(12) + AES-GCM ciphertext, key per part from fzk_case_open
+  var KEYS = {}, cache = {};
+  function key(part) { return KEYS[part] instanceof CryptoKey ? Promise.resolve(KEYS[part]) :
+    crypto.subtle.importKey('raw', Uint8Array.from(atob(KEYS[part]), function (c) { return c.charCodeAt(0); }), 'AES-GCM', false, ['decrypt']).then(function (k) { return (KEYS[part] = k); }); }
+  function open(part, file) {
+    if (cache[file]) return cache[file];
+    return (cache[file] = Promise.all([key(part), fetch(BASE + file).then(function (r) { if (!r.ok) throw new Error('missing ' + file); return r.arrayBuffer(); })])
+      .then(function (a) { var b = new Uint8Array(a[1]); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, a[0], b.slice(12)); }));
+  }
+  var json = function (part) { return open(part, part + '.json.bin').then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }); };
+  var urls = {};
+  var img = function (part, f) { return urls[f] ? Promise.resolve(urls[f]) : open(part, f).then(function (b) { return (urls[f] = URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))); }); };
+
+  // ---- gate
+  var C = window.FZK;
+  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية أخرى.', 'too many devices': 'فُتح هذا الكود على 4 أجهزة. راسلونا على الواتساب لتغيير الجهاز.', 'case not ready': 'القضية غير جاهزة على الخادم بعد. راسلونا على الواتساب.' };
+  function rpc(fn, body) {
+    return fetch(C.SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: C.SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'error'); e.server = true; throw e; } return j; }); });
+  }
+  function unlock(code) {
+    return rpc('fzk_case_open', { p_code: code, p_case: CASE, p_device: device }).then(function (k) {
+      if (!k || !k.e1) throw Object.assign(new Error('no keys'), { server: true });
+      KEYS = k; put('code', code); return json('e1');
+    });
+  }
+  $('gate').querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('code').value.toUpperCase().replace(/\s/g, ''), b = this.querySelector('button');
+    if (code.length < 8) return void ($('gerr').textContent = 'اكتبوا الكود كاملاً.');
+    b.disabled = true; b.textContent = 'جاري الفتح…';
+    unlock(code).then(start).catch(function (x) { $('gerr').textContent = x.server ? (ERR[x.message] || 'تعذّر فتح الملف.') : 'تعذّر الاتصال بالخادم. تأكدوا من الإنترنت.'; })
+      .finally(function () { b.disabled = false; b.textContent = 'افتح الملف'; });
+  });
+
+  // ---- the case
+  var E1, E2, state = { seen: get('seen', {}), lab: get('lab', null), hints: get('hints', 0), solved: get('solved', false) };
+  function save() { put('seen', state.seen); put('lab', state.lab); put('hints', state.hints); put('solved', state.solved); }
+
+  function start(m) {
+    E1 = m; $('gate').hidden = true; $('app').hidden = false; $('tabs').hidden = false;
+    var p = state.lab === E1.lab.answer ? json('e2').then(function (x) { E2 = x; }) : Promise.resolve();
+    p.then(function () { renderAll(); if (startTab) tab(startTab); });
+  }
+  function renderAll() { renderFile(); renderVideo(); renderPhotos(); renderLab(); renderHints(); renderAccuse(); }
+
+  function docGrid(part, list, cls) {
+    return '<div class="docs">' + list.map(function (d, i) {
+      return '<button class="doc ' + (cls || '') + (state.seen[d.f] ? ' seen' : '') + '" data-part="' + part + '" data-i="' + i + '" data-cls="' + (cls || '') + '"><div class="im" data-f="' + d.f + '" data-part="' + part + '"></div><b>' + esc(d.t) + '</b></button>';
+    }).join('') + '</div>';
+  }
+  function thumbs(root) {
+    root.querySelectorAll('.im[data-f]').forEach(function (el) { img(el.dataset.part, el.dataset.f).then(function (u) { el.style.backgroundImage = 'url(' + u + ')'; }); });
+    root.querySelectorAll('.doc').forEach(function (b) { b.onclick = function () { var part = b.dataset.part, m = part === 'e2' ? E2 : E1; view(part, b.dataset.cls === 'ph' ? m.photos : m.pages, +b.dataset.i); }; });
+  }
+  function renderFile() {
+    var r = $('t-file');
+    r.innerHTML = '<div class="tape">مسرح جريمة — ممنوع الاقتراب — مسرح جريمة</div>' +
+      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">اقرأوا رسالة المقدّم أولاً، ثم كل الأوراق والصور. قارنوا الأوقات بالدقيقة وارسموا خطاً زمنياً، ولا تثقوا بأي وقت قبل أن تعرفوا مصدره. ' +
+      'حين تتفقون على دليل واحد، أرسلوه إلى <b>المختبر</b> فيُفتح لكم الظرف ٢. وحين تعرفون مَن وكيف ولماذا، انتقلوا إلى <b>الاتهام</b>.</p></div>' +
+      '<div class="sec">الظرف ١ — ' + E1.pages.length + ' ورقة</div>' + docGrid('e1', E1.pages) +
+      (E2 ? '<div class="sec">الظرف ٢ — ' + E2.pages.length + ' أوراق</div>' + docGrid('e2', E2.pages)
+          : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مغلق</b><p class="muted">يُفتح حين ترسلون الدليل الصحيح إلى المختبر.</p></div>');
+    thumbs(r);
+  }
+  // Videos: decrypted only when tapped (they are a few MB each).
+  function renderVideo() {
+    var r = $('t-video'), V = E1.videos || [];
+    r.innerHTML = '<div class="sec">الفيديو</div>' + (V.length ? V.map(function (v, i) {
+      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '"><button class="go" data-v="' + i + '">▶ شغّل</button></div></div>'; }).join('')
+      : '<div class="card"><p class="muted">لا يوجد فيديو لهذه القضية.</p></div>');
+    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () {
+      var i = +b.dataset.v, box = $('vid-' + i); b.disabled = true; b.textContent = 'جاري التحميل…';
+      open('e1', V[i].f).then(function (buf) {
+        var u = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
+        box.innerHTML = '<video controls autoplay playsinline src="' + u + '"></video>';
+      }).catch(function () { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; });
+    }; });
+  }
+  function renderPhotos() { var r = $('t-photos'); r.innerHTML = '<div class="sec">صور القضية — ' + E1.photos.length + ' صورة</div>' + docGrid('e1', E1.photos, 'ph'); thumbs(r); }
+
+  function renderLab() {
+    var r = $('t-lab'), L = E1.lab;
+    if (E2) { r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><div class="msg good">' + (L.done || 'فحص المختبر الدليل. النتائج في الظرف ٢.') + '</div><button class="go" style="margin-top:12px" id="to-e2">افتحوا الظرف ٢</button></div>';
+      $('to-e2').onclick = function () { tab('file'); setTimeout(function () { var s = document.querySelectorAll('#t-file .sec')[1]; if (s) s.scrollIntoView({ behavior: 'smooth' }); }, 50); }; return; }
+    r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><p class="muted">' + esc(L.q) + ' اتفقوا جميعاً قبل الإرسال: دليل واحد فقط.</p><div class="opts">' +
+      L.options.map(function (o) { return '<label><input type="radio" name="lab" value="' + o[0] + '">' + esc(o[1]) + '</label>'; }).join('') +
+      '</div><button class="go" id="lab-go">أرسلوا إلى المختبر</button><div id="lab-m"></div></div>';
+    $('lab-go').onclick = function () {
+      var c = r.querySelector('input[name=lab]:checked'); if (!c) return;
+      if (c.value !== L.answer) { $('lab-m').innerHTML = '<div class="msg bad">' + esc(L.wrong) + '</div>'; return; }
+      state.lab = c.value; save();
+      json('e2').then(function (x) { E2 = x; renderAll(); tab('lab'); });
+    };
+  }
+  function renderHints() {
+    var r = $('t-hints'), H = E1.hints, n = state.hints;
+    r.innerHTML = '<div class="card"><h2>💡 التلميحات</h2><p class="muted">' + H.length + ' تلميحات بالترتيب. لا تفتحوها إلا إذا تعثرتم.</p>' +
+      H.slice(0, n).map(function (h, i) { return '<div class="hint"><b>تلميح ' + (i + 1) + ':</b> ' + h + '</div>'; }).join('') +
+      (n < H.length ? '<button class="go ghost" id="h-go">افتح التلميح ' + (n + 1) + '</button>' : '') + '</div>';
+    var b = $('h-go'); if (b) b.onclick = function () { if (!confirm('هل أنتم متأكدون من فتح التلميح ' + (n + 1) + '؟')) return; state.hints++; save(); renderHints(); };
+  }
+  function renderAccuse() {
+    var r = $('t-accuse'), F = E1.final;
+    if (!E2) { r.innerHTML = '<div class="card lockbox"><div class="ic">🔒</div><b>الاتهام بعد المختبر</b><p class="muted">أرسلوا الدليل الصحيح إلى المختبر أولاً، واقرأوا الظرف ٢.</p></div>'; return; }
+    var q = function (k) { return '<div class="sec">' + esc(F[k].q) + '</div><div class="opts">' + F[k].options.map(function (o) {
+      return '<label><input type="radio" name="' + k + '" value="' + o[0] + '">' + esc(o[1]) + '</label>'; }).join('') + '</div>'; };
+    r.innerHTML = '<div class="card"><h2>⚖️ الاتهام</h2><p class="muted">اتفقوا جميعاً. يجب أن تصيبوا في الثلاثة: مَن، وكيف، ولماذا.</p>' + q('who') + q('how') + q('why') +
+      '<button class="go" id="a-go">قدّموا الاتهام</button><div id="a-m"></div></div><div id="sol"></div>';
+    var showSol = function () { json('sol').then(function (S) { $('sol').innerHTML = '<div class="sec">الظرف ٣ — الحل</div>' + docGrid('sol', S.pages); E1.__sol = S; thumbs($('sol'));
+      $('sol').querySelectorAll('.doc').forEach(function (b) { b.onclick = function () { view('sol', S.pages, +b.dataset.i); }; }); }); };
+    $('a-go').onclick = function () {
+      var v = {}; ['who', 'how', 'why'].forEach(function (k) { var c = r.querySelector('input[name=' + k + ']:checked'); v[k] = c && c.value; });
+      if (!v.who || !v.how || !v.why) { $('a-m').innerHTML = '<div class="msg bad">اختاروا جواباً لكل سؤال.</div>'; return; }
+      json('sol').then(function (S) {
+        var A = S.answer, ok = ['who', 'how', 'why'].filter(function (k) { return v[k] === A[k]; }).length;
+        if (ok === 3) { state.solved = true; save(); $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b> حللتم القضية. اقرأوا الحل في الأسفل لتعرفوا كل ما حدث.</div>'; showSol(); }
+        else $('a-m').innerHTML = '<div class="msg bad">اتهامكم غير مكتمل: ' + ok + ' من ٣ صحيحة. عودوا إلى الأدلة وحاولوا مرة أخرى.</div><button class="go ghost" id="give">نستسلم: اكشفوا الحل</button>';
+        var g = $('give'); if (g) g.onclick = function () { if (confirm('هل أنتم متأكدون؟ سيظهر الحل كاملاً.')) showSol(); };
+      });
+    };
+    if (state.solved) { $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b></div>'; showSol(); }
+  }
+
+  // ---- viewer
+  var V = { part: null, list: null, i: 0, z: 1 };
+  function view(part, list, i) { V.part = part; V.list = list; V.i = i; V.z = 1; $('viewer').hidden = false; show(); }
+  function show() {
+    var d = V.list[V.i]; $('v-t').textContent = d.t; $('v-img').src = ''; $('v-img').style.setProperty('--z', V.z);
+    img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; });
+    state.seen[d.f] = 1; save();
+  }
+  $('v-x').onclick = function () { $('viewer').hidden = true; renderFile(); renderPhotos(); };
+  $('v-n').onclick = function () { if (V.i < V.list.length - 1) { V.i++; show(); } };
+  $('v-p').onclick = function () { if (V.i > 0) { V.i--; show(); } };
+  $('v-zi').onclick = function () { V.z = Math.min(3, V.z + 0.5); $('v-img').style.setProperty('--z', V.z); };
+  $('v-zo').onclick = function () { V.z = Math.max(1, V.z - 0.5); $('v-img').style.setProperty('--z', V.z); };
+
+  // ---- tabs
+  function tab(t) { document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t); });
+    ['file', 'video', 'photos', 'lab', 'hints', 'accuse'].forEach(function (k) { $('t-' + k).hidden = k !== t; }); scrollTo(0, 0); }
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { tab(b.dataset.t); }; });
+
+  // ---- boot: a code in the link or one saved on this device
+  var fromUrl = (/[?&]code=([A-Za-z0-9-]+)/.exec(location.search) || [])[1];
+  var startTab = (/^#(file|video|photos|lab|hints|accuse)$/.exec(location.hash) || [])[1];  // e.g. …/play/108/#lab
+  if (fromUrl) try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var saved = (fromUrl || get('code', '') || '').toUpperCase();
+  if (saved) { $('code').value = saved; $('gate').querySelector('form').requestSubmit(); }
+})();
+</script>
+</body>
+</html>
