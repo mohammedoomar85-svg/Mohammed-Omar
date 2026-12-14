@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قيد التحقيق · لعبة تحقيق جنائي في صندوق</title>
+<meta name="description" content="لعبة تحقيق جنائي كويتية في صندوق: ملف قضية حقيقي فيه إفادات وأدلة ورسايل وتقارير. حل القضية مع أهلك وربعك.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:title" content="قيد التحقيق — مَن قتل بدر الحمدان؟">
+<meta property="og:description" content="لعبة تحقيق جنائي كويتية في صندوق. القضية ١٠٧: «ليلة الخيران».">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%23f2c200' stroke-width='6'/%3E%3Cline x1='38' y1='38' x2='52' y2='52' stroke='%23f2c200' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+:root { --bg: #07090d; --card: #11151d; --line: #262c38; --ink: #eef0f4; --muted: #98a0ae; --gold: #f2c200; }
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Plex, system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; }
+.wa-top { background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 30px; font-size: 14px; }
+.hero { position: relative; overflow: hidden; border-radius: 20px; min-height: 420px; display: flex; align-items: center; background: #0d1420 url('__HERO__') center/cover; }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(7,9,13,.97) 0%, rgba(7,9,13,.75) 50%, rgba(7,9,13,.25) 100%); }
+.hero .in { position: relative; padding: 40px 36px; max-width: 600px; }
+.hero small { font-family: 'Courier Prime', monospace; color: var(--gold); letter-spacing: 5px; font-size: 12px; }
+.hero h1 { font-size: 54px; margin: 8px 0 6px; line-height: 1.1; }
+.hero .case { display: inline-flex; gap: 10px; align-items: center; font-size: 22px; font-weight: 600; }
+.hero .case span { background: #b3261e; font-size: 14px; padding: 3px 10px; font-weight: 700; }
+.hero p { color: #cfd3da; line-height: 1.9; font-size: 17px; margin: 14px 0 22px; }
+.btn { display: inline-block; background: var(--gold); color: #111; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 12px; font-size: 16px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); margin-inline-start: 8px; }
+.tape { background: var(--gold); color: #111; font-weight: 700; white-space: nowrap; overflow: hidden; padding: 6px 0; border-block: 3px solid #111; transform: rotate(-1.2deg); margin: 34px -40px; font-size: 15px; }
+h2 { font-size: 30px; margin: 50px 0 6px; text-align: center; }
+.sub { color: var(--muted); text-align: center; margin: 0 0 26px; line-height: 1.8; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.step b { display: block; color: var(--gold); font-size: 28px; }
+.step h3 { margin: 6px 0 4px; font-size: 18px; }
+.step p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 14.5px; }
+.inside { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.inside div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; line-height: 1.7; font-size: 15px; }
+.inside div b { display: block; font-size: 17px; margin-bottom: 2px; }
+.pk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+.p { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 20px 18px; display: flex; flex-direction: column; position: relative; }
+.p.hot { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 18px 40px rgba(0,0,0,.4); }
+.p .badge { position: absolute; top: -12px; right: 16px; background: var(--c); color: #111; font-weight: 700; font-size: 12.5px; padding: 3px 10px; border-radius: 20px; }
+.p h3 { margin: 4px 0 2px; font-size: 22px; color: var(--c); }
+.p .for { color: var(--muted); font-size: 13.5px; line-height: 1.6; min-height: 44px; }
+.p .price { font-size: 34px; font-weight: 700; margin: 12px 0 0; }
+.p .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.p .was { color: var(--muted); text-decoration: line-through; font-size: 15px; height: 20px; }
+.p ul { list-style: none; padding: 0; margin: 14px 0; flex: 1; }
+.p li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
+.p li::before { content: '◆ '; color: var(--c); font-size: 11px; }
+.p .del { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.p a.order { display: block; text-align: center; background: var(--c); color: #111; font-weight: 700; text-decoration: none; padding: 12px; border-radius: 10px; }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cs { border: 1.5px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; }
+.cs.ready { border: 1.5px solid var(--gold); background: #15130a; }
+.cs b { color: var(--gold); }
+.cs h3 { margin: 4px 0; }
+.cs p { color: var(--muted); margin: 0; }
+.faq { max-width: 760px; margin: 0 auto; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: #cfd3da; line-height: 1.9; margin: 10px 0 0; }
+footer { text-align: center; color: #5d6472; font-size: 13px; line-height: 1.9; padding: 50px 0 40px; }
+@media (max-width: 900px) { .pk, .steps { grid-template-columns: 1fr 1fr; } .inside, .cases { grid-template-columns: 1fr; } .hero h1 { font-size: 40px; } }
+@media (max-width: 560px) { .pk, .steps { grid-template-columns: 1fr; } .hero .in { padding: 30px 22px; } .btn.ghost { margin: 10px 0 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="#f2c200" stroke-width="3"/><circle cx="29" cy="29" r="11" fill="none" stroke="#f2c200" stroke-width="4"/><line x1="37" y1="37" x2="46" y2="46" stroke="#f2c200" stroke-width="6" stroke-linecap="round"/></svg>قيد التحقيق</a>
+    <a class="wa-top" href="__WA_GENERAL__" target="_blank" rel="noopener">اطلب بالواتساب</a>
+  </header>
+
+  <section class="hero">
+    <div class="in">
+      <small>UNDER INVESTIGATION</small>
+      <h1>قيد التحقيق</h1>
+      <div class="case"><span>القضية ١٠٧</span>«ليلة الخيران»</div>
+      <p>صاحب شاليه في الخيران يلقونه ميت في مسبحه، والشرطة تقول «غرق عرضي». بس الليلة اللي قبلها كان عنده أربعة ضيوف، وكل واحد منهم عنده سبب يزعل منه.<br><b>افتحوا الملف، وقارنوا الأدلة، واكشفوا مَن يكذب.</b></p>
+      <a class="btn" href="#packages">شوف الباقات</a><a class="btn ghost" href="/107/">عندي الصندوق ← موقع المحقق</a>
+    </div>
+  </section>
+
+  <div class="tape">مسرح جريمة — ممنوع الاقتراب ◆ مسرح جريمة — ممنوع الاقتراب ◆ مسرح جريمة — ممنوع الاقتراب ◆ مسرح جريمة — ممنوع الاقتراب ◆ مسرح جريمة — ممنوع الاقتراب ◆</div>
+
+  <h2>شلون تنلعب؟</h2>
+  <p class="sub">ما في لوح ولا زهر. عندكم ملف قضية حقيقي، والحل عليكم.</p>
+  <div class="steps">
+    <div class="step"><b>١</b><h3>افتحوا الملف</h3><p>رسالة من المقدّم، وبلاغ، وملفات المشتبه بهم، وإفادات باللهجة الكويتية.</p></div>
+    <div class="step"><b>٢</b><h3>حققوا</h3><p>قارنوا دفتر البوابة بالفواتير ورسايل الواتساب، ورتبوا الخط الزمني بالدقيقة.</p></div>
+    <div class="step"><b>٣</b><h3>المختبر</h3><p>اختاروا الدليل الصح على الموقع، وافتحوا الظرف السري الثاني.</p></div>
+    <div class="step"><b>٤</b><h3>الاتهام</h3><p>مَن؟ كيف؟ ليش؟ إذا الثلاثة صح، تنكشف القضية كاملة وتاخذون النجوم.</p></div>
+  </div>
+
+  <h2>داخل الصندوق</h2>
+  <p class="sub">__META__</p>
+  <div class="inside">
+    <div><b>٣ ظروف سرية</b>ملف القضية، ونتائج المختبر، والحل. كل ظرف له وقته.</div>
+    <div><b>٢٩ ورقة أدلة</b>محاضر، وإفادات، وصور مسرح الحادث، ومخطط الشاليه، ورسايل، وفواتير، وكشف حساب بنكي.</div>
+    <div><b>موقع تفاعلي</b>مختبر، وتلميحات بالترتيب، واتهام نهائي، وتقييم بالنجوم. الحل مشفّر فما في غش.</div>
+  </div>
+
+  <h2 id="packages">الباقات</h2>
+  <p class="sub">اختار الباقة واطلبها بالواتساب، ونوصلها لك لين باب البيت داخل الكويت.</p>
+  <div class="pk">__PACKAGES__</div>
+
+  <h2>السلسلة</h2>
+  <p class="sub">كل قضية مستقلة، وتقدرون تلعبونها بأي ترتيب.</p>
+  <div class="cases">__CASES__</div>
+
+  <h2>أسئلة</h2>
+  <div class="faq">
+    <details><summary>كم شخص يقدر يلعب؟</summary><p>من شخص واحد إلى ستة. أحلى شي تكونون من ٢ إلى ٤. وللتجمعات الكبيرة اختاروا «ليلة الديوانية»: ٤ فرق تتنافس على نفس القضية.</p></details>
+    <details><summary>هل فيها مشاهد دموية؟</summary><p>لا. القضية جريمة قتل، بس كل شي ينعرض بأسلوب ملف تحقيق: تقارير وإفادات وأدلة، بدون صور مزعجة. مناسبة من عمر ١٤ سنة.</p></details>
+    <details><summary>أحتاج إنترنت؟</summary><p>الموقع يفتح لكم المختبر والتلميحات والاتهام. وإذا ما عندكم إنترنت، الحل كامل مطبوع في الظرف ٣.</p></details>
+    <details><summary>أقدر ألعبها مرة ثانية؟</summary><p>القضية تنحل مرة وحدة، بعدين تعرفون الحل. بس تقدرون تهدونها لربعكم، والموقع فيه زر «ابدأ القضية من جديد».</p></details>
+    <details><summary>شلون أطلب وأدفع؟</summary><p>اضغط «اطلب» تحت الباقة، وبتفتح لك محادثة واتساب فيها طلبك جاهز. نأكد معاك العنوان، والدفع بالكي نت أو كاش عند الاستلام.</p></details>
+  </div>
+
+  <footer>قيد التحقيق — لعبة تحقيق جنائي · صُنع في الكويت<br>واتساب: <span dir="ltr">__WA_SHOWN__</span><br>جميع الشخصيات والأحداث خيالية.</footer>
+</div>
+</body>
+</html>

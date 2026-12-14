@@ -12,6 +12,9 @@ import { fontCssPrint, fontCss, copyFonts } from './lib/fonts.mjs';
 import * as S from './case1/story.mjs';
 import * as P from './case1/pages.mjs';
 import { boxFront, boxBack, BOX_SIZE } from './case1/box.mjs';
+import { PACKAGES, CASES, WHATSAPP_SHOWN, waLink } from './packages.mjs';
+import { lidWrap, WRAP_SIZE, stickerSheet, cards, diwaniyaKit, badges } from './lib/packaging.mjs';
+import { scenePool, photoFile } from './lib/art.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const NM = join(here, 'node_modules');
@@ -62,8 +65,24 @@ async function buildSite() {
     .replace('__FINAL__', finalHtml)
     .replace('__DATA__', JSON.stringify(data));
   writeFileSync(join(DIST, '107', 'index.html'), html);
-  // Root: send players to the current case.
-  writeFileSync(join(DIST, 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/107/"><title>قيد التحقيق</title><a href="/107/">القضية ١٠٧</a>`);
+  // Root: the sales page with the packages.
+  const hero = photoFile('box-hero');
+  if (hero) writeFileSync(join(DIST, 'hero.jpg'), Buffer.from(hero.split(',')[1], 'base64'));
+  else writeFileSync(join(DIST, 'hero.svg'), '<?xml version="1.0" encoding="UTF-8"?>' + scenePool().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  const pk = PACKAGES.map((p) => `<div class="p ${p.badge ? 'hot' : ''}" style="--c:${p.color}">${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+      <h3>${p.name}</h3><div class="for">${p.for}</div>
+      <div class="price">${p.price} <small>د.ك</small></div><div class="was">${p.was ? p.was + ' د.ك' : ''}</div>
+      <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul><div class="del">🚚 ${p.delivery}</div>
+      <a class="order" href="${waLink(`السلام عليكم، أبي أطلب «${p.name}» من قيد التحقيق (${p.price} د.ك).\nالاسم:\nالمنطقة:`)}" target="_blank" rel="noopener">اطلب «${p.name}»</a></div>`).join('');
+  const cs = CASES.map((c) => `<div class="cs ${c.ready ? 'ready' : ''}"><b>القضية ${c.no}</b><h3>${c.ready ? '«' + c.title + '»' : c.title}</h3><p>${c.line}</p></div>`).join('');
+  const sales = readFileSync(join(here, 'site', 'sales.html'), 'utf8')
+    .replace('/*FONTS*/', fontCss('/fonts', ['Plex', 'Courier Prime']))
+    .replace('__HERO__', hero ? 'hero.jpg' : 'hero.svg')
+    .replace('__META__', `${S.CASE.players} · ${S.CASE.time} · العمر ${S.CASE.age}`)
+    .replace('__PACKAGES__', pk).replace('__CASES__', cs)
+    .replace('__WA_GENERAL__', waLink('السلام عليكم، عندي سؤال عن لعبة «قيد التحقيق»'))
+    .replace('__WA_SHOWN__', WHATSAPP_SHOWN);
+  writeFileSync(join(DIST, 'index.html'), sales);
   console.log('Built dist/ (website)');
 }
 
@@ -96,13 +115,19 @@ async function buildPdfs() {
   };
   for (const [name, html] of Object.entries(parts)) await render(name, html);
   await render('case107-box-lid', `<style>@page{size:${BOX_SIZE.width} ${BOX_SIZE.height};margin:0}</style>` + boxFront() + boxBack(), BOX_SIZE);
+  // Packaging for sale (see PRICING.md).
+  await render('pack-1-lid-wrap', `<style>@page{size:${WRAP_SIZE.width} ${WRAP_SIZE.height};margin:0}</style>` + lidWrap(), WRAP_SIZE);
+  await render('pack-2-stickers', stickerSheet());
+  await render('pack-3-gift-and-thanks-cards', cards());
+  await render('pack-4-diwaniya-kit', diwaniyaKit());
+  await render('pack-5-detective-badges', badges());
 
   // PNG previews of every page (for checking and for social media).
   if (args.includes('--png')) {
     const prev = join(OUT, 'preview');
     mkdirSync(prev, { recursive: true });
     const all = Object.values(parts).join('');
-    writeFileSync(tmp, doc(all + boxFront() + boxBack()));
+    writeFileSync(tmp, doc(all + boxFront() + boxBack() + lidWrap() + stickerSheet() + cards() + diwaniyaKit() + badges()));
     await pg.setViewportSize({ width: 1240, height: 1754 });
     await pg.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
     await pg.evaluate(() => document.fonts.ready);
