@@ -1,6 +1,6 @@
 // HTML for every printed page of case 107. Each function returns one or more A4 <section class="page">.
 import * as S from './story.mjs';
-import { ar, seal, stamp, fingerprint, barcode, silhouette, slot, floorPlan, scenePoolTable, scenePool, sceneSink, scenePills, sceneSequin } from '../lib/art.mjs';
+import { ar, seal, stamp, fingerprint, barcode, silhouette, slot, photoFile, floorPlan, scenePoolTable, scenePool, sceneSink, scenePills, sceneSequin } from '../lib/art.mjs';
 
 const { CASE, PEOPLE } = S;
 const esc = (s) => s; // story text is ours and may hold <b>
@@ -200,8 +200,11 @@ export function scenePhotos() {
   const pr = (key, art, n, cap, rot, w = '100%') => `<div class="print" style="width:${w};transform:rotate(${rot}deg)">${slot(key, art)}<div class="cap"><span>${cap}</span><b>#${n}</b></div><div class="tape" style="top:-10px;right:40%;transform:rotate(${-rot * 2}deg)"></div></div>`;
   return page(`<div class="pad kraftbg" style="gap:8mm">
     ${head('صور مسرح الحادث (١/٢)', 'ص/٠١')}
-    ${pr('scene-pool', scenePool(), 'IMG_0398', 'المسبح من جهة الديك — بعد انتشال الجثة. علامة ② موقع الجثة.', -1.2)}
-    ${pr('scene-table', scenePoolTable(), 'IMG_0412', 'طاولة المسبح: ① كوب الكرك ④ هاتف الضحية.', 1.4)}
+    ${photoFile('scene-body') ? pr('scene-body', '', 'IMG_0391', 'الجثة قبل الانتشال — ٧:٤٠ ص. ① طاولة المسبح ③ النعال.', -0.8) : ''}
+    <div style="display:flex;gap:6mm;align-items:flex-start">
+      ${pr('scene-pool', scenePool(), 'IMG_0398', 'بعد انتشال الجثة. ② مقابل موقع الجثة.', -1.2, '50%')}
+      ${pr('scene-table', scenePoolTable(), 'IMG_0412', 'الطاولة: ① الكرك ④ الهاتف.', 1.4, '50%')}
+    </div>
     ${foot(6, 1)}
   </div>`, 'kraftbg') + page(`<div class="pad kraftbg" style="gap:8mm">
     ${head('صور مسرح الحادث (٢/٢)', 'ص/٠٢')}
@@ -255,10 +258,13 @@ export function partyPhoto() {
   return page(`<div class="pad kraftbg">
     ${head('صورة من هاتف طلال السعيد', 'ص/٠٣')}
     <div class="print" style="transform:rotate(-1.5deg);margin:6mm 4mm">${slot('party', drawn)}<div class="cap"><span>الخميس ١٣/١١ — ٩:٣١ م — مجلس الشاليه</span><b>IMG_7731</b></div><div class="tape" style="top:-10px;right:10%;transform:rotate(-8deg)"></div><div class="tape" style="top:-10px;left:10%;transform:rotate(6deg)"></div></div>
-    <div style="background:#fff;padding:7mm 8mm;margin:4mm 10mm 0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(1deg)">
+    <div style="display:flex;gap:7mm;align-items:center;margin:2mm 4mm 0">
+    <div style="background:#fff;padding:7mm 8mm;flex:1;margin:0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(1deg)">
       <div style="font-family:Plex;font-weight:700;color:var(--navy);font-size:15px">من اليمين لليسار (حسب إفادة طلال):</div>
       <p style="margin:4px 0 0">خالد (دشداشة بيضاء) · نوال (جلابية بيج سادة) · بدر (دشداشة بيضاء) · ريم (عباءة سوداء بتطريز ذهبي لامع على الأكمام). طلال هو اللي صوّر.</p>
       <div class="marker-note" style="font-size:20px;margin-top:6px;transform:rotate(-2deg)">ركّز على اللبس!</div>
+    </div>
+    ${photoFile('sleeve') ? `<div class="print" style="width:44%;margin:0;flex:none;transform:rotate(-1deg)">${slot('sleeve', '')}<div class="cap"><span>تكبير من نفس الصورة — كم ريم</span><b>ZOOM ×4</b></div><div class="tape" style="top:-10px;right:40%;transform:rotate(4deg)"></div></div>` : ''}
     </div>
     ${foot(8, 1)}
   </div>`, 'kraftbg');
