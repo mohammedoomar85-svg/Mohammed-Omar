@@ -115,6 +115,7 @@ async function buildPdfs() {
   };
   for (const [name, html] of Object.entries(parts)) await render(name, html);
   // Packaging for sale (see PRICING.md).
+  await render('test-host-sheet', P.hostSheet());
   await render('pack-1-envelope-cover', envelopeCover());
   await render('pack-2-stickers', stickerSheet());
   await render('pack-3-gift-and-thanks-cards', cards());

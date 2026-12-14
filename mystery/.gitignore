@@ -1,3 +1,4 @@
 node_modules/
 dist/
 out/_tmp.html
+out/test-print-all.pdf

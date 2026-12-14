@@ -491,3 +491,27 @@ export function solution() {
     ${foot(16, 3)}
   </div>`);
 }
+
+// ---------------- offline host sheet (play-test without the website) ----------------
+// The host knows the solution and plays the part of the website: lab check, hints, accusation.
+export function hostSheet() {
+  const opt = (list, ok) => list.map(([k, t]) => `<li style="${k === ok ? 'font-weight:700;color:#1f7a3a' : ''}">${t}${k === ok ? ' ✔' : ''}</li>`).join('');
+  const F = S.FINAL;
+  const box = (title, body) => `<div style="background:#f3f1ea;border-right:5px solid var(--navy);padding:8px 12px;margin-top:3mm"><b style="font-family:Plex;color:var(--navy);font-size:14px">${title}</b><div style="font-size:12.5px;line-height:1.65">${body}</div></div>`;
+  return page(`<div class="pad">
+    ${head('ورقة المضيف — تجربة بدون موقع', 'تجربة')}
+    <div style="color:#b3261e;font-weight:700;font-family:Plex">سري: لا يشوفها غير المضيف. إنت اليوم «الموقع».</div>
+    ${box('قبل البداية', 'عطهم ورقة طريقة اللعب، وورقتين محقق، والظرف ١ بس. خل الظرف ٢ والظرف ٣ عندك. قل لهم: «إذا تبون ترسلون دليل للمختبر، أو تبون تلميح، أو جاهزين تتهمون، تعالوا لي». سجّل الوقت.')}
+    ${box('المرحلة ١ — المختبر', `اسألهم: <b>${S.STAGE1.q}</b><br>${S.STAGE1.options.map(([k, t]) => k === S.STAGE1.answer ? `<b style="color:#1f7a3a">${t} ✔</b>` : t).join(' · ')}<br>
+      <b>إذا غلط</b> قل لهم: «${S.STAGE1.wrong}»<br><b>إذا صح:</b> عطهم <b>الظرف ٢</b>.`)}
+    ${box('التلميحات — وحدة وحدة وبالترتيب، بس إذا طلبوها', `<ol style="margin:3px 0">${S.HINTS.map((h) => `<li>${h}</li>`).join('')}</ol>`)}
+    ${box('المرحلة ٢ — الاتهام', `لازم يقولون الثلاثة مع بعض. إذا واحد منهم غلط، قل «الاتهام مرفوض» بس، لا تقول أي واحد غلط.
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:2px">
+        <div><b>${F.who.q}</b><ul style="margin:0">${opt(F.who.options, F.answer.who)}</ul></div>
+        <div><b>${F.how.q}</b><ul style="margin:0">${opt(F.how.options, F.answer.how)}</ul></div>
+        <div><b>${F.why.q}</b><ul style="margin:0">${opt(F.why.options, F.answer.why)}</ul></div>
+      </div>إذا الثلاثة صح: عطهم <b>الظرف ٣</b> وخلهم يقرون الحل بصوت عالي.`)}
+    ${box('سجّل للتجربة', 'كم دقيقة لين المختبر؟ ______ &nbsp; كم دقيقة لين الحل؟ ______ &nbsp; كم تلميح؟ ______ &nbsp; كم اتهام غلط؟ ______<br>وين علقوا؟ ________________________________________ &nbsp; وش عجبهم؟ ________________________________')}
+    <div class="docfoot"><span>قيد التحقيق — ورقة المضيف</span><span>${CASE.code}</span></div>
+  </div>`);
+}
