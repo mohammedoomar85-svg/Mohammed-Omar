@@ -35,9 +35,9 @@ Photorealistic police file portrait of a 47-year-old Arab craftsman, manuscript 
 Photorealistic police file portrait of a 52-year-old Kuwaiti businessman, Gulf Arab, polished and confident, neatly groomed black goatee with a touch of grey, sharp calculating eyes, perfectly pressed white ghutra with black agal, white dishdasha under a fine black bisht with gold trim, expensive gold watch slightly visible, controlled neutral expression, head and shoulders, facing camera, neutral grey wall with a faint height chart behind, flat even studio light with a soft side shadow, 50mm lens, sharp focus, natural skin texture, no smile, documentary style, no text, no watermark
 ```
 
-### c108-jasim.jpg — جاسم حمود (الشريك السابق، ٥٥)
+### c108-jasim.jpg — جاسم حمود (الشريك السابق، ٦١)
 ```
-Photorealistic police file portrait of a 55-year-old Kuwaiti man, Gulf Arab, full grey beard, kind but weary honest eyes, slight frown, red and white shemagh with black agal, beige winter dishdasha, head and shoulders, facing camera, neutral grey wall with a faint height chart behind, flat even studio light with a soft side shadow, 50mm lens, sharp focus, natural skin texture, no smile, documentary style, no text, no watermark
+Photorealistic police file portrait of a 61-year-old Kuwaiti man, Gulf Arab, full white-grey beard, deep wrinkles, kind but weary honest eyes, slight frown, red and white shemagh with black agal, beige winter dishdasha, head and shoulders, facing camera, neutral grey wall with a faint height chart behind, flat even studio light with a soft side shadow, 50mm lens, sharp focus, natural skin texture, no smile, documentary style, no text, no watermark
 ```
 
 ## الأماكن والأدلة
