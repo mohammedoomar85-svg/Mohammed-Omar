@@ -23,4 +23,10 @@ for (const id of ['107', '108']) {
   if (existsSync(data)) cpSync(data, join(dist, 'play', id, 'data'), { recursive: true });
   else console.warn(`⚠ no encrypted files for case ${id}: run «node mystery/build.mjs» first`);
 }
+// Public opening videos (teasers, no spoilers): plain MP4 so a TV can stream them over AirPlay or Cast.
+for (const [id, file] of [['108', 'case108-opening-720.mp4']]) {
+  const src = join(repo, 'mystery', 'video', file);
+  if (existsSync(src)) copyFileSync(src, join(dist, 'play', id, 'opening.mp4'));
+  else console.warn(`⚠ no opening video for case ${id} (mystery/video/${file})`);
+}
 console.log('Built fazz-kbar/dist: store, order/, admin/, play/107/, play/108/');

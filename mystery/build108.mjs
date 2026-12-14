@@ -69,7 +69,7 @@ for (let i = 0; i < PRINTS.length; i++) await lab.locator('section.pr').nth(i).s
 console.log(`  out/photo-prints-108/ (${PRINTS.length} JPG)`);
 
 await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '108', scale: 2.4, withText: true, parts: {
-  e1: { pages: E1, photos: PRINTS.map(([k]) => ({ title: PHOTO_TITLES[k] || k, file: join(pdir, k + '.jpg') })), videos: [{ title: 'افتتاح القضية', file: join(here, 'video', 'case108-opening-short.mp4') }].filter((v) => existsSync(v.file)),
+  e1: { pages: E1, photos: PRINTS.map(([k]) => ({ title: PHOTO_TITLES[k] || k, file: join(pdir, k + '.jpg') })), videos: [],  // the opening video is public (no spoilers): fazz-kbar/build.mjs serves it as play/108/opening.mp4
     data: { title: S.CASE.title, hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong, done: S.STAGE1.done }, final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
   e2: { pages: E2 },
   sol: { pages: SOL, data: { answer: S.FINAL.answer } },

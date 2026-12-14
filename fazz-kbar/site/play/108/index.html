@@ -45,6 +45,7 @@ nav.tabs button.lock { opacity: .45; }
 .hint { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; line-height: 1.9; }
 .hint b { color: var(--gold); }
 .lockbox { text-align: center; padding: 30px 16px; } .lockbox .ic { font-size: 44px; }
+.tv { margin-top: 10px; width: 100%; background: #1c2330; color: var(--ink); border: 1px solid var(--line); } .tvhelp { margin-top: 10px; line-height: 1.9; font-size: .95rem; }
 .vid video { width: 100%; max-height: 75vh; border-radius: 12px; background: #000; display: block; }
 /* viewer */
 #viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
@@ -182,18 +183,37 @@ nav.tabs button.lock { opacity: .45; }
           : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مغلق</b><p class="muted">يُفتح حين ترسلون الدليل الصحيح إلى المختبر.</p></div>');
     thumbs(r);
   }
-  // Videos: decrypted only when tapped (they are a few MB each).
+  // Videos. Public ones (the opening, no spoilers) are plain files a TV can stream; others are decrypted when tapped.
+  var PUBLIC_VIDEOS = [{ t: 'افتتاح القضية', u: 'opening.mp4' }];
   function renderVideo() {
-    var r = $('t-video'), V = E1.videos || [];
+    var r = $('t-video'), V = PUBLIC_VIDEOS.concat(E1.videos || []);
     r.innerHTML = '<div class="sec">الفيديو</div>' + (V.length ? V.map(function (v, i) {
-      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '"><button class="go" data-v="' + i + '">▶ شغّل</button></div></div>'; }).join('')
+      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '">' + (v.u
+        ? '<video controls playsinline preload="metadata" x-webkit-airplay="allow" src="' + v.u + '"></video>'
+        : '<button class="go" data-v="' + i + '">▶ شغّل</button>') + '</div>' +
+        '<button class="go tv" data-tv="' + i + '" type="button">📺 شغّل على التلفزيون</button><div class="muted tvhelp" id="tvh-' + i + '" hidden></div></div>'; }).join('')
       : '<div class="card"><p class="muted">لا يوجد فيديو لهذه القضية.</p></div>');
-    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () {
-      var i = +b.dataset.v, box = $('vid-' + i); b.disabled = true; b.textContent = 'جاري التحميل…';
-      open('e1', V[i].f).then(function (buf) {
-        var u = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
-        box.innerHTML = '<video controls autoplay playsinline src="' + u + '"></video>';
-      }).catch(function () { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; });
+    function load(i) {
+      var box = $('vid-' + i), v = box.querySelector('video');
+      if (v) return Promise.resolve(v);
+      var b = box.querySelector('button'); if (b) { b.disabled = true; b.textContent = 'جاري التحميل…'; }
+      return open('e1', V[i].f).then(function (buf) {
+        box.innerHTML = '<video controls autoplay playsinline x-webkit-airplay="allow" src="' + URL.createObjectURL(new Blob([buf], { type: 'video/mp4' })) + '"></video>';
+        return box.querySelector('video');
+      }).catch(function (e) { if (b) { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; } throw e; });
+    }
+    function help(i) {
+      var h = $('tvh-' + i); h.hidden = false;
+      h.innerHTML = '<b>اعرض شاشة جهازك على التلفزيون:</b><br>• آيفون: افتح مركز التحكم ← «دَفْق الشاشة / Screen Mirroring» ← اختر التلفزيون.<br>• أندرويد: من الإعدادات السريعة ← «Smart View» أو «Cast».<br>ثم شغّل الفيديو واجعله بملء الشاشة.';
+    }
+    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { load(+b.dataset.v).then(function (v) { v.play().catch(function () {}); }, function () {}); }; });
+    r.querySelectorAll('[data-tv]').forEach(function (b) { b.onclick = function () {
+      var i = +b.dataset.tv;
+      load(i).then(function (v) {
+        if (v.webkitShowPlaybackTargetPicker) { v.webkitShowPlaybackTargetPicker(); return; }   // Safari: AirPlay
+        if (v.remote && v.remote.prompt) { v.remote.prompt().catch(function () { help(i); }); return; }   // Chrome: Cast
+        help(i);
+      }, function () { help(i); });
     }; });
   }
   function renderPhotos() { var r = $('t-photos'); r.innerHTML = '<div class="sec">صور القضية — ' + E1.photos.length + ' صورة</div>' + docGrid('e1', E1.photos, 'ph'); thumbs(r); }
