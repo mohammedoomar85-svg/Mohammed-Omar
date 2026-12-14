@@ -21,7 +21,7 @@
   "routes": [
     { "pattern": "fizwalaab.com", "custom_domain": true },
     { "pattern": "www.fizwalaab.com", "custom_domain": true }
-    // mnoyfooz.fizwalaab.com and tahqeeq.fizwalaab.com belong to the worker «tahqeeq»
-    // («قيد التحقيق» site, deployed by fazz-kbar/deploy/deploy.mjs). Don't add them back here.
+    // tahqeeq.fizwalaab.com belongs to the worker «tahqeeq» («قيد التحقيق», fazz-kbar/deploy/deploy.mjs).
+    // mnoyfooz.fizwalaab.com was removed on purpose. Don't add either back here.
   ]
 }

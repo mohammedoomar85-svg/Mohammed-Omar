@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 const here = dirname(fileURLToPath(import.meta.url));
 const DIST = join(here, '..', 'dist');
 const NAME = 'tahqeeq', NS_TITLE = 'tahqeeq-site', ZONE = 'fizwalaab.com';
-const DOMAINS = ['tahqeeq.fizwalaab.com', 'mnoyfooz.fizwalaab.com'];
+const DOMAINS = ['tahqeeq.fizwalaab.com'];
 const API = 'https://api.cloudflare.com/client/v4';
 const auth = process.env.CLOUDFLARE_API_TOKEN ? { Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN } : {};
 
