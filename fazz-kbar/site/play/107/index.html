@@ -155,7 +155,7 @@ nav.tabs button.lock { opacity: .45; }
   function start(m) {
     E1 = m; $('gate').hidden = true; $('app').hidden = false; $('tabs').hidden = false;
     var p = state.lab === E1.lab.answer ? json('e2').then(function (x) { E2 = x; }) : Promise.resolve();
-    p.then(renderAll);
+    p.then(function () { renderAll(); if (startTab) tab(startTab); });
   }
   function renderAll() { renderFile(); renderVideo(); renderPhotos(); renderLab(); renderHints(); renderAccuse(); }
 
@@ -258,6 +258,7 @@ nav.tabs button.lock { opacity: .45; }
 
   // ---- boot: a code in the link or one saved on this device
   var fromUrl = (/[?&]code=([A-Za-z0-9-]+)/.exec(location.search) || [])[1];
+  var startTab = (/^#(file|video|photos|lab|hints|accuse)$/.exec(location.hash) || [])[1];  // e.g. …/play/107/#video
   if (fromUrl) try { history.replaceState(null, '', location.pathname); } catch (e) {}
   var saved = (fromUrl || get('code', '') || '').toUpperCase();
   if (saved) { $('code').value = saved; $('gate').querySelector('form').requestSubmit(); }
