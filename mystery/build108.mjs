@@ -37,7 +37,7 @@ const E2 = [
 ];
 const SOL = [{ title: 'الحل', html: P.solution() }];
 const parts = {
-  'case108-0-rules-and-labels': P.rules() + P.hints() + P.envelopeLabels(),
+  'case108-0-rules-and-labels': P.videoQr() + P.rules() + P.hints() + P.envelopeLabels(),
   'case108-1-envelope1': E1.map((p) => p.html).join(''),
   'case108-2-envelope2': E2.map((p) => p.html).join(''),
   'case108-3-solution': P.solution(),

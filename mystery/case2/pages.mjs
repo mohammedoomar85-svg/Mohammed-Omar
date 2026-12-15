@@ -1,6 +1,16 @@
 // HTML for every printed page of case 108. Each function returns one or more A4 <section class="page">.
 // Same look as case 107 (lib/style.css); all text in Fusha.
 import * as S from './story.mjs';
+import { createRequire } from 'node:module';
+const QR = createRequire(import.meta.url)('qrcode');
+const VIDEO_URL = 'https://tahqeeq.fizwalaab.com/v/108/';
+// QR as inline SVG, built synchronously so pages stay plain functions.
+function qrSvg(text, size) {
+  const q = QR.create(text, { errorCorrectionLevel: 'M' }), n = q.modules.size, d = q.modules.data, m = 2;
+  let path = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (d[y * n + x]) path += `M${x + m} ${y + m}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${path}" fill="#1b2433"/></svg>`;
+}
 import { ar, seal, stamp, fingerprint, barcode, silhouette, slot } from '../lib/art.mjs';
 import { floorPlan108, sceneStudy, sceneBookends, sceneWindow, sceneGlasses } from './art.mjs';
 
@@ -52,6 +62,21 @@ export function envelopeLabels() {
   </div>`);
 }
 
+// A page of its own for the opening-video QR, so the players see it first.
+export function videoQr() {
+  return page(`<div class="pad" style="display:flex;flex-direction:column;align-items:center;text-align:center">
+    <div style="margin-top:10mm">${seal(70)}</div>
+    <div style="font-family:Plex;font-size:38px;color:var(--navy);font-weight:700;margin-top:4px">قيد التحقيق</div>
+    <div class="mono" style="letter-spacing:6px;font-size:12px;color:var(--red)">UNDER INVESTIGATION</div>
+    <div style="font-family:Plex;font-size:22px;color:var(--navy);margin-top:8mm">القضية ${CASE.no}: «${CASE.title}»</div>
+    <div style="font-family:Plex;font-weight:700;font-size:40px;color:var(--red);margin-top:10mm">ابدأوا من هنا ▶</div>
+    <div style="font-size:19px;line-height:1.9;margin:4mm 14mm 0">امسحوا الرمز بكاميرا الهاتف لمشاهدة <b>فيديو افتتاح القضية</b>.<br>شاهدوه معاً قبل أن تفتحوا الظرف ١، ويمكنكم عرضه على التلفزيون.</div>
+    <div style="margin-top:10mm;padding:6mm;border:2px dashed var(--navy);background:#fff">${qrSvg(VIDEO_URL, 300)}</div>
+    <div class="mono" style="font-size:15px;color:#556;direction:ltr;margin-top:5mm">tahqeeq.fizwalaab.com/v/108</div>
+    <div class="docfoot" style="width:100%"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية.</span><span>فيديو الافتتاح</span></div>
+  </div>`);
+}
+
 export function rules() {
   const steps = [
     ['افتحوا الظرف ١', 'اقرأوا رسالة المقدّم، ثم البلاغ وملفات الأشخاص. وزّعوا الأوراق والصور على الطاولة.'],
@@ -77,11 +102,10 @@ export function rules() {
       <ul class="pts">
         <li>لا تثقوا بأي وقت قبل أن تعرفوا مصدره.</li>
         <li>كل دليل موجود لسبب، لكن ليس كل دليل يشير إلى القاتل.</li>
-        <li>إذا تعثرتم فلديكم ست بطاقات تلميح مطوية. افتحوها بالترتيب، واحدة بعد واحدة.</li>
         <li>لا تفتحوا أي ظرف قبل وقته، فمتعة اللعبة في الاكتشاف.</li>
       </ul>
     </div>
-    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة + ٦ تلميحات</span></div>
+    <div class="docfoot"><span>قيد التحقيق — القضية ${CASE.no}</span><span class="fiction">جميع الأسماء والأماكن والأحداث خيالية.</span><span>محتويات الملف: ٣ ظروف + ١١ صورة</span></div>
   </div>`);
 }
 
