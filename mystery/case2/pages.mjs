@@ -388,7 +388,7 @@ export function receipt() {
       </div>
       <div style="flex:1;background:#fff;padding:6mm 7mm;box-shadow:0 6px 18px rgba(0,0,0,.18);transform:rotate(1deg);margin-top:10mm">
         <div class="marker-note" style="font-size:18px">${R.note}</div>
-        <p style="font-size:14px;line-height:1.85;margin-top:6px">أكد العامل في المقهى أن الرجلين تجادلا بصوت مرتفع قرابة الخامسة والنصف، ثم هدأا. وغادر الضحية أولاً.</p>
+        <p style="font-size:14px;line-height:1.85;margin-top:6px">أكد العامل في المقهى أن الرجلين تجادلا بصوت مرتفع قرابة الخامسة والنصف، ثم هدآ. وغادر الضحية أولاً.</p>
       </div>
     </div>
     ${foot(12, 1)}
