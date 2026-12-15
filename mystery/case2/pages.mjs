@@ -134,13 +134,13 @@ export function report() {
 
 function personCard(key) {
   const p = PEOPLE[key];
-  return `<div style="display:flex;gap:4mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:3mm 4mm;position:relative">
-    <div style="width:24mm;flex:none">${portrait(key)}</div>
+  return `<div style="display:flex;gap:4mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:2.2mm 4mm;position:relative">
+    <div style="width:21mm;flex:none">${portrait(key)}</div>
     <div style="flex:1">
       <div style="font-family:Plex;font-size:12px;color:var(--red);font-weight:700">${p.role}</div>
-      <div style="font-family:Plex;font-weight:700;font-size:21px;color:var(--navy);line-height:1.25">${p.name}</div>
-      <table class="fields" style="margin:4px 0;font-size:12.5px"><tr><td class="k">العمر</td><td>${ar(p.age)} عاماً</td></tr><tr><td class="k">العمل</td><td>${p.job}</td></tr></table>
-      <ul class="pts" style="font-size:12.5px;line-height:1.6;margin:0">${p.lines.map((l) => `<li>${l}</li>`).join('')}</ul>
+      <div style="font-family:Plex;font-weight:700;font-size:19px;color:var(--navy);line-height:1.2">${p.name}</div>
+      <table class="fields" style="margin:2px 0;font-size:12px"><tr><td class="k">العمر</td><td>${ar(p.age)} عاماً</td></tr><tr><td class="k">العمل</td><td>${p.job}</td></tr></table>
+      <ul class="pts" style="font-size:12px;line-height:1.5;margin:0">${p.lines.map((l) => `<li>${l}</li>`).join('')}</ul>
     </div>
     ${key === 'nasser' ? `<div class="abs" style="top:6mm;left:6mm">${stamp('وفاة', { size: 20, rot: -10 })}</div>` : ''}
   </div>`;
@@ -148,11 +148,11 @@ function personCard(key) {
 
 export function people() {
   const sheet = (keys, i) => page(`<div class="pad">
-    ${head(`ملفات الأشخاص (${ar(i)}/٣)`, 'م/٠٠' + i)}
-    <div style="display:grid;gap:3mm">${keys.map(personCard).join('')}</div>
+    ${head(`ملفات الأشخاص (${ar(i)}/٢)`, 'م/٠٠' + i)}
+    <div style="display:grid;gap:2.5mm">${keys.map(personCard).join('')}</div>
     ${foot(3, 1)}
   </div>`);
-  return sheet(['nasser', 'anwar', 'mohammed'], 1) + sheet(['haya', 'sami'], 2) + sheet(['waleed', 'jasim'], 3);
+  return sheet(['nasser', 'anwar', 'mohammed', 'haya'], 1) + sheet(['sami', 'waleed', 'jasim'], 2);
 }
 
 export function statements() {
