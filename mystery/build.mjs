@@ -60,7 +60,7 @@ async function buildPdfs() {
   const parts = {
     'case107-0-rules-and-labels': P.rules() + P.hints() + P.envelopeLabels(),
     'case107-1-envelope1': P.letter() + P.report() + P.people() + P.statements() + P.plan() + P.gateBook() + P.chats() + P.receipts(),
-    'case107-2-envelope2': P.lab() + P.forensic() + P.email() + P.bank() + P.registry(),
+    'case107-2-envelope2': P.lab() + P.forensic() + P.search() + P.laptop() + P.email() + P.bank() + P.registry(),
     'case107-3-solution': P.solution(),
   };
   const browser = await chromium.launch();
@@ -92,13 +92,13 @@ async function buildPdfs() {
   const PHOTO_T = { '01-badr': 'بدر الحمدان (الضحية)', '02-ramadan': 'رمضان (الحارس)', '03-nawal': 'نوال', '04-khalid': 'خالد', '05-reem': 'ريم', '06-talal': 'طلال',
     '07-body': 'الجثة قبل الانتشال', '08-pool': 'المسبح', '09-table': 'طاولة المسبح', '10-sink': 'مجلى المطبخ', '11-talal-phone': 'صورة من هاتف طلال' };
   const st = Object.keys(S.STATEMENTS).map((k) => ({ title: 'إفادة ' + S.PEOPLE[k].short, html: P.statements().split('<section').filter(Boolean).map((x) => '<section' + x)[Object.keys(S.STATEMENTS).indexOf(k)] }));
-  await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '107', parts: {
+  await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '107', scale: 2.4, withText: true, parts: {
     e1: { pages: [{ title: 'رسالة المقدّم', html: P.letter() }, { title: 'البلاغ', html: P.report() }, { title: 'ملفات الأشخاص', html: P.people() }, ...st,
         { title: 'مخطط الشاليه', html: P.plan() }, { title: 'دفتر البوابة', html: P.gateBook() }, { title: 'محادثات هاتف الضحية', html: P.chats() }, { title: 'الفواتير', html: P.receipts() }],
       photos: PRINTS.map(([k]) => ({ title: PHOTO_T[k] || k, file: join(pdir, k + '.jpg') })),
-      videos: [{ title: 'افتتاح القضية', file: join(here, 'video', 'case107-opening-short.mp4') }, { title: 'طريقة اللعب', file: join(here, 'video', 'case107-how-to-play.mp4') }].filter((v) => existsSync(v.file)),
-      data: { hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong }, final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
-    e2: { pages: [{ title: 'تقرير المختبر', html: P.lab() }, { title: 'تقرير الطب الشرعي', html: P.forensic() }, { title: 'إيميل من لابتوب الضحية', html: P.email() }, { title: 'كشف الحساب', html: P.bank() }, { title: 'السجل التجاري', html: P.registry() }] },
+      videos: [],  // the opening video is public (no spoilers): fazz-kbar/build.mjs serves it as play/107/opening.mp4
+      data: { title: S.CASE.title, hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong, done: S.STAGE1.done }, final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
+    e2: { pages: [{ title: 'تقرير المختبر', html: P.lab() }, { title: 'تقرير الطب الشرعي', html: P.forensic() }, { title: 'محضر تفتيش الشاليه', html: P.search() }, { title: 'لابتوب الضحية: السجل والتقويم', html: P.laptop() }, { title: 'بريد من لابتوب الضحية', html: P.email() }, { title: 'كشف الحساب', html: P.bank() }, { title: 'السجل التجاري', html: P.registry() }] },
     sol: { pages: [{ title: 'الحل', html: P.solution() }], data: { answer: S.FINAL.answer } },
   } });
 

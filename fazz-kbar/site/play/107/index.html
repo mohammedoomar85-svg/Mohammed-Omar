@@ -45,15 +45,20 @@ nav.tabs button.lock { opacity: .45; }
 .hint { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; line-height: 1.9; }
 .hint b { color: var(--gold); }
 .lockbox { text-align: center; padding: 30px 16px; } .lockbox .ic { font-size: 44px; }
+.tv { margin-top: 10px; width: 100%; background: #1c2330; color: var(--ink); border: 1px solid var(--line); } .tvhelp { margin-top: 10px; line-height: 1.9; font-size: .95rem; }
 .vid video { width: 100%; max-height: 75vh; border-radius: 12px; background: #000; display: block; }
 /* viewer */
 #viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
 #viewer[hidden] { display: none; }
-#viewer .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0c0f15; }
-#viewer .bar b { flex: 1; font-size: 15px; }
-#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 40px; height: 40px; font-size: 17px; }
+#viewer .bar { display: flex; align-items: center; gap: 6px; padding: 10px 10px; background: #0c0f15; }
+#viewer .bar b { flex: 1; font-size: 14px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 38px; height: 40px; font-size: 17px; flex: none; }
 #viewer .sc { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
 #viewer img { display: block; margin: 0 auto; width: calc(100% * var(--z, 1)); max-width: none; }
+#viewer .bar #v-m { min-width: 64px; font-weight: 700; font-size: 14px; padding: 0 10px; background: var(--gold, #f2c200); color: #111; }
+#v-txt { white-space: pre-wrap; direction: rtl; text-align: right; background: #0f131a; color: #e6e2d8; font-size: calc(19px * var(--z, 1)); line-height: 1.95; padding: 22px 18px 60px; max-width: 760px; margin: 0 auto; min-height: 100%; font-family: 'Tajawal', system-ui, sans-serif; }
+#v-txt[hidden], #v-img[hidden] { display: none; }
+#v-txt { white-space: normal; } #v-txt p { margin: 0 0 10px; } #v-txt h3 { margin: 0 0 14px; font-size: 1.25em; color: #f2c200; } #v-txt b { color: #ffd84d; }
 /* gate */
 #gate { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 20%, #182235, #07090d 70%); display: grid; place-items: center; padding: 18px; }
 #gate[hidden] { display: none; }
@@ -69,11 +74,11 @@ nav.tabs button.lock { opacity: .45; }
   <form novalidate>
     <div style="font-size:48px">🔍</div>
     <h1>القضية 107: «ليلة الخيران»</h1>
-    <p>اكتب كود القضية. يوصلك على الواتساب وفي صفحة طلبك بعد الدفع.</p>
+    <p>اكتبوا كود القضية. يصلكم على الواتساب وفي صفحة الطلب بعد الدفع.</p>
     <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" aria-label="كود القضية">
     <div class="e" id="gerr" role="alert"></div>
     <button class="go" type="submit">افتح الملف</button>
-    <p style="margin-top:14px">ما عندك كود؟ <a href="/#games">اشترِ القضية</a></p>
+    <p style="margin-top:14px">ليس لديكم كود؟ <a href="/">اطلبوا القضية</a></p>
   </form>
 </div>
 
@@ -97,8 +102,8 @@ nav.tabs button.lock { opacity: .45; }
 </nav>
 
 <div id="viewer" hidden>
-  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
-  <div class="sc" id="v-sc"><img id="v-img" alt=""></div>
+  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-m" type="button"></button><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
+  <div class="sc" id="v-sc"><img id="v-img" alt=""><div id="v-txt" hidden></div></div>
 </div>
 
 <script src="/config.js"></script>
@@ -128,7 +133,7 @@ nav.tabs button.lock { opacity: .45; }
 
   // ---- gate
   var C = window.FZK;
-  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية ثانية.', 'too many devices': 'الكود انفتح على 4 أجهزة. كلمنا على الواتساب لو تبي تغيّر جهاز.', 'case not ready': 'القضية ما جهزت على السيرفر للحين. كلمنا على الواتساب.' };
+  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية أخرى.', 'too many devices': 'فُتح هذا الكود على 4 أجهزة. راسلونا على الواتساب لتغيير الجهاز.', 'case not ready': 'القضية غير جاهزة على الخادم بعد. راسلونا على الواتساب.' };
   function rpc(fn, body) {
     return fetch(C.SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: C.SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'error'); e.server = true; throw e; } return j; }); });
@@ -142,9 +147,9 @@ nav.tabs button.lock { opacity: .45; }
   $('gate').querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var code = $('code').value.toUpperCase().replace(/\s/g, ''), b = this.querySelector('button');
-    if (code.length < 8) return void ($('gerr').textContent = 'اكتب الكود كامل.');
+    if (code.length < 8) return void ($('gerr').textContent = 'اكتبوا الكود كاملاً.');
     b.disabled = true; b.textContent = 'جاري الفتح…';
-    unlock(code).then(start).catch(function (x) { $('gerr').textContent = x.server ? (ERR[x.message] || 'ما قدرنا نفتح الملف.') : 'ما قدرنا نوصل للسيرفر. تأكد من الإنترنت.'; })
+    unlock(code).then(start).catch(function (x) { $('gerr').textContent = x.server ? (ERR[x.message] || 'تعذّر فتح الملف.') : 'تعذّر الاتصال بالخادم. تأكدوا من الإنترنت.'; })
       .finally(function () { b.disabled = false; b.textContent = 'افتح الملف'; });
   });
 
@@ -171,36 +176,55 @@ nav.tabs button.lock { opacity: .45; }
   function renderFile() {
     var r = $('t-file');
     r.innerHTML = '<div class="tape">مسرح جريمة — ممنوع الاقتراب — مسرح جريمة</div>' +
-      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">شغّلوا فيديو <b>الافتتاح</b> من تبويب الفيديو، وبعدين اقرأوا رسالة المقدّم أول، وبعدين كل الأوراق والصور. قارنوا الأوقات وارسموا خط زمني. ' +
-      'لما تتفقون على دليل واحد، أرسلوه <b>للمختبر</b> ويفتح لكم الظرف ٢. ولما تعرفون مَن وشلون وليش، روحوا <b>للاتهام</b>.</p></div>' +
+      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">اقرأوا رسالة المقدّم أولاً، ثم كل الأوراق والصور. قارنوا الأوقات بالدقيقة وارسموا خطاً زمنياً، ولا تثقوا بأي وقت قبل أن تعرفوا مصدره. ' +
+      'حين تتفقون على دليل واحد، أرسلوه إلى <b>المختبر</b> فيُفتح لكم الظرف ٢. وحين تعرفون مَن وكيف ولماذا، انتقلوا إلى <b>الاتهام</b>.</p></div>' +
       '<div class="sec">الظرف ١ — ' + E1.pages.length + ' ورقة</div>' + docGrid('e1', E1.pages) +
       (E2 ? '<div class="sec">الظرف ٢ — ' + E2.pages.length + ' أوراق</div>' + docGrid('e2', E2.pages)
-          : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مقفول</b><p class="muted">ينفتح لما ترسلون الدليل الصح للمختبر.</p></div>');
+          : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مغلق</b><p class="muted">يُفتح حين ترسلون الدليل الصحيح إلى المختبر.</p></div>');
     thumbs(r);
   }
-  // Videos: decrypted only when tapped (they are a few MB each).
+  // Videos. Public ones (the opening, no spoilers) are plain files a TV can stream; others are decrypted when tapped.
+  var PUBLIC_VIDEOS = [{ t: 'افتتاح القضية', u: 'opening.mp4' }];
   function renderVideo() {
-    var r = $('t-video'), V = E1.videos || [];
+    var r = $('t-video'), V = PUBLIC_VIDEOS.concat(E1.videos || []);
     r.innerHTML = '<div class="sec">الفيديو</div>' + (V.length ? V.map(function (v, i) {
-      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '"><button class="go" data-v="' + i + '">▶ شغّل</button></div></div>'; }).join('')
-      : '<div class="card"><p class="muted">ما فيه فيديو لهالقضية.</p></div>');
-    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () {
-      var i = +b.dataset.v, box = $('vid-' + i); b.disabled = true; b.textContent = 'جاري التحميل…';
-      open('e1', V[i].f).then(function (buf) {
-        var u = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
-        box.innerHTML = '<video controls autoplay playsinline src="' + u + '"></video>';
-      }).catch(function () { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; });
+      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '">' + (v.u
+        ? '<video controls playsinline preload="metadata" x-webkit-airplay="allow" src="' + v.u + '"></video>'
+        : '<button class="go" data-v="' + i + '">▶ شغّل</button>') + '</div>' +
+        '<button class="go tv" data-tv="' + i + '" type="button">📺 شغّل على التلفزيون</button><div class="muted tvhelp" id="tvh-' + i + '" hidden></div></div>'; }).join('')
+      : '<div class="card"><p class="muted">لا يوجد فيديو لهذه القضية.</p></div>');
+    function load(i) {
+      var box = $('vid-' + i), v = box.querySelector('video');
+      if (v) return Promise.resolve(v);
+      var b = box.querySelector('button'); if (b) { b.disabled = true; b.textContent = 'جاري التحميل…'; }
+      return open('e1', V[i].f).then(function (buf) {
+        box.innerHTML = '<video controls autoplay playsinline x-webkit-airplay="allow" src="' + URL.createObjectURL(new Blob([buf], { type: 'video/mp4' })) + '"></video>';
+        return box.querySelector('video');
+      }).catch(function (e) { if (b) { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; } throw e; });
+    }
+    function help(i) {
+      var h = $('tvh-' + i); h.hidden = false;
+      h.innerHTML = '<b>اعرض شاشة جهازك على التلفزيون:</b><br>• آيفون: افتح مركز التحكم ← «دَفْق الشاشة / Screen Mirroring» ← اختر التلفزيون.<br>• أندرويد: من الإعدادات السريعة ← «Smart View» أو «Cast».<br>ثم شغّل الفيديو واجعله بملء الشاشة.';
+    }
+    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { load(+b.dataset.v).then(function (v) { v.play().catch(function () {}); }, function () {}); }; });
+    r.querySelectorAll('[data-tv]').forEach(function (b) { b.onclick = function () {
+      var i = +b.dataset.tv;
+      load(i).then(function (v) {
+        if (v.webkitShowPlaybackTargetPicker) { v.webkitShowPlaybackTargetPicker(); return; }   // Safari: AirPlay
+        if (v.remote && v.remote.prompt) { v.remote.prompt().catch(function () { help(i); }); return; }   // Chrome: Cast
+        help(i);
+      }, function () { help(i); });
     }; });
   }
   function renderPhotos() { var r = $('t-photos'); r.innerHTML = '<div class="sec">صور القضية — ' + E1.photos.length + ' صورة</div>' + docGrid('e1', E1.photos, 'ph'); thumbs(r); }
 
   function renderLab() {
     var r = $('t-lab'), L = E1.lab;
-    if (E2) { r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><div class="msg good">أرسلتوا <b>كوب الكرك</b> والمختبر فحصه. نتائجه في الظرف ٢: أول ورقة فيه.</div><button class="go" style="margin-top:12px" id="to-e2">افتح الظرف ٢</button></div>';
+    if (E2) { r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><div class="msg good">' + (L.done || 'فحص المختبر الدليل. النتائج في الظرف ٢.') + '</div><button class="go" style="margin-top:12px" id="to-e2">افتحوا الظرف ٢</button></div>';
       $('to-e2').onclick = function () { tab('file'); setTimeout(function () { var s = document.querySelectorAll('#t-file .sec')[1]; if (s) s.scrollIntoView({ behavior: 'smooth' }); }, 50); }; return; }
-    r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><p class="muted">' + esc(L.q) + ' اتفقوا كلكم قبل لا ترسلون: دليل واحد بس.</p><div class="opts">' +
+    r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><p class="muted">' + esc(L.q) + ' اتفقوا جميعاً قبل الإرسال: دليل واحد فقط.</p><div class="opts">' +
       L.options.map(function (o) { return '<label><input type="radio" name="lab" value="' + o[0] + '">' + esc(o[1]) + '</label>'; }).join('') +
-      '</div><button class="go" id="lab-go">أرسل للمختبر</button><div id="lab-m"></div></div>';
+      '</div><button class="go" id="lab-go">أرسلوا إلى المختبر</button><div id="lab-m"></div></div>';
     $('lab-go').onclick = function () {
       var c = r.querySelector('input[name=lab]:checked'); if (!c) return;
       if (c.value !== L.answer) { $('lab-m').innerHTML = '<div class="msg bad">' + esc(L.wrong) + '</div>'; return; }
@@ -210,46 +234,56 @@ nav.tabs button.lock { opacity: .45; }
   }
   function renderHints() {
     var r = $('t-hints'), H = E1.hints, n = state.hints;
-    r.innerHTML = '<div class="card"><h2>💡 التلميحات</h2><p class="muted">' + H.length + ' تلميحات بالترتيب. افتحوها بس إذا علقتوا.</p>' +
+    r.innerHTML = '<div class="card"><h2>💡 التلميحات</h2><p class="muted">' + H.length + ' تلميحات بالترتيب. لا تفتحوها إلا إذا تعثرتم.</p>' +
       H.slice(0, n).map(function (h, i) { return '<div class="hint"><b>تلميح ' + (i + 1) + ':</b> ' + h + '</div>'; }).join('') +
       (n < H.length ? '<button class="go ghost" id="h-go">افتح التلميح ' + (n + 1) + '</button>' : '') + '</div>';
-    var b = $('h-go'); if (b) b.onclick = function () { if (!confirm('متأكدين تبون تفتحون التلميح ' + (n + 1) + '؟')) return; state.hints++; save(); renderHints(); };
+    var b = $('h-go'); if (b) b.onclick = function () { if (!confirm('هل أنتم متأكدون من فتح التلميح ' + (n + 1) + '؟')) return; state.hints++; save(); renderHints(); };
   }
   function renderAccuse() {
     var r = $('t-accuse'), F = E1.final;
-    if (!E2) { r.innerHTML = '<div class="card lockbox"><div class="ic">🔒</div><b>الاتهام بعد المختبر</b><p class="muted">أرسلوا الدليل الصح للمختبر أول، واقرأوا الظرف ٢.</p></div>'; return; }
+    if (!E2) { r.innerHTML = '<div class="card lockbox"><div class="ic">🔒</div><b>الاتهام بعد المختبر</b><p class="muted">أرسلوا الدليل الصحيح إلى المختبر أولاً، واقرأوا الظرف ٢.</p></div>'; return; }
     var q = function (k) { return '<div class="sec">' + esc(F[k].q) + '</div><div class="opts">' + F[k].options.map(function (o) {
       return '<label><input type="radio" name="' + k + '" value="' + o[0] + '">' + esc(o[1]) + '</label>'; }).join('') + '</div>'; };
-    r.innerHTML = '<div class="card"><h2>⚖️ الاتهام</h2><p class="muted">اتفقوا كلكم. الجواب لازم يكون الثلاثة صح: مَن، وشلون، وليش.</p>' + q('who') + q('how') + q('why') +
+    r.innerHTML = '<div class="card"><h2>⚖️ الاتهام</h2><p class="muted">اتفقوا جميعاً. يجب أن تصيبوا في الثلاثة: مَن، وكيف، ولماذا.</p>' + q('who') + q('how') + q('why') +
       '<button class="go" id="a-go">قدّموا الاتهام</button><div id="a-m"></div></div><div id="sol"></div>';
     var showSol = function () { json('sol').then(function (S) { $('sol').innerHTML = '<div class="sec">الظرف ٣ — الحل</div>' + docGrid('sol', S.pages); E1.__sol = S; thumbs($('sol'));
       $('sol').querySelectorAll('.doc').forEach(function (b) { b.onclick = function () { view('sol', S.pages, +b.dataset.i); }; }); }); };
     $('a-go').onclick = function () {
       var v = {}; ['who', 'how', 'why'].forEach(function (k) { var c = r.querySelector('input[name=' + k + ']:checked'); v[k] = c && c.value; });
-      if (!v.who || !v.how || !v.why) { $('a-m').innerHTML = '<div class="msg bad">اختاروا جواب لكل سؤال.</div>'; return; }
+      if (!v.who || !v.how || !v.why) { $('a-m').innerHTML = '<div class="msg bad">اختاروا جواباً لكل سؤال.</div>'; return; }
       json('sol').then(function (S) {
         var A = S.answer, ok = ['who', 'how', 'why'].filter(function (k) { return v[k] === A[k]; }).length;
-        if (ok === 3) { state.solved = true; save(); $('a-m').innerHTML = '<div class="msg good"><b>حليتوها! 🎉</b> القضية انكشفت. افتحوا الحل تحت واقرأوا كل شي صار.</div>'; showSol(); }
-        else $('a-m').innerHTML = '<div class="msg bad">اتهامكم مو كامل: ' + ok + ' من ٣ صح. ارجعوا للأدلة وحاولوا مرة ثانية.</div><button class="go ghost" id="give">نستسلم: اكشفوا الحل</button>';
-        var g = $('give'); if (g) g.onclick = function () { if (confirm('أكيد؟ بتشوفون الحل كامل.')) showSol(); };
+        if (ok === 3) { state.solved = true; save(); $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b> حللتم القضية. اقرأوا الحل في الأسفل لتعرفوا كل ما حدث.</div>'; showSol(); }
+        else $('a-m').innerHTML = '<div class="msg bad">اتهامكم غير مكتمل: ' + ok + ' من ٣ صحيحة. عودوا إلى الأدلة وحاولوا مرة أخرى.</div><button class="go ghost" id="give">نستسلم: اكشفوا الحل</button>';
+        var g = $('give'); if (g) g.onclick = function () { if (confirm('هل أنتم متأكدون؟ سيظهر الحل كاملاً.')) showSol(); };
       });
     };
-    if (state.solved) { $('a-m').innerHTML = '<div class="msg good"><b>حليتوها! 🎉</b></div>'; showSol(); }
+    if (state.solved) { $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b></div>'; showSol(); }
   }
 
   // ---- viewer
   var V = { part: null, list: null, i: 0, z: 1 };
   function view(part, list, i) { V.part = part; V.list = list; V.i = i; V.z = 1; $('viewer').hidden = false; show(); }
+  // Documents have their text too (d.x): «نص» shows it large and readable, «الأصل» shows the paper.
+  var textMode = get('text', innerWidth < 760);
   function show() {
-    var d = V.list[V.i]; $('v-t').textContent = d.t; $('v-img').src = ''; $('v-img').style.setProperty('--z', V.z);
-    img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; });
+    var d = V.list[V.i], t = !!(d.x && textMode);
+    $('v-t').textContent = d.t; $('v-m').hidden = !d.x; $('v-m').textContent = textMode ? '🖼 الأصل' : '🔤 نص';
+    $('v-img').hidden = t; $('v-txt').hidden = !t; $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z);
+    if (t) { $('v-txt').innerHTML = d.x.split('\n').map(function (l, k) {
+        var m = /^([^:·]{1,26})(:|  ·  )(.*)$/.exec(l);   // «وليد: …» and «الوقت · …»: the name or key in bold
+        if (m && m[2] === ':' && /\d$/.test(m[1]) && /^\d/.test(m[3])) m = null;   // a clock time such as 10:41, not a key
+        return k === 0 ? '<h3>' + esc(l) + '</h3>' : '<p>' + (m ? '<b>' + esc(m[1]) + (m[2] === ':' ? ':' : ' —') + '</b> ' + esc(m[3]) : esc(l)) + '</p>';
+      }).join(''); $('v-sc').scrollTop = 0; }
+    else { $('v-img').src = ''; img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; }); }
     state.seen[d.f] = 1; save();
   }
+  $('v-m').onclick = function () { textMode = !textMode; put('text', textMode); V.z = 1; show(); };
   $('v-x').onclick = function () { $('viewer').hidden = true; renderFile(); renderPhotos(); };
   $('v-n').onclick = function () { if (V.i < V.list.length - 1) { V.i++; show(); } };
   $('v-p').onclick = function () { if (V.i > 0) { V.i--; show(); } };
-  $('v-zi').onclick = function () { V.z = Math.min(3, V.z + 0.5); $('v-img').style.setProperty('--z', V.z); };
-  $('v-zo').onclick = function () { V.z = Math.max(1, V.z - 0.5); $('v-img').style.setProperty('--z', V.z); };
+  $('v-zi').onclick = function () { V.z = Math.min(3, V.z + 0.25); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
+  $('v-zo').onclick = function () { V.z = Math.max(0.75, V.z - 0.25); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
 
   // ---- tabs
   function tab(t) { document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t); });
@@ -258,7 +292,7 @@ nav.tabs button.lock { opacity: .45; }
 
   // ---- boot: a code in the link or one saved on this device
   var fromUrl = (/[?&]code=([A-Za-z0-9-]+)/.exec(location.search) || [])[1];
-  var startTab = (/^#(file|video|photos|lab|hints|accuse)$/.exec(location.hash) || [])[1];  // e.g. …/play/107/#video
+  var startTab = (/^#(file|video|photos|lab|hints|accuse)$/.exec(location.hash) || [])[1];  // e.g. …/play/107/#lab
   if (fromUrl) try { history.replaceState(null, '', location.pathname); } catch (e) {}
   var saved = (fromUrl || get('code', '') || '').toUpperCase();
   if (saved) { $('code').value = saved; $('gate').querySelector('form').requestSubmit(); }

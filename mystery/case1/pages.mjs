@@ -43,9 +43,9 @@ export function envelopeLabels() {
       .el-w{font-family:Plex;font-weight:700;font-size:13px;color:#fff;background:#b3261e;padding:3px 14px;margin-top:4mm;border-radius:3px}
     </style>
     ${lab(1, 'ملف القضية', 'البلاغ · المشتبه بهم · الإفادات · مسرح الحادث · الأدلة', 'ابدأوا من هنا')}
-    ${lab(2, 'نتائج المختبر', 'الطب الشرعي · المختبر · أوراق من لابتوب الضحية', 'لا تفتحوه إلا لما تتفقون: أي دليل ترسلونه للمختبر؟')}
-    ${lab(3, 'الحل', 'الحقيقة الكاملة وخط الزمن', 'لا تفتحوه إلا لما تتفقون على اتهامكم: مين؟ شلون؟ ليش؟')}
-    <div class="center muted" style="font-family:Plex;font-size:10px">اطبع على ورق ستيكر A4 وقص على الخطوط. يُلصق على ظرف بحجم C4.</div>
+    ${lab(2, 'نتائج المختبر', 'الطب الشرعي · المختبر · التفتيش · لابتوب الضحية', 'لا تفتحوه حتى تتفقوا: أيّ دليل ترسلونه إلى المختبر؟')}
+    ${lab(3, 'الحل', 'الحقيقة الكاملة والخط الزمني', 'لا تفتحوه حتى تتفقوا على اتهامكم: مَن؟ كيف؟ لماذا؟')}
+    <div class="center muted" style="font-family:Plex;font-size:10px">اطبع على ورق لاصق A4 وقصّ على الخطوط، ثم ألصقه على ظرف بحجم C4.</div>
   </div>`);
 }
 
@@ -73,11 +73,11 @@ export function letter() {
 
 export function rules() {
   const steps = [
-    ['افتحوا الظرف ١', 'اقرأوا رسالة المقدّم، والبلاغ، وملفات المشتبه بهم. وزّعوا الأوراق على الطاولة.'],
-    ['حققوا', 'اقرأوا الإفادات، وقارنوا الأوقات مع دفتر البوابة والفواتير والرسايل. رتبوا الأوراق والصور على الطاولة حسب الوقت.'],
-    ['المختبر', 'تقدرون ترسلون دليل واحد بس من مسرح الحادث للمختبر: هاتف الضحية، أو كوب الكرك، أو النعال، أو المنشفة. اتفقوا عليه وقولوه بصوت عالي، وبعدين افتحوا الظرف ٢. أول ورقة فيه تقول لكم إذا اختياركم صح.'],
-    ['الاتهام', 'لما تخلصون الظرف ٢، اتفقوا على اتهامكم وقولوه بصوت عالي: مَن قتل بدر؟ وكيف؟ وليش؟ لازم الثلاثة يكونون صح.'],
-    ['الحل', 'افتحوا الظرف ٣ وشوفوا إذا اتهامكم صح: فيه القصة كاملة وخط الزمن.'],
+    ['افتحوا الظرف ١', 'اقرأوا رسالة المقدّم، والبلاغ، وملفات المشتبه بهم، ثم وزّعوا الأوراق على الطاولة.'],
+    ['حقّقوا', 'اقرأوا الإفادات، وقارنوا الأوقات بدفتر البوابة والفواتير والرسائل، ورتّبوا الأوراق والصور على الطاولة بحسب الوقت.'],
+    ['المختبر', 'يمكنكم إرسال دليل واحد فقط من مسرح الحادث إلى المختبر: هاتف الضحية، أو كوب الكرك، أو النعل، أو المنشفة. اتفقوا عليه وأعلنوه بصوت مسموع، ثم افتحوا الظرف ٢؛ أول ورقة فيه تخبركم إن كان اختياركم صحيحاً.'],
+    ['الاتهام', 'بعد قراءة الظرف ٢، اتفقوا على اتهامكم وأعلنوه: مَن قتل بدر؟ وكيف؟ ولماذا؟ يجب أن تكون الإجابات الثلاث صحيحة.'],
+    ['الحل', 'افتحوا الظرف ٣ لتعرفوا إن كان اتهامكم صحيحاً: فيه القصة كاملة والخط الزمني.'],
   ];
   return page(`<div class="pad">
     <div class="center" style="margin-top:4mm">${seal(84)}</div>
@@ -85,7 +85,7 @@ export function rules() {
     <div class="center mono" style="letter-spacing:6px;font-size:12px;color:var(--red)">UNDER INVESTIGATION</div>
     <h1 class="doc-title" style="margin-top:6mm">طريقة اللعب</h1>
     <div class="doc-sub">القضية ${CASE.no}: «${CASE.title}» · ${CASE.players} · ${CASE.time} · العمر ${CASE.age}</div>
-    <p style="text-align:center;font-size:15px;margin:0 8mm 6mm">إنتو فريق محققين. عندكم ملف حقيقي فيه كل الأوراق، وما في أحد بيعطيكم الجواب. اقرأوا، قارنوا، وارسموا الخط الزمني. القاتل كذب في مكان ما، ودوركم تلقونه.</p>
+    <p style="text-align:center;font-size:15px;margin:0 8mm 6mm">أنتم فريق من المحققين. بين أيديكم ملف فيه كل الأوراق، ولن يعطيكم أحد الجواب. اقرأوا، وقارنوا، وارسموا الخط الزمني. القاتل كذب في موضع ما، ومهمتكم أن تجدوه. لكن احذروا: ليس كل مَن كذب قاتلاً.</p>
     <div style="display:grid;gap:4mm">
       ${steps.map(([t, d], i) => `<div style="display:flex;gap:12px;align-items:flex-start;background:#f3f1ea;border-right:5px solid var(--navy);padding:10px 14px">
         <div style="font-family:Plex;font-weight:700;font-size:30px;color:var(--red);line-height:1;width:30px;text-align:center">${ar(i + 1)}</div>
@@ -93,12 +93,12 @@ export function rules() {
     </div>
     <div style="margin-top:6mm">
       <div>
-        <div class="sec">نصايح المحقق</div>
+        <div class="sec">نصائح المحقق</div>
         <ul class="pts">
-          <li>ما في دليل زايد بالصدفة، بس مو كل دليل يأشر على القاتل.</li>
-          <li>الأوقات هي مفتاح القضية: رتبوها بالدقيقة.</li>
-          <li>إذا علقتوا، عندكم ٦ كروت تلميحات مطوية. افتحوها بالترتيب، وحدة وحدة.</li>
-          <li>لا تفتحون أي ظرف قبل وقته، المتعة كلها في الاكتشاف.</li>
+          <li>لا يوجد دليل زائد بالصدفة، لكن ليس كل دليل يشير إلى القاتل.</li>
+          <li>الأوقات مفتاح القضية: رتّبوها بالدقيقة.</li>
+          <li>إن تعثّرتم، فلديكم ٦ بطاقات تلميح مطويّة. افتحوها بالترتيب، واحدة تلو الأخرى.</li>
+          <li>لا تفتحوا أي ظرف قبل وقته؛ متعة اللعبة كلها في الاكتشاف.</li>
         </ul>
       </div>
     </div>
@@ -174,7 +174,7 @@ export function statements() {
           <tr><td class="k">المحقق</td><td>ملازم أول / ناصر العبدالله</td></tr>
         </table>
       </div>
-      <div class="muted" style="font-family:Plex;font-size:11px;margin-bottom:2mm">* دُوّنت الإفادة بلهجة المُفاد كما قالها.</div>
+      <div class="muted" style="font-family:Plex;font-size:11px;margin-bottom:2mm">* دُوّنت الإفادة باللغة العربية الفصحى.</div>
       <div class="qa">${st.qa.map(([q, a]) => `<div class="q"><span class="who">المحقق:</span><span>${q}</span></div><div class="a"><span class="who">${p.short}:</span><span>${a}</span></div>`).join('')}</div>
       <div class="sig"><div>توقيع المُفاد<span class="hand">${p.short}</span></div><div>توقيع المحقق<span class="hand">ناصر</span></div></div>
       ${foot(4, 1)}
@@ -280,13 +280,13 @@ export function chats() {
     .bub.in{background:#202c33;align-self:flex-start;border-top-right-radius:2px}
     .bub.out{background:#005c4b;align-self:flex-end;border-top-left-radius:2px}
   </style>`;
-  const sheet = (a, b) => page(`<div class="pad">${style}
-    ${head('محادثات من هاتف الضحية', 'هـ/٠١')}
+  const sheet = (a, b, n) => page(`<div class="pad">${style}
+    ${head('محادثات من هاتف الضحية (' + n + ')', 'هـ/٠١')}
     <div class="muted" style="font-family:Plex;font-size:11.5px;margin-bottom:4mm">لقطات شاشة مطبوعة من تطبيق المراسلة في هاتف بدر الحمدان (دليل ④). الأوقات كما تظهر على الهاتف.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:7mm;flex:1;align-items:start"><div style="display:grid;gap:6mm">${a.map(phone).join('')}</div><div style="display:grid;gap:6mm">${b.map(phone).join('')}</div></div>
     ${foot(9, 1)}
   </div>`);
-  return sheet([S.CHATS[0], S.CHATS[2]], [S.CHATS[1], S.CHATS[3]]);
+  return sheet([S.CHATS[0]], [S.CHATS[1], S.CHATS[3]], '١/٢') + sheet([S.CHATS[2]], [S.CHATS[4]], '٢/٢');
 }
 
 export function receipts() {
@@ -338,7 +338,7 @@ export function forensic() {
     <div class="sec">النتائج</div>
     <table class="fields">${F.findings.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
     <div style="display:flex;gap:6mm;align-items:center;margin:2mm 0 4mm">
-      <div class="print" style="width:50%">${slot('lab-sequin', sceneSequin())}<div class="cap"><span>عينة F-03 تحت المجهر</span><b>×40</b></div></div>
+      <div class="print" style="width:50%">${slot('lab-sequin', sceneSequin())}<div class="cap"><span>العينة F-03 (بلاط المسبح) تحت المجهر</span><b>×40</b></div></div>
       <div style="flex:1">
         <svg viewBox="0 0 200 260" width="100%" style="max-height:62mm"><g fill="none" stroke="#14213d" stroke-width="2.2">
           <circle cx="100" cy="36" r="26"/><path d="M60 72 Q100 62 140 72 L156 190 L44 190 Z"/><path d="M60 76 L28 170 M140 76 L172 170"/><path d="M70 190 L66 252 M130 190 L134 252"/></g>
@@ -349,7 +349,7 @@ export function forensic() {
     </div>
     <div style="background:#fbeaea;border:1.5px solid var(--red);padding:10px 12px;font-size:14.5px;line-height:1.85"><b class="red" style="font-family:Plex">الخلاصة:</b> ${F.conclusion}</div>
     <div class="sig"><div>الطبيب الشرعي: د. منيرة الخالد<span class="hand">منيرة الخالد</span></div><div>${stamp('الطب الشرعي', { size: 15, rot: -5, color: '#14213d', sub: 'نسخة المباحث' })}</div></div>
-    ${foot(11, 2)}
+    ${foot(12, 2)}
   </div>`);
 }
 
@@ -357,7 +357,7 @@ export function lab() {
   const L = S.LAB, b = L.bottle.label;
   return page(`<div class="pad">
     ${head('تقرير المختبر الجنائي', 'م.ج/٢٠٢٥/١١٨٧', '<br>تاريخ التقرير: <b>15/11/2025</b>')}
-    <div style="background:#14213d;color:#fff;padding:2.5mm 5mm;font-family:Plex;font-size:13px;line-height:1.7;margin-bottom:2mm"><b style="color:#f2c200">رد المختبر:</b> إذا أرسلتوا <b>كوب الكرك</b>، أحسنتوا: هذا الدليل اللي فتح القضية. وإذا أرسلتوا غيره، ما لقينا فيه شي مهم، فحللنا الكوب بدالكم.</div>
+    <div style="background:#14213d;color:#fff;padding:2.5mm 5mm;font-family:Plex;font-size:13px;line-height:1.7;margin-bottom:2mm"><b style="color:#f2c200">ردّ المختبر:</b> إن أرسلتم <b>كوب الكرك</b> فقد أحسنتم: هذا هو الدليل الذي فتح القضية. وإن أرسلتم غيره فلم نجد فيه شيئاً مهماً، فحلّلنا الكوب نيابةً عنكم.</div>
     <div class="sec">الأدلة المرسلة من مسرح الحادث</div>
     <table class="fields">${L.items.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
     <div class="sec">دليل إضافي — بطلب المحقق</div>
@@ -368,10 +368,50 @@ export function lab() {
       <tr><td class="k">عدد الأقراص الموجودة</td><td><b>${L.bottle.count}</b></td></tr>
       <tr><td class="k">البصمات</td><td>${L.bottle.prints}</td></tr>
     </table>
-    <div class="marker-note" style="font-size:19px;transform:rotate(-1.5deg);margin-top:2mm">كم المفروض يكون باقي؟ 🤔</div>
+    <div class="marker-note" style="font-size:19px;transform:rotate(-1.5deg);margin-top:2mm">كم كان ينبغي أن يبقى؟ 🤔</div>
     <div class="sig"><div>رئيس المختبر: م. عبدالعزيز الرومي<span class="hand">عبدالعزيز</span></div><div>${stamp('المختبر الجنائي', { size: 15, rot: 6, color: '#14213d' })}</div></div>
-    ${foot(12, 2)}
+    ${foot(11, 2)}
   </div>`);
+}
+
+export function search() {
+  const X = S.SEARCH;
+  return page(`<div class="pad">
+    ${head('محضر تفتيش الشاليه', X.no, '<br>' + X.when)}
+    <p style="margin-top:4mm">بعد ورود تقرير الطب الشرعي، أعادت المباحث تفتيش الشاليه رقم ١٤ بحضور الزوجة، وطلبت من الضيوف تسليم ملابسهم ليلة الواقعة.</p>
+    <table class="fields">${X.rows.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
+    <div style="background:#fff7e0;border:1px solid #e3c766;padding:10px 12px;font-size:14px;line-height:1.85;margin-top:3mm"><b class="red" style="font-family:Plex">ملاحظة:</b> ${X.note}</div>
+    <div class="sig"><div>محرر المحضر: ملازم أول / ناصر العبدالله<span class="hand">ناصر</span></div><div>${stamp('سري', { size: 22, rot: 8 })}</div></div>
+    ${foot(13, 2)}
+  </div>`);
+}
+
+export function laptop() {
+  const L = S.LAPTOP, C = L.calendar;
+  return page(`<div class="pad" style="background:#eef1f5">
+    <div style="font-family:Plex;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:3mm"><span>تقرير الأدلة الرقمية — ${L.device}</span><span class="mono">CID-107 / LAPTOP-01</span></div>
+    <div style="background:#fff;border:1px solid #c9d1dc;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5mm 7mm;font-family:Plex">
+      <div style="font-weight:700;font-size:18px;color:#1f3b63;margin-bottom:2mm">① سجل النظام ليلة الواقعة (الجمعة ١٤/١١/٢٠٢٥)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+        <tr style="background:#1f3b63;color:#fff"><th style="padding:6px;width:22%">الوقت</th><th style="text-align:right;padding:6px">الحدث</th></tr>
+        ${L.log.map(([t, e], i) => `<tr style="background:${i % 2 ? '#f3f6fa' : '#fff'}"><td class="mono center" style="padding:6px">${t}</td><td style="padding:6px">${e}</td></tr>`).join('')}
+      </table>
+      <div class="muted" style="font-size:12px;margin-top:2mm">${L.logNote}</div>
+    </div>
+    <div style="background:#fff;border:1px solid #c9d1dc;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5mm 7mm;font-family:Plex;margin-top:6mm">
+      <div style="font-weight:700;font-size:18px;color:#1f3b63;margin-bottom:3mm">② التقويم — موعد محفوظ</div>
+      <div style="display:flex;gap:5mm;align-items:stretch">
+        <div style="width:30mm;background:#c0392b;color:#fff;text-align:center;border-radius:6px;padding:3mm 0"><div style="font-size:12px">ديسمبر</div><div style="font-size:40px;font-weight:700;line-height:1.1">٤</div><div style="font-size:12px">الخميس</div></div>
+        <div style="flex:1;border:1px solid #dde3ea;border-radius:6px;padding:3mm 4mm">
+          <div style="font-weight:700;font-size:17px">${C.title}</div>
+          <div class="muted" style="font-size:12.5px">${C.date}</div>
+          <div style="font-size:15px;margin-top:2mm;line-height:1.9">📝 ${C.notes}</div>
+          <div class="muted" style="font-size:11.5px;margin-top:1mm">${C.created}</div>
+        </div>
+      </div>
+    </div>
+    ${foot(14, 2)}
+  </div>`, '');
 }
 
 export function email() {
@@ -389,10 +429,10 @@ export function email() {
         </table>
         <div style="border-top:1px solid #dde3ea;margin:4mm 0"></div>
         ${E.body.map((p) => `<p style="font-family:Plex;font-size:16.5px;line-height:2.1">${p}</p>`).join('')}
-        <div style="margin-top:8mm;border:1px solid #dde3ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:62%"><span style="background:#c0392b;color:#fff;font-weight:700;font-size:11px;padding:6px 7px;border-radius:4px">PDF</span><span><b class="mono" style="font-size:13px">statement_Jan-Oct_2025.pdf</b><br><span class="muted" style="font-size:11px">مرفق — ٢٤٨ KB — (انظر دليل ١٤)</span></span></div>
+        <div style="margin-top:8mm;border:1px solid #dde3ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:62%"><span style="background:#c0392b;color:#fff;font-weight:700;font-size:11px;padding:6px 7px;border-radius:4px">PDF</span><span><b class="mono" style="font-size:13px">statement_Jan-Oct_2025.pdf</b><br><span class="muted" style="font-size:11px">مرفق — ٢٤٨ KB — (انظر الدليل ١٦)</span></span></div>
       </div>
     </div>
-    ${foot(13, 2)}
+    ${foot(15, 2)}
   </div>`, '');
 }
 
@@ -410,7 +450,7 @@ export function bank() {
     </table>
     <div class="hand" style="font-size:24px;margin-top:6mm;transform:rotate(-2deg);color:#1d3c8a">${B.note.replace('ملاحظة بخط اليد على الكشف: ', '').replace(/[«»]/g, '')}</div>
     <div class="muted" style="font-family:Plex;font-size:11px;margin-top:2mm">* التظليل والملاحظة من الضحية نفسه (وُجدت الورقة في حقيبة اللابتوب).</div>
-    ${foot(14, 2)}
+    ${foot(16, 2)}
   </div>`);
 }
 
@@ -434,7 +474,7 @@ export function registry() {
       </table>
       <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:end">${barcode('CR488120', 170, 30)}<div class="muted" style="font-family:Plex;font-size:11px">طُلب المستخرج بتاريخ ١٥/١١/٢٠٢٥ بطلب من المباحث الجنائية</div></div>
     </div>
-    ${foot(15, 2)}
+    ${foot(17, 2)}
   </div>`, '');
 }
 
@@ -442,11 +482,11 @@ export function registry() {
 export function hints() {
   const card = (h, i) => `<div style="height:84mm;border:.3mm solid #999;display:flex;flex-direction:column">
     <div style="height:42mm;background:#14213d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;font-family:Plex">
-      ${seal(30, '#f2c200')}<b style="font-size:24px">تلميح ${ar(i + 1)}</b><span style="font-size:11px;opacity:.85">افتحوه بس إذا علقتوا</span></div>
+      ${seal(30, '#f2c200')}<b style="font-size:24px">تلميح ${ar(i + 1)}</b><span style="font-size:11px;opacity:.85">افتحوه إن تعثّرتم فقط</span></div>
     <div style="height:42mm;border-top:.4mm dashed #999;padding:4mm 5mm;font-size:13px;line-height:1.75;display:flex;align-items:center">${h}</div>
   </div>`;
   return page(`<div class="pad" style="padding-top:12mm">
-    <div style="display:flex;justify-content:space-between;font-family:Plex;font-size:11px;color:var(--muted);margin-bottom:3mm"><span>كروت التلميحات — قصوا على الخط، واطووا على الخط المتقطع بحيث يكون الرقم برّا.</span><span>${CASE.code}</span></div>
+    <div style="display:flex;justify-content:space-between;font-family:Plex;font-size:11px;color:var(--muted);margin-bottom:3mm"><span>بطاقات التلميح — قصّوا على الخط، واطووها على الخط المتقطع بحيث يبقى الرقم ظاهراً.</span><span>${CASE.code}</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm">${S.HINTS.map(card).join('')}</div>
   </div>`);
 }
@@ -458,28 +498,26 @@ export function solution() {
     ${head('الحل — تقرير إغلاق القضية', 'ح/١٠٧')}
     <div class="abs" style="top:50mm;left:16mm">${stamp('مُغلقة', { size: 28, rot: -12, color: '#1f7a3a' })}</div>
     <div style="display:flex;gap:7mm;align-items:center;margin:4mm 0">
-      <div style="width:40mm">${portrait('reem')}</div>
-      <div><div style="font-family:Plex;color:var(--red);font-weight:700">الجاني</div><div style="font-family:Plex;font-weight:700;font-size:26px;color:var(--navy)">${X.verdict}</div>
-      <div style="font-size:15px;margin-top:4px"><b>الدافع:</b> كشف الاختلاس (٣٨٬٤٥٠ د.ك) قبل اجتماع الأحد مع المحامي.<br><b>الطريقة:</b> ٨ أقراص من دواء نوال في كوب الكرك، ثم دفع الضحية في المسبح.</div></div>
+      <div style="width:36mm">${portrait('nawal')}</div>
+      <div><div style="font-family:Plex;color:var(--red);font-weight:700">الجاني</div><div style="font-family:Plex;font-weight:700;font-size:25px;color:var(--navy)">${X.verdict}</div>
+      <div style="font-size:14.5px;margin-top:4px"><b>الدافع:</b> ${X.motive}<br><b>الطريقة:</b> ${X.method}</div></div>
     </div>
     <div class="sec">ماذا حدث</div>
-    <ol style="margin:0;padding-right:20px">${X.story.map((s) => `<li style="line-height:1.8;font-size:13.8px;margin-bottom:3px">${s}</li>`).join('')}</ol>
+    <ol style="margin:0;padding-right:20px">${X.story.map((s) => `<li style="line-height:1.75;font-size:13.4px;margin-bottom:2px">${s}</li>`).join('')}</ol>
+    ${foot(18, 3)}
+  </div>`) + page(`<div class="pad">
+    ${head('الحل — لماذا ليس الآخرون؟ والأدلة الحاسمة', 'ح/١٠٧')}
     <div class="sec">لماذا ليس الآخرون</div>
-    <table class="fields">${X.cleared.map(([k, v]) => `<tr><td class="k">${k}</td><td style="font-size:13px">${v}</td></tr>`).join('')}</table>
-    ${foot(16, 3)}
+    <table class="fields">${X.cleared.map(([k, v]) => `<tr><td class="k">${k}</td><td style="font-size:13.4px;line-height:1.8">${v}</td></tr>`).join('')}</table>
+    <div class="sec">الأدلة الحاسمة ضد نوال</div>
+    <ul class="pts">${X.proof.map(([k, v]) => `<li><b>${k}:</b> ${v}</li>`).join('')}</ul>
+    ${foot(18, 3)}
   </div>`) + page(`<div class="pad">
     ${head('الحل — الخط الزمني الكامل', 'ح/١٠٧')}
-    <div style="position:relative;margin:6mm 10mm 0 0;border-right:3px solid var(--navy);padding-right:8mm">
-      ${X.timeline.map(([t, e]) => `<div style="position:relative;margin-bottom:5.2mm"><span style="position:absolute;right:-10.6mm;top:5px;width:13px;height:13px;border-radius:50%;background:${/ريم/.test(e) ? 'var(--red)' : 'var(--navy)'}"></span><b class="mono" style="display:inline-block;width:64px;color:${/ريم/.test(e) ? 'var(--red)' : 'var(--navy)'};font-size:15px">${t.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</b><span style="font-size:15px">${e}</span></div>`).join('')}
+    <div style="position:relative;margin:5mm 10mm 0 0;border-right:3px solid var(--navy);padding-right:8mm">
+      ${X.timeline.map(([t, e]) => `<div style="position:relative;margin-bottom:3.6mm"><span style="position:absolute;right:-10.6mm;top:5px;width:13px;height:13px;border-radius:50%;background:${/نوال/.test(e) ? 'var(--red)' : 'var(--navy)'}"></span><b class="mono" style="display:inline-block;width:64px;color:${/نوال/.test(e) ? 'var(--red)' : 'var(--navy)'};font-size:15px">${t.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))}</b><span style="font-size:15px">${e}</span></div>`).join('')}
     </div>
-    <div class="sec">الأدلة الحاسمة</div>
-    <ul class="pts">
-      <li><b>الكذبة:</b> ريم قالت إنها طلعت ١٢:١٥، ودفتر البوابة يقول ١:٠٩، وطلال شاف سيارتها ١٢:٤٥.</li>
-      <li><b>الوسيلة:</b> ريم سوت كوب بدر لحاله، ودخلت حمام نوال (وأنكرت). نقص من العلبة ٨ أقراص.</li>
-      <li><b>الدليل المادي:</b> ترتر ذهبي تحت أظافر الضحية، من عباءة ريم المطرزة (صورة هاتف طلال).</li>
-      <li><b>الدافع:</b> «الخط الذهبي» مملوكة لفراس عادل النجار، أخو ريم. والتحويلات معتمدة بصلاحيتها.</li>
-    </ul>
-    <div class="center" style="margin-top:auto;font-family:Plex;font-size:22px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة بانتظاركم…</div>
-    ${foot(16, 3)}
+    <div class="center" style="margin-top:auto;font-family:Plex;font-size:21px;color:var(--navy)">شكراً لكم أيها المحققون. القضية القادمة في انتظاركم…</div>
+    ${foot(18, 3)}
   </div>`);
 }

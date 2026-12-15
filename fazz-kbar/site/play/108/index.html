@@ -272,6 +272,7 @@ nav.tabs button.lock { opacity: .45; }
     $('v-img').hidden = t; $('v-txt').hidden = !t; $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z);
     if (t) { $('v-txt').innerHTML = d.x.split('\n').map(function (l, k) {
         var m = /^([^:·]{1,26})(:|  ·  )(.*)$/.exec(l);   // «وليد: …» and «الوقت · …»: the name or key in bold
+        if (m && m[2] === ':' && /\d$/.test(m[1]) && /^\d/.test(m[3])) m = null;   // a clock time such as 10:41, not a key
         return k === 0 ? '<h3>' + esc(l) + '</h3>' : '<p>' + (m ? '<b>' + esc(m[1]) + (m[2] === ':' ? ':' : ' —') + '</b> ' + esc(m[3]) : esc(l)) + '</p>';
       }).join(''); $('v-sc').scrollTop = 0; }
     else { $('v-img').src = ''; img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; }); }
