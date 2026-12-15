@@ -3,9 +3,9 @@
 import * as S from './story.mjs';
 import { createRequire } from 'node:module';
 const QR = createRequire(import.meta.url)('qrcode');
-const VIDEO_URL = 'https://tahqeeq.fizwalaab.com/v/108/';
+export const VIDEO_URL = 'https://tahqeeq.fizwalaab.com/v/108/';
 // QR as inline SVG, built synchronously so pages stay plain functions.
-function qrSvg(text, size) {
+export function qrSvg(text, size) {
   const q = QR.create(text, { errorCorrectionLevel: 'M' }), n = q.modules.size, d = q.modules.data, m = 2;
   let path = '';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (d[y * n + x]) path += `M${x + m} ${y + m}h1v1h-1z`;

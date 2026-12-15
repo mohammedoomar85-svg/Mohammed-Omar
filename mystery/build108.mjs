@@ -12,6 +12,7 @@ import * as S from './case2/story.mjs';
 import * as P from './case2/pages.mjs';
 import { PRINTS, PRINT_CSS, PHOTO_TITLES, printSheets } from './case2/prints.mjs';
 import { buildDigital } from './lib/digital.mjs';
+import { folderCover } from './case2/cover.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const NM = join(here, 'node_modules');
@@ -57,6 +58,7 @@ for (const [name, html] of Object.entries(parts)) await render(name, html);
 const prints = `<style>${PRINT_CSS}</style>` + PRINTS.map(([, f]) => f()).join('');
 await render('case108-4-photo-prints', prints);
 await render('case108-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
+await render('case108-6-folder-cover', folderCover());
 
 const pdir = join(OUT, 'photo-prints-108');
 rmSync(pdir, { recursive: true, force: true });
