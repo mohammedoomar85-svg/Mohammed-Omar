@@ -70,24 +70,13 @@
     "l6",
     "l7",
     "l8",
-    "l9"
+    "l9",
+    "l10"
    ],
    "transition": {
     "type": "dip",
     "dur": 0.5,
     "color": "#000"
-   }
-  },
-  {
-   "id": "police",
-   "file": "scenes/police.js",
-   "lines": [
-    "l10"
-   ],
-   "transition": {
-    "type": "push",
-    "dur": 0.45,
-    "dir": "up"
    }
   },
   {
