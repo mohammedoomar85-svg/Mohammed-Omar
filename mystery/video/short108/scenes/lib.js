@@ -49,7 +49,8 @@ export function tape(ctx, X, cy, ang, k, o = {}) {
   X.fillStyle = P.acc; X.fillRect(-950, -hgt / 2, 1900, hgt);
   X.fillStyle = 'rgba(0,0,0,.12)'; X.fillRect(-950, -hgt / 2, 1900, 6); X.fillRect(-950, hgt / 2 - 6, 1900, 6);
   const txt = o.text || 'مسرح جريمة — ممنوع الاقتراب';
-  for (let i = -3; i <= 3; i++) ctx.text(X, txt, i * 560 + (o.shift || 0), hgt * 0.17, { family: 'display', weight: 900, size: hgt * 0.5, color: '#0b0b0b' });
+  X.font = ctx.font('display', 900, hgt * 0.5); const step = X.measureText(txt).width + 90;
+  for (let i = -3; i <= 3; i++) ctx.text(X, txt, i * step + (o.shift || 0), hgt * 0.17, { family: 'display', weight: 900, size: hgt * 0.5, color: '#0b0b0b' });
   X.restore();
 }
 
