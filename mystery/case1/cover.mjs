@@ -63,3 +63,20 @@ export function envelopeCover() {
     ${label(boxBack())}
   </section>`;
 }
+
+// Folder cover (same layout as case 108, lib/folder.mjs): holds the papers and the three envelopes.
+import { PEOPLE, SUSPECTS } from './story.mjs';
+import { folderCover as folder } from '../lib/folder.mjs';
+import { qrSvg } from '../case2/pages.mjs';
+
+export const folderCover = () => folder({
+  CASE, hero: 'scene-pool', heroPos: '50% 50%', difficulty: 'متوسطة',
+  blurb: [
+    'ليلة الخميس ١٣ نوفمبر ٢٠٢٥، اجتمع أربعة ضيوف على العشاء في شاليه رجل الأعمال <b style="color:#fff">بدر الحمدان</b> بالخيران. وفي صباح الجمعة وُجد ميتاً في مسبح الشاليه.',
+    'التقرير الأولي يقول إنه «غرق عرضي»، لكن بدر كان سبّاحاً ماهراً، ولكلّ واحد من الأربعة سببٌ للغضب منه تلك الليلة. اقرأوا الإفادات، وقارنوا دفتر البوابة بالفواتير والرسائل، وأرسلوا دليلاً واحداً إلى المختبر.',
+  ],
+  question: 'مَن قتل بدر الحمدان؟ وكيف؟ ولماذا؟',
+  suspects: SUSPECTS.map((k) => ({ photo: PEOPLE[k].photo, name: PEOPLE[k].name.split(' ').filter((_, i, a) => i === 0 || i === a.length - 1).join(' ') })), suspectsLabel: 'المشتبه بهم الأربعة',
+  items: ['٣ ظروف مختومة: الملف، والمختبر، والحل', '٢٣ ورقة أدلة: محاضر، وإفادات، وفواتير، ومحادثات، وتقارير', '١١ صورة للأشخاص ومسرح الحادث', 'مخطط الشاليه ودفتر البوابة', 'فيديو افتتاح القضية: امسحوا الرمز'],
+  qr: qrSvg('https://tahqeeq.fizwalaab.com/v/107/', 170),
+});

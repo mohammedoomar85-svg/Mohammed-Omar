@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fontCssPrint, fontCss, copyFonts } from './lib/fonts.mjs';
 import * as S from './case1/story.mjs';
 import * as P from './case1/pages.mjs';
-import { envelopeCover } from './case1/cover.mjs';
+import { envelopeCover, folderCover } from './case1/cover.mjs';
 import { PRINTS, PRINT_CSS, printSheets } from './case1/prints.mjs';
 import { PACKAGES, CASES, WHATSAPP_SHOWN, waLink } from './packages.mjs';
 import { stickerSheet, cards, diwaniyaKit, badges } from './lib/packaging.mjs';
@@ -104,6 +104,7 @@ async function buildPdfs() {
 
   await render('case107-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
   await render('test-print-all', Object.values(parts).join(''));
+  await render('case107-6-folder-cover', folderCover());
   await render('pack-1-envelope-cover', envelopeCover());
   await render('pack-2-stickers', stickerSheet());
   await render('pack-3-gift-and-thanks-cards', cards());
