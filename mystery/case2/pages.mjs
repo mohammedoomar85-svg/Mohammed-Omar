@@ -30,9 +30,12 @@ const foot = (n, env) => `
 const page = (body, cls = 'paper') => `<section class="page ${cls}">${body}</section>`;
 const note = (html) => `<div style="background:#fff7e0;border:1px solid #e3c766;padding:10px 12px;font-size:14px;line-height:1.8">${html}</div>`;
 
-function portrait(key, w = 100) {
-  const p = PEOPLE[key];
-  return `<div class="mug" style="width:${w}%">${slot(p.photo, silhouette(p.sex))}<div class="plate">CID-108 · ${p.photo.replace('c108-', '').toUpperCase()}</div></div>`;
+// mm = printed width of the portrait, so the name plate is sized to fit under the photo.
+function portrait(key, mm = 46) {
+  const p = PEOPLE[key], f = Math.max(7.5, Math.min(14, mm * 0.3));
+  return `<div class="mug" style="padding-bottom:${(f * 2.9).toFixed(1)}px">${slot(p.photo, silhouette(p.sex))}<div class="plate" style="white-space:normal;line-height:1.3;bottom:${(f * 0.45).toFixed(1)}px">` +
+    `<div dir="ltr" style="font-size:${(f * 0.78).toFixed(1)}px;color:#777;letter-spacing:1px">CID-108</div>` +
+    `<div style="font-family:Plex;font-size:${f.toFixed(1)}px;color:#111">${p.name}</div></div></div>`;
 }
 
 // ---------- envelope labels ----------
@@ -159,7 +162,7 @@ export function report() {
 function personCard(key) {
   const p = PEOPLE[key];
   return `<div style="display:flex;gap:4mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:2.2mm 4mm;position:relative">
-    <div style="width:21mm;flex:none">${portrait(key)}</div>
+    <div style="width:21mm;flex:none">${portrait(key, 21)}</div>
     <div style="flex:1">
       <div style="font-family:Plex;font-size:12px;color:var(--red);font-weight:700">${p.role}</div>
       <div style="font-family:Plex;font-weight:700;font-size:19px;color:var(--navy);line-height:1.2">${p.name}</div>
@@ -184,9 +187,9 @@ export function statements() {
     const p = PEOPLE[key];
     return page(`<div class="pad">
       ${head('محضر إفادة', 'إ/٠' + ar(i + 1))}
-      <div style="display:flex;gap:6mm;align-items:center;margin:4mm 0 2mm">
-        <div style="width:28mm">${portrait(key)}</div>
-        <table class="fields" style="flex:1;margin:0">
+      <div style="display:flex;gap:7mm;align-items:center;margin:4mm 0 4mm">
+        <div style="width:46mm;flex:none">${portrait(key)}</div>
+        <table class="fields" style="flex:1;margin:0;font-size:14px">
           <tr><td class="k">اسم المُفاد</td><td><b>${p.name}</b> — ${p.role}</td></tr>
           <tr><td class="k">الوقت والمكان</td><td>${st.when} — ${st.where}</td></tr>
           <tr><td class="k">المحقق</td><td>${CASE.investigator}</td></tr>
@@ -530,7 +533,7 @@ export function solution() {
     ${head('الحل — تقرير إغلاق القضية', 'ح/١٠٨')}
     <div class="abs" style="top:50mm;left:16mm">${stamp('مُغلقة', { size: 28, rot: -12, color: '#1f7a3a' })}</div>
     <div style="display:flex;gap:7mm;align-items:center;margin:3mm 0">
-      <div style="width:36mm">${portrait('waleed')}</div>
+      <div style="width:36mm">${portrait('waleed', 36)}</div>
       <div><div style="font-family:Plex;color:var(--red);font-weight:700">الجاني</div><div style="font-family:Plex;font-weight:700;font-size:24px;color:var(--navy)">${X.verdict}</div>
       <div style="font-size:14px;margin-top:4px;line-height:1.75"><b>الدافع:</b> ${X.motive}<br><b>الطريقة:</b> ${X.method}</div></div>
     </div>
