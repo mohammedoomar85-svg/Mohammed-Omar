@@ -14,7 +14,8 @@ window.CATALOG = [
     level: 'easy',
     name: 'القضية 107 · «ليلة الخيران»',
     tagline: 'غرق في مسبح شاليه… أم جريمة كاملة؟',
-    price: 5.9,
+    price: 10,
+    oldPrice: 14,
     img: '/img/case107/cover.jpg',
     players: '1 – 6',
     minutes: '90 – 150',
@@ -35,7 +36,8 @@ window.CATALOG = [
     level: 'easy',
     name: 'القضية 108 · «المخطوطة الأخيرة»',
     tagline: 'لصّ فاجأه في مكتبه… أم قاتل كان يجلس بين الضيوف؟',
-    price: 6.9,
+    price: 10,
+    oldPrice: 14,
     img: '/img/case108/cover.jpg',
     players: '2 – 6',
     minutes: '120 – 180',
@@ -57,7 +59,8 @@ window.CATALOG = [
     level: 'mid',
     name: 'القضية 362 · «ليلة الخطوبة»',
     tagline: 'طاح العريس من سطح بيته ليلة خطوبته… منو كان معاه فوق؟',
-    price: 7.9,
+    price: 10,
+    oldPrice: 14,
     img: '/img/case362/cover.jpg',
     players: '2 – 6',
     minutes: '120 – 180',
@@ -78,3 +81,5 @@ window.CATALOG = [
   { id: '744-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 744', tagline: 'قضية جديدة · قريباً', color: ['#2a0f12', '#e8483c'] },
   { id: '903-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 903', tagline: 'قضية جديدة · قريباً', color: ['#2a0f12', '#e8483c'] },
 ];
+// Bundles: a fallback for the store page; the live list comes from fzk_bundles.
+window.BUNDLES = [{ id: 'cases3', name: 'باقة 3 قضايا', pick: 3, price: 24, oldPrice: 32 }];

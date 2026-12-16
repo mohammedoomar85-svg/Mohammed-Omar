@@ -82,6 +82,7 @@ section.block { padding-block: 28px; scroll-margin-top: 72px; }
 .pick { position: relative; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; background: var(--card); text-align: start; padding: 0; }
 .pick .cover { aspect-ratio: 4 / 3; }
 .cover.tall { aspect-ratio: 1400 / 2027; }
+.pick .cover.tall { aspect-ratio: 4 / 3; }
 .pick b { display: block; padding: 8px 10px; font-size: .95rem; }
 .pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 .pick[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 8px; inset-inline-start: 8px; width: 30px; height: 30px; border-radius: 50%;
@@ -220,7 +221,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
       <details><summary>وش يوصلني؟</summary><p>ملف القضية مطبوع داخل غلاف: أوراق الأدلة والصور في ٣ ظروف (الملف، والمختبر، والحل)، وباركود لفيديو افتتاح القضية تصوّرونه بالجوال.</p></details>
       <details><summary>شلون أطلب؟</summary><p>اختار القضية واطلبها، ونرسل لك رابط دفع KNET على الواتساب، أو ادفع كاش عند الاستلام. ونوصل لك الملف المطبوع داخل الكويت خلال يوم إلى يومين عمل.</p></details>
       <details><summary>كم شخص يقدر يلعب؟</summary><p>من شخص إلى ستة، وأحلى شي من 2 إلى 4. للتجمعات الكبيرة اطلبوا أكثر من نسخة، وكل فريق ياخذ ملف.</p></details>
-      <details><summary>كم ياخذ التوصيل؟</summary><p>داخل الكويت عادة خلال يوم إلى يومين عمل. التوصيل 2 د.ك، ومجاني للطلبات من نسختين وفوق.</p></details>
+      <details><summary>كم ياخذ التوصيل؟</summary><p>داخل الكويت عادة خلال يوم إلى يومين عمل. التوصيل 2 د.ك على كل طلب.</p></details>
       <details><summary>كيف أتابع طلبي؟</summary><p>بعد الطلب يطلع لك رابط صفحة الطلب. احفظه، وتقدر ترجع له من «طلباتي» في هذا الجهاز.</p></details>
     </div>
   </section>
@@ -340,20 +341,20 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
       bundles = rows.map(function (r) { return { id: r.id, name: r.name_ar, pick: r.pick, price: Number(r.price_kwd), oldPrice: r.old_price_kwd ? Number(r.old_price_kwd) : null }; });
       render(); renderCart();
     }).catch(function () {});
-  function digitalGames() { return products.filter(function (p) { return p.kind === 'digital' && visible(p) && !p.soldOut; }); }
+  function digitalGames() { return products.filter(function (p) { return !p.soon && p.price && visible(p) && !p.soldOut; }); }  // what a bundle can hold: every case on sale
   function bundleById(id) { return bundles.filter(function (b) { return b.id === id; })[0]; }
   function renderBundles() {
     var n = digitalGames().length;
     var list = bundles.filter(function (b) { return b.pick <= n; });
     var el = $('bundles');
-    el.hidden = !list.length || tab === 'physical' || !!query;
+    el.hidden = !list.length || !!query;
     el.innerHTML = list.map(function (b) {
       var all = b.pick === n;
       var off = b.oldPrice ? Math.round((1 - b.price / b.oldPrice) * 100) : 0;
       return '<div class="bundle">' + (off > 0 ? '<span class="save">وفّر ' + off + '%</span>' : '') +
-        '<h3>' + esc(b.name) + '</h3><div class="sub">' + (all ? 'كل الألعاب الرقمية بسعر واحد' : 'اختر أي ' + b.pick + ' ألعاب رقمية تبيها') + '</div>' +
+        '<h3>' + esc(b.name) + '</h3><div class="sub">' + (all ? 'كل القضايا بسعر واحد' : 'اختر أي ' + b.pick + ' قضايا تبيها') + '</div>' +
         '<div class="row"><span class="price">' + kwd(b.price) + (b.oldPrice ? '<s>' + kwd(b.oldPrice) + '</s>' : '') + '</span>' +
-        '<button class="btn" type="button" data-bundle="' + esc(b.id) + '">' + (all ? 'خذها كلها' : 'اختر ألعابك') + '</button></div></div>';
+        '<button class="btn" type="button" data-bundle="' + esc(b.id) + '">' + (all ? 'خذها كلها' : 'اختر قضاياك') + '</button></div></div>';
     }).join('');
   }
   $('bundles').addEventListener('click', function (e) { var b = e.target.closest('[data-bundle]'); if (b) openPicker(b.dataset.bundle); });
@@ -377,7 +378,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
         cover(g, 'cover') + '</div><b>' + esc(g.name) + (busy ? ' <span class="note">(في السلة)</span>' : '') + '</b></button>';
     }).join('');
     var left = b.pick - chosen.length;
-    $('bp-note').textContent = left > 0 ? 'اخترت ' + chosen.length + ' من ' + b.pick + '. باقي ' + left + '.' : 'تمام! اخترت ' + b.pick + ' ألعاب.';
+    $('bp-note').textContent = left > 0 ? 'اخترت ' + chosen.length + ' من ' + b.pick + '. باقي ' + left + '.' : 'تمام! اخترت ' + b.pick + ' قضايا.';
     $('bp-add').disabled = left !== 0;
     $('bp-add').textContent = left > 0 ? 'اختر ' + left + ' بعد' : 'أضف الباقة للسلة';
   }
@@ -477,7 +478,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   function totals() {
     var sub = 0, phys = false;
     items().forEach(function (i) { sub += i.p.price * i.qty; if (i.p.kind === 'physical') phys = true; });
-    bundles_().forEach(function (x) { sub += bundleById(x.b).price; });
+    bundles_().forEach(function (x) { sub += bundleById(x.b).price; if (x.games.some(function (g) { return byId[g].kind === 'physical'; })) phys = true; });
     var del = phys ? (sub >= C.FREE_DELIVERY_FROM_KWD ? 0 : C.DELIVERY_KWD) : 0;
     return { sub: sub, del: del, total: sub + del, phys: phys,
       count: items().reduce(function (a, i) { return a + i.qty; }, 0) + bundles_().length };
@@ -494,7 +495,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     return '<div><span>المجموع</span><span>' + kwd(t.sub) + '</span></div>' +
       (t.phys ? '<div><span>التوصيل</span><span>' + (t.del ? kwd(t.del) : 'مجاني') + '</span></div>' : '') +
       '<div class="total"><span>الإجمالي</span><span>' + kwd(t.total) + '</span></div>' +
-      (t.phys && t.del ? '<div class="note">التوصيل مجاني من ' + kwd(C.FREE_DELIVERY_FROM_KWD) + '</div>' : '');
+      '';
   }
   function renderCart() {
     var t = totals(), list = items(), bl = bundles_();
