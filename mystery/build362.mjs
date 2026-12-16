@@ -25,7 +25,7 @@ const split = (html) => html.split('<section').filter(Boolean).map((x) => '<sect
 const st = split(P.statements()), st2 = split(P.secondStatements());
 const E1 = [
   { title: 'رسالة المقدّم', html: P.letter() }, { title: 'البلاغ والمعاينة', html: P.report() }, { title: 'ملفات الأشخاص', html: P.people() },
-  { title: 'محاضر الإفادات', html: st.join('') },
+  ...Object.keys(S.STATEMENTS).map((k, i) => ({ title: 'إفادة ' + S.PEOPLE[k].short, html: st[i] })),
   { title: 'مخطط الفيلا والسطح', html: P.plan() }, { title: 'سجل مواقف السيارات', html: P.valetBook() }, { title: 'دفتر التهاني', html: P.guestBook() },
   { title: 'سجل الكاميرات', html: P.cameras() }, { title: 'محادثات هاتف الضحية', html: P.chats() },
   { title: 'بيانات العاملين في البيت', html: P.workers() },
