@@ -351,7 +351,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     <fieldset class="pay" style="border:0;padding:0;margin:0">
       <legend style="font-weight:700;margin-bottom:6px">طريقة الدفع</legend>
       <label><input type="radio" name="pay" value="knet" checked><span><b>KNET</b><small>نرسل لك رابط دفع على الواتساب</small></span></label>
-      <label id="pay-cash" hidden><input type="radio" name="pay" value="cash"><span><b>كاش عند الاستلام</b><small>تدفع للمندوب. أكواد الألعاب الرقمية تطلع بعد الاستلام.</small></span></label>
+      <label id="pay-cash" hidden><input type="radio" name="pay" value="cash"><span><b>كاش عند الاستلام</b><small>تدفع للمندوب عند الاستلام.</small></span></label>
     </fieldset>
     <div class="sums" id="sums-2"></div>
     <p class="err" id="f-err" role="alert" hidden></p>
@@ -529,14 +529,15 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   $('q').addEventListener('input', function () { query = this.value.trim(); shown = 24; render(); });
   $('more').addEventListener('click', function () { shown += 24; render(); });
   document.querySelectorAll('[data-jump]').forEach(function (a) { a.addEventListener('click', function () { setTab(a.dataset.jump); }); });
-  $('grid').addEventListener('click', function (e) {
+  function cardClick(e) {
     var add = e.target.closest('[data-add]');
     if (add) { e.stopPropagation(); addToCart(add.dataset.add); return; }
     var card = e.target.closest('.prod'); if (card) openProduct(card.dataset.id);
-  });
-  $('grid').addEventListener('keydown', function (e) {
+  }
+  function cardKey(e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('prod')) { e.preventDefault(); openProduct(e.target.dataset.id); }
-  });
+  }
+  ['grid', 'best-row'].forEach(function (id) { $(id).addEventListener('click', cardClick); $(id).addEventListener('keydown', cardKey); });
 
   function diff(p) { var d = DIFF[p.level]; return d ? '<span class="diff" style="background:' + d[1] + '">الصعوبة: ' + d[0] + '</span>' : ''; }
   // Product details
@@ -592,7 +593,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     }).join('');
     $('lines').innerHTML = (list.length || bl.length) ? bhtml + list.map(function (i) {
       return '<div class="line">' + cover(i.p, 'mini') + '</div>' +
-        '<div><b>' + esc(i.p.name) + '</b><span class="note">' + kwd(i.p.price) + (i.p.kind === 'digital' ? ' · رقمية' : ' · توصيل') + '</span></div>' +
+        '<div><b>' + esc(i.p.name) + '</b><span class="note">' + kwd(i.p.price) + ' · توصيل' + '</span></div>' +
         '<div class="qty"><button type="button" data-dec="' + esc(i.p.id) + '" aria-label="أنقص">−</button><span class="num">' + i.qty + '</span>' +
         '<button type="button" data-inc="' + esc(i.p.id) + '" aria-label="زِد">+</button></div></div>';
     }).join('') : '<p class="empty">السلة فاضية.</p>';
@@ -658,7 +659,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
           '\nالدفع: ' + (pay === 'knet' ? 'KNET (أرسلوا لي رابط الدفع)' : 'كاش عند الاستلام') + '\nالاسم: ' + name + '\nصفحة الطلب: ' + link;
         $('d-no').textContent = o.number;
         $('d-msg').textContent = pay === 'knet'
-          ? 'أرسل لنا الطلب على الواتساب ونرد عليك برابط دفع KNET. ' + (t.phys ? 'بعد الدفع نجهز التوصيل ونوصل لك الملف المطبوع.' : 'أول ما يتأكد الدفع يطلع كود القضية على صفحة الطلب.')
+          ? 'أرسل لنا الطلب على الواتساب ونرد عليك برابط دفع KNET. ' + 'بعد الدفع نجهز التوصيل ونوصل لك الملف المطبوع.'
           : 'نتواصل معك لتأكيد موعد التوصيل. أرسل لنا الطلب على الواتساب عشان نبدأ.';
         $('d-wa').href = 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent(msg);
         $('d-link').href = '/order/?t=' + o.token;

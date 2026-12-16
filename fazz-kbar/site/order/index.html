@@ -74,17 +74,14 @@ h1 { font-size: 1.7rem; }
   function show(o) {
     if (!o) { out.innerHTML = '<div class="card"><p class="err" style="margin:0">ما لقينا هذا الطلب. تأكد من الرابط.</p></div>'; return; }
     var paid = ['paid', 'shipped', 'done'].indexOf(o.status) >= 0;
-    var digital = o.items.some(function (i) { return i.kind === 'digital' || (games[i.id] && games[i.id].play); });
     var stage = { new: 0, paid: 1, shipped: 2, done: 2, cancelled: -1 }[o.status];
-    var labels = o.has_physical ? ['استلمنا الطلب', 'تم الدفع', 'تم التوصيل'] : ['استلمنا الطلب', 'تم الدفع', 'الكود جاهز'];
-    if (!o.has_physical && paid) stage = 2;
+    var labels = ['استلمنا الطلب', 'تم الدفع', 'تم التوصيل'];
     var h = '<div class="card"><h1>طلب <span class="num">' + esc(o.number) + '</span></h1>' +
       '<p class="note" style="margin:4px 0 0">' + new Date(o.created_at).toLocaleString('ar-KW') + ' · ' + (o.pay_method === 'knet' ? 'KNET' : 'كاش عند الاستلام') + '</p>' +
       (stage >= 0 ? '<div class="steps">' + labels.map(function (l, i) { return '<div class="' + (i <= stage ? 'on' : '') + '">' + l + '</div>'; }).join('') + '</div>' : '') + '</div>';
 
     if (o.status === 'cancelled') h += '<div class="card cancel">هذا الطلب ملغي. إذا هذا غلط كلمنا على الواتساب.</div>';
-    else if (digital && !paid) h += '<div class="card wait"><b>كود القضية يطلع هنا بعد تأكيد الدفع.</b><br><span class="note">' +
-      (o.pay_method === 'knet' ? 'إذا ما وصلك رابط دفع KNET على الواتساب، كلمنا وبنرسله لك.' : 'يطلع الكود بعد ما تستلم وتدفع للمندوب.') + ' هذي الصفحة تتحدث لحالها.</span></div>';
+    else if (!paid && o.pay_method === 'knet') h += '<div class="card wait"><b>ننتظر الدفع.</b><br><span class="note">إذا ما وصلك رابط دفع KNET على الواتساب، كلمنا وبنرسله لك.</span></div>';
 
     h += '<div class="card">' + o.items.map(function (i) {
       return '<div class="row"><span>' + esc(i.name) + ' × <span class="num">' + i.qty + '</span>' + (i.bundle ? ' <span class="note">(' + esc(i.bundle) + ')</span>' : '') + '</span><span>' + kwd(i.price * i.qty) + '</span></div>';
@@ -92,7 +89,6 @@ h1 { font-size: 1.7rem; }
       (o.has_physical ? '<div class="row"><span>التوصيل</span><span>' + (Number(o.delivery) ? kwd(o.delivery) : 'مجاني') + '</span></div>' : '') +
       '<div class="row total"><span>الإجمالي</span><span>' + kwd(o.total) + '</span></div></div>';
     out.innerHTML = h;
-    if (digital && !paid && o.status !== 'cancelled') setTimeout(load, 20000);
   }
   out.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]'); if (!b) return;
