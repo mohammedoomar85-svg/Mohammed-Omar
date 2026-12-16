@@ -191,8 +191,33 @@ const stPage = (key, st, ref, n, env, title = 'محضر إفادة') => {
   </div>`);
 };
 
+// Two statements per page (shorter print file).
+const stBlock = (key, st) => {
+  const p = PEOPLE[key];
+  return `<div style="border:1px solid #c8c2b4;background:#fff;padding:2mm 4mm;margin-top:2mm">
+    <div style="display:flex;gap:4mm;align-items:center;margin-bottom:1mm">
+      <div style="width:19mm;flex:none">${portrait(key, 19)}</div>
+      <div><div style="font-family:Plex;font-weight:700;color:var(--navy);font-size:16px">${p.name} <span style="color:var(--red);font-size:12px">— ${p.role}</span></div>
+      <div class="muted" style="font-size:11.5px">${st.when} — ${st.where}</div></div>
+    </div>
+    <div class="qa" style="font-size:12px;line-height:1.5">${st.qa.map(([q, a]) => `<div class="q"><span class="who">المحقق:</span><span>${q}</span></div><div class="a"><span class="who">${p.short}:</span><span>${a}</span></div>`).join('')}</div>
+  </div>`;
+};
+const stPairs = (entries, title, ref, n, env) => {
+  const out = [];
+  for (let i = 0; i < entries.length; i += 2) {
+    const pair = entries.slice(i, i + 2), k = i / 2 + 1, tot = Math.ceil(entries.length / 2);
+    out.push(page(`<div class="pad">
+    ${head(tot > 1 ? `${title} (${ar(k)}/${ar(tot)})` : title, ref + ar(k))}
+    ${pair.map(([key, st]) => stBlock(key, st)).join('')}
+    ${foot(n, env)}
+  </div>`));
+  }
+  return out.join('');
+};
+
 export function statements() {
-  return Object.entries(S.STATEMENTS).map(([key, st], i) => stPage(key, st, 'إ/٠' + ar(i + 1), 4, 1)).join('');
+  return stPairs(Object.entries(S.STATEMENTS), 'محاضر الإفادات', 'إ/٠', 4, 1);
 }
 
 export function plan() {

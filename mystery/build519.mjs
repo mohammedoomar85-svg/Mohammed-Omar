@@ -17,7 +17,7 @@ mkdirSync(OUT, { recursive: true });
 const css = fontCssPrint(join(here, 'node_modules')) + readFileSync(join(here, 'lib', 'style.css'), 'utf8');
 const doc = (body) => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
-export const E1 = [P.letter, P.report, P.people, P.statements, P.ransom, P.searchMap, P.search, P.wallet, P.texts, P.scenePhotos];
+export const E1 = [P.letter, P.report, P.people, P.statements, P.ransom, P.searchMap, P.search, P.wallet, P.texts];
 export const E2 = [P.lab, P.forensic, P.gameLog, P.records, P.secondStatements];
 const parts = {
   'case519-0-start': P.videoQr() + P.rules() + P.envelopeLabels(),
