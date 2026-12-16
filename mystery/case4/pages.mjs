@@ -103,15 +103,15 @@ export function rules() {
   </div>`);
 }
 
-function personCard(key) {
-  const p = PEOPLE[key];
-  return `<div style="display:flex;gap:4mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:2.2mm 4mm;position:relative">
-    <div style="width:21mm;flex:none">${portrait(key, 21)}</div>
+function personCard(key, small = false) {
+  const p = PEOPLE[key], z = small ? 0.88 : 1;
+  return `<div style="display:flex;gap:${small ? 2.5 : 4}mm;align-items:flex-start;border:1px solid #c8c2b4;background:#fff;padding:2mm ${small ? 2.5 : 4}mm;position:relative;zoom:${z}">
+    <div style="width:${small ? 19 : 21}mm;flex:none">${portrait(key, small ? 19 : 21)}</div>
     <div style="flex:1">
       <div style="font-family:Plex;font-size:12px;color:var(--red);font-weight:700">${p.role}</div>
       <div style="font-family:Plex;font-weight:700;font-size:19px;color:var(--navy);line-height:1.2">${p.name}</div>
-      <table class="fields" style="margin:2px 0;font-size:12px"><tr><td class="k">العمر</td><td>${ar(p.age)} عاماً</td></tr><tr><td class="k">العمل</td><td>${p.job}</td></tr></table>
-      <ul class="pts" style="font-size:12px;line-height:1.5;margin:0">${p.lines.map((l) => `<li>${l}</li>`).join('')}</ul>
+      ${small ? `<div style="font-size:11.5px;color:#444;margin:1px 0 2px">${ar(p.age)} عاماً — ${p.job}</div>` : `<table class="fields" style="margin:2px 0;font-size:12px"><tr><td class="k">العمر</td><td>${ar(p.age)} عاماً</td></tr><tr><td class="k">العمل</td><td>${p.job}</td></tr></table>`}
+      <ul class="pts" style="font-size:12px;line-height:${small ? 1.4 : 1.5};margin:0">${p.lines.map((l) => `<li>${l}</li>`).join('')}</ul>
     </div>
     ${key === 'ethan' ? `<div class="abs" style="top:6mm;left:6mm">${stamp('وفاة', { size: 20, rot: -10 })}</div>` : ''}
   </div>`;
@@ -211,12 +211,12 @@ export function report() {
 }
 
 export function people() {
-  const sheet = (keys, i) => page(`<div class="pad">
-    ${head(`ملفات الأشخاص (${ar(i)}/٢)`, 'P-00' + i)}
-    <div style="display:grid;gap:3mm">${keys.map(personCard).join('')}</div>
+  const all = Object.keys(PEOPLE);
+  return page(`<div class="pad">
+    ${head('ملفات الأشخاص', 'P-001')}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm">${all.map((k) => personCard(k, true)).join('')}</div>
     ${foot(3, 1)}
   </div>`);
-  return sheet(['ethan', 'sarah', 'mark'], 1) + sheet(['daniel', 'liam', 'karen'], 2);
 }
 
 // Two statements per page (shorter print file).

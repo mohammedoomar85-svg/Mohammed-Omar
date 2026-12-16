@@ -36,7 +36,7 @@ const E2 = [
 ];
 const SOL = [{ title: 'الحل', html: P.solution() }];
 const parts = {
-  'case362-0-start': P.videoQr() + P.rules() + P.envelopeLabels(),
+  'case362-0-start': P.videoQr() + P.rules(),
   'case362-1-envelope1': E1.map((p) => p.html).join(''),
   'case362-2-envelope2': E2.map((p) => p.html).join(''),
   'case362-3-solution': P.solution(),
@@ -57,6 +57,7 @@ const prints = `<style>${PRINT_CSS}</style>` + PRINTS.map(([, f]) => f()).join('
 await render('case362-4-photo-prints', prints);
 await render('case362-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
 await render('case362-6-folder-cover', folderCover());
+await render('case362-7-envelope-labels', P.envelopeLabels());  // for packing only, not part of the case file
 
 const pdir = join(OUT, 'photo-prints-362');
 rmSync(pdir, { recursive: true, force: true });

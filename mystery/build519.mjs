@@ -20,7 +20,7 @@ const doc = (body) => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta char
 export const E1 = [P.letter, P.report, P.people, P.statements, P.ransom, P.searchMap, P.search, P.wallet, P.texts];
 export const E2 = [P.lab, P.forensic, P.gameLog, P.records, P.secondStatements];
 const parts = {
-  'case519-0-start': P.videoQr() + P.rules() + P.envelopeLabels(),
+  'case519-0-start': P.videoQr() + P.rules(),
   'case519-1-envelope1': E1.map((f) => f()).join(''),
   'case519-2-envelope2': E2.map((f) => f()).join(''),
   'case519-3-solution': P.solution(),
@@ -41,6 +41,7 @@ const prints = `<style>${PRINT_CSS}</style>` + PRINTS.map(([, f]) => f()).join('
 await render('case519-4-photo-prints', prints);
 await render('case519-5-photos-on-a4', `<style>${PRINT_CSS}</style>` + printSheets());
 await render('case519-6-folder-cover', folderCover());
+await render('case519-7-envelope-labels', P.envelopeLabels());  // for packing only, not part of the case file
 
 const pdir = join(OUT, 'photo-prints-519');
 rmSync(pdir, { recursive: true, force: true });
