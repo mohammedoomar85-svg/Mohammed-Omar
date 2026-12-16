@@ -12,8 +12,8 @@ import os
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 
-LOGO = 'brand/out/logo-black.png'          # card logo, black letters (light backgrounds)
-LOGO_DARK = 'brand/out/logo-on-black.png'  # white letters (dark backgrounds)
+LOGO = 'brand/out/logo-ar-black.png'          # card logo, black letters (light backgrounds)
+LOGO_DARK = 'brand/out/logo-ar-white.png'  # white letters (dark backgrounds)
 SIZE = int(os.environ.get('BRAND_SIZE', 1600))  # bulk imports use 1000 (the source size); sharp on phones and big screens; the site shows it at most ~800px wide
 
 
@@ -50,7 +50,7 @@ def main():
     dark = (0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2]) < 120 if isinstance(bg, tuple) else False
     logo = Image.open(LOGO_DARK if dark else LOGO).convert('RGBA')
     logo = logo.crop(logo.getbbox())
-    nw = int(SIZE * 0.27); nh = round(logo.height * nw / logo.width)
+    nw = int(SIZE * 0.25); nh = round(logo.height * nw / logo.width)
     logo = logo.resize((nw, nh), Image.LANCZOS)
     sq.paste(logo, (SIZE - nw - 22, SIZE - nh - 20), logo)
     sq.save(out, quality=int(os.environ.get('BRAND_Q', 92)))

@@ -12,9 +12,9 @@ import sys
 from PIL import Image
 
 OLD = Image.open('brand/new/logo.png')
-NEW = Image.open('brand/out/logo-black.png').convert('RGBA')
+NEW = Image.open('brand/out/logo-ar-black.png').convert('RGBA')
 NEW = NEW.crop(NEW.getbbox())
-WHITE = Image.open('brand/out/logo-on-black.png').convert('RGBA')
+WHITE = Image.open('brand/out/logo-ar-white.png').convert('RGBA')
 WHITE = WHITE.crop(WHITE.getbbox())
 
 
@@ -33,7 +33,7 @@ def restamp(path, out):
     im.paste(bg, (x0 - pad, y0 - pad, S, S))
     # new stamp: same width share, sat on the same corner
     L = WHITE if (0.299*bg[0] + 0.587*bg[1] + 0.114*bg[2]) < 120 else NEW
-    nw = int(S * 0.27); nh = round(L.height * nw / L.width)
+    nw = int(S * 0.25); nh = round(L.height * nw / L.width)
     logo = L.resize((nw, nh), Image.LANCZOS)
     im.paste(logo, (S - nw - 22, S - nh - 20), logo)
     im.save(out, quality=92)
