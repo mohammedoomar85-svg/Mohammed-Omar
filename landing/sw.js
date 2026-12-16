@@ -1,5 +1,5 @@
 // Fizz & Play web app: works offline with the last pages and photos seen.
-var V = 'fp-v2';
+var V = 'fp-v3';
 var CORE = ['/', '/shop/', '/shop/catalog.js', '/logo.png', '/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
