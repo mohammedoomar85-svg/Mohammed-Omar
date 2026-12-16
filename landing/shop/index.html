@@ -21,9 +21,9 @@
 <style>
 /* Layout: a toy-shop shelf — category chips, a grid of product cards on chunky block shadows, and a cart sheet that sends the order on WhatsApp. */
 :root {
-  /* Colours from the logo: orange letters, red rocket and star, yellow and blue balloons. */
+  /* Colours from the logo: black, white, yellow, red and blue (no orange). */
   --bg: #FFF8F0; --surface: #FFFFFF; --band: #FFEBDC; --ink: #2B1D14; --muted: #6B5A4E; --line: #F0DCCB;
-  --sea: #3D8FDF; --sea-deep: #D9692F; --sea-soft: #DCEBFA; --sun: #FFCC3D; --coral: #EF3B3B; --leaf: #F08A24; --plum: #2C6DB5;
+  --sea: #29A9E1; --sea-deep: #111111; --sea-soft: #DCEBFA; --sun: #FFC23D; --coral: #F2604F; --leaf: #FFC23D; --plum: #2C6DB5;
   --wa: #1FA855; --block: #2B1D14;
   --font-display: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
   --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
@@ -31,7 +31,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1A1410; --surface: #251C16; --band: #2E2219; --ink: #F7EDE4; --muted: #BFAE9F; --line: #3E2F24;
-    --sea: #5AA5EC; --sea-deep: #A44A18; --sea-soft: #1C2E44; --block: #0C0806; color-scheme: dark; }
+    --sea: #5AA5EC; --sea-deep: #111111; --sea-soft: #1C2E44; --block: #0C0806; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -428,11 +428,11 @@ footer a { color: var(--sea); font-weight: 700; text-decoration: none; }
 @keyframes promo-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .promo-track { animation-duration: 80s; } }
 
-/* ===== App theme: light grey, white cards, logo-orange buttons ===== */
+/* ===== App theme: light grey, white cards, black buttons, yellow/red/blue accents from the logo ===== */
 :root, :root:not([data-theme]) { color-scheme: light; }
-:root { --bg: #F4F5F7; --surface: #fff; --band: #FFF1E8; --ink: #1F2430; --muted: #6E7380; --line: #ECEDF1;
-  --brand: #E0692B; --brand-d: #C4561C; --brand-soft: #FFEDE2; --block: #1F2430; --wa: #E0692B; }
-@media (prefers-color-scheme: dark) { :root { --bg: #F4F5F7; --surface: #fff; --band: #FFF1E8; --ink: #1F2430; --muted: #6E7380; --line: #ECEDF1; --block: #1F2430; --wa: #E0692B; } }
+:root { --bg: #F4F5F7; --surface: #fff; --band: #FFF6D6; --ink: #1F2430; --muted: #6E7380; --line: #ECEDF1;
+  --brand: #111111; --brand-d: #000000; --brand-soft: #FFF4CC; --block: #1F2430; --wa: #111111; }
+@media (prefers-color-scheme: dark) { :root { --bg: #F4F5F7; --surface: #fff; --band: #FFF6D6; --ink: #1F2430; --muted: #6E7380; --line: #ECEDF1; --block: #1F2430; --wa: #111111; } }
 html, body { background: var(--bg); color: var(--ink); }
 body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
@@ -449,7 +449,7 @@ header.top #search-btn { display: none; }
 .tsearch { width: 100%; display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--muted); font: inherit; font-size: 1rem; cursor: text; text-align: start; }
 .tsearch svg { color: var(--brand); flex: none; }
 
-/* ticker: soft orange strip */
+/* ticker: soft yellow strip */
 .promo { background: var(--brand-soft); color: var(--brand-d); border-bottom: 0; }
 .promo-i { font-size: .92rem; padding: 8px 26px; }
 .promo-i + .promo-i::before { color: var(--brand); }
@@ -493,7 +493,7 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
 
 /* promo banners */
 .promos .pbn { width: min(86vw, 360px); min-height: 118px; border-radius: 20px; padding: 16px 18px; border: 0; text-align: start; font: inherit; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 3px; color: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(31,36,48,.08); }
-.pbn-free { background: linear-gradient(135deg, #F08A3C, #D9581C); cursor: default !important; }
+.pbn-free { background: linear-gradient(135deg, #F2604F, #D94A3A); cursor: default !important; }
 .pbn-bday { background: linear-gradient(135deg, #7C6CF2, #5240D6); }
 .pbn-k { font-size: .8rem; font-weight: 700; opacity: .9; background: rgba(255,255,255,.2); align-self: flex-start; border-radius: 999px; padding: 2px 10px; }
 .pbn-t { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
@@ -524,7 +524,7 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
 .rail-row .card { width: 158px; }
 @media (max-width: 340px) { .rail-row .card { width: 140px; } .bn { width: 128px; height: 150px; } .bn-img { height: 88px; } .ptiles .pt { width: 92px; } }
 
-/* all buttons in brand orange */
+/* all buttons in brand black */
 .add, .go, button.go, a.go, #to-checkout, #wa-submit, .install-go { background: var(--brand) !important; color: #fff !important; border: 0 !important; box-shadow: 0 4px 12px rgba(224,105,43,.25) !important; border-radius: 14px; }
 .add:active, .go:active, #to-checkout:active, #wa-submit:active { background: var(--brand-d) !important; transform: translateY(1px); }
 .qty button { background: var(--brand-soft) !important; color: var(--brand-d) !important; border: 0 !important; box-shadow: none !important; }
@@ -586,7 +586,7 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
 .off-pill { background: #FFE3E3; color: #D92D2D; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; }
 .qv-card > * { flex-shrink: 0; }
 
-.notif { background: linear-gradient(135deg, #FFF4EC, #fff); border-color: #FFD9C2; }
+.notif { background: linear-gradient(135deg, #FFF8DC, #fff); border-color: #FFE29A; }
 .notif-ic { font-size: 1.9rem; width: 46px; text-align: center; flex: none; }
 </style>
 </head>
