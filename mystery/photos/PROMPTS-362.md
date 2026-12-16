@@ -52,12 +52,12 @@ Photorealistic portrait of a 40-year-old South Indian man from Kerala, dark skin
 
 ### c362-roof.jpg — جلسة السطح
 ```
-Photorealistic crime-scene photo at night on the flat rooftop of a modern Kuwaiti villa, a small outdoor seating area with two beige outdoor sofas and a low table, one sofa pushed out of place at an angle, on the table a small round smart speaker and a half-full glass of tea, a 90 cm beige brick parapet wall behind, string lights from the engagement party, a yellow evidence marker on the floor, harsh camera flash, documentary police photography, no people, no text, no watermark
+Photorealistic crime-scene photo at night on the flat rooftop of a modern Kuwaiti villa, grey concrete floor tiles, a small outdoor seating area with two beige outdoor sofas and a low dark wooden table, one sofa pushed out of place at an angle, on the table a small round smart speaker and a half-full glass of tea, behind them a 90 cm high parapet wall of white-painted concrete with a flat beige limestone cap on top, warm string lights hanging above from the engagement party, a yellow evidence marker on the floor, harsh camera flash, documentary police photography, no people, no text, no watermark
 ```
 
 ### c362-pen.jpg — القلم قرب السور
 ```
-Photorealistic close-up crime-scene photo at night, a silver ballpoint pen lying on rooftop concrete tiles about one metre from a beige brick parapet wall, small engraved initials on the pen barely visible, a yellow numbered evidence marker and a forensic photo scale ruler next to it, harsh camera flash, documentary police photography, no people, no readable text, no watermark
+Photorealistic close-up crime-scene photo at night on the same villa rooftop, grey concrete floor tiles, a silver ballpoint pen lying on the tiles about one metre from a 90 cm high parapet wall of white-painted concrete with a flat beige limestone cap on top, warm string lights visible blurred in the background, small engraved initials on the pen barely visible, a yellow numbered evidence marker and a forensic photo scale ruler next to the pen, harsh camera flash, documentary police photography, no people, no readable text, no watermark
 ```
 
 ### c362-garden.jpg — الحديقة الخلفية
@@ -67,5 +67,5 @@ Photorealistic crime-scene photo at night, the back garden of a large modern Kuw
 
 ### c362-kitchen.jpg — المطبخ
 ```
-Photorealistic photo in the morning of a large villa kitchen in Kuwait after a party, stacks of washed plates and big serving trays, one wide window above the sink looking out onto the front yard and a front gate with a street beyond, and in the corner a narrow open door showing a steep service staircase going up, daylight, documentary police photography, no people, no text, no watermark
+Photorealistic police photo at night of a large villa kitchen in Kuwait during a party, bright ceiling lights on, stacks of washed plates and big serving trays on the counters, one wide window above the sink with a dark night view outside onto a lit front yard, a front gate with lamps and parked cars on the street beyond, and in the corner a narrow open door showing a steep service staircase going up, camera flash, documentary police photography, no people, no text, no watermark
 ```
