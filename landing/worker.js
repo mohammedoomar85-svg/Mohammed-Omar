@@ -8,6 +8,14 @@ const PREFIX = '/mnoyfooz';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // always serve over https: someone typing http://fizwalaab.com gets the secure site
+    if (url.protocol === 'http:' && !url.hostname.endsWith('.workers.dev') && url.hostname !== 'localhost') {
+      url.protocol = 'https:';
+      return new Response(null, {
+        status: 301,
+        headers: { Location: url.toString(), 'Strict-Transport-Security': 'max-age=31536000' },
+      });
+    }
     if (url.hostname === 'www.mnoyfooz.com') {
       return Response.redirect('https://mnoyfooz.com' + url.pathname + url.search, 301);
     }
