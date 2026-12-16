@@ -23,9 +23,9 @@ MOTION.scene({ id: 'open',
       X.save(); X.globalAlpha = 1 - at(t, b - 0.35, b + 0.2, 'sineIn');
       Q.tape(ctx, X, 360, -7, at(t, -0.2, 0.7, 'expoOut'), { shift: -120 * t });
       Q.tape(ctx, X, 1500, 6, at(t, 0.3, 1.2, 'expoOut'), { fromRight: true, shift: 120 * t });
-      Q.rise(ctx, X, t, ['صباح'], [w('s1', 1)], 540, 730, { size: 80, family: 'body', weight: 700, color: P.mut });
-      Q.rise(ctx, X, t, ['الجمعة'], [w('s1', 2)], 540, 940, { size: 230 });
-      Q.rise(ctx, X, t, ['14', 'نوفمبر'], [w('s1', 3), w('s1', 4)], 540, 1130, { size: 120, accent: [0] });
+      Q.rise(ctx, X, t, ['صباح'], [w('s1', 0)], 540, 730, { size: 80, family: 'body', weight: 700, color: P.mut });
+      Q.rise(ctx, X, t, ['الجمعة'], [w('s1', 1)], 540, 940, { size: 230 });
+      Q.rise(ctx, X, t, ['14', 'نوفمبر'], [w('s1', 2), w('s1', 3)], 540, 1130, { size: 120, accent: [0] });
       X.restore();
     }
   } });

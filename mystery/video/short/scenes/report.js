@@ -15,6 +15,6 @@ MOTION.scene({ id: 'report',
       Y.restore();
       Q.stamp(ctx, Y, t, hit, 'غرق عرضي', 540, 1250, { size: 120, rot: -9 });
     } });
-    Q.rise(ctx, X, t, ['الشرطة', 'اعتقدت…'], [w(0) + 0.1, w(1)], 540, 250, { size: 84, family: 'body', weight: 700 });
+    Q.rise(ctx, X, t, ['الشرطة', 'قالت…'], [w(0) + 0.1, w(1)], 540, 250, { size: 84, family: 'body', weight: 700 });
     Q.rise(ctx, X, t, ['مجرد', 'غرق'], [w(3), w(4)], 540, 380, { size: 96, accent: [1] });
   } });

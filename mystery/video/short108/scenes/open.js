@@ -8,6 +8,6 @@ MOTION.scene({ id: 'open',
     Q.tape(ctx, X, 1500, 6, at(t, 0.3, 1.2, 'expoOut'), { fromRight: true, shift: 120 * t });
     Q.rise(ctx, X, t, ['ليلة'], [w('l1', 0)], 540, 730, { size: 80, family: 'body', weight: 700, color: P.mut });
     Q.rise(ctx, X, t, ['الخميس'], [w('l1', 1)], 540, 950, { size: 230 });
-    Q.rise(ctx, X, t, ['15', 'يناير'], [w('l2', 1), w('l2', 2)], 540, 1150, { size: 130, accent: [0] });
-    Q.rise(ctx, X, t, ['2026'], [w('l2', 3)], 540, 1290, { size: 80, family: 'body', weight: 700, color: P.mut });
+    Q.rise(ctx, X, t, ['15', 'يناير'], [w('l2', 0), w('l2', 1)], 540, 1150, { size: 130, accent: [0] });
+    Q.rise(ctx, X, t, ['2026'], [w('l2', 2)], 540, 1290, { size: 80, family: 'body', weight: 700, color: P.mut });
   } });
