@@ -35,7 +35,7 @@ Photorealistic portrait of a 33-year-old Kuwaiti woman, angular face with high s
 
 ### c362-sultan.jpg — سلطان يوسف (الصديق، ٣٠)
 ```
-Photorealistic portrait of a 30-year-old Kuwaiti man, chubby round face, short curly black hair, no ghutra, black rectangular eyeglasses, clean-shaven with a faint shadow, nervous sweaty forehead, eyes looking slightly away from the camera, white dishdasha, head and shoulders, facing camera, plain warm beige backdrop, soft even studio light from the front, 85mm lens, sharp focus, natural skin texture, official file photo look, no smile, no text, no watermark
+Photorealistic portrait of a 30-year-old Kuwaiti man, chubby round face, short curly black hair visible at the forehead, black rectangular eyeglasses, clean-shaven with a faint shadow, nervous sweaty forehead, looking directly into the camera, eyes centered on the lens, crisp white dishdasha, white ghutra with black agal, head and shoulders, facing camera straight on, plain warm beige backdrop, soft even studio light from the front, 85mm lens, sharp focus, natural skin texture, official file photo look, no smile, no text, no watermark
 ```
 
 ### c362-judy.jpg — جودي سانتوس (عاملة البيت، ٢٨)
