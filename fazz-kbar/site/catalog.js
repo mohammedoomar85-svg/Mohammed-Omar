@@ -1,9 +1,9 @@
 // Store catalog: what the page shows for each product. The site sells «قيد التحقيق» cases.
-// Every case is one product: the printed case file delivered in Kuwait, plus a code for the
-// digital edition (pages, photos, videos). Prices shown here are a fallback: the page loads live
+// Every case is one product: the printed case file delivered in Kuwait, with a QR code for the
+// opening video. Prices shown here are a fallback: the page loads live
 // prices from Supabase (fzk_products) and orders are priced by the database.
-// Add a new case here AND in fzk_products with the same id (and opens = the case number).
-// play: the case page the code opens · draft: true → hidden unless ?preview=1
+// Add a new case here AND in fzk_products with the same id.
+// draft: true → hidden unless ?preview=1
 // level: easy | mid | hard → the store groups the cases under «للمبتدئين» / «متوسطة» / «الأصعب».
 // soon: true → a «قريباً» card (no price, can't be ordered, needs no database row).
 window.LEVELS = [['easy', 'قضايا للمبتدئين'], ['mid', 'قضايا متوسطة'], ['hard', 'القضايا الأصعب']];
@@ -15,7 +15,6 @@ window.CATALOG = [
     name: 'القضية 107 · «ليلة الخيران»',
     tagline: 'غرق في مسبح شاليه… أم جريمة كاملة؟',
     price: 5.9,
-    play: '/play/107/',
     img: '/img/case107/cover.jpg',
     players: '1 – 6',
     minutes: '90 – 150',
@@ -27,11 +26,10 @@ window.CATALOG = [
       'ملف القضية مطبوع داخل غلاف: 23 ورقة أدلة و11 صورة',
       '3 ظروف: الملف، والمختبر، والحل',
       'باركود فيديو افتتاح القضية',
-      'كود القضية: الأوراق والصور على الجوال',
       'كل النصوص بالعربية الفصحى',
     ],
     howto: [
-      'بعد الدفع يطلع كود القضية على صفحة طلبك ويوصلك على الواتساب.',
+      'اطلب القضية، ونأكد طلبك ونرسل لك رابط الدفع على الواتساب.',
       'نوصل لكم الملف المطبوع داخل الكويت خلال يوم إلى يومين عمل.',
       'صوّروا الباركود وشغّلوا فيديو الافتتاح، وافتحوا الظرف الأول.',
     ],
@@ -43,7 +41,6 @@ window.CATALOG = [
     name: 'القضية 108 · «المخطوطة الأخيرة»',
     tagline: 'لصّ فاجأه في مكتبه… أم قاتل كان يجلس بين الضيوف؟',
     price: 6.9,
-    play: '/play/108/',
     img: '/img/case108/cover.jpg',
     players: '2 – 6',
     minutes: '120 – 180',
@@ -55,11 +52,10 @@ window.CATALOG = [
       'ملف القضية مطبوع داخل غلاف: 26 ورقة أدلة و11 صورة',
       '3 ظروف: الملف، والمختبر، والحل',
       'باركود فيديو افتتاح القضية',
-      'كود القضية: الأوراق والصور على الجوال',
       'كل النصوص بالعربية الفصحى',
     ],
     howto: [
-      'بعد الدفع يطلع كود القضية على صفحة طلبك ويوصلك على الواتساب.',
+      'اطلب القضية، ونأكد طلبك ونرسل لك رابط الدفع على الواتساب.',
       'نوصل لكم الملف المطبوع داخل الكويت خلال يوم إلى يومين عمل.',
       'صوّروا الباركود وشغّلوا فيديو الافتتاح، وافتحوا الظرف الأول.',
     ],
@@ -71,7 +67,6 @@ window.CATALOG = [
     name: 'القضية 362 · «ليلة الخطوبة»',
     tagline: 'طاح العريس من سطح بيته ليلة خطوبته… منو كان معاه فوق؟',
     price: 7.9,
-    play: '/play/362/',
     img: '/img/case362/cover.jpg',
     players: '2 – 6',
     minutes: '120 – 180',
@@ -83,11 +78,10 @@ window.CATALOG = [
       'ملف القضية مطبوع داخل غلاف: 26 ورقة أدلة و12 صورة',
       '3 ظروف: الملف، والمختبر، والحل',
       'باركود فيديو افتتاح القضية',
-      'كود القضية: الأوراق والصور على الجوال',
       'كل النصوص بالعربية الفصحى',
     ],
     howto: [
-      'بعد الدفع يطلع كود القضية على صفحة طلبك ويوصلك على الواتساب.',
+      'اطلب القضية، ونأكد طلبك ونرسل لك رابط الدفع على الواتساب.',
       'نوصل لكم الملف المطبوع داخل الكويت خلال يوم إلى يومين عمل.',
       'صوّروا الباركود وشغّلوا فيديو الافتتاح، وافتحوا الظرف الأول.',
     ],

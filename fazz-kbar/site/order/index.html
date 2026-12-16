@@ -86,17 +86,6 @@ h1 { font-size: 1.7rem; }
     else if (digital && !paid) h += '<div class="card wait"><b>كود القضية يطلع هنا بعد تأكيد الدفع.</b><br><span class="note">' +
       (o.pay_method === 'knet' ? 'إذا ما وصلك رابط دفع KNET على الواتساب، كلمنا وبنرسله لك.' : 'يطلع الكود بعد ما تستلم وتدفع للمندوب.') + ' هذي الصفحة تتحدث لحالها.</span></div>';
 
-    if (o.codes.length) {
-      h += '<div class="card"><h2 style="font-size:1.3rem;margin-bottom:10px">أكواد القضية</h2><div style="display:flex;flex-direction:column;gap:10px">' +
-        o.codes.map(function (c) {
-          var g = games[c.product] || {};
-          var url = (g.play || '/play/' + c.product + '/') + '?code=' + encodeURIComponent(c.code);
-          return '<div class="code"><div><div class="note">' + esc(g.name || c.product) + '</div><b class="c">' + esc(c.code) + '</b></div>' +
-            '<div class="acts"><button class="btn btn-ghost" type="button" data-copy="' + esc(c.code) + '">انسخ</button>' +
-            '<a class="btn btn-main" href="' + esc(url) + '">افتح القضية</a></div></div>';
-        }).join('') + '</div><p class="note" style="margin:10px 0 0">الكود يشتغل على 4 أجهزة، وفيه أوراق القضية وصورها والفيديو.</p></div>';
-    }
-
     h += '<div class="card">' + o.items.map(function (i) {
       return '<div class="row"><span>' + esc(i.name) + ' × <span class="num">' + i.qty + '</span>' + (i.bundle ? ' <span class="note">(' + esc(i.bundle) + ')</span>' : '') + '</span><span>' + kwd(i.price * i.qty) + '</span></div>';
     }).join('') +
