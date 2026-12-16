@@ -43,6 +43,14 @@ section.block { padding-block: 28px; scroll-margin-top: 72px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .prod { display: flex; flex-direction: column; overflow: hidden; cursor: pointer; text-align: start; padding: 0; transition: transform .15s; }
 .prod:hover { transform: translateY(-2px); }
+.lvl-head { grid-column: 1 / -1; margin: 18px 0 -4px; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+.lvl-head:first-child { margin-top: 0; }
+.lvl-head::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #3fa66b; }
+.lvl-mid::before { background: #f2c200; } .lvl-hard::before { background: #e8483c; }
+.prod.soon { cursor: default; opacity: .85; } .prod.soon:hover { transform: none; }
+.soon-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.soon-n { font-size: 3.4rem; font-weight: 800; letter-spacing: 2px; line-height: 1; font-family: Inter, system-ui, sans-serif; }
+.soon-t { color: #fff; opacity: .7; font-weight: 700; }
 .cover { aspect-ratio: 4 / 3; position: relative; display: grid; place-items: center; overflow: hidden; }
 .cover img, .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover .kind { position: absolute; top: 10px; inset-inline-start: 10px; background: rgba(0,0,0,.35); color: #fff;
@@ -159,12 +167,12 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="pill">قيد التحقيق · القضية 107</span>
-        <h1 style="margin-top:10px">«ليلة الخيران»<br>غرق عرضي… <em>أو جريمة؟</em></h1>
-        <p class="lead">صباح الجمعة لقوا بدر الحمدان ميت في قاع مسبح شاليهه بالخيران. ليلة الخميس كان معاه أربعة، وكل واحد عنده سبب. ملف القضية عندكم: اكتشفوا مَن قتله، وشلون، وليش.</p>
+        <span class="pill">قيد التحقيق · ملفات قضايا جنائية</span>
+        <h1 style="margin-top:10px">جريمة، ومشتبه بهم،<br><em>وأنتم المحققون</em></h1>
+        <p class="lead">ملف قضية مطبوع يوصلكم للبيت: إفادات، وصور، وسجلات، ورسائل، وتقارير مختبر. اقرأوا، وقارنوا الأوقات، واكتشفوا مَن القاتل، وشلون، وليش. قضايا للمبتدئين، ومتوسطة، وأصعب.</p>
         <div class="cta">
-          <a class="btn btn-main" href="#games">اطلب القضية</a>
-          <a class="btn btn-ghost" href="/play/107/">عندي كود: افتح القضية</a>
+          <a class="btn btn-main" href="#games">اختاروا قضيتكم</a>
+          <a class="btn btn-ghost" href="#how">شلون تنلعب</a>
         </div>
         <div class="chips" aria-label="مزايا القضية">
           <span>1 – 6 لاعبين</span><span>90 – 150 دقيقة</span><span>ملف مطبوع + كود</span><span>KNET أو كاش</span>
@@ -177,7 +185,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   <section class="block" id="games" aria-labelledby="games-title">
     <div class="wrap">
       <div class="block-head">
-        <h2 id="games-title">اطلب القضية</h2>
+        <h2 id="games-title">القضايا</h2>
       </div>
       <input id="q" type="hidden"><div class="chipset" id="groups" hidden></div>
       <div class="bundles" id="bundles" hidden></div>
@@ -186,14 +194,14 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     </div>
   </section>
 
-  <section class="block" aria-labelledby="why-title">
+  <section class="block" id="how" aria-labelledby="why-title">
     <div class="wrap">
       <div class="block-head"><h2 id="why-title">شلون تنلعب</h2></div>
       <div class="why">
-        <div class="card"><b>١. افتحوا الملف</b><p>اقرأوا رسالة المقدّم، والإفادات، والرسايل، والفواتير، وشوفوا الصور. قارنوا الأوقات وارسموا خط زمني.</p></div>
+        <div class="card"><b>١. شوفوا الفيديو وافتحوا الملف</b><p>صوّروا الباركود وشغّلوا فيديو الافتتاح. بعدها اقرأوا رسالة المقدّم، والإفادات، والسجلات، وشوفوا الصور. قارنوا الأوقات وارسموا خط زمني.</p></div>
         <div class="card"><b>٢. المختبر</b><p>اتفقوا على دليل واحد ترسلونه للمختبر. الدليل الصح يفتح لكم الظرف الثاني.</p></div>
         <div class="card"><b>٣. الاتهام</b><p>مَن قتله؟ شلون؟ وليش؟ الثلاثة لازم يكونون صح. وبعدها الحل كامل.</p></div>
-        <div class="card"><b>علقتوا؟</b><p>عندكم 6 تلميحات تفتحونها بالترتيب، واحد واحد.</p></div>
+        <div class="card"><b>اختاروا المستوى</b><p>ابدأوا بقضايا المبتدئين، وبعدها المتوسطة، وإذا صرتوا محققين محترفين جرّبوا الأصعب.</p></div>
       </div>
     </div>
   </section>
@@ -201,7 +209,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   <section class="block faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="block-head"><h2 id="faq-title">أسئلة متكررة</h2></div>
-      <details><summary>وش يوصلني؟</summary><p>ملف القضية مطبوع داخل ظرف: أوراق الأدلة والصور وظرفين سريين وكروت التلميحات. ومعاه كود يفتح القضية على الجوال، وفيه فيديو الافتتاح.</p></details>
+      <details><summary>وش يوصلني؟</summary><p>ملف القضية مطبوع داخل غلاف: أوراق الأدلة والصور في ٣ ظروف (الملف، والمختبر، والحل)، وباركود لفيديو افتتاح القضية. ومعاه كود يفتح القضية على الجوال.</p></details>
       <details><summary>كيف يوصلني الكود؟</summary><p>بعد ما تطلب، نرسل لك رابط دفع KNET على الواتساب. أول ما يتأكد الدفع يطلع كود القضية على صفحة طلبك، ونرسله لك على الواتساب بعد.</p></details>
       <details><summary>على كم جهاز أقدر أفتح القضية؟</summary><p>الكود يشتغل على 4 أجهزة، وتقدرون تلعبون كل واحد من جواله.</p></details>
       <details><summary>كم شخص يقدر يلعب؟</summary><p>من شخص إلى ستة، وأحلى شي من 2 إلى 4. للتجمعات الكبيرة اطلبوا أكثر من نسخة، وكل فريق ياخذ ملف.</p></details>
@@ -295,9 +303,10 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   // Picture for a product: its own art if it has one, else the digital game's cover or the group's icon.
   function art(p) { return p.img || (p.kind === 'digital' ? '/img/games/' + p.id + '.svg' : '/img/groups/' + (p.group || 'party') + '.svg'); }
   function cover(p, cls) {
-    return '<div class="' + cls + '" style="background:' + p.color[0] + '"><img src="' + esc(art(p)) + '" alt="" loading="lazy" decoding="async">';
+    if (p.soon) return '<div class="' + cls + ' soon-cover" style="background:' + p.color[0] + '"><span class="soon-n" style="color:' + p.color[1] + '">' + esc(p.name.replace(/\D/g, '')) + '</span><span class="soon-t">قيد التحقيق</span>';
+    return '<div class="' + cls + '" style="background:' + p.color[0] + '"><img src="' + esc(art(p)) + '" alt="" loading="lazy" decoding="async" style="object-position:50% 32%">';
   }
-  function visible(p) { return (!p.draft && p.live !== false) || PREVIEW; }
+  function visible(p) { return p.soon || (!p.draft && p.live !== false) || PREVIEW; }
   function index() { byId = {}; products.forEach(function (p) { byId[p.id] = p; }); }
   index();
 
@@ -309,6 +318,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
       var live = {}; rows.forEach(function (r) { live[r.id] = r; });
       products.forEach(function (p) {
         var r = live[p.id];
+        if (p.soon) return;
         if (!r) { p.live = false; return; }
         p.live = true; p.price = Number(r.price_kwd); p.oldPrice = r.old_price_kwd ? Number(r.old_price_kwd) : null;
         p.soldOut = r.stock !== null && r.stock <= 0;
@@ -390,7 +400,9 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     var gs = $('groups'); gs.hidden = tab !== 'physical';
     if (!gs.hidden) gs.innerHTML = '<button type="button" data-g="" aria-pressed="' + !grp + '">الكل</button>' + Object.keys(GROUPS).map(function (k) {
       return '<button type="button" data-g="' + k + '" aria-pressed="' + (grp === k) + '">' + esc(GROUPS[k]) + '</button>'; }).join('');
-    var html = list.map(function (p) {
+    var card = function (p) {
+      if (p.soon) return '<article class="card prod soon" aria-label="' + esc(p.name) + ' قريباً">' + cover(p, 'cover') + '</div>' +
+        '<div class="body"><h3>' + esc(p.name) + '</h3><div class="tag">' + esc(p.tagline) + '</div><div class="row"><span class="pill">قريباً</span></div></div></article>';
       var off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
       return '<article class="card prod" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
         cover(p, 'cover') +
@@ -402,7 +414,14 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
         '<div class="row"><span class="price">' + kwd(p.price) + (p.oldPrice ? '<s>' + kwd(p.oldPrice) + '</s>' : '') + '</span>' +
         (p.soldOut ? '<span class="pill">نفدت الكمية</span>' : '<button class="btn btn-main add" type="button" data-add="' + esc(p.id) + '">أضف</button>') +
         '</div></div></article>';
-    }).join('');
+    };
+    var LV = window.LEVELS || [], html = '';
+    var lvled = list.filter(function (p) { return p.level; }), rest = list.filter(function (p) { return !p.level; });
+    LV.forEach(function (l) {
+      var in_ = lvled.filter(function (p) { return p.level === l[0]; });
+      if (in_.length) html += '<h3 class="lvl-head lvl-' + l[0] + '">' + esc(l[1]) + '</h3>' + in_.map(card).join('');
+    });
+    html += rest.map(card).join('');
     if (!list.length) html = '<div class="card empty">' + (query ? 'ما لقينا شي بهالاسم.' : 'ما فيه نسخ متوفرة الحين. كلمنا على الواتساب.') + '</div>';
     $('grid').innerHTML = html;
     renderBundles();
