@@ -55,7 +55,7 @@ export function letter() {
     ${head('', 'ت/٠٠١')}
     <div class="abs" style="top:46mm;left:16mm">${stamp('سري', { size: 30, rot: -12 })}</div>
     <div class="abs" style="bottom:30mm;left:-10mm">${fingerprint(220, '#14213d', 0.06)}</div>
-    <div style="margin-top:8mm;font-family:Plex;font-size:13px;color:var(--muted)">التاريخ: السبت ١٥ نوفمبر ٢٠٢٥</div>
+    <div style="margin-top:8mm;font-family:Plex;font-size:13px;color:var(--muted)">التاريخ: السبت ١٥ نوفمبر ٢٠٢٦</div>
     <div style="font-family:Plex;font-size:13px;color:var(--muted);margin-bottom:8mm">الموضوع: <b style="color:var(--navy)">تكليف بمراجعة الملف ${CASE.code} — «${CASE.title}»</b></div>
     <div style="font-size:16px;line-height:2.05">${S.LETTER.map((p, i) => `<p style="font-size:16px;${i === 0 ? 'font-weight:700' : ''}">${p}</p>`).join('')}</div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
@@ -129,7 +129,7 @@ export function report() {
       <tr><td class="k">الحاضرون ليلة الواقعة</td><td>نوال الصالح (الزوجة) · خالد الحمدان (الأخ) · ريم النجار (المديرة المالية) · طلال السعيد (صديق) — وحارس البوابة رمضان عبدالحميد</td></tr>
     </table>
     <div style="background:#fff7e0;border:1px solid #e3c766;padding:10px 12px;font-size:14px;line-height:1.8"><b class="red" style="font-family:Plex">ملاحظة المحقق المناوب:</b> ${R.note}</div>
-    <div class="sig"><div>محرر المحضر: ملازم أول / ناصر العبدالله<span class="hand">ناصر</span></div><div>ختم المخفر<div style="margin-top:4px">${stamp('مخفر الوفرة', { size: 16, rot: -6, color: '#14213d', sub: '١٤/١١/٢٠٢٥' })}</div></div></div>
+    <div class="sig"><div>محرر المحضر: ملازم أول / ناصر العبدالله<span class="hand">ناصر</span></div><div>ختم المخفر<div style="margin-top:4px">${stamp('مخفر الوفرة', { size: 16, rot: -6, color: '#14213d', sub: '١٤/١١/٢٠٢٦' })}</div></div></div>
     ${foot(2, 1)}
   </div>`);
 }
@@ -329,7 +329,7 @@ export function receipts() {
 export function forensic() {
   const F = S.FORENSIC;
   return page(`<div class="pad">
-    ${head('تقرير الطب الشرعي', F.no, '<br>تاريخ التقرير: <b>15/11/2025</b>')}
+    ${head('تقرير الطب الشرعي', F.no, '<br>تاريخ التقرير: <b>15/11/2026</b>')}
     <div class="abs" style="top:52mm;left:18mm">${stamp('عاجل', { size: 24, rot: 10 })}</div>
     <table class="fields" style="margin-top:4mm">
       <tr><td class="k">المتوفى</td><td>بدر يوسف الحمدان — ٥٤ سنة — ذكر</td></tr>
@@ -356,7 +356,7 @@ export function forensic() {
 export function lab() {
   const L = S.LAB, b = L.bottle.label;
   return page(`<div class="pad">
-    ${head('تقرير المختبر الجنائي', 'م.ج/٢٠٢٥/١١٨٧', '<br>تاريخ التقرير: <b>15/11/2025</b>')}
+    ${head('تقرير المختبر الجنائي', 'م.ج/٢٠٢٦/١١٨٧', '<br>تاريخ التقرير: <b>15/11/2026</b>')}
     <div style="background:#14213d;color:#fff;padding:2.5mm 5mm;font-family:Plex;font-size:13px;line-height:1.7;margin-bottom:2mm"><b style="color:#f2c200">ردّ المختبر:</b> إن أرسلتم <b>كوب الكرك</b> فقد أحسنتم: هذا هو الدليل الذي فتح القضية. وإن أرسلتم غيره فلم نجد فيه شيئاً مهماً، فحلّلنا الكوب نيابةً عنكم.</div>
     <div class="sec">الأدلة المرسلة من مسرح الحادث</div>
     <table class="fields">${L.items.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
@@ -391,7 +391,7 @@ export function laptop() {
   return page(`<div class="pad" style="background:#eef1f5">
     <div style="font-family:Plex;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:3mm"><span>تقرير الأدلة الرقمية — ${L.device}</span><span class="mono">CID-107 / LAPTOP-01</span></div>
     <div style="background:#fff;border:1px solid #c9d1dc;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5mm 7mm;font-family:Plex">
-      <div style="font-weight:700;font-size:18px;color:#1f3b63;margin-bottom:2mm">① سجل النظام ليلة الواقعة (الجمعة ١٤/١١/٢٠٢٥)</div>
+      <div style="font-weight:700;font-size:18px;color:#1f3b63;margin-bottom:2mm">① سجل النظام ليلة الواقعة (الجمعة ١٤/١١/٢٠٢٦)</div>
       <table style="width:100%;border-collapse:collapse;font-size:13.5px">
         <tr style="background:#1f3b63;color:#fff"><th style="padding:6px;width:22%">الوقت</th><th style="text-align:right;padding:6px">الحدث</th></tr>
         ${L.log.map(([t, e], i) => `<tr style="background:${i % 2 ? '#f3f6fa' : '#fff'}"><td class="mono center" style="padding:6px">${t}</td><td style="padding:6px">${e}</td></tr>`).join('')}
@@ -429,7 +429,7 @@ export function email() {
         </table>
         <div style="border-top:1px solid #dde3ea;margin:4mm 0"></div>
         ${E.body.map((p) => `<p style="font-family:Plex;font-size:16.5px;line-height:2.1">${p}</p>`).join('')}
-        <div style="margin-top:8mm;border:1px solid #dde3ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:62%"><span style="background:#c0392b;color:#fff;font-weight:700;font-size:11px;padding:6px 7px;border-radius:4px">PDF</span><span><b class="mono" style="font-size:13px">statement_Jan-Oct_2025.pdf</b><br><span class="muted" style="font-size:11px">مرفق — ٢٤٨ KB — (انظر الدليل ١٦)</span></span></div>
+        <div style="margin-top:8mm;border:1px solid #dde3ea;border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;width:62%"><span style="background:#c0392b;color:#fff;font-weight:700;font-size:11px;padding:6px 7px;border-radius:4px">PDF</span><span><b class="mono" style="font-size:13px">statement_Jan-Oct_2026.pdf</b><br><span class="muted" style="font-size:11px">مرفق — ٢٤٨ KB — (انظر الدليل ١٦)</span></span></div>
       </div>
     </div>
     ${foot(15, 2)}
@@ -472,7 +472,7 @@ export function registry() {
         <tr><td class="k">النشاط</td><td>${R.activity}</td></tr>
         <tr><td class="k">عدد العمال المسجلين</td><td>${R.employees}</td></tr>
       </table>
-      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:end">${barcode('CR488120', 170, 30)}<div class="muted" style="font-family:Plex;font-size:11px">طُلب المستخرج بتاريخ ١٥/١١/٢٠٢٥ بطلب من المباحث الجنائية</div></div>
+      <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:end">${barcode('CR488120', 170, 30)}<div class="muted" style="font-family:Plex;font-size:11px">طُلب المستخرج بتاريخ ١٥/١١/٢٠٢٦ بطلب من المباحث الجنائية</div></div>
     </div>
     ${foot(17, 2)}
   </div>`, '');

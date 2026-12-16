@@ -26,6 +26,7 @@ MOTION.scene({ id: 'open',
       Q.rise(ctx, X, t, ['صباح'], [w('s1', 0)], 540, 730, { size: 80, family: 'body', weight: 700, color: P.mut });
       Q.rise(ctx, X, t, ['الجمعة'], [w('s1', 1)], 540, 940, { size: 230 });
       Q.rise(ctx, X, t, ['14', 'نوفمبر'], [w('s1', 2), w('s1', 3)], 540, 1130, { size: 120, accent: [0] });
+      Q.rise(ctx, X, t, ['2026'], [w('s1', 4)], 540, 1270, { size: 80, family: 'body', weight: 700, color: P.mut });
       X.restore();
     }
   } });

@@ -9,7 +9,7 @@ MOTION.scene({ id: 'report',
       Y.shadowColor = 'rgba(0,0,0,.6)'; Y.shadowBlur = 50; Y.shadowOffsetY = 20; Y.fillStyle = P.paper; Y.fillRect(-390, -540, 780, 1080); Y.shadowColor = 'transparent';
       Y.fillStyle = P.navy; Y.fillRect(-390, -540, 780, 120);
       ctx.text(Y, 'تقرير الشرطة', 0, -462, { family: 'display', weight: 900, size: 56, color: '#fff' });
-      ctx.text(Y, '14/11/2025', 0, -330, { family: 'num', weight: 700, size: 34, color: '#333', dir: 'ltr' });
+      ctx.text(Y, '14/11/2026', 0, -330, { family: 'num', weight: 700, size: 34, color: '#333', dir: 'ltr' });
       Y.fillStyle = '#cfc8b8'; for (let i = 0; i < 9; i++) Y.fillRect(-330, -260 + i * 62, i % 3 === 2 ? 420 : 660, 16);
       ctx.text(Y, 'سبب الوفاة:', 330, 380, { family: 'body', weight: 700, size: 44, color: '#222', align: 'right' });
       Y.restore();

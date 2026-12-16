@@ -261,7 +261,7 @@ export function scenePoolTable() {
     <rect width="900" height="600" fill="url(#flash)"/>
     ${marker(250, 130, 1, 1.4)}${marker(640, 300, 4, 1.4)}
     ${ruler(470, 560, 300, -4)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0412 · 14/11/2025 07:52</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0412 · 14/11/2026 07:52</text>`);
 }
 
 // 2: the pool from the deck, wide (night, after recovery).
@@ -291,7 +291,7 @@ export function scenePool() {
     <!-- markers -->
     ${marker(560, 330, 2, 1.1)}${marker(650, 500, 3, 1.3)}${marker(820, 290, 1, 1)}
     <rect x="0" y="0" width="900" height="600" fill="#081018" opacity=".15"/>
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0398 · 14/11/2025 07:44</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0398 · 14/11/2026 07:44</text>`);
 }
 
 // 3: kitchen sink: three washed mugs.
@@ -313,7 +313,7 @@ export function sceneSink() {
     ${[...Array(40)].map((_, i) => `<circle cx="${130 + ((i * 97) % 640)}" cy="${100 + ((i * 53) % 400)}" r="${1 + (i % 3)}" fill="#fff" opacity=".5"/>`).join('')}
     ${marker(150, 470, 5, 1.2)}
     ${ruler(560, 540, 240, 0)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0427 · 14/11/2025 08:05</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#fff" opacity=".85">CID-107 · IMG_0427 · 14/11/2026 08:05</text>`);
 }
 
 // 4: pill bottle (lab photo, white sweep).
@@ -340,13 +340,13 @@ export function scenePills() {
     <text x="390" y="315" text-anchor="end" font-family="Plex" font-weight="700" font-size="17" fill="#111">زولبيديم ١٠ ملغ</text>
     <text x="390" y="342" text-anchor="end" font-family="Plex" font-size="14" fill="#111">قرص واحد عند النوم</text>
     <text x="390" y="368" text-anchor="end" font-family="Plex" font-size="14" fill="#111">الكمية: ٣٠ قرص</text>
-    <text x="390" y="394" text-anchor="end" font-family="Plex" font-size="13" fill="#444">تاريخ الصرف: ١٠/١١/٢٠٢٥</text>
+    <text x="390" y="394" text-anchor="end" font-family="Plex" font-size="13" fill="#444">تاريخ الصرف: ١٠/١١/٢٠٢٦</text>
     <rect x="200" y="410" width="120" height="24" fill="#111" opacity=".85"/>
     <rect x="182" y="150" width="14" height="360" fill="#fff" opacity=".22"/>
     ${pills}
     ${marker(820, 160, 6, 1.2)}
     ${ruler(500, 540, 320, 0)}
-    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#222" opacity=".8">CID-107 · LAB-22 · 15/11/2025 · COUNT 18</text>`);
+    <text x="24" y="584" font-family="Courier Prime" font-size="15" fill="#222" opacity=".8">CID-107 · LAB-22 · 15/11/2026 · COUNT 18</text>`);
 }
 
 // 5: macro of the gold sequin from under the fingernails.
