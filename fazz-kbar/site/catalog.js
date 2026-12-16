@@ -9,7 +9,7 @@
 window.LEVELS = [['easy', 'قضايا للمبتدئين'], ['mid', 'قضايا متوسطة'], ['hard', 'القضايا الأصعب']];
 window.CATALOG = [
   {
-    id: '107-case',
+    id: '107-case', best: true,
     kind: 'physical',
     level: 'easy',
     name: 'القضية 107 · «ليلة الخيران»',
@@ -31,7 +31,7 @@ window.CATALOG = [
     ],
   },
   {
-    id: '108-case',
+    id: '108-case', best: true,
     kind: 'physical',
     level: 'easy',
     name: 'القضية 108 · «المخطوطة الأخيرة»',
@@ -54,7 +54,7 @@ window.CATALOG = [
     ],
   },
   {
-    id: '362-case',
+    id: '362-case', best: true,
     kind: 'physical',
     level: 'mid',
     name: 'القضية 362 · «ليلة الخطوبة»',
@@ -78,7 +78,7 @@ window.CATALOG = [
     ],
   },
   {
-    id: '519-case',
+    id: '519-case', isNew: true,
     kind: 'physical',
     level: 'mid',
     name: 'القضية 519 · «الكوخ فوق الشجرة»',
@@ -99,8 +99,8 @@ window.CATALOG = [
       ['/img/case519/people/karen.jpg', 'كارين هيل', 'الجارة'],
     ],
   },
-  { id: '744-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 744', tagline: 'قضية جديدة · قريباً', color: ['#2a0f12', '#e8483c'] },
-  { id: '903-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 903', tagline: 'قضية جديدة · قريباً', color: ['#2a0f12', '#e8483c'] },
+  { id: '744-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 744', tagline: 'قضية جديدة · قريباً', color: ['#141414', '#f5c400'] },
+  { id: '903-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 903', tagline: 'قضية جديدة · قريباً', color: ['#141414', '#f5c400'] },
 ];
 // Bundles: a fallback for the store page; the live list comes from fzk_bundles.
 window.BUNDLES = [{ id: 'cases3', name: 'باقة 3 قضايا', pick: 3, price: 24, oldPrice: 32 }];
