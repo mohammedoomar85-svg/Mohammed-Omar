@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f131a">
+<title>القضية ٣٦٢ — ليلة الخطوبة | فيديو الافتتاح</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0f131a; color: #e6e2d8; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 16px 32px; text-align: center; }
+  .kicker { color: #c8443a; letter-spacing: 4px; font-size: 12px; font-weight: 700; }
+  h1 { margin: 6px 0 2px; font-size: 26px; color: #f2c200; }
+  .sub { color: #9aa3b2; font-size: 14px; margin-bottom: 16px; }
+  video { width: 100%; max-height: 78vh; aspect-ratio: 9 / 16; background: #000; border-radius: 14px; display: block; margin: 0 auto; }
+  button { margin-top: 14px; width: 100%; padding: 13px; border-radius: 12px; border: 1px solid #2c3546; background: #1c2330; color: #e6e2d8; font-size: 16px; font-family: inherit; cursor: pointer; }
+  .help { margin-top: 12px; line-height: 1.9; font-size: 15px; color: #c9c4b8; text-align: right; }
+  .note { margin-top: 18px; font-size: 14px; color: #9aa3b2; line-height: 1.8; }
+  a { color: #f2c200; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">قيد التحقيق</div>
+  <h1>ليلة الخطوبة</h1>
+  <div class="sub">القضية ٣٦٢ — فيديو الافتتاح</div>
+  <video id="v" controls playsinline preload="metadata" poster="poster.jpg" x-webkit-airplay="allow" src="/play/362/opening.mp4"></video>
+  <button id="tv" type="button">📺 شغّل على التلفزيون</button>
+  <div class="help" id="help" hidden><b>اعرض شاشة جهازك على التلفزيون:</b><br>• آيفون: افتح مركز التحكم ← «دَفْق الشاشة / Screen Mirroring» ← اختر التلفزيون.<br>• أندرويد: من الإعدادات السريعة ← «Smart View» أو «Cast».<br>ثم شغّل الفيديو واجعله بملء الشاشة.</div>
+  <p class="note">شاهدوا الفيديو معاً، ثم افتحوا <b>الظرف رقم ١</b> وابدأوا التحقيق.</p>
+</main>
+<script>
+  var v = document.getElementById('v');
+  function help() { document.getElementById('help').hidden = false; }
+  document.getElementById('tv').onclick = function () {
+    if (v.webkitShowPlaybackTargetPicker) { v.webkitShowPlaybackTargetPicker(); return; }
+    if (v.remote && v.remote.prompt) { v.remote.prompt().catch(help); return; }
+    help();
+  };
+</script>
+</body>
+</html>

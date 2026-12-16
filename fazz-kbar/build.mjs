@@ -2,7 +2,7 @@
 // Usage (from the repo root or fazz-kbar/): node fazz-kbar/build.mjs
 //   /           store            /order/   the customer's order page and codes
 //   /admin/     dashboard        /play/<case>/   the case player, opened by a code
-import { copyFileSync, cpSync, existsSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,9 +24,9 @@ for (const id of ['107', '108']) {
   else console.warn(`⚠ no encrypted files for case ${id}: run «node mystery/build.mjs» first`);
 }
 // Public opening videos (teasers, no spoilers): plain MP4 so a TV can stream them over AirPlay or Cast.
-for (const [id, file] of [['107', 'case107-opening-720.mp4'], ['108', 'case108-opening-720.mp4']]) {
+for (const [id, file] of [['107', 'case107-opening-720.mp4'], ['108', 'case108-opening-720.mp4'], ['362', 'case362-opening-720.mp4']]) {
   const src = join(repo, 'mystery', 'video', file);
-  if (existsSync(src)) copyFileSync(src, join(dist, 'play', id, 'opening.mp4'));
+  if (existsSync(src)) { mkdirSync(join(dist, 'play', id), { recursive: true }); copyFileSync(src, join(dist, 'play', id, 'opening.mp4')); }
   else console.warn(`⚠ no opening video for case ${id} (mystery/video/${file})`);
 }
 console.log('Built fazz-kbar/dist: store, order/, admin/, play/107/, play/108/');
