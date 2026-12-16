@@ -2,38 +2,39 @@
 
 احفظ كل صورة بالاسم المكتوب داخل `mystery/photos/` ثم شغّل `node mystery/build519.mjs`.
 - الأشخاص: نسبة 4:5 بالطول. الأماكن: 3:2 بالعرض. (Midjourney: `--ar 4:5 --style raw` أو `--ar 3:2 --style raw`)
+- الشخصيات أمريكيين (أجانب) بملامح مختلفة تماماً عن قضايا 107 و108 و362.
 - أسلوب هذي القضية: صور ملف شرطة أمريكية، خلفية زرقاء رمادية فاتحة وإضاءة فلاش مباشرة، وأماكن خريفية في أوهايو.
 
 ## الأشخاص
 
-### c519-ethan.jpg — إيثان ميلر (١٠)
+### c519-ethan.jpg — إيثان ميلر (١٠) الضحية
 ```
-Photorealistic school-style portrait of a 10-year-old American boy, light brown messy hair, freckles, bright curious eyes, gentle smile, blue hoodie, head and shoulders, facing camera, plain light blue-grey school photo backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, no text, no watermark
-```
-
-### c519-sarah.jpg — سارة ميلر (٣٨)
-```
-Photorealistic portrait of a 38-year-old American woman, nurse, shoulder-length dark blonde hair tied loosely, red swollen eyes from crying, exhausted face, grey cardigan over navy hospital scrubs, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
+Photorealistic school picture-day portrait of a 10-year-old white American boy from Ohio, sandy blond messy hair with a cowlick, many freckles across the nose, light blue-grey eyes, missing front tooth, big gap-toothed grin, blue hoodie, head and shoulders, facing camera, mottled blue school photo backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, typical Midwestern American look, no text, no watermark
 ```
 
-### c519-mark.jpg — مارك ميلر (٤١)
+### c519-sarah.jpg — سارة ميلر (٣٨) الأم
 ```
-Photorealistic portrait of a 41-year-old American man, factory engineer, short brown hair, square jaw, two-day stubble, angry and grieving expression, tense jaw, dark work jacket over a plaid flannel shirt, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
-```
-
-### c519-daniel.jpg — دانيال كارتر (٤٣)
-```
-Photorealistic portrait of a 43-year-old American man, home renovation contractor, rugged face, short dark hair with grey at the temples, thick dark beard, tired guilty eyes looking slightly down, worn tan canvas work jacket over a grey t-shirt, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
+Photorealistic portrait of a 38-year-old white American woman from Ohio, fair skin with light freckles, honey blonde hair in a messy ponytail, light green eyes red and swollen from crying, thin face with dark circles, no makeup, grey zip-up hoodie over light blue hospital scrubs, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
 ```
 
-### c519-liam.jpg — ليام كارتر (١٢)
+### c519-mark.jpg — مارك ميلر (٤١) الأب
 ```
-Photorealistic portrait of a 12-year-old American boy, dark hair a bit long over the forehead, pale face, quiet withdrawn expression, eyes avoiding the camera slightly, navy school baseball team t-shirt with no readable text, head and shoulders, facing camera, plain light blue-grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, no smile, no text, no watermark
+Photorealistic portrait of a 41-year-old white American man from the Midwest, ginger-red short hair and a short ginger beard, pale skin with sun-reddened cheeks, light blue eyes full of anger and grief, broad shoulders, red and black buffalo plaid flannel shirt under a dark Carhartt-style work jacket with no logo, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
 ```
 
-### c519-karen.jpg — كارين هيل (٦٧)
+### c519-daniel.jpg — دانيال كارتر (٤٣) صديق العائلة
 ```
-Photorealistic portrait of a 67-year-old American woman, retired teacher, short curly white hair, reading glasses on a beaded chain, kind but observant eyes, lavender knitted sweater, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
+Photorealistic portrait of a 43-year-old white American man, construction contractor, weathered tanned skin, dark brown hair with grey temples under a worn faded baseball cap with no logo, thick dark stubble, heavy tired grey eyes looking down, slightly crooked nose, tan canvas work jacket over a grey t-shirt, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
+```
+
+### c519-liam.jpg — ليام كارتر (١٢) ابن دانيال
+```
+Photorealistic portrait of a 12-year-old white American boy, straight dark brown hair falling over the forehead, pale skin, light brown eyes, thin face, quiet withdrawn expression, looking slightly away from the camera, navy school baseball team t-shirt with no readable text, head and shoulders, facing camera, plain light blue-grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, typical Midwestern American kid, no smile, no text, no watermark
+```
+
+### c519-karen.jpg — كارين هيل (٦٧) الجارة
+```
+Photorealistic portrait of a 67-year-old white American woman, retired schoolteacher from Ohio, short curly snow-white hair, pale wrinkled skin, bright blue eyes behind round tortoiseshell reading glasses on a beaded chain, thin lips, lavender cable-knit cardigan over a floral blouse, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
 ```
 
 ## الأماكن
