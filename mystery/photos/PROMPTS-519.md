@@ -24,12 +24,12 @@ Photorealistic portrait of a 41-year-old white American man from the Midwest, gi
 
 ### c519-daniel.jpg — دانيال كارتر (٤٣) صديق العائلة
 ```
-Photorealistic portrait of a 43-year-old white American man, construction contractor, weathered tanned skin, dark brown hair with grey temples under a worn faded baseball cap with no logo, thick dark stubble, heavy tired grey eyes looking down, slightly crooked nose, tan canvas work jacket over a grey t-shirt, head and shoulders, facing camera, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
+Photorealistic portrait of a 43-year-old white American man, construction contractor, weathered tanned skin, dark brown hair with grey temples under a worn faded baseball cap with no logo, thick dark stubble, slightly crooked nose, tan canvas work jacket over a grey t-shirt, head and shoulders, body facing the camera but head turned a little to the side, heavy tired grey eyes looking away down to the side, not looking at the camera, avoiding eye contact, plain light blue-grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, documentary look, no smile, no text, no watermark
 ```
 
 ### c519-liam.jpg — ليام كارتر (١٢) ابن دانيال
 ```
-Photorealistic portrait of a 12-year-old white American boy, straight dark brown hair falling over the forehead, pale skin, light brown eyes, thin face, quiet withdrawn expression, looking slightly away from the camera, navy school baseball team t-shirt with no readable text, head and shoulders, facing camera, plain light blue-grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, typical Midwestern American kid, no smile, no text, no watermark
+Photorealistic portrait of a 12-year-old white American boy, straight dark brown hair falling over the forehead, pale skin, light brown eyes, thin face, quiet withdrawn expression, navy school baseball team t-shirt with no readable text, head and shoulders, body facing the camera but head slightly lowered, eyes looking away to the side, not looking at the camera, avoiding eye contact, plain light blue-grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, typical Midwestern American kid, no smile, no text, no watermark
 ```
 
 ### c519-karen.jpg — كارين هيل (٦٧) الجارة
