@@ -1,6 +1,7 @@
 // Builds «قيد التحقيق» case 519 «الكوخ فوق الشجرة»: print PDFs, photo prints and folder cover.
 // Photos come from photos/c519-*.jpg; until they exist the slots show silhouettes.
 // Usage (from mystery/):  node build519.mjs [--png]
+import { INNER } from './inner-covers.mjs';
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,9 +22,9 @@ export const E1 = [P.letter, P.report, P.people, P.statements, P.ransom, P.searc
 export const E2 = [P.lab, P.forensic, P.gameLog, P.records, P.secondStatements];
 const parts = {
   'case519-0-start': P.videoQr() + P.rules(),
-  'case519-1-envelope1': E1.map((f) => f()).join(''),
-  'case519-2-envelope2': E2.map((f) => f()).join(''),
-  'case519-3-solution': P.solution(),
+  'case519-1-envelope1': INNER[519].file + E1.map((f) => f()).join(''),
+  'case519-2-envelope2': INNER[519].lab + E2.map((f) => f()).join(''),
+  'case519-3-solution': INNER[519].solution + P.solution(),
 };
 
 const browser = await chromium.launch();

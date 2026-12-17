@@ -3,6 +3,7 @@
 //   out/case108-*.pdf                 for the printer
 //   out/photo-prints-108/             one 300 dpi JPG per photo print
 //   out/digital/play/108/data         encrypted pages/photos (copied into the store by fazz-kbar/build.mjs)
+import { INNER } from './inner-covers.mjs';
 import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -39,9 +40,9 @@ const E2 = [
 const SOL = [{ title: 'الحل', html: P.solution() }];
 const parts = {
   'case108-0-rules-and-labels': P.videoQr() + P.rules() + P.hints() + P.envelopeLabels(),
-  'case108-1-envelope1': E1.map((p) => p.html).join(''),
-  'case108-2-envelope2': E2.map((p) => p.html).join(''),
-  'case108-3-solution': P.solution(),
+  'case108-1-envelope1': INNER[108].file + E1.map((p) => p.html).join(''),
+  'case108-2-envelope2': INNER[108].lab + E2.map((p) => p.html).join(''),
+  'case108-3-solution': INNER[108].solution + P.solution(),
 };
 
 const browser = await chromium.launch();

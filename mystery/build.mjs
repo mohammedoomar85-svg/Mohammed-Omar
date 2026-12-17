@@ -2,6 +2,7 @@
 // Usage (from mystery/):  npm install && node build.mjs [--no-pdf] [--png]
 //   out/                 PDFs for the printer (see README.md)
 //   dist/                sales page with the packages (served by landing/worker.js)
+import { INNER } from './inner-covers.mjs';
 import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -59,9 +60,9 @@ async function buildPdfs() {
 
   const parts = {
     'case107-0-rules-and-labels': P.rules() + P.hints() + P.envelopeLabels(),
-    'case107-1-envelope1': P.letter() + P.report() + P.people() + P.statements() + P.plan() + P.gateBook() + P.chats() + P.receipts(),
-    'case107-2-envelope2': P.lab() + P.forensic() + P.search() + P.laptop() + P.email() + P.bank() + P.registry(),
-    'case107-3-solution': P.solution(),
+    'case107-1-envelope1': INNER[107].file + P.letter() + P.report() + P.people() + P.statements() + P.plan() + P.gateBook() + P.chats() + P.receipts(),
+    'case107-2-envelope2': INNER[107].lab + P.lab() + P.forensic() + P.search() + P.laptop() + P.email() + P.bank() + P.registry(),
+    'case107-3-solution': INNER[107].solution + P.solution(),
   };
   const browser = await chromium.launch();
   const ctx = await browser.newContext();
