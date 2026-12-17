@@ -1,4 +1,4 @@
-// Inner covers: the first sheet inside each envelope (case file, lab results, solution).
+// Envelope designs: printed on the front of each C4 envelope (case file, lab results, solution).
 // One A4 page each, styled from the case's own photos. Text is Fusha, like the case papers.
 // cfg: { CASE, photos: { file, lab, solution }, pos: { file, lab, solution }, contents: { file: [..], lab: [..] } }
 import { seal, photoFile, fingerprint, barcode } from './art.mjs';
@@ -36,7 +36,7 @@ function file(c) {
       ${list(c.contents.file, '#1d1408', 'rgba(59,42,18,.25)')}
     </div>
     <div style="position:absolute;bottom:12mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:center">
-      <div style="font-family:Plex;font-weight:700;font-size:16px;background:#1d1408;color:#f2c200;padding:2mm 6mm">ابدأوا من هنا</div>
+      <div style="font-family:Plex;font-weight:700;font-size:16px;background:#1d1408;color:#f2c200;padding:2mm 6mm">افتحوا هذا الظرف أولاً</div>
       <div style="font-family:'Courier Prime';font-size:12px;color:#3b2a12">${C.date}</div>
     </div>`);
 }
@@ -74,33 +74,52 @@ function lab(c) {
       <div style="font-family:Plex;font-weight:700;font-size:17px;color:${teal};margin-bottom:1mm">محتويات الظرف</div>
       ${list(c.contents.lab, '#0d2226', 'rgba(15,95,107,.25)')}
     </div>
-    <div style="position:absolute;bottom:10mm;left:18mm;right:18mm;background:${teal};color:#fff;font-family:Plex;font-weight:700;font-size:15px;padding:3mm 5mm;text-align:center">لا تقرأوا هذه الأوراق قبل أن تتفقوا على المشتبه بهم وعلى الدليل الذي سترسلونه إلى المختبر.</div>`);
+    <div style="position:absolute;bottom:10mm;left:18mm;right:18mm;background:${teal};color:#fff;font-family:Plex;font-weight:700;font-size:15px;padding:3mm 5mm;text-align:center">لا تفتحوا هذا الظرف قبل أن تتفقوا على المشتبه بهم وعلى الدليل الذي سترسلونه إلى المختبر.</div>`);
 }
 
-// Envelope 3: black and red, the scene blacked out, and space to write the accusation first.
+// Envelope 3: the solution, sealed. No text from the answer: a page that hides it, dressed in the case's own look.
+// c.theme: { accent, tint, filter, motif: 'waves' | 'manuscript' | 'lights' | 'ransom' }
+const MOTIF = {
+  // 107: the chalet pool — water lines across the page.
+  waves: (a) => `<svg style="position:absolute;left:0;top:150mm;width:210mm;height:70mm;opacity:.5" viewBox="0 0 210 70" preserveAspectRatio="none">${
+    [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M0 ${8 + i * 9} ${Array.from({ length: 8 }, (_, k) => `Q ${k * 30 + 7.5} ${8 + i * 9 + (k % 2 ? 4 : -4)} ${k * 30 + 15} ${8 + i * 9} T ${k * 30 + 30} ${8 + i * 9}`).join(' ')}" fill="none" stroke="${a}" stroke-width="${0.35 + (i % 3) * 0.15}" opacity="${1 - i * 0.11}"/>`).join('')}</svg>`,
+  // 108: the manuscript library — an illuminated frame with corner rosettes.
+  manuscript: (a) => {
+    const ros = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${a}" stroke-width=".6">${[0, 45, 90, 135].map((r) => `<ellipse rx="7" ry="2.4" transform="rotate(${r})"/>`).join('')}<circle r="2.2" fill="${a}"/></g>`;
+    return `<svg style="position:absolute;inset:0;width:210mm;height:297mm" viewBox="0 0 210 297"><rect x="7" y="7" width="196" height="283" fill="none" stroke="${a}" stroke-width="1.1"/><rect x="9.5" y="9.5" width="191" height="278" fill="none" stroke="${a}" stroke-width=".4" stroke-dasharray="1.6 1.2"/>${ros(7, 7)}${ros(203, 7)}${ros(7, 290)}${ros(203, 290)}</svg>`;
+  },
+  // 362: the engagement on the roof — a string of lights and a ring.
+  lights: (a) => `<svg style="position:absolute;left:0;top:0;width:210mm;height:60mm" viewBox="0 0 210 60"><path d="M-5 6 Q 52 34 105 14 T 215 10" fill="none" stroke="#333" stroke-width=".6"/>${
+    Array.from({ length: 15 }, (_, i) => { const t = i / 14, x = -5 + t * 220, y = t < .5 ? 6 + Math.sin(t * 2 * Math.PI) * 15 + t * 16 : 14 - Math.sin((t - .5) * 2 * Math.PI) * 9 - (t - .5) * 8;
+      return `<circle cx="${x.toFixed(1)}" cy="${(y + 2.2).toFixed(1)}" r="3.4" fill="${a}" opacity=".18"/><circle cx="${x.toFixed(1)}" cy="${(y + 2.2).toFixed(1)}" r="1.3" fill="#fff3c4"/>`; }).join('')}</svg>`,
+  // 519: the ransom note — cut-out letters.
+  ransom: () => '',
+};
+const RING = (a) => `<svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="${a}" stroke-width="3"><circle cx="35" cy="44" r="18"/><path d="M27 22 l8 -10 l8 10 z" fill="${a}" fill-opacity=".35"/></svg>`;
+const cutout = (word, a) => word.split('').map((ch, i) => ch === ' ' ? '<span style="width:5mm;display:inline-block"></span>' :
+  `<span style="display:inline-block;margin:0 .6mm;padding:0 2.2mm;font-family:${['Courier Prime', 'Plex', 'Georgia,serif'][i % 3]};font-weight:700;font-size:${[30, 26, 34, 28][i % 4]}px;color:${i % 4 === 1 ? '#f1ead8' : '#111'};background:${[a, '#111', '#f1ead8', '#d9d2c0'][i % 4]};transform:rotate(${[-6, 4, -3, 7, -5][i % 5]}deg);box-shadow:0 1mm 2mm rgba(0,0,0,.5)">${ch}</span>`).join('');
+
 function solution(c) {
-  const C = c.CASE, red = '#c8312a';
-  const field = (k) => `<div style="display:flex;align-items:flex-end;gap:4mm;margin-top:6mm"><span style="font-family:Plex;font-weight:700;font-size:19px;color:#fff;min-width:26mm">${k}</span><span style="flex:1;border-bottom:1.5px dashed rgba(255,255,255,.55);height:8mm"></span></div>`;
+  const C = c.CASE, T = c.theme, a = T.accent;
   return page('background:#0a0a0b', `
-    <div style="position:absolute;top:0;left:0;right:0;height:132mm;${bg(c.photos.solution, c.pos?.solution)};filter:grayscale(1) contrast(1.2) brightness(.42)"></div>
-    <div style="position:absolute;top:0;left:0;right:0;height:132mm;background:linear-gradient(180deg,rgba(150,20,15,.35),rgba(10,10,11,.2) 40%,#0a0a0b 100%)"></div>
-    ${head(C, 3, '#e8d9d6', 'الملف الختامي')}
-    <div style="position:absolute;top:30mm;left:22mm;right:22mm;z-index:3">
-      ${[78, 52, 66, 40].map((w, i) => `<div style="height:5.5mm;width:${w}%;background:#000;margin-top:${i ? 3 : 0}mm;margin-inline-start:auto"></div>`).join('')}
+    <div style="position:absolute;inset:0;${bg(c.photos.solution, c.pos?.solution)};filter:${T.filter || 'grayscale(1) contrast(1.15) brightness(.4)'}"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,${T.tint} 0%,rgba(10,10,11,.55) 45%,rgba(10,10,11,.96) 100%)"></div>
+    ${MOTIF[T.motif](a)}
+    ${head(C, 3, '#ece6dc', C.unit)}
+    <div style="position:absolute;top:58mm;left:0;right:0;text-align:center;z-index:3">
+      ${T.motif === 'lights' ? `<div style="display:flex;justify-content:center;margin-bottom:2mm">${RING(a)}</div>` : ''}
+      <div style="font-family:Plex;font-size:19px;color:${a};font-weight:700;letter-spacing:1px">الظرف ٣</div>
+      <div style="font-family:Plex;font-weight:700;font-size:120px;line-height:1.05;color:#fff;text-shadow:0 4mm 14mm rgba(0,0,0,.85)">الحل</div>
+      <div style="font-family:Plex;font-size:19px;color:#ece6dc;margin-top:1mm">القضية ${C.no} · «${C.title}»</div>
+      ${T.motif === 'ransom' ? `<div style="margin-top:9mm;direction:ltr">${cutout('THE TRUTH', a)}</div>` : ''}
     </div>
-    <div style="position:absolute;top:66mm;left:16mm;right:16mm;text-align:center;z-index:3">
-      <div style="font-family:Plex;font-size:18px;color:${red};font-weight:700">الظرف ٣</div>
-      <div style="font-family:Plex;font-weight:700;font-size:96px;line-height:1.05;color:#fff;text-shadow:0 4mm 12mm rgba(0,0,0,.8)">الحل</div>
-      <div style="font-family:Plex;font-size:18px;color:#e8d9d6">القضية ${C.no} · «${C.title}»</div>
+    <div style="position:absolute;top:168mm;left:0;right:0;display:flex;justify-content:center;z-index:3">
+      <div style="width:64mm;height:64mm;border-radius:50%;background:radial-gradient(circle at 38% 32%,${T.wax[0]},${T.wax[1]} 70%);box-shadow:0 3mm 8mm rgba(0,0,0,.6),inset 0 -2mm 4mm rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;position:relative">
+        <div style="opacity:.75">${seal(170, 'rgba(255,255,255,.85)')}</div>
+      </div>
     </div>
-    <div style="position:absolute;top:112mm;right:18mm;transform:rotate(7deg);border:4px solid ${red};color:${red};font-family:Plex;font-weight:700;font-size:24px;padding:0 12px;z-index:3;background:rgba(10,10,11,.6)">سرّي للغاية</div>
-    <div style="position:absolute;top:142mm;left:20mm;right:20mm;border:1.5px solid rgba(255,255,255,.25);padding:7mm 8mm 9mm">
-      <div style="font-family:Plex;font-weight:700;font-size:21px;color:${red}">اكتبوا اتهامكم قبل أن تقلبوا الصفحة</div>
-      <div style="font-family:Plex;font-size:14px;color:#bbb;margin-top:1mm">لا يكتمل الحل إلا إذا أصبتم في الثلاثة معاً.</div>
-      ${field('مَن؟')}${field('كيف؟')}${field('لماذا؟')}
-      <div style="display:flex;gap:4mm;margin-top:8mm;align-items:flex-end"><span style="font-family:Plex;font-size:14px;color:#bbb">أسماء المحققين:</span><span style="flex:1;border-bottom:1.5px dashed rgba(255,255,255,.35);height:7mm"></span></div>
-    </div>
-    <div style="position:absolute;bottom:10mm;left:0;right:0;height:14mm;background:${red};color:#fff;font-family:Plex;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0 10mm;text-align:center">لا تقلبوا هذه الصفحة حتى تتفقوا جميعاً على الاتهام: مَن؟ كيف؟ لماذا؟</div>`);
+    <div style="position:absolute;top:232mm;left:0;right:0;text-align:center;z-index:3;font-family:Plex;font-weight:700;font-size:22px;color:${a};letter-spacing:3px">مختوم</div>
+    <div style="position:absolute;bottom:12mm;left:18mm;right:18mm;border-top:1.5px solid ${a};border-bottom:1.5px solid ${a};color:#ece6dc;font-family:Plex;font-weight:700;font-size:15.5px;padding:3mm 4mm;text-align:center;z-index:3">لا تفتحوا هذا الظرف حتى تتفقوا جميعاً على الاتهام: مَن؟ كيف؟ لماذا؟</div>`);
 }
 
 export const innerCovers = (cfg) => ({ file: file(cfg), lab: lab(cfg), solution: solution(cfg) });
