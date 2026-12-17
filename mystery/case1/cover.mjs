@@ -69,7 +69,7 @@ import { PEOPLE, SUSPECTS } from './story.mjs';
 import { folderCover as folder } from '../lib/folder.mjs';
 import { qrSvg } from '../case2/pages.mjs';
 
-export const folderCover = () => folder({
+export const coverCfg = () => ({
   CASE, hero: 'scene-pool', heroPos: '50% 50%', difficulty: 'متوسطة',
   blurb: [
     'ليلة الخميس ١٣ نوفمبر ٢٠٢٦، اجتمع أربعة ضيوف على العشاء في شاليه رجل الأعمال <b style="color:#fff">بدر الحمدان</b> بالخيران. وفي صباح الجمعة وُجد ميتاً في مسبح الشاليه.',
@@ -80,3 +80,5 @@ export const folderCover = () => folder({
   items: ['٣ ظروف مختومة: الملف، والمختبر، والحل', '٢٣ ورقة أدلة: محاضر، وإفادات، وفواتير، ومحادثات، وتقارير', '١١ صورة للأشخاص ومسرح الحادث', 'مخطط الشاليه ودفتر البوابة', 'فيديو افتتاح القضية: امسحوا الرمز'],
   qr: qrSvg('https://tahqeeq.fizwalaab.com/v/107/', 170),
 });
+
+export const folderCover = () => folder(coverCfg());

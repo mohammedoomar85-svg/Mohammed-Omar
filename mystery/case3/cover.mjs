@@ -3,7 +3,7 @@ import { CASE, PEOPLE, SUSPECTS } from './story.mjs';
 import { folderCover as folder } from '../lib/folder.mjs';
 import { qrSvg, VIDEO_URL } from './pages.mjs';
 
-export const folderCover = () => folder({
+export const coverCfg = () => ({
   CASE, hero: 'c362-roof', heroPos: '50% 50%', difficulty: 'متوسطة',
   blurb: [
     'ليلة الخميس ٢٣ أبريل ٢٠٢٦، امتلأت فيلا سمير علي بالضيوف في حفل خطوبة ابنه <b style="color:#fff">فيصل</b>. وقبل منتصف الليل بقليل وُجد العريس ميتاً في الحديقة الخلفية، تحت سطح البيت مباشرة.',
@@ -14,3 +14,5 @@ export const folderCover = () => folder({
   items: ['٣ ظروف مختومة: الملف، والمختبر، والحل', '٢٣ ورقة أدلة: محاضر، وإفادات، وسجلات، ومحادثات، وتقارير', '١٢ صورة للأشخاص ومسرح الحادث', 'مخطط الفيلا والسطح وسجل الكاميرات', 'فيديو افتتاح القضية: امسحوا الرمز'],
   qr: qrSvg(VIDEO_URL, 170),
 });
+
+export const folderCover = () => folder(coverCfg());

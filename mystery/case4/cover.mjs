@@ -3,7 +3,7 @@ import { CASE, PEOPLE, SUSPECTS } from './story.mjs';
 import { folderCover as folder } from '../lib/folder.mjs';
 import { qrSvg, VIDEO_URL } from './pages.mjs';
 
-export const folderCover = () => folder({
+export const coverCfg = () => ({
   CASE, hero: 'c519-treehouse', heroPos: '50% 40%', difficulty: 'متوسطة',
   blurb: [
     'عصر السبت ١٨ أكتوبر ٢٠٢٥ خرج الطفل <b style="color:#fff">إيثان ميلر</b> بدراجته إلى بيت صديقه المجاور، ولم يصل. وفي المساء وجدت أمه رسالة فدية بحروف مقصوصة من مجلة، وفي الصباح عُثر عليه عند الجدول في الغابة خلف البيوت.',
@@ -14,3 +14,5 @@ export const folderCover = () => folder({
   items: ['٣ ظروف مختومة: الملف، والمختبر، والحل', '١٩ ورقة أدلة: محاضر، وإفادات، ورسالة الفدية، وخريطة، وسجلات', '١٠ صور للأشخاص ومكان الحادث', 'خريطة الغابة ومحاضر التفتيش', 'فيديو افتتاح القضية: امسحوا الرمز'],
   qr: qrSvg(VIDEO_URL, 170),
 });
+
+export const folderCover = () => folder(coverCfg());

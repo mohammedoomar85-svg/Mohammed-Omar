@@ -51,7 +51,7 @@ function lab(c) {
     <div style="position:absolute;top:0;left:0;right:0;height:6mm;background:${teal}"></div>
     <div style="position:absolute;top:24mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:flex-end">
       <div>
-        <div style="font-family:Plex;font-size:18px;color:${teal};font-weight:700">الظرف ٢</div>
+        <div style="font-family:Plex;font-size:18px;color:${teal};font-weight:700">ظرف مختوم</div>
         <div style="font-family:Plex;font-weight:700;font-size:56px;line-height:1.1;color:#0d2226">نتائج المختبر</div>
         <div style="font-family:Plex;font-size:17px;color:#33494d">القضية ${C.no} · «${C.title}»</div>
       </div>
@@ -108,7 +108,7 @@ function solution(c) {
     ${head(C, 3, '#ece6dc', C.unit)}
     <div style="position:absolute;top:58mm;left:0;right:0;text-align:center;z-index:3">
       ${T.motif === 'lights' ? `<div style="display:flex;justify-content:center;margin-bottom:2mm">${RING(a)}</div>` : ''}
-      <div style="font-family:Plex;font-size:19px;color:${a};font-weight:700;letter-spacing:1px">الظرف ٣</div>
+      <div style="font-family:Plex;font-size:19px;color:${a};font-weight:700;letter-spacing:1px">ظرف مختوم</div>
       <div style="font-family:Plex;font-weight:700;font-size:120px;line-height:1.05;color:#fff;text-shadow:0 4mm 14mm rgba(0,0,0,.85)">الحل</div>
       <div style="font-family:Plex;font-size:19px;color:#ece6dc;margin-top:1mm">القضية ${C.no} · «${C.title}»</div>
       ${T.motif === 'ransom' ? `<div style="margin-top:9mm;direction:ltr">${cutout('THE TRUTH', a)}</div>` : ''}
