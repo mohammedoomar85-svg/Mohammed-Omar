@@ -26,3 +26,7 @@ out/print-covers/
 out/print744/
 out/preview-744/
 out/_tmp744.html
+
+# Print samples sent to the printer (regenerate from the builds)
+out/print-sample/
+out/*.zip
