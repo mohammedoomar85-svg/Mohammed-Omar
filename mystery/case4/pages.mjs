@@ -211,12 +211,12 @@ export function report() {
 }
 
 export function people() {
-  const all = Object.keys(PEOPLE);
-  return page(`<div class="pad">
-    ${head('ملفات الأشخاص', 'P-001')}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm">${all.map((k) => personCard(k, true)).join('')}</div>
+  const sheet = (keys, i) => page(`<div class="pad">
+    ${head(`ملفات الأشخاص (${ar(i)}/٢)`, 'P-00' + i)}
+    <div style="display:grid;gap:3mm">${keys.map((k) => personCard(k)).join('')}</div>
     ${foot(3, 1)}
   </div>`);
+  return sheet(['ethan', 'sarah', 'mark'], 1) + sheet(['daniel', 'liam', 'karen'], 2);
 }
 
 export function statements() {
