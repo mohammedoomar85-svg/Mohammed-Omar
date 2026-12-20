@@ -78,7 +78,7 @@ function lab(c) {
 }
 
 // Envelope 3: the solution, sealed. No text from the answer: a page that hides it, dressed in the case's own look.
-// c.theme: { accent, tint, filter, motif: 'waves' | 'manuscript' | 'lights' | 'ransom' }
+// c.theme: { accent, tint, filter, motif: 'waves' | 'manuscript' | 'lights' | 'ransom' | 'embers' }
 const MOTIF = {
   // 107: the chalet pool — water lines across the page.
   waves: (a) => `<svg style="position:absolute;left:0;top:150mm;width:210mm;height:70mm;opacity:.5" viewBox="0 0 210 70" preserveAspectRatio="none">${
@@ -94,6 +94,10 @@ const MOTIF = {
       return `<circle cx="${x.toFixed(1)}" cy="${(y + 2.2).toFixed(1)}" r="3.4" fill="${a}" opacity=".18"/><circle cx="${x.toFixed(1)}" cy="${(y + 2.2).toFixed(1)}" r="1.3" fill="#fff3c4"/>`; }).join('')}</svg>`,
   // 519: the ransom note — cut-out letters.
   ransom: () => '',
+  // 903: the heater and the fire pit — embers rising from the bottom of the page.
+  embers: (a) => `<svg style="position:absolute;left:0;bottom:0;width:210mm;height:120mm" viewBox="0 0 210 120">${
+    Array.from({ length: 46 }, (_, i) => { const x = (i * 37.7) % 210, y = 120 - ((i * 53.3) % 115), r = 0.4 + (i % 5) * 0.28;
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 3).toFixed(2)}" fill="${a}" opacity=".12"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#ffd9a0" opacity="${(0.9 - y / 160).toFixed(2)}"/>`; }).join('')}</svg>`,
 };
 const RING = (a) => `<svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="${a}" stroke-width="3"><circle cx="35" cy="44" r="18"/><path d="M27 22 l8 -10 l8 10 z" fill="${a}" fill-opacity=".35"/></svg>`;
 const cutout = (word, a) => word.split('').map((ch, i) => ch === ' ' ? '<span style="width:5mm;display:inline-block"></span>' :

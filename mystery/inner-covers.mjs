@@ -4,6 +4,7 @@ import { CASE as C107 } from './case1/story.mjs';
 import { CASE as C108 } from './case2/story.mjs';
 import { CASE as C362 } from './case3/story.mjs';
 import { CASE as C519 } from './case4/story.mjs';
+import { CASE as C903 } from './case6/story.mjs';
 
 const LAB = 'ما أرسلتموه إلى المختبر ونتيجته';
 export const INNER = {
@@ -27,4 +28,9 @@ export const INNER = {
     photos: { file: 'c519-treehouse', lab: 'c519-creek', solution: 'c519-inside' }, pos: { file: '50% 40%' },
     contents: { file: ['البلاغ ورسالة المحققة', 'الأشخاص وإفاداتهم', 'رسالة الفدية وخريطة الغابة', 'محاضر التفتيش والمحفظة والرسائل'],
       lab: [LAB, 'تقرير الطب الشرعي', 'سجل اللعبة والسجلات', 'الإفادات الثانية'] } }),
+  903: innerCovers({ CASE: C903,
+    theme: { motif: 'embers', accent: '#e8742c', tint: 'rgba(90,35,10,.5)', wax: ['#b5481c', '#4f1a06'], filter: 'grayscale(.7) contrast(1.1) brightness(.4)' },
+    photos: { file: 'c903-lineup', lab: 'c903-lineup', solution: 'c903-lineup' }, pos: { file: '50% 65%', lab: '50% 70%', solution: '50% 60%' },
+    contents: { file: ['البلاغ ورسالة المقدّم', 'الصديقات وإفاداتهن', 'مخطط الشاليه والتفتيش', 'القروب والمحادثات والإيصال'],
+      lab: [LAB, 'تقرير الطب الشرعي', 'معلومات الرسالة وسجل القفل', 'الإفادات الثانية'] } }),
 };

@@ -4,7 +4,7 @@ import { folderCover as folder } from '../lib/folder.mjs';
 import { qrSvg, VIDEO_URL } from './pages.mjs';
 
 export const coverCfg = () => ({
-  CASE, hero: 'c903-shabba', heroPos: '50% 50%',
+  CASE, hero: 'c903-lineup', heroPos: '50% 62%',
   blurb: [
     'ست صديقات من دفعة ٢٠١٦ اجتمعن في مزرعة بالوفرة بعد عشر سنوات من التخرج: عشاء، وسهرة عند الشبّة، وذكريات الجامعة. وفي الصباح وُجدت <b style="color:#fff">لمى خطيب</b> متوفاة في فراشها.',
     'لا آثار عنف، ولا غريب دخل الشاليه. لكن أكثر من صديقة كذبت، وأكثر من واحدة كان لها سبب. والسؤال ليس فقط: من أرادت موتها؟ بل: من كانت تعرف ماذا، ومتى؟',

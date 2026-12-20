@@ -13,7 +13,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const css = fontCssPrint(join(here, 'node_modules')) + readFileSync(join(here, 'lib', 'style.css'), 'utf8');
 const doc = (b) => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${b}</body></html>`;
 
-const CASES = { 107: './case1/cover.mjs', 108: './case2/cover.mjs', 362: './case3/cover.mjs', 519: './case4/cover.mjs' };
+const CASES = { 107: './case1/cover.mjs', 108: './case2/cover.mjs', 362: './case3/cover.mjs', 519: './case4/cover.mjs', 903: './case6/cover.mjs' };
 const browser = await chromium.launch();
 const pg = await browser.newPage();
 const tmp = join(here, 'out', '_box.html');
