@@ -42,27 +42,36 @@ Photorealistic police booking photo taken in a criminal investigation station th
 
 ## الأماكن
 
-### c903-room4.jpg — الغرفة ٤ صباح السبت
+كل صور الأماكن من نفس البيت، ولازم تتكرر فيها نفس التفاصيل بالضبط (وهي مكتوبة في كل وصف):
+- البيت: جدران داخلية بيج كريمي، وأرضية بلاط بيج فاتح، وأبواب خشب غامق. ومن برّا لياسة بيج ورمل ناعم.
+- الدفاية: دفاية غاز متنقلة بيضاء ورمادية بواجهة سيراميك، وجنبها أسطوانة غاز زرقاء صغيرة.
+- لوحة الجمل: برواز ذهبي، وجمل واحد في صحراء عند الغروب بألوان برتقالية.
+- فتحة التهوية: شبك معدني مربع صغير فوق الدفاية قريب من السقف.
+- البطانية في الغرفة ٤: بطانية فرو ثقيلة لون عنابي.
+- نصيحة: ولّد صورة الغرفة ٤ أول، وبعدين ارفعها كصورة مرجع (Image reference) وانت تولّد صورة لمى (السلفي)، عشان تطلع نفس الدفاية واللوحة.
+- ⚠️ صورة جدار الحوش ما تبيّن فيها الفوطة أبداً، لأنها تنكشف في المختبر (الظرف ٢).
+
+### c903-room4.jpg — الغرفة ٤ صباح السبت (①)
 ```
-Photorealistic crime scene photo of a small simple bedroom in a Kuwaiti farm house in winter morning, single bed with a rumpled heavy blanket, a portable gas heater with a small gas cylinder standing about two meters from the bed, switched off, a framed painting of a camel in the desert hanging on the wall facing the bed, right above the heater, a small closed window with white curtains on the side wall, a small square metal ventilation grille high on the same wall, bedside table with a glass of water half empty and a phone, no person visible, cold grey daylight, police evidence marker number 1 on the floor, documentary forensic style, 35mm lens, no text, no watermark
+Photorealistic police crime scene photo, cold grey winter morning daylight, a small simple bedroom in a Kuwaiti farm house, cream beige plaster walls, light beige floor tiles, dark wooden door, a single bed against the left wall with a rumpled heavy maroon faux-fur blanket and a dented pillow, no person, on the wall facing the bed: a white-and-grey portable ceramic-panel gas heater switched off standing on the floor with a small blue gas cylinder beside it, directly above the heater a gold-framed painting of a single camel in an orange sunset desert, and higher above the painting near the ceiling a small square metal ventilation grille, on the side wall a small window firmly closed with white curtains, a bedside table with a half-empty glass of water and a smartphone, a yellow police evidence marker with the number 1 on the floor in front of the heater, wide angle view from the doorway showing the bed and the heater wall together, documentary forensic style, 24mm lens, no text, no watermark
 ```
 
-### c903-room2.jpg — الغرفة ٢
+### c903-room2.jpg — الغرفة ٢ (اللي نامت فيها فرح)
 ```
-Photorealistic photo of a bedroom in a Kuwaiti farm house in winter morning, double bed with two extra thick blankets piled on it, unmade, a wall-mounted split air conditioner above the bed with a small red error code on its display, a framed painting of palm trees hanging on the wall, a suitcase on the floor, no person visible, cold grey daylight, documentary police photo style, 35mm lens, no text, no watermark
+Photorealistic police photo, cold grey winter morning daylight, a bedroom in the same Kuwaiti farm house, cream beige plaster walls, light beige floor tiles, dark wooden door, a double bed with its headboard against the wall, unmade, two extra thick wool blankets piled on top of the duvet, a gold-framed painting of palm trees hanging on the wall directly above the bed headboard, on the side wall a white wall-mounted split air conditioner with a small digital display showing a red error code E5, a small open suitcase on the floor, no person, documentary police photo style, 24mm lens, no other text, no watermark
 ```
 
-### c903-wall.jpg — جدار الغرفة ٤ من الحوش
+### c903-wall.jpg — جدار الغرفة ٤ من الحوش (② ③)
 ```
-Photorealistic forensic photo of the outer back wall of a beige Kuwaiti farm house, fine desert sand on the ground, a small square metal ventilation grille in the wall at head height with a white hand towel stuffed behind the grille, two thin cigarette butts on the sand below it, police evidence markers number 2 and 3, footprints in the sand, cold early morning winter light, documentary crime scene style, 35mm lens, no text, no watermark
+Photorealistic police forensic photo, cold early winter morning light, the outer back wall of a beige plaster Kuwaiti farm house, fine pale desert sand on the ground, a small square metal ventilation grille high in the wall just above head height, the grille looks normal and dark from outside, nothing visible behind it, a yellow police evidence marker number 2 on the sand directly below the grille, two thin white slim cigarette butts on the sand next to a yellow evidence marker number 3, many overlapping footprints in the sand, the corner of the house and a metal back door visible further along the wall, documentary crime scene style, 35mm lens, no other text, no watermark
 ```
 
 ### c903-shabba.jpg — الشبّة وجلسة السهرة
 ```
-Photorealistic photo of an outdoor winter evening seating area in the sandy back yard of a Kuwaiti farm, a round metal fire pit with dying embers and ash, low Arabic floor cushions and rugs in a circle around it, a traditional dallah coffee pot and small cups, a thermos and a plate of dates, blankets thrown on the cushions, string lights on a wall behind, early morning after the night, no people, cold grey light, documentary style, 35mm lens, no text, no watermark
+Photorealistic photo, cold grey early morning after a winter night, the sandy back yard of the same Kuwaiti farm house, beige plaster back wall of the house with a metal back door and string lights hanging along it, in front of it a round metal fire pit full of grey ash and a few dying embers, low Arabic floor cushions and red sadu-pattern rugs arranged in a circle around the fire pit, a brass dallah coffee pot and small finjan cups, a thermos and a plate of dates, a few blankets thrown on the cushions, no people, documentary style, 35mm lens, no text, no watermark
 ```
 
-### c903-selfie.jpg — الصورة التي نشرتها لمى في القروب (٠٠:٥١)
+### c903-selfie.jpg — الصورة اللي نزّلتها لمى في القروب (٠٠:٥١)
 ```
-Photorealistic phone photo taken at night from a bed, point of view looking down at a woman's feet in fluffy pink socks peeking out from under a heavy blanket, a portable gas heater glowing orange in front of the bed, a framed painting of a camel in the desert visible on the wall behind the heater, dim warm light, slight phone-camera grain, cozy candid look, no face visible, no text, no watermark
+Photorealistic smartphone photo taken at night lying in bed, point of view looking down along the bed at a woman's feet in fluffy pink socks peeking out from under a heavy maroon faux-fur blanket, beyond the foot of the bed on the facing wall: a white-and-grey portable ceramic-panel gas heater glowing bright orange with a small blue gas cylinder beside it, directly above the heater a gold-framed painting of a single camel in an orange sunset desert, and a small square metal ventilation grille near the ceiling above it, cream beige walls, the room lit only by the orange glow of the heater, warm cozy candid look, slight phone-camera grain, no face visible, no text, no watermark
 ```
