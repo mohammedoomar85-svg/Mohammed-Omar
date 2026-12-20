@@ -85,7 +85,7 @@ export function rules() {
     <div class="center mono" style="letter-spacing:6px;font-size:12px;color:var(--red)">UNDER INVESTIGATION</div>
     <h1 class="doc-title" style="margin-top:6mm">طريقة اللعب</h1>
     <div class="doc-sub">القضية ${CASE.no}: «${CASE.title}» · ${CASE.players} · ${CASE.time} · العمر ${CASE.age}</div>
-    <p style="text-align:center;font-size:15px;margin:0 8mm 6mm">أنتم فريق من المحققين. بين أيديكم ملف كامل، ولن يعطيكم أحد الجواب. في هذه القضية لا يكفي أن تسألوا: من كان لها سبب؟ بل اسألوا أيضاً: من كانت تعرف ماذا، ومتى عرفته؟</p>
+    <p style="text-align:center;font-size:15px;margin:0 8mm 6mm">أنتم فريق من المحققين. بين أيديكم ملف كامل، ولن يعطيكم أحد الجواب. في هذه القضية كل الصديقات كذبن في شيء، ولأكثر من واحدة سبب. والحقيقة لا تظهر من ورقة واحدة، بل من تفاصيل صغيرة متفرقة في أوراق كثيرة.</p>
     <div style="display:grid;gap:4mm">
       ${steps.map(([t, d], i) => `<div style="display:flex;gap:12px;align-items:flex-start;background:#f3f1ea;border-right:5px solid var(--navy);padding:10px 14px">
         <div style="font-family:Plex;font-weight:700;font-size:30px;color:var(--red);line-height:1;width:30px;text-align:center">${ar(i + 1)}</div>
@@ -296,8 +296,12 @@ export function search() {
 export function receipt() {
   const R = S.RECEIPT;
   return page(`<div class="pad kraftbg">
-    ${head('إيصال شراء الدفاية وكتيّب التعليمات', 'ت/٠٢')}
-    <p style="font-size:14px;margin-top:3mm">وُجدا في صندوق سيارة غدير علي مع كرتونة الدفاية الفارغة، أثناء التفتيش.</p>
+    ${head('إيصالان من مطبخ المزرعة', 'ت/٠٢')}
+    <p style="font-size:13.5px;margin-top:2mm">إيصال الدفاية وكتيّبها في كرتونتها الفارغة في مخزن المطبخ، وإيصال الحجز في درج المطبخ مع المفاتيح.</p>
+    <div style="width:120mm;margin:2mm auto 4mm;background:#fff;border:1px solid #bbb;box-shadow:0 6px 16px rgba(0,0,0,.15);padding:4mm 6mm;transform:rotate(.8deg)">
+      <div style="font-family:Plex;font-weight:700;font-size:15px;text-align:center;border-bottom:1.5px solid #333;padding-bottom:1.5mm;margin-bottom:2mm">${S.BOOKING.title}</div>
+      <table class="fields" style="font-size:12.5px;margin:0">${S.BOOKING.rows.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
+    </div>
     <div style="display:flex;gap:10mm;justify-content:center;align-items:flex-start;margin-top:4mm">
       <div style="width:70mm;background:#fbfbf7;padding:5mm 4mm 7mm;font-family:'Courier Prime',Plex;font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.2);transform:rotate(-2deg)">
         <div style="text-align:center;font-family:Plex;font-weight:700;font-size:15px">${R.shop}</div><div style="text-align:center;font-family:Plex">${R.branch}</div><div style="text-align:center;direction:ltr">${R.at}</div>
