@@ -26,7 +26,7 @@ function front() {
       <div style="font-family:Plex;font-size:22px;opacity:.9;margin-top:4mm">${C.CASE.tagline}</div>
     </div>
     <div style="position:absolute;bottom:${B + 30}mm;left:0;right:0;display:flex;justify-content:center;gap:4mm;font-family:Plex;font-size:17px">
-      ${chip('👥 ' + C.CASE.players)}${chip('⏱ ' + C.CASE.time)}${chip('العمر ' + C.CASE.age)}${chip('الصعوبة: ' + C.difficulty)}</div>
+      ${chip('👥 ' + C.CASE.players)}${chip('⏱ ' + C.CASE.time)}${chip('العمر ' + C.CASE.age)}${C.difficulty ? chip('الصعوبة: ' + C.difficulty) : ''}</div>
     <div style="position:absolute;bottom:${B + 14}mm;left:0;right:0;text-align:center;font-family:Plex;font-size:14px;opacity:.75">ملف تحقيق جنائي — صُنع في الكويت</div>
     <div style="position:absolute;top:${B + 10}mm;right:12mm;transform:rotate(8deg);border:4px solid #e8483c;color:#e8483c;font-family:Plex;font-weight:700;font-size:30px;padding:2px 16px;opacity:.85">سرّي</div>
   </div>`;

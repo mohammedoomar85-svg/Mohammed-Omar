@@ -4,14 +4,11 @@
 // prices from Supabase (fzk_products) and orders are priced by the database.
 // Add a new case here AND in fzk_products with the same id.
 // about: the short story · people: [photo, name, role] for the detail view · draft: true → hidden unless ?preview=1
-// level: easy | mid | hard → the store groups the cases under «للمبتدئين» / «متوسطة» / «الأصعب».
 // soon: true → a «قريباً» card (no price, can't be ordered, needs no database row).
-window.LEVELS = [['easy', 'قضايا للمبتدئين'], ['mid', 'قضايا متوسطة'], ['hard', 'القضايا الأصعب']];
 window.CATALOG = [
   {
     id: '362-case', best: true,
     kind: 'physical',
-    level: 'mid',
     name: 'القضية 362 · «ليلة الخطوبة»',
     tagline: 'طاح العريس من سطح بيته ليلة خطوبته… منو كان معاه فوق؟',
     price: 10,
@@ -35,7 +32,6 @@ window.CATALOG = [
   {
     id: '519-case', isNew: true, best: true,
     kind: 'physical',
-    level: 'hard',
     name: 'القضية 519 · «الكوخ فوق الشجرة»',
     tagline: 'ياهل اختفى، ورسالة فدية بحروف مقصوصة… وكل الأدلة تأشر على واحد.',
     price: 10,
@@ -54,7 +50,7 @@ window.CATALOG = [
       ['/img/case519/people/karen.jpg', 'كارين هيل', 'الجارة'],
     ],
   },
-  { id: '903-case', kind: 'physical', level: 'easy', soon: true, name: 'القضية 903 · «رحلة الصديقات»', tagline: 'ست صديقات في مزرعة… ووحدة منهم ما صحت الصبح.', color: ['#141414', '#f5c400'] },
+  { id: '903-case', kind: 'physical', soon: true, name: 'القضية 903 · «رحلة الصديقات»', tagline: 'ست صديقات في مزرعة… ووحدة منهم ما صحت الصبح.', color: ['#141414', '#f5c400'] },
 ];
 // Bundles: a fallback for the store page; the live list comes from fzk_bundles.
 window.BUNDLES = [{ id: 'cases3', name: 'باقة 3 قضايا', pick: 3, price: 24, oldPrice: 32 }];

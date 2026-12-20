@@ -380,7 +380,6 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   var byId = {};
   var tab = 'all', grp = '', query = '', shown = 24;
   var GROUPS = window.GROUPS || {};
-  var DIFF = { easy: ['سهلة', '#2e7d32'], mid: ['متوسطة', '#c77700'], hard: ['صعبة', '#b3261e'] };
 
   function kwd(n) { return (Math.round(Number(n) * 1000) / 1000).toFixed(3) + ' د.ك'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -492,26 +491,16 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
       if (p.soon) return '<article class="prod soon" aria-label="' + esc(p.name) + ' قريباً">' + cover(p, 'cover') + '</div>' +
         '<div class="body">' + nameHtml(p.name) + '<div class="tag">قضية جديدة</div></div><span class="add-bar off">قريباً</span></article>';
       var off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-      var lv = DIFF[p.level];
       return '<article class="prod" tabindex="0" role="button" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
         cover(p, 'cover') + (p.isNew ? '<span class="new-tag">جديد !</span>' : '') + '</div>' +
         '<div class="body">' + nameHtml(p.name) + (p.draft ? ' <span class="draft-tag">مسودة</span>' : '') +
-        (lv ? '<div class="lvl">مستوى الصعوبة : ' + lv[0] + '</div>' : '') +
         '<div class="tag">' + esc(p.tagline) + '</div>' +
         '<div class="prices"><span class="now">' + kwd(p.price) + '</span>' + (p.oldPrice ? '<span class="was">' + kwd(p.oldPrice) + '</span>' : '') + '</div>' +
         (off > 0 ? '<div class="offl">خصم ' + off + '%</div>' : '') + '</div>' +
         (p.soldOut ? '<span class="add-bar off">نفدت الكمية</span>' : '<button class="add-bar" type="button" data-add="' + esc(p.id) + '"><b>+</b> أضف إلى السلة</button>') +
         '</article>';
     };
-    var LV = window.LEVELS || [], html = '';
-    var lvled = list.filter(function (p) { return p.level; }), rest = list.filter(function (p) { return !p.level; });
-    var shelf = function (title, ps) { return '<div class="shelf">' + (title ? '<h3 class="shelf-head">' + esc(title) + '</h3><div class="orn" aria-hidden="true"><i></i></div>' : '') +
-      '<div class="row-scroll">' + ps.map(card).join('') + '</div></div>'; };
-    LV.forEach(function (l) {
-      var in_ = lvled.filter(function (p) { return p.level === l[0]; });
-      if (in_.length) html += shelf(l[1], in_);
-    });
-    if (rest.length) html += shelf('', rest);
+    var html = list.length ? '<div class="shelf"><div class="row-scroll">' + list.map(card).join('') + '</div></div>' : '';
     if (!list.length) html = '<div class="card empty">' + (query ? 'ما لقينا شي بهالاسم.' : 'ما فيه نسخ متوفرة الحين. كلمنا على الواتساب.') + '</div>';
     $('grid').innerHTML = html;
     var best = products.filter(function (p) { return p.best && visible(p) && !p.soon; });
@@ -538,13 +527,12 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
   }
   ['grid', 'best-row'].forEach(function (id) { $(id).addEventListener('click', cardClick); $(id).addEventListener('keydown', cardKey); });
 
-  function diff(p) { var d = DIFF[p.level]; return d ? '<span class="diff" style="background:' + d[1] + '">الصعوبة: ' + d[0] + '</span>' : ''; }
   // Product details
   var current = null;
   function openProduct(id) {
     var p = byId[id]; if (!p) return; current = p;
     $('pd-title').textContent = p.name;
-    $('pd-body').innerHTML = diff(p) + '<p class="pd-story">' + esc(p.about || p.tagline) + '</p>' +
+    $('pd-body').innerHTML = '<p class="pd-story">' + esc(p.about || p.tagline) + '</p>' +
       (p.people ? '<h3>الشخصيات</h3><div class="ppl">' + p.people.map(function (x) {
         return '<figure><img src="' + esc(x[0]) + '" alt="' + esc(x[1]) + '" loading="lazy" width="320" height="400"><figcaption><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></figcaption></figure>';
       }).join('') + '</div>' : '');
