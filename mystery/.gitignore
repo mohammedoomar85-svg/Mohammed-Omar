@@ -30,3 +30,6 @@ out/_tmp744.html
 # Print samples sent to the printer (regenerate from the builds)
 out/print-sample/
 out/*.zip
+out/print903/
+out/preview-903/
+out/_tmp903.html
