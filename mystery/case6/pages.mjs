@@ -240,7 +240,7 @@ export function statements() {
 
 export function plan() {
   return page(`<div class="pad">
-    ${head('مخطط شاليه مزرعة السدرة', 'خ/٠١')}
+    ${head('مخطط شاليه المزرعة', 'خ/٠١')}
     <div style="height:192mm;display:flex;justify-content:center;border:1px solid #9fb3d1;background:#f7f9fc">${chaletPlan().replace('width="100%"', 'height="100%"')}</div>
     <div style="display:flex;gap:3mm 8mm;font-family:Plex;font-size:11.5px;margin-top:3mm;flex-wrap:wrap">
       <span>① موضع المتوفاة</span><span>② فتحة تهوية الغرفة ٤ (من جهة الحوش)</span><span>③ موضع عقبي السجائر</span><span>④ الباب الخلفي (قفل يدوي)</span>

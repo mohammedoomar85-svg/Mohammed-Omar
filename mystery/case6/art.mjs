@@ -1,4 +1,4 @@
-// Vector art for case 903: the chalet plan of «مزرعة السدرة». Scene photos reuse the case-362 stand-in until the real photos exist.
+// Vector art for case 903: the chalet plan of the farm. Scene photos reuse the case-362 stand-in until the real photos exist.
 import { marker } from '../lib/art.mjs';
 export { sceneStub } from '../case3/art.mjs';
 
