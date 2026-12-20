@@ -9,51 +9,6 @@
 window.LEVELS = [['easy', 'قضايا للمبتدئين'], ['mid', 'قضايا متوسطة'], ['hard', 'القضايا الأصعب']];
 window.CATALOG = [
   {
-    id: '107-case', best: true,
-    kind: 'physical',
-    level: 'easy',
-    name: 'القضية 107 · «ليلة الخيران»',
-    tagline: 'غرق في مسبح شاليه… أم جريمة كاملة؟',
-    price: 10,
-    oldPrice: 14,
-    img: '/img/case107/cover.jpg',
-    players: '1 – 6',
-    minutes: '90 – 150',
-    color: ['#14213d', '#f2c200'],
-    about: 'قضية قتل في شاليه. بدر الحمدان، صاحب مطاعم «سنبوك»، لقوه ميت في مسبح شاليهه بالخيران، والتقرير الأولي يقول «غرق عرضي». بس ليلة الخميس كان معاه أربعة، وكل واحد فيهم عنده سبب يقتله.',
-    people: [
-      ['/img/case107/people/badr.jpg', 'بدر الحمدان', 'الضحية'],
-      ['/img/case107/people/nawal.jpg', 'نوال الصالح', 'زوجة الضحية'],
-      ['/img/case107/people/khalid.jpg', 'خالد الحمدان', 'أخو الضحية'],
-      ['/img/case107/people/reem.jpg', 'ريم النجار', 'المديرة المالية'],
-      ['/img/case107/people/talal.jpg', 'طلال السعيد', 'صديق ومنافس'],
-      ['/img/case107/people/ramadan.jpg', 'رمضان عبدالحميد', 'حارس البوابة'],
-    ],
-  },
-  {
-    id: '108-case', best: true,
-    kind: 'physical',
-    level: 'easy',
-    name: 'القضية 108 · «المخطوطة الأخيرة»',
-    tagline: 'لصّ فاجأه في مكتبه… أم قاتل كان يجلس بين الضيوف؟',
-    price: 10,
-    oldPrice: 14,
-    img: '/img/case108/cover.jpg',
-    players: '2 – 6',
-    minutes: '120 – 180',
-    color: ['#07090d', '#f2c200'],
-    about: 'قضية قتل وسرقة في بيت تراثي. ناصر راكان، جامع مخطوطات معروف، عزم خمسة أشخاص عشان يكشف لهم عن مخطوطة نادرة. الساعة عشر وأربعين لقوه ميت في مكتبه، والدريشة مفتوحة، والمخطوطة مختفية.',
-    people: [
-      ['/img/case108/people/nasser.jpg', 'ناصر راكان', 'الضحية'],
-      ['/img/case108/people/mohammed.jpg', 'محمد ناصر', 'ابن الضحية'],
-      ['/img/case108/people/haya.jpg', 'هيا علي', 'أمينة المكتبة'],
-      ['/img/case108/people/sami.jpg', 'سامي محمد', 'مرمّم وخطّاط'],
-      ['/img/case108/people/waleed.jpg', 'وليد عبدالله', 'صاحب دار المزادات'],
-      ['/img/case108/people/jasim.jpg', 'جاسم حمود', 'الشريك القديم'],
-      ['/img/case108/people/anwar.jpg', 'أنور منصور', 'حارس البيت'],
-    ],
-  },
-  {
     id: '362-case', best: true,
     kind: 'physical',
     level: 'mid',
@@ -78,9 +33,9 @@ window.CATALOG = [
     ],
   },
   {
-    id: '519-case', isNew: true,
+    id: '519-case', isNew: true, best: true,
     kind: 'physical',
-    level: 'mid',
+    level: 'hard',
     name: 'القضية 519 · «الكوخ فوق الشجرة»',
     tagline: 'ياهل اختفى، ورسالة فدية بحروف مقصوصة… وكل الأدلة تأشر على واحد.',
     price: 10,
@@ -99,8 +54,7 @@ window.CATALOG = [
       ['/img/case519/people/karen.jpg', 'كارين هيل', 'الجارة'],
     ],
   },
-  { id: '744-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 744', tagline: 'قضية جديدة · قريباً', color: ['#141414', '#f5c400'] },
-  { id: '903-case', kind: 'physical', level: 'hard', soon: true, name: 'القضية 903', tagline: 'قضية جديدة · قريباً', color: ['#141414', '#f5c400'] },
+  { id: '903-case', kind: 'physical', level: 'easy', soon: true, name: 'القضية 903 · «رحلة الصديقات»', tagline: 'ست صديقات في مزرعة… ووحدة منهم ما صحت الصبح.', color: ['#141414', '#f5c400'] },
 ];
 // Bundles: a fallback for the store page; the live list comes from fzk_bundles.
 window.BUNDLES = [{ id: 'cases3', name: 'باقة 3 قضايا', pick: 3, price: 24, oldPrice: 32 }];
