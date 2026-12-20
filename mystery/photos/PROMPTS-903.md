@@ -6,7 +6,7 @@
 - ألوان الحجاب والملابس ما تكررت في أي قضية: الأبيض (غدير)، والكحلي المنقوش (نوف)، والرمادي (شيماء). والتي بدون حجاب: شعر كيرلي (لمى)، وقصير جداً (فرح)، وأشقر طويل (مريم).
 - كلهن ينظرن إلى الكاميرا.
 - أسلوب هذي القضية: **صور تحقيق** في المباحث صباح يوم الوفاة. المشتبه بهن الخمس مصوّرات تصوير جنائي من الأمام: وجه جاد بدون ابتسامة، وفلاش مباشر قوي يرمي ظل على الجدار، وجدار رمادي مخضر عليه خطوط طول باهتة بدون أرقام، وشكلهن تعبانات من ليلة بدون نوم وبنفس ملابس المزرعة. والضحية لمى صورة بطاقتها المدنية من الملف، بخلفية بيضاء.
-- الأماكن: شاليه مزرعة في الوفرة بالكويت، شتاء، صباح بارد.
+- الأماكن: بيت مزرعة في الوفرة بالكويت، شتاء، صباح بارد.
 
 ## الأشخاص
 
@@ -44,17 +44,17 @@ Photorealistic police booking photo taken in a criminal investigation station th
 
 ### c903-room4.jpg — الغرفة ٤ صباح السبت
 ```
-Photorealistic crime scene photo of a small simple bedroom in a Kuwaiti farm chalet in winter morning, single bed with a rumpled heavy blanket, a portable gas heater with a small gas cylinder standing about two meters from the bed, switched off, a framed painting of a camel in the desert hanging on the wall facing the bed, right above the heater, a small closed window with white curtains on the side wall, a small square metal ventilation grille high on the same wall, bedside table with a glass of water half empty and a phone, no person visible, cold grey daylight, police evidence marker number 1 on the floor, documentary forensic style, 35mm lens, no text, no watermark
+Photorealistic crime scene photo of a small simple bedroom in a Kuwaiti farm house in winter morning, single bed with a rumpled heavy blanket, a portable gas heater with a small gas cylinder standing about two meters from the bed, switched off, a framed painting of a camel in the desert hanging on the wall facing the bed, right above the heater, a small closed window with white curtains on the side wall, a small square metal ventilation grille high on the same wall, bedside table with a glass of water half empty and a phone, no person visible, cold grey daylight, police evidence marker number 1 on the floor, documentary forensic style, 35mm lens, no text, no watermark
 ```
 
 ### c903-room2.jpg — الغرفة ٢
 ```
-Photorealistic photo of a bedroom in a Kuwaiti farm chalet in winter morning, double bed with two extra thick blankets piled on it, unmade, a wall-mounted split air conditioner above the bed with a small red error code on its display, a framed painting of palm trees hanging on the wall, a suitcase on the floor, no person visible, cold grey daylight, documentary police photo style, 35mm lens, no text, no watermark
+Photorealistic photo of a bedroom in a Kuwaiti farm house in winter morning, double bed with two extra thick blankets piled on it, unmade, a wall-mounted split air conditioner above the bed with a small red error code on its display, a framed painting of palm trees hanging on the wall, a suitcase on the floor, no person visible, cold grey daylight, documentary police photo style, 35mm lens, no text, no watermark
 ```
 
 ### c903-wall.jpg — جدار الغرفة ٤ من الحوش
 ```
-Photorealistic forensic photo of the outer back wall of a beige Kuwaiti farm chalet, fine desert sand on the ground, a small square metal ventilation grille in the wall at head height with a white hand towel stuffed behind the grille, two thin cigarette butts on the sand below it, police evidence markers number 2 and 3, footprints in the sand, cold early morning winter light, documentary crime scene style, 35mm lens, no text, no watermark
+Photorealistic forensic photo of the outer back wall of a beige Kuwaiti farm house, fine desert sand on the ground, a small square metal ventilation grille in the wall at head height with a white hand towel stuffed behind the grille, two thin cigarette butts on the sand below it, police evidence markers number 2 and 3, footprints in the sand, cold early morning winter light, documentary crime scene style, 35mm lens, no text, no watermark
 ```
 
 ### c903-shabba.jpg — الشبّة وجلسة السهرة

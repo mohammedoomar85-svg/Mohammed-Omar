@@ -196,7 +196,7 @@ export function letter() {
     <div style="margin-top:4mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10mm;padding:8px 12px;font-family:Plex;font-size:12px">
-        ${['① رسالة المقدّم', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٦ صور', '④ محاضر الإفادات (٥)', '⑤ مخطط الشاليه', '⑥ قروب «دفعة ٢٠١٦»', '⑦ محادثات من هاتف لمى', '⑧ محضر التفتيش', '⑨ إيصال الدفاية', '⑩ صور المكان (٤)'].map((t) => `<div>☐ ${t}</div>`).join('')}
+        ${['① رسالة المقدّم', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٦ صور', '④ محاضر الإفادات (٥)', '⑤ مخطط المزرعة', '⑥ قروب «دفعة ٢٠١٦»', '⑦ محادثات من هاتف لمى', '⑧ محضر التفتيش', '⑨ إيصال الدفاية', '⑩ صور المكان (٤)'].map((t) => `<div>☐ ${t}</div>`).join('')}
       </div>
     </div>
     ${foot(1, 1)}
@@ -240,7 +240,7 @@ export function statements() {
 
 export function plan() {
   return page(`<div class="pad">
-    ${head('مخطط شاليه المزرعة', 'خ/٠١')}
+    ${head('مخطط المزرعة', 'خ/٠١')}
     <div style="height:192mm;display:flex;justify-content:center;border:1px solid #9fb3d1;background:#f7f9fc">${chaletPlan().replace('width="100%"', 'height="100%"')}</div>
     <div style="display:flex;gap:3mm 8mm;font-family:Plex;font-size:11.5px;margin-top:3mm;flex-wrap:wrap">
       <span>① موضع المتوفاة</span><span>② فتحة تهوية الغرفة ٤ (من جهة الحوش)</span><span>③ موضع عقبي السجائر</span><span>④ الباب الخلفي (قفل يدوي)</span>
@@ -277,7 +277,7 @@ export function chats() {
 export function search() {
   const X = S.SEARCH, C = X.clip;
   return page(`<div class="pad">
-    ${head('محضر تفتيش الشاليه والحوش والسيارات', 'ت/٠١')}
+    ${head('محضر تفتيش البيت والحوش والسيارات', 'ت/٠١')}
     <table class="fields" style="margin-top:3mm;font-size:13px">${X.rows.map(([k, v]) => `<tr><td class="k">${k}</td><td>${v}</td></tr>`).join('')}</table>
     <div class="sec">مرفق: القصاصة الموجودة في حقيبة فرح مطر</div>
     <div style="display:flex;justify-content:center;margin-top:2mm">
