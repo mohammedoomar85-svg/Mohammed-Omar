@@ -2,7 +2,8 @@
 
 احفظ كل صورة بالاسم المكتوب داخل `mystery/photos/` ثم شغّل `node mystery/build903.mjs`.
 - الأشخاص: نسبة 4:5 بالطول. الأماكن: 3:2 بالعرض. (Midjourney: `--ar 4:5 --style raw` أو `--ar 3:2 --style raw`)
-- ست صديقات كويتيات أعمارهن ٣١–٣٣، بملامح مختلفة تماماً عن شخصيات قضايا 107 و108 و362، ومختلفات عن بعض (لون البشرة، شكل الوجه، الحجاب أو بدونه، النظارة).
+- ست صديقات كويتيات أعمارهن ٣١–٣٣، بملامح مختلفة تماماً عن كل شخصيات القضايا الأخرى (107 و108 و362 و519 و744)، ومختلفات عن بعض.
+- ألوان الحجاب والملابس ما تكررت في أي قضية: الأبيض (غدير)، والكحلي المنقوش (نوف)، والرمادي (شيماء). والتي بدون حجاب: شعر كيرلي (لمى)، وقصير جداً (فرح)، وأشقر طويل (مريم).
 - أسلوب هذي القضية: صورة ملف مباحث، خلفية رمادية فاتحة وإضاءة فلاش مباشرة، كلهن ينظرن إلى الكاميرا.
 - الأماكن: شاليه مزرعة في الوفرة بالكويت، شتاء، صباح بارد.
 
@@ -10,32 +11,32 @@
 
 ### c903-lama.jpg — لمى خطيب (٣٢) الضحية
 ```
-Photorealistic portrait of a 32-year-old Kuwaiti woman, warm light-olive skin, soft round face, dimples, long wavy dark-brown hair loose past the shoulders, no hijab, light natural makeup, small gold hoop earrings, cream cable-knit sweater, gentle warm smile, head and shoulders, facing the camera, looking into the camera, plain light grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no text, no watermark
+Photorealistic portrait of a 32-year-old Kuwaiti woman, light olive skin, full round face with chubby cheeks, a small mole on the left cheek, big voluminous natural dark curly hair loose around the face, no hijab, soft coral lipstick, wide bright smile showing teeth, mustard-yellow ribbed turtleneck, no jewelry, head and shoulders, facing the camera, looking into the camera, plain light grey backdrop, soft flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no text, no watermark
 ```
 
 ### c903-ghadeer.jpg — غدير علي (٣٣) منظّمة الرحلة
 ```
-Photorealistic portrait of a 33-year-old Kuwaiti woman, university chemistry lecturer, fair skin, oval face with high cheekbones, sharp intelligent dark eyes, thin elegant eyebrows, neat black hijab wrapped tightly, thin rectangular black-framed glasses, minimal makeup, navy blazer over a white blouse, composed confident expression with a faint polite smile, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no text, no watermark
+Photorealistic portrait of a 33-year-old Kuwaiti woman, university chemistry lecturer, very fair pale skin, long narrow face, strong straight nose, thick natural unshaped eyebrows, light brown eyes, crisp pure white hijab wrapped neatly under the chin, no glasses, no makeup, charcoal-grey turtleneck with a small silver brooch, calm faint knowing smile, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no text, no watermark
 ```
 
 ### c903-farah.jpg — فرح مطر (٣٢) صديقة
 ```
-Photorealistic portrait of a 32-year-old Kuwaiti woman, freelance graphic designer, medium tan skin, slim face, large tired dark-brown eyes with faint dark circles, short chin-length straight black hair with a few strands behind the ear, no hijab, no makeup, small silver nose stud, oversized olive-green hoodie, serious worried expression, head and shoulders, facing the camera, looking into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
+Photorealistic portrait of a 32-year-old Kuwaiti woman, freelance graphic designer, olive skin, small pointed chin, wide-set black eyes, lips pressed tight, very short black pixie haircut, no hijab, no makeup, small silver nose stud, several small silver rings in one ear, oversized faded denim jacket over a black t-shirt, pale serious shaken expression, head and shoulders, facing the camera, looking into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
 ```
 
 ### c903-noof.jpg — نوف محمد (٣٢) صديقة
 ```
-Photorealistic portrait of a 32-year-old Kuwaiti woman, English teacher, deep brown skin, strong square jaw, full lips, bold defined eyebrows, beige chiffon shayla hijab loosely wrapped showing a little hair at the front, kohl-lined eyes, burgundy abaya with an open front over a black top, guarded tense expression, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
+Photorealistic portrait of a 32-year-old Kuwaiti woman, English teacher, deep brown skin, strong square jaw, full lips, bold dark eyebrows, heavy kohl-lined eyes, navy and white geometric printed hijab wrapped loosely, olive-green abaya over a white top, large gold-framed aviator glasses pushed up on the hijab, guarded tense expression, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
 ```
 
 ### c903-mariam.jpg — مريم يعقوب (٣١) صديقة
 ```
-Photorealistic portrait of a 31-year-old Kuwaiti woman, small online abaya shop owner, light skin with rosy cheeks, heart-shaped face, slightly upturned nose, light hazel eyes, dark-blonde highlighted hair in a low messy bun, no hijab, glossy lips, gold necklace, black abaya with gold embroidered cuffs, nervous uneasy expression, head and shoulders, facing the camera, looking into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
+Photorealistic portrait of a 31-year-old Kuwaiti woman, online abaya shop owner, light skin with rosy cheeks, heart-shaped face, slightly upturned nose, light hazel eyes, long straight hair dyed caramel-blonde with dark roots, no hijab, long false eyelashes, glossy pink lips, thin gold chain necklace, light lilac open abaya over a cream top, nervous uneasy expression biting her lower lip, head and shoulders, facing the camera, looking into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
 ```
 
 ### c903-shaima.jpg — شيماء جليل (٣٢) صديقة
 ```
-Photorealistic portrait of a 32-year-old Kuwaiti woman, hospital pharmacist, olive skin, long narrow face, calm almond-shaped eyes, round thin gold-framed glasses, light grey jersey hijab neatly pinned, no makeup, white pharmacist coat over a dusty-pink top, calm but uneasy expression, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no smile, no text, no watermark
+Photorealistic portrait of a 32-year-old Kuwaiti woman, hospital pharmacist, medium tan skin, small petite face, slightly crooked front teeth visible, narrow dark eyes behind rimless rectangular glasses, light grey jersey hijab neatly pinned, no makeup, white pharmacist coat over a dusty-pink top, uneasy forced polite smile, head and shoulders, facing the camera, looking straight into the camera, plain light grey police backdrop, direct flash light, 85mm lens, sharp focus, natural skin texture, Gulf Arab features, no text, no watermark
 ```
 
 ## الأماكن
