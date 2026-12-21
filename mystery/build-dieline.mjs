@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { fontCssPrint } from './lib/fonts.mjs';
 import { BOX, lidWrap, baseWrap } from './lib/box.mjs';
+import { tuckArt, tuckDieline, tuckArtWithLines } from './lib/tuckbox.mjs';
 import { mailerArt, mailerDieline, mailerArtWithLines } from './lib/mailer.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -107,10 +108,13 @@ mkdirSync(dir, { recursive: true });
 await render(join(dir, 'dieline-box-lid.pdf'), page(lid, lines(lid, { labels: true, title: 'BOX LID — WRAP DIELINE' })));
 await render(join(dir, 'dieline-box-base.pdf'), page(base, lines(base, { labels: true, title: 'BOX BASE — WRAP DIELINE' })));
 await render(join(dir, 'dieline-mailer-box.pdf'), mailerDieline());
+await render(join(dir, 'dieline-tuck-box.pdf'), tuckDieline());
 for (const id of ids) {
   const cfg = (await import(CASES[id])).coverCfg();
   cfg.CASE = { ...cfg.CASE, id };
   cfg.boxItems = [cfg.items[1].replace(/^(\S+ \S+)/, 'ملف القضية: $1'), cfg.items[2] + ' مع مشابك', 'ظرف مختوم فيه الحل', 'فيديو افتتاح القضية: امسحوا الرمز'];
+  await render(join(dir, `${id}-tuck-box-art.pdf`), tuckArt(cfg));
+  await render(join(dir, `${id}-tuck-box-art-with-dieline.pdf`), tuckArtWithLines(cfg));
   await render(join(dir, `${id}-mailer-box-art.pdf`), mailerArt(cfg));
   await render(join(dir, `${id}-mailer-box-art-with-dieline.pdf`), mailerArtWithLines(cfg));
   await render(join(dir, `${id}-box-lid-art-with-dieline.pdf`), overlay(lidWrap(cfg), lid));
