@@ -30,7 +30,7 @@ export const INNER = {
       lab: [LAB, 'تقرير الطب الشرعي', 'سجل اللعبة والسجلات', 'الإفادات الثانية'] } }),
   903: innerCovers({ CASE: C903,
     theme: { motif: 'embers', accent: '#e8742c', tint: 'rgba(90,35,10,.5)', wax: ['#b5481c', '#4f1a06'], filter: 'grayscale(.7) contrast(1.1) brightness(.4)' },
-    photos: { file: 'c903-lineup', lab: 'c903-lineup', solution: 'c903-lineup' }, pos: { file: '50% 65%', lab: '50% 70%', solution: '50% 60%' },
+    photos: { file: 'c903-lineup', lab: 'c903-shabba', solution: 'c903-room4' }, pos: { file: '50% 65%', lab: '50% 60%', solution: '50% 55%' },
     contents: { file: ['البلاغ ورسالة المقدّم', 'الصديقات وإفاداتهن', 'مخطط المزرعة والتفتيش', 'القروب والمحادثات والإيصال'],
       lab: [LAB, 'تقرير الطب الشرعي', 'معلومات الرسالة وسجل القفل', 'الإفادات الثانية'] } }),
 };
