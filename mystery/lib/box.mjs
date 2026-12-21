@@ -9,6 +9,8 @@ export const BOX = { W: 240, L: 330, D: 50, T: 15, B: 3, baseD: 48, gap: 4 };
 const bg = (key, pos = '50% 50%') => `background-image:url('${photoFile(key)}');background-size:cover;background-position:${pos}`;
 const tape = (text, top, rot, size = 20) => `<div style="position:absolute;left:-30mm;right:-30mm;top:${top};transform:rotate(${rot}deg);background:#f2c200;color:#111;font-family:Plex;font-weight:700;font-size:${size}px;letter-spacing:1px;white-space:nowrap;overflow:hidden;padding:6px 0;box-shadow:0 4px 14px rgba(0,0,0,.5);border-top:3px solid #111;border-bottom:3px solid #111;direction:rtl">${(text + '   ◆   ').repeat(14)}</div>`;
 const chip = (t) => `<span style="border:1.5px solid rgba(255,255,255,.55);padding:7px 16px;border-radius:30px;background:rgba(0,0,0,.35)">${t}</span>`;
+// Fizz & Play company logo (white/yellow on transparent), on the lid and the base.
+const logo = (wmm, css = '') => `<img src="${photoFile('brand-fizzplay')}" style="width:${wmm}mm;height:auto;display:block;${css}" alt="فز والعب">`;
 const abs = (x, y, w, h, css = '') => `position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm;${css}`;
 
 // The lid's top: the case's face (same look as the folder cover's front).
@@ -24,9 +26,10 @@ function lidTop(C, w, h) {
       <div style="font-family:Plex;font-weight:700;font-size:58px;color:#f2c200;margin-top:5mm;text-shadow:0 4px 20px rgba(0,0,0,.7)">«${C.CASE.title}»</div>
       <div style="font-family:Plex;font-size:22px;opacity:.9;margin-top:4mm">${C.CASE.tagline}</div>
     </div>
-    <div style="position:absolute;bottom:28mm;left:0;right:0;display:flex;justify-content:center;gap:4mm;font-family:Plex;font-size:17px;color:#fff">
+    <div style="position:absolute;bottom:47mm;left:0;right:0;display:flex;justify-content:center;gap:4mm;font-family:Plex;font-size:17px;color:#fff">
       ${chip('👥 ' + C.CASE.players)}${chip('⏱ ' + C.CASE.time)}${chip('العمر ' + C.CASE.age)}${C.difficulty ? chip('الصعوبة: ' + C.difficulty) : ''}</div>
-    <div style="position:absolute;bottom:14mm;left:0;right:0;text-align:center;font-family:Plex;font-size:14px;color:#fff;opacity:.75">ملف تحقيق جنائي — صُنع في الكويت</div>
+    <div style="position:absolute;bottom:37mm;left:0;right:0;text-align:center;font-family:Plex;font-size:14px;color:#fff;opacity:.75">ملف تحقيق جنائي — صُنع في الكويت</div>
+    <div style="position:absolute;bottom:9mm;left:0;right:0;display:flex;justify-content:center">${logo(62)}</div>
     <div style="position:absolute;top:12mm;right:12mm;transform:rotate(8deg);border:4px solid #e8483c;color:#e8483c;font-family:Plex;font-weight:700;font-size:30px;padding:2px 16px;opacity:.85">سرّي</div>`;
 }
 
@@ -75,7 +78,7 @@ function baseBottom(C, w, h) {
           <div style="font-family:Plex;font-size:13px;margin-top:2mm;color:#f2c200">فيديو الافتتاح</div>
         </div>
       </div>
-      <div style="margin-top:8mm;font-family:Plex;font-size:12px;opacity:.6;line-height:1.7">جميع الشخصيات والأحداث في هذه القضية خيالية، وأي تشابه مع أشخاص أو وقائع حقيقية محض صدفة. صُنع في الكويت.</div>
+      <div style="display:flex;align-items:center;gap:6mm;margin-top:7mm">${logo(38, 'flex:none')}<div style="font-family:Plex;font-size:12px;opacity:.6;line-height:1.7">جميع الشخصيات والأحداث في هذه القضية خيالية، وأي تشابه مع أشخاص أو وقائع حقيقية محض صدفة. صُنع في الكويت.</div></div>
     </div>`;
 }
 export const baseWrap = (C) => wrap(C, BOX.W - BOX.gap, BOX.L - BOX.gap, BOX.baseD, baseBottom(C, BOX.W - BOX.gap, BOX.L - BOX.gap));
