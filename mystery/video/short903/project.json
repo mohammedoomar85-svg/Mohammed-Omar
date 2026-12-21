@@ -1,0 +1,134 @@
+{
+ "name": "قيد التحقيق 903 — افتتاح قصير",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "bpm": 84,
+ "beatsPerBar": 4,
+ "beatOffset": 0,
+ "palette": {
+  "bg": "#07090d",
+  "ink": "#f2efe6",
+  "acc": "#f2c200",
+  "clay": "#b3261e",
+  "hi": "#ffd84d",
+  "mut": "#8a919c",
+  "onAcc": "#07090d",
+  "paper": "#efe9da",
+  "navy": "#14213d"
+ },
+ "fonts": {
+  "display": "Cairo",
+  "body": "IBM Plex Sans Arabic",
+  "num": "Inter"
+ },
+ "images": {
+  "lama": "assets/lama.jpg",
+  "ghadeer": "assets/ghadeer.jpg",
+  "farah": "assets/farah.jpg",
+  "noof": "assets/noof.jpg",
+  "mariam": "assets/mariam.jpg",
+  "shaima": "assets/shaima.jpg",
+  "room4": "assets/room4.jpg",
+  "room2": "assets/room2.jpg",
+  "wall": "assets/wall.jpg",
+  "shabba": "assets/shabba.jpg",
+  "selfie": "assets/selfie.jpg",
+  "lineup": "assets/lineup.jpg"
+ },
+ "post": {
+  "grain": 0.05,
+  "vignette": 0.3
+ },
+ "timing": {
+  "keepOriginal": true,
+  "snap": "none"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "file": "scenes/open.js",
+   "lines": [
+    "l1",
+    "l2"
+   ]
+  },
+  {
+   "id": "six",
+   "file": "scenes/six.js",
+   "lines": [
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "night",
+   "file": "scenes/night.js",
+   "lines": [
+    "l6"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "found",
+   "file": "scenes/found.js",
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "five",
+   "file": "scenes/five.js",
+   "lines": [
+    "l9",
+    "l10",
+    "l11"
+   ],
+   "transition": {
+    "type": "dip",
+    "dur": 0.5,
+    "color": "#000"
+   }
+  },
+  {
+   "id": "q",
+   "file": "scenes/q.js",
+   "lines": [
+    "l12",
+    "l13",
+    "l14"
+   ],
+   "transition": {
+    "type": "crossfade",
+    "dur": 0.5
+   }
+  },
+  {
+   "id": "end",
+   "file": "scenes/end.js",
+   "lines": [],
+   "duration": 4.5,
+   "transition": {
+    "type": "dip",
+    "dur": 0.6,
+    "color": "#000"
+   }
+  }
+ ]
+}
