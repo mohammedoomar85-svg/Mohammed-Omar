@@ -14,7 +14,7 @@ const logo = (wmm, css = '') => `<img src="${photoFile('brand-fizzplay')}" style
 const abs = (x, y, w, h, css = '') => `position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm;${css}`;
 
 // The lid's top: the case's face (same look as the folder cover's front).
-function lidTop(C, w, h) {
+export function lidTop(C, w, h) {
   return `<div style="position:absolute;inset:0;${bg(C.hero, C.heroPos)};filter:brightness(.55) saturate(.8)"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,13,.92) 0%,rgba(7,9,13,.55) 38%,rgba(7,9,13,.25) 60%,rgba(7,9,13,.95) 100%)"></div>
     ${tape('مسرح جريمة — ممنوع الاقتراب', `${h * 0.6}mm`, -6)}
@@ -35,7 +35,7 @@ function lidTop(C, w, h) {
 }
 
 // A wall: black with a strip of police tape and the case name, upright when the lid is closed.
-function wall(C, x, y, w, h, rot) {
+export function wall(C, x, y, w, h, rot) {
   const long = rot % 180 === 0, iw = long ? w : h, ih = long ? h : w;
   return `<div style="${abs(x, y, w, h, 'background:#0b0b0d;overflow:hidden')}">
     <div style="position:absolute;left:50%;top:50%;width:${iw}mm;height:${ih}mm;transform:translate(-50%,-50%) rotate(${rot}deg);display:flex;align-items:center;justify-content:center">
@@ -58,7 +58,7 @@ function wrap(C, W, L, D, face) {
 export const lidWrap = (C) => wrap(C, BOX.W, BOX.L, BOX.D, lidTop(C, BOX.W, BOX.L));
 
 // The base's underside: the story, the suspects, what's in the box, and the opening video.
-function baseBottom(C, w, h) {
+export function baseBottom(C, w, h) {
   const n = C.suspects.length, mw = n > 4 ? 33 : 38;
   const mug = (p) => `<div style="background:#f7f4ec;padding:4px 4px 0;box-shadow:0 6px 16px rgba(0,0,0,.5)"><div style="width:${mw}mm;height:${mw * 1.29}mm;${bg(p.photo, '50% 20%')}"></div><div style="font-family:Plex;font-weight:700;font-size:13px;color:#111;text-align:center;padding:3px 0 4px">${p.name}</div></div>`;
   return `<div style="position:absolute;inset:0;background:#0d1118"></div>
