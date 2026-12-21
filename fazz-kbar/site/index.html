@@ -21,6 +21,15 @@
 /* Top strip + header */
 .strip { background: #000; color: #d8d2c8; font-size: .85rem; text-align: center; padding: 6px 12px; border-bottom: 1px solid #1f1f1f; }
 .strip b { color: var(--accent); font-weight: 700; }
+/* moving top strip (ticker): the bundle offer + delivery; tap opens the bundle picker */
+.strip.ticker { padding: 0; overflow: hidden; text-align: start; cursor: pointer; direction: ltr; }
+.ticker-track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+.ticker-set { display: flex; flex: none; direction: rtl; }
+.ticker-set span { padding: 7px 26px; white-space: nowrap; }
+.ticker-set .hot { background: var(--accent); color: #0b0b0b; font-weight: 800; }
+.ticker-set .hot b { color: #b3261e; }
+@keyframes tick { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 .top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; height: 76px; }
 .top .logo { grid-column: 2; flex-direction: column; gap: 0; text-align: center; }
 .top .logo-img { width: 50px; }
@@ -208,7 +217,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 </head>
 <body>
 
-<div class="strip">توصيل داخل الكويت · <b>KNET</b> أو كاش عند الاستلام</div>
+<div class="strip ticker" id="ticker" role="button" tabindex="0" aria-label="عرض الباقة: 3 قضايا بـ 24 دينار"><div class="ticker-track"><div class="ticker-set"><span class="hot">🔥 عرض الباقة: 3 قضايا بـ <b>24 د.ك</b> بس</span><span>🕵️ قيد التحقيق: «رحلة الصديقات» · «ليلة الخطوبة» · «الكوخ فوق الشجرة»</span><span class="hot">🔥 اختر 3 قضايا بـ <b>24 دينار</b></span><span>🚚 توصيل داخل الكويت · <b>KNET</b> أو كاش عند الاستلام</span><span class="hot">🔥 عرض الباقة: 3 قضايا بـ <b>24 د.ك</b> بس</span><span>🕵️ قيد التحقيق: «رحلة الصديقات» · «ليلة الخطوبة» · «الكوخ فوق الشجرة»</span><span class="hot">🔥 اختر 3 قضايا بـ <b>24 دينار</b></span><span>🚚 توصيل داخل الكويت · <b>KNET</b> أو كاش عند الاستلام</span></div><div class="ticker-set" aria-hidden="true"><span class="hot">🔥 عرض الباقة: 3 قضايا بـ <b>24 د.ك</b> بس</span><span>🕵️ قيد التحقيق: «رحلة الصديقات» · «ليلة الخطوبة» · «الكوخ فوق الشجرة»</span><span class="hot">🔥 اختر 3 قضايا بـ <b>24 دينار</b></span><span>🚚 توصيل داخل الكويت · <b>KNET</b> أو كاش عند الاستلام</span><span class="hot">🔥 عرض الباقة: 3 قضايا بـ <b>24 د.ك</b> بس</span><span>🕵️ قيد التحقيق: «رحلة الصديقات» · «ليلة الخطوبة» · «الكوخ فوق الشجرة»</span><span class="hot">🔥 اختر 3 قضايا بـ <b>24 دينار</b></span><span>🚚 توصيل داخل الكويت · <b>KNET</b> أو كاش عند الاستلام</span></div></div></div>
 <header class="top">
   <div class="wrap">
     <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
@@ -434,6 +443,10 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     }).join('');
   }
   $('bundles').addEventListener('click', function (e) { var b = e.target.closest('[data-bundle]'); if (b) openPicker(b.dataset.bundle); });
+  // Top ticker: tap → the 3-case bundle picker (or scroll to the bundles if it isn't there).
+  function tickerGo() { var b = bundleById('cases3') || bundles[0]; if (b && b.pick <= digitalGames().length) openPicker(b.id); else if ($('bundles')) $('bundles').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  $('ticker').addEventListener('click', tickerGo);
+  $('ticker').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tickerGo(); } });
 
   // Bundle picker: choose exactly `pick` games that aren't already in the cart.
   var picking = null, chosen = [];
