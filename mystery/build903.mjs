@@ -17,7 +17,8 @@ mkdirSync(OUT, { recursive: true });
 const css = fontCssPrint(join(here, 'node_modules')) + readFileSync(join(here, 'lib', 'style.css'), 'utf8');
 const doc = (body) => `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
-export const E1 = [P.letter, P.report, P.people, P.statements, P.plan, P.group, P.chats, P.search, P.receipt, P.scenePhotos];
+// Scene photos are not in the file: the same 4 pictures come as 10×15 prints (P.scenePhotos kept for reference).
+export const E1 = [P.letter, P.report, P.people, P.statements, P.plan, P.group, P.chats, P.search, P.receipt];
 export const E2 = [P.lab, P.forensic, P.records, P.secondStatements];
 const parts = {
   'case903-0-start': P.videoQr() + P.rules(),

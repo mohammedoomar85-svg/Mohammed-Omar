@@ -135,6 +135,43 @@ const stPage = (key, st, ref, n, env, title = 'محضر إفادة') => {
   </div>`);
 };
 
+// Two statements on one A4 page (shorter print run): small portrait, tighter type, a rule between them.
+const stHalf = (key, st, ref) => {
+  const p = PEOPLE[key];
+  return `<div class="sthalf">
+    <div style="display:flex;gap:4mm;align-items:center;margin:0 0 2mm">
+      <div style="width:19mm;flex:none">${portrait(key, 19)}</div>
+      <table class="fields" style="flex:1;margin:0;font-size:12px">
+        <tr><td class="k">اسم المُفاد</td><td><b>${p.name}</b> — ${p.role} <span style="float:left;color:var(--muted);font-size:11px">المرجع: ${ref}</span></td></tr>
+        <tr><td class="k">الوقت والمكان</td><td>${st.when} — ${st.where}</td></tr>
+        <tr><td class="k">المحقق</td><td>${CASE.investigator}</td></tr>
+      </table>
+    </div>
+    <div class="qa qa-s">${st.qa.map(([q, a]) => `<div class="q"><span class="who">المحقق:</span><span>${q}</span></div><div class="a"><span class="who">${p.short}:</span><span>${a}</span></div>`).join('')}</div>
+    <div class="sig" style="margin-top:2px;align-items:baseline"><div>توقيع المُفاد: <span class="hand" style="font-size:15px;display:inline">${p.short}</span></div><div>توقيع المحقق: <span class="hand" style="font-size:15px;display:inline">المحقق</span></div></div>
+  </div>`;
+};
+const ST_CSS = `<style>
+  .qa-s { font-size: 12.2px; line-height: 1.55; }
+  .qa-s .q, .qa-s .a { grid-template-columns: 50px 1fr; gap: 6px; margin-bottom: 1px; }
+  .qa-s .q { font-size: 11.8px; margin-top: 3px; }
+  .sthalf .fields td { padding: 3px 8px; line-height: 1.45; }
+  .qa-s .who { font-size: 11px; padding-top: 2px; }
+  .sthalf + .sthalf { border-top: 1.5px dashed #b9b4a8; margin-top: 3mm; padding-top: 3mm; }
+</style>`;
+const stPages = (list, n, env, title) => {
+  const out = [];
+  for (let i = 0; i < list.length; i += 2) {
+    const two = list.slice(i, i + 2);
+    out.push(page(`${ST_CSS}<div class="pad">
+    ${head(title, two.map((x) => x[2]).join(' و '))}
+    <div style="flex:1;display:flex;flex-direction:column">${two.map(([k, st, ref]) => stHalf(k, st, ref)).join('')}</div>
+    ${foot(n, env)}
+  </div>`));
+  }
+  return out.join('');
+};
+
 const PHONE_CSS = `<style>
   .phone{background:#0b141a;border-radius:22px;border:7px solid #1f1f1f;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.25);font-family:Plex;display:flex;flex-direction:column}
   .ph-bar{display:flex;justify-content:space-between;color:#fff;font-size:10px;padding:5px 14px 2px;direction:ltr}
@@ -197,7 +234,7 @@ export function letter() {
     <div style="margin-top:4mm;border:1.5px solid var(--navy);background:#fff">
       <div class="sec" style="margin:0;display:block">محتويات الظرف ١</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 10mm;padding:8px 12px;font-family:Plex;font-size:12px">
-        ${['① رسالة المقدّم', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٦ صور', '④ محاضر الإفادات (٥)', '⑤ مخطط المزرعة', '⑥ قروب «دفعة ٢٠١٦»', '⑦ محادثات من هاتف لمى', '⑧ محضر التفتيش', '⑨ إيصال الدفاية', '⑩ صور المكان (٤)'].map((t) => `<div>☐ ${t}</div>`).join('')}
+        ${['① رسالة المقدّم', '② محضر البلاغ والمعاينة', '③ ملفات الأشخاص + ٦ صور', '④ محاضر الإفادات (٥)', '⑤ مخطط المزرعة', '⑥ قروب «دفعة ٢٠١٦»', '⑦ محادثات من هاتف لمى', '⑧ محضر التفتيش', '⑨ إيصال الدفاية', '⑩ صور المكان (٤ صور ١٠×١٥)'].map((t) => `<div>☐ ${t}</div>`).join('')}
       </div>
     </div>
     ${foot(1, 1)}
@@ -236,7 +273,7 @@ export function people() {
 }
 
 export function statements() {
-  return Object.entries(S.STATEMENTS).map(([key, st], i) => stPage(key, st, 'إ/٠' + ar(i + 1), 4, 1)).join('');
+  return stPages(Object.entries(S.STATEMENTS).map(([key, st], i) => [key, st, 'إ/٠' + ar(i + 1)]), 4, 1, 'محاضر الإفادات');
 }
 
 export function plan() {
@@ -296,7 +333,7 @@ export function search() {
 
 export function receipt() {
   const R = S.RECEIPT;
-  return page(`<div class="pad kraftbg">
+  return page(`<div class="pad">
     ${head('إيصالان من مطبخ المزرعة', 'ت/٠٢')}
     <p style="font-size:13.5px;margin-top:2mm">إيصال الدفاية وكتيّبها في كرتونتها الفارغة في مخزن المطبخ، وإيصال الحجز في درج المطبخ مع المفاتيح.</p>
     <div style="width:120mm;margin:2mm auto 4mm;background:#fff;border:1px solid #bbb;box-shadow:0 6px 16px rgba(0,0,0,.15);padding:4mm 6mm;transform:rotate(.8deg)">
@@ -318,7 +355,7 @@ export function receipt() {
       </div>
     </div>
     ${foot(9, 1)}
-  </div>`, 'kraftbg');
+  </div>`);
 }
 
 export function scenePhotos() {
@@ -393,7 +430,7 @@ export function records() {
 }
 
 export function secondStatements() {
-  return Object.entries(S.SECOND).map(([key, st], i) => stPage(key, st, 'إ/١' + ar(i), 14, 2, 'محضر إفادة ثانية')).join('');
+  return stPages(Object.entries(S.SECOND).map(([key, st], i) => [key, st, 'إ/١' + ar(i)]), 14, 2, 'محاضر الإفادات الثانية');
 }
 
 // ---------- envelope 3 ----------
