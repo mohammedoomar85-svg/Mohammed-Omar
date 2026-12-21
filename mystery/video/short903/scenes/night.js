@@ -11,5 +11,5 @@ MOTION.scene({ id: 'night',
     const g2 = X.createLinearGradient(0, 0, 0, 700); g2.addColorStop(0, 'rgba(0,0,0,.85)'); g2.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = g2; X.fillRect(0, 0, 1080, 700);
     Q.rise(ctx, X, t, ['وبعد', 'السهر'], [w('l6', 0), w('l6', 1)], 540, 300, { size: 120, accent: [1] });
     Q.rise(ctx, X, t, ['والضحك'], [w('l6', 2)], 540, 460, { size: 110 });
-    Q.rise(ctx, X, t, ['وسوالف', 'الجامعة'], [w('l6', 3), w('l6', 4)], 540, 610, { size: 90, family: 'body', weight: 700, accent: [1] });
+    Q.rise(ctx, X, t, ['وسوالف', 'أيام', 'الجامعة'], [w('l6', 3), w('l6', 4), w('l6', 5)], 540, 610, { size: 90, family: 'body', weight: 700, accent: [2] });
   } });
