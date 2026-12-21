@@ -165,7 +165,8 @@ const phone = (c, clock = '22:58') => `
 
 const GROUP_CSS = `<style>
   .gname{font-size:10.5px;font-weight:700;margin-bottom:1px}
-  .bub .pic{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:6px;margin:2px 0}
+  .bub .pic{width:210px;aspect-ratio:16/10;overflow:hidden;border-radius:6px;margin:2px 0}
+  .bub .pic img,.bub .pic svg{display:block;width:100%;height:100%;object-fit:cover}
   .sysd{align-self:center;background:#182229;color:#8696a0;font-size:10px;padding:2px 10px;border-radius:6px}
 </style>`;
 const GCOL = { 'غدير': '#f2a35b', 'فرح': '#7fd1a8', 'نوف': '#d58ee8', 'مريم': '#6ec3f4', 'شيماء': '#f28b9b' };
