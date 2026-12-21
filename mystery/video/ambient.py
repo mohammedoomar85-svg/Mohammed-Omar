@@ -1,6 +1,6 @@
 # Quiet, mysterious music bed for the how-to-play video (no sound effects).
 # A slow D-minor drone with soft, sparse bell notes and a long reverb. Deterministic (fixed seed).
-# Usage: python3 ambient.py <seconds> <out.wav>
+# Usage: python3 ambient.py <seconds> <out.wav> [noair]   (noair: leave out the wind/air noise layer)
 import sys, wave
 import numpy as np
 from scipy import signal
@@ -47,7 +47,7 @@ while tb < dur - 3:
 air = lp(signal.sosfilt(signal.butter(2, [200, 1500], 'band', fs=SR, output='sos'), rng.standard_normal(n)), 1200)
 air *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.03 * t + 1)
 
-mix = drone / np.max(np.abs(drone)) * 0.55 + bells / np.max(np.abs(bells)) * 0.28 + air / np.max(np.abs(air)) * 0.06
+mix = drone / np.max(np.abs(drone)) * 0.55 + bells / np.max(np.abs(bells)) * 0.28 + air / np.max(np.abs(air)) * (0 if 'noair' in sys.argv[3:] else 0.06)
 
 # Simple stereo reverb: two decaying noise impulse responses.
 def ir(seed):
