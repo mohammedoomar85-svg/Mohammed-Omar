@@ -5,8 +5,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { fontCssPrint } from './lib/fonts.mjs';
-import { lidWrap, baseWrap, folderFront, c5 } from './lib/box.mjs';
-import { INNER } from './inner-covers.mjs';
+import { lidWrap, baseWrap, folderFront, c5, c5Mono } from './lib/box.mjs';
+import { INNER, INNER_CFG } from './inner-covers.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -34,8 +34,11 @@ for (const [id, mod] of Object.entries(CASES)) {
   await render(join(dir, `${id}-1-غطاء-البوكس.pdf`), lidWrap(cfg));
   await render(join(dir, `${id}-2-قاعدة-البوكس.pdf`), baseWrap(cfg));
   await render(join(dir, `${id}-3-الملف-حبر-أحمر.pdf`), folderFront(cfg));
-  await render(join(dir, `${id}-4-ظرف-الحل-A5.pdf`), c5(INNER[id].solution));
-  await render(join(dir, `${id}-5-ظرف-المختبر-A5.pdf`), c5(INNER[id].lab));
+  // One-ink envelopes for print (red on kraft); the full-colour ones are kept as -ملون.
+  await render(join(dir, `${id}-4-ظرف-الحل-A5.pdf`), c5Mono(cfg, 'solution'));
+  await render(join(dir, `${id}-5-ظرف-المختبر-A5.pdf`), c5Mono(cfg, 'lab', INNER_CFG[id].contents.lab));
+  await render(join(dir, `${id}-4-ظرف-الحل-A5-ملون.pdf`), c5(INNER[id].solution));
+  await render(join(dir, `${id}-5-ظرف-المختبر-A5-ملون.pdf`), c5(INNER[id].lab));
   await render(join(dir, '_folder-preview.pdf'), folderFront(cfg, { preview: true }));
 }
 rmSync(tmp, { force: true });
