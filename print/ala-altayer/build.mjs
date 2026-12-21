@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const fonts = pathToFileURL(join(here, '../../app/assets/fonts')).href;
 const logoWhite = 'data:image/png;base64,' + readFileSync(join(here, '../../brand/out/logo-ar-white.png')).toString('base64');
 
-const C = { ink: '#16161A', muted: '#5E6070', bg: '#FFFBF2', sun: '#FFC23D', coral: '#F2604F', sea: '#0A7F96', line: '#E9DFC9' };
+const C = { plum: '#7B5CC9', pink: '#E25C9A', ink: '#16161A', muted: '#5E6070', bg: '#FFFBF2', sun: '#FFC23D', coral: '#F2604F', sea: '#0A7F96', line: '#E9DFC9' };
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/\d/g, (d) => AR[d]);
 
@@ -52,6 +52,26 @@ const CATS = [
   ['أشياء بالسوق', 'قماش'], ['أثاث', 'كنبة'], ['أدوات وعدّة', 'مفك'], ['أفعال', 'ركض'],
   ['صفات حلوة', 'كريم'], ['أشياء بالثلاجة', 'لبن'], ['أشياء فيها عجلات', 'عربانة'], ['أشياء مدوّرة', 'كورة'],
   ['أشياء لونها أبيض', 'ثلج'], ['أشياء تنسمع', 'جرس'], ['مسلسلات وأفلام', 'درب الزلق'], ['أشياء بالحديقة', 'مرجيحة'],
+];
+
+
+// The girls' edition swaps in this category deck; the play deck is shared.
+const CATS_GIRLS = [
+  ['أدوات مكياج', 'روج'], ['عطور وبخور', 'دهن عود'], ['أشياء بشنطة اليد', 'مراية'], ['أكسسوارات', 'خاتم'],
+  ['أنواع الأحذية', 'كعب'], ['ملابس', 'عباية'], ['أقمشة', 'شيفون'], ['ألوان', 'موف'],
+  ['تسريحات وشعر', 'ويفي'], ['العناية بالبشرة', 'ماسك'], ['أشياء بالصالون', 'سشوار'], ['أشياء تنحط بالشعر', 'بكلة'],
+  ['أشياء بالعرس', 'زفة'], ['أشياء بالملكة', 'دبلة'], ['أشياء ليلة الحنا', 'نقش'], ['أشياء بالحفلة', 'كيكة'],
+  ['أشياء بغرفة البنات', 'تسريحة'], ['أشياء بالكوفي', 'لاتيه'], ['مشروبات', 'موهيتو'], ['حلويات', 'تشيز كيك'],
+  ['أكلات شعبية', 'هريس'], ['بهارات', 'زعفران'], ['ماركات عالمية', 'شانيل'], ['ماركات عطور', 'ديور'],
+  ['ممثلات خليجيات', ''], ['مطربات', ''], ['مسلسلات وأفلام', ''], ['تطبيقات ومواقع', 'إنستقرام'],
+  ['أسماء بنات', 'نورة'], ['أسماء أولاد', 'فهد'], ['أشياء بالمول', 'سلم كهربائي'], ['أشياء تنشرى أونلاين', 'فستان'],
+  ['أشياء بالسفر', 'شنطة'], ['دول تسافرين لها', 'تركيا'], ['مدن سياحية', 'باريس'], ['أشياء بالبحر', 'محار'],
+  ['أشياء بالكشتة', 'خيمة'], ['أشياء برمضان', 'فانوس'], ['أشياء بالعيد', 'عيدية'], ['هدايا', 'ورد'],
+  ['ورود ونباتات', 'جوري'], ['حيوانات أليفة', 'قطو'], ['فواكه', 'فراولة'], ['أشياء بالمطبخ', 'قدر'],
+  ['أشياء بالجامعة', 'محاضرة'], ['تخصصات جامعية', 'طب'], ['مهن', 'مهندسة'], ['رياضات', 'يوغا'],
+  ['أشياء بالنادي الرياضي', 'دمبل'], ['أشياء تسوينها بالويكند', 'طلعة'], ['كلمات تقولها الأم', 'يمه'], ['أشياء تخليك تبكين', 'بصل'],
+  ['صفات حلوة', 'حنونة'], ['صفات مزعجة', 'غيورة'], ['أفعال', 'رقص'], ['أشياء لونها وردي', 'بالون'],
+  ['أشياء تلمع', 'ذهب'], ['أشياء ناعمة', 'حرير'], ['أشياء غالية', 'ألماس'], ['أجهزة كهربائية', 'مكواة'],
 ];
 
 // ---------- card faces ----------
@@ -109,8 +129,9 @@ function refCard() {
   </div>`;
 }
 
+let CAT_COLS = [C.coral, C.sea, C.sun];
 function catCard([cat, ex], i) {
-  const col = [C.coral, C.sea, C.sun][i % 3];
+  const col = CAT_COLS[i % 3];
   return `<div class="card cat" style="--c:${col}">
     <div class="band"><span>السالفة</span>${shapes}</div>
     <h2>${cat}</h2>
@@ -133,10 +154,11 @@ const backPlay = () => `<div class="card back-play">
   <div class="sub">كرت لعب</div>
   <img src="${logoWhite}" alt="فز و العب">
 </div>`;
-const backCat = () => `<div class="card back-cat">
-  <div class="q">؟</div>
+let ED = '', BACK_CAT = C.sun, BACK_Q = C.coral;
+const backCat = () => `<div class="card back-cat" style="background:${BACK_CAT}">
+  <div class="q" style="color:${BACK_Q}">؟</div>
   <div class="title">السالفة</div>
-  <div class="sub">على الطاير · كرت فئة</div>
+  <div class="sub">على الطاير${ED ? ' · ' + ED : ''} · كرت فئة</div>
 </div>`;
 
 // ---------- assemble ----------
@@ -146,7 +168,6 @@ const play = [
   ...ACTIONS.flatMap((a) => Array.from({ length: a[3] }, () => actionCard(a))),
   ...Array.from({ length: 4 }, refCard),
 ];
-const cats = [...CATS.map(catCard), ...Array.from({ length: 3 }, blankCat)];
 
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 const sheet = (cards, label) => `<section class="sheet"><div class="grid">${cards.join('')}</div><div class="label">${label}</div></section>`;
@@ -154,10 +175,10 @@ const sheet = (cards, label) => `<section class="sheet"><div class="grid">${card
 const countLetters = LETTERS.length + GOLDEN.length;
 const countActions = ACTIONS.reduce((s, a) => s + a[3], 0);
 
-const rules = `<section class="sheet rules">
+const rulesPage = (cats, CATS) => `<section class="sheet rules">
   <header>
     <div>
-      <h1>على الطاير</h1>
+      <h1>على الطاير${ED ? ` <span class="ed">${ED}</span>` : ''}</h1>
       <p class="lead">لعبة كلمات سريعة: عندك حرف، وعندك سالفة، وعندك عشر ثواني. أول واحد يخلّص كروته يفوز.</p>
     </div>
     <div class="facts"><b>${ar('2–8')}</b> لاعبين<br><b>${ar('16')}+</b> سنة<br><b>${ar('15–20')}</b> دقيقة</div>
@@ -225,13 +246,16 @@ const rules = `<section class="sheet rules">
   </footer>
 </section>`;
 
-const pages = [
-  rules,
+const buildPages = (CATS) => {
+  const cats = [...CATS.map(catCard), ...Array.from({ length: 3 }, blankCat)];
+  return [
+  rulesPage(cats, CATS),
   ...chunk(play, 9).map((c, i, a) => sheet(c, `كروت اللعب · صفحة ${ar(i + 1)} من ${ar(a.length)}`)),
   ...chunk(cats, 9).map((c, i, a) => sheet(c, `كروت السالفة · صفحة ${ar(i + 1)} من ${ar(a.length)}`)),
   sheet(Array.from({ length: 9 }, backPlay), 'ظهر كروت اللعب · اطبعوها ١١ مرة على ظهر صفحات كروت اللعب'),
   sheet(Array.from({ length: 9 }, backCat), 'ظهر كروت السالفة · اطبعوها ٧ مرات على ظهر صفحات السالفة'),
-];
+  ];
+};
 
 const css = `
 @font-face { font-family: 'Baloo'; src: url('${fonts}/BalooBhaijaan2_800ExtraBold.ttf'); font-weight: 800; }
@@ -304,6 +328,7 @@ h1, h2, h3 { font-family: 'Baloo', 'Tajawal', sans-serif; margin: 0; line-height
 .rules { padding: 13mm 14mm; font-size: 11pt; line-height: 1.5; }
 .rules header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; border-bottom: 1mm solid ${C.ink}; padding-bottom: 4mm; margin-bottom: 4mm; }
 .rules h1 { font-size: 34pt; font-weight: 800; }
+.rules h1 .ed { font-size: 18pt; color: #fff; background: ${C.plum}; border-radius: 99px; padding: 0 4mm; vertical-align: middle; }
 .rules .lead { margin: 1mm 0 0; font-size: 11.5pt; max-width: 115mm; }
 .rules .facts { font-size: 9.5pt; text-align: left; white-space: nowrap; }
 .rules .facts b { font-family: 'Baloo'; font-size: 12pt; color: ${C.coral}; }
@@ -319,22 +344,30 @@ h1, h2, h3 { font-family: 'Baloo', 'Tajawal', sans-serif; margin: 0; line-height
 .rules footer { position: absolute; bottom: 10mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; gap: 8mm; font-size: 8pt; color: ${C.muted}; border-top: 0.3mm solid ${C.line}; padding-top: 2mm; }
 `;
 
-const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>على الطاير · ملف الطباعة</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
-const htmlPath = join(here, 'ala-altayer-print.html');
-writeFileSync(htmlPath, html);
+const EDITIONS = [
+  { file: 'ala-altayer-print', ed: '', cats: CATS, cols: [C.coral, C.sea, C.sun], back: C.sun, q: C.coral },
+  { file: 'ala-altayer-banat-print', ed: 'نسخة البنات', cats: CATS_GIRLS, cols: [C.pink, C.plum, C.sea], back: C.pink, q: '#fff' },
+];
 
 // Render to PDF with the pre-installed Chromium.
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.goto(pathToFileURL(htmlPath).href);
-await page.waitForTimeout(800);
-await page.pdf({ path: join(here, 'ala-altayer-print.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
-if (process.argv.includes('--shots')) {
-  await page.setViewportSize({ width: 794, height: 1123 });
-  const secs = await page.$$('section.sheet');
-  for (const i of [0, 1, 8, 10, 12, 19, 20]) if (secs[i]) await secs[i].screenshot({ path: join(here, `shot-${i}.png`) });
+for (const e of EDITIONS) {
+  ED = e.ed; CAT_COLS = e.cols; BACK_CAT = e.back; BACK_Q = e.q;
+  const pages = buildPages(e.cats);
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>على الطاير${ED ? ' · ' + ED : ''} · ملف الطباعة</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
+  const htmlPath = join(here, `${e.file}.html`);
+  writeFileSync(htmlPath, html);
+  await page.goto(pathToFileURL(htmlPath).href);
+  await page.waitForTimeout(800);
+  await page.pdf({ path: join(here, `${e.file}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  if (process.argv.includes('--shots')) {
+    await page.setViewportSize({ width: 794, height: 1123 });
+    const secs = await page.$$('section.sheet');
+    for (const i of [0, 12, 20]) if (secs[i]) await secs[i].screenshot({ path: join(here, `shot-${e.file}-${i}.png`) });
+  }
+  console.log(`Built ${pages.length} pages: ${play.length} play cards, ${e.cats.length + 3} category cards → print/ala-altayer/${e.file}.pdf`);
 }
 await browser.close();
-console.log(`Built ${pages.length} pages: ${play.length} play cards, ${cats.length} category cards → print/ala-altayer/ala-altayer-print.pdf`);
