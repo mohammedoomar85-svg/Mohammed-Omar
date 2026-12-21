@@ -26,10 +26,11 @@ function lidTop(C, w, h) {
       <div style="font-family:Plex;font-weight:700;font-size:58px;color:#f2c200;margin-top:5mm;text-shadow:0 4px 20px rgba(0,0,0,.7)">«${C.CASE.title}»</div>
       <div style="font-family:Plex;font-size:22px;opacity:.9;margin-top:4mm">${C.CASE.tagline}</div>
     </div>
-    <div style="position:absolute;bottom:47mm;left:0;right:0;display:flex;justify-content:center;gap:4mm;font-family:Plex;font-size:17px;color:#fff">
+    <div style="position:absolute;bottom:66mm;left:0;right:0;display:flex;justify-content:center;gap:4mm;font-family:Plex;font-size:17px;color:#fff">
       ${chip('👥 ' + C.CASE.players)}${chip('⏱ ' + C.CASE.time)}${chip('العمر ' + C.CASE.age)}${C.difficulty ? chip('الصعوبة: ' + C.difficulty) : ''}</div>
-    <div style="position:absolute;bottom:37mm;left:0;right:0;text-align:center;font-family:Plex;font-size:14px;color:#fff;opacity:.75">ملف تحقيق جنائي — صُنع في الكويت</div>
-    <div style="position:absolute;bottom:9mm;left:0;right:0;display:flex;justify-content:center">${logo(62)}</div>
+    <div style="position:absolute;bottom:57mm;left:0;right:0;text-align:center;font-family:Plex;font-size:14px;color:#fff;opacity:.75">ملف تحقيق جنائي من شركة فز و العب — صُنع في الكويت</div>
+    <div style="position:absolute;bottom:50mm;left:50%;width:70mm;margin-left:-35mm;height:0;border-top:1px solid rgba(242,194,0,.45)"></div>
+    <div style="position:absolute;bottom:10mm;left:0;right:0;display:flex;justify-content:center">${logo(92, 'filter:drop-shadow(0 3px 10px rgba(0,0,0,.8))')}</div>
     <div style="position:absolute;top:12mm;right:12mm;transform:rotate(8deg);border:4px solid #e8483c;color:#e8483c;font-family:Plex;font-weight:700;font-size:30px;padding:2px 16px;opacity:.85">سرّي</div>`;
 }
 
@@ -78,7 +79,7 @@ function baseBottom(C, w, h) {
           <div style="font-family:Plex;font-size:13px;margin-top:2mm;color:#f2c200">فيديو الافتتاح</div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6mm;margin-top:7mm">${logo(38, 'flex:none')}<div style="font-family:Plex;font-size:12px;opacity:.6;line-height:1.7">جميع الشخصيات والأحداث في هذه القضية خيالية، وأي تشابه مع أشخاص أو وقائع حقيقية محض صدفة. صُنع في الكويت.</div></div>
+      <div style="display:flex;align-items:center;gap:6mm;margin-top:7mm">${logo(56, 'flex:none')}<div style="font-family:Plex;font-size:12px;opacity:.6;line-height:1.7">جميع الشخصيات والأحداث في هذه القضية خيالية، وأي تشابه مع أشخاص أو وقائع حقيقية محض صدفة. صُنع في الكويت — شركة فز و العب.</div></div>
     </div>`;
 }
 export const baseWrap = (C) => wrap(C, BOX.W - BOX.gap, BOX.L - BOX.gap, BOX.baseD, baseBottom(C, BOX.W - BOX.gap, BOX.L - BOX.gap));
