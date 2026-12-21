@@ -50,7 +50,27 @@ window.CATALOG = [
       ['/img/case519/people/karen.jpg', 'كارين هيل', 'الجارة'],
     ],
   },
-  { id: '903-case', kind: 'physical', soon: true, name: 'القضية 903 · «رحلة الصديقات»', tagline: 'ست صديقات في مزرعة… ووحدة منهم ما صحت الصبح.', color: ['#141414', '#f5c400'] },
+  {
+    id: '903-case', isNew: true, best: true,
+    kind: 'physical',
+    name: 'القضية 903 · «رحلة الصديقات»',
+    tagline: 'ست صديقات في مزرعة… ووحدة منهم ما صحت الصبح.',
+    price: 10,
+    oldPrice: 14,
+    img: '/img/case903/cover.jpg',
+    players: '2 – 6',
+    minutes: '120 – 180',
+    color: ['#1c2330', '#f2c200'],
+    about: 'ست صديقات من دفعة 2016 اجتمعوا بعد عشر سنين في مزرعة بالوفرة. سهروا عند الشبّة وتذكروا أيام الجامعة، وفي الصبح لقوا لمى ميتة في فراشها. الكل يقول ماتت وهي نايمة، بس الخمس اللي معاها ما قالوا الحقيقة كاملة.',
+    people: [
+      ['/img/case903/people/lama.jpg', 'لمى خطيب', 'الضحية'],
+      ['/img/case903/people/ghadeer.jpg', 'غدير علي', 'منظّمة الرحلة'],
+      ['/img/case903/people/farah.jpg', 'فرح مطر', 'صديقة'],
+      ['/img/case903/people/noof.jpg', 'نوف محمد', 'صديقة'],
+      ['/img/case903/people/mariam.jpg', 'مريم يعقوب', 'صديقة'],
+      ['/img/case903/people/shaima.jpg', 'شيماء جليل', 'صديقة'],
+    ],
+  },
 ];
 // Bundles: a fallback for the store page; the live list comes from fzk_bundles.
 window.BUNDLES = [{ id: 'cases3', name: 'باقة 3 قضايا', pick: 3, price: 24, oldPrice: 32 }];
