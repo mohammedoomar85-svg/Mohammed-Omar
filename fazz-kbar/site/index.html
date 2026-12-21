@@ -31,10 +31,17 @@
 @keyframes tick { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 .top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; height: 76px; }
-.top .logo { grid-column: 2; flex-direction: column; gap: 0; text-align: center; }
-.top .logo-img { width: 50px; }
-.top .logo b { font-size: .95rem; line-height: 1.2; color: var(--accent); }
+.top .logo { grid-column: 2; flex-direction: row; gap: 10px; text-align: center; align-items: center; }
+.top .logo-img { width: 46px; }
+.top .logo-txt { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.top .logo b { font-size: 1.05rem; line-height: 1.1; color: var(--accent); }
 .top .logo small { display: none; }
+.top-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 6px; }
+.top-end .fp-side { display: block; line-height: 0; }
+.top-end .fp-side img { width: 104px; height: auto; display: block; }
+@media (max-width: 720px) { .top-end .fp-side img { width: 72px; } .top .logo-img { width: 38px; } .top .logo { gap: 7px; } }
+.fp-foot { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fp-foot img { width: 96px; height: auto; }
 .top .nav { grid-column: 1; grid-row: 1; margin: 0; justify-self: start; }
 .top .nav a { color: #e9e3d8; font-size: .95rem; }
 .top .nav a:hover { background: #1d1d1d; color: var(--accent); }
@@ -58,7 +65,7 @@
 .ban p { margin: 0; color: #d9d2c6; }
 .ban .btn-main { border-radius: 999px; padding-inline: 26px; }
 .ban-art { position: relative; height: 100%; min-height: 260px; }
-.ban-art img { position: absolute; bottom: 64px; width: 29%; aspect-ratio: 1400 / 2027; object-fit: cover; border-radius: 6px; box-shadow: 0 18px 34px rgba(0,0,0,.7); }
+.ban-art img { position: absolute; bottom: 64px; width: 29%; aspect-ratio: 1400 / 1925; object-fit: cover; border-radius: 6px; box-shadow: 0 18px 34px rgba(0,0,0,.7); }
 .ban-art img:nth-child(1) { inset-inline-end: 8%; transform: rotate(-7deg); z-index: 1; }
 .ban-art img:nth-child(2) { inset-inline-end: 33%; bottom: 74px; z-index: 3; width: 33%; }
 .ban-art img:nth-child(3) { inset-inline-end: 60%; transform: rotate(7deg); z-index: 2; }
@@ -106,7 +113,7 @@ section.block { padding-block: 28px; scroll-margin-top: 72px; }
 .soon-t { color: #fff; opacity: .7; font-weight: 700; }
 .cover { aspect-ratio: 4 / 3; position: relative; display: grid; place-items: center; overflow: hidden; }
 .cover img, .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.prod .cover { aspect-ratio: 1400 / 2027; background: linear-gradient(180deg, #2b2b2b, #111) !important; }
+.prod .cover { aspect-ratio: 1400 / 1925; background: linear-gradient(180deg, #2b2b2b, #111) !important; }
 .new-tag { position: absolute; bottom: 14px; inset-inline-end: 0; background: #f5c400; color: #0b0b0b; font-weight: 800; padding: 4px 14px; font-size: .9rem; z-index: 2; }
 .prod .body { padding: 12px 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
 .prod h3 { font-size: 1.06rem; color: #fff; font-weight: 800; line-height: 1.4; }
@@ -141,7 +148,7 @@ section.block { padding-block: 28px; scroll-margin-top: 72px; }
 .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .pick { position: relative; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; background: var(--card); text-align: start; padding: 0; }
 .pick .cover { aspect-ratio: 4 / 3; }
-.cover.tall { aspect-ratio: 1400 / 2027; }
+.cover.tall { aspect-ratio: 1400 / 1925; }
 .pick .cover.tall { aspect-ratio: 4 / 3; }
 .pick b { display: block; padding: 8px 10px; font-size: .95rem; }
 .pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -231,12 +238,15 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
     </nav>
     <a class="logo" href="/" aria-label="قيد التحقيق، الصفحة الرئيسية">
       <img class="logo-img" src="/img/brand/logo.svg" alt="" width="50" height="50">
-      <span><b>قيد التحقيق</b><small>لعبة تحقيق جنائي</small></span>
+      <span class="logo-txt"><b>قيد التحقيق</b><small>لعبة تحقيق جنائي</small></span>
     </a>
+    <div class="top-end">
+    <a class="fp-side" href="/" aria-label="فز و العب"><img src="/img/brand/fizzplay.png" alt="فز و العب" width="110" height="46"></a>
     <button class="icon-btn cart-btn" id="open-cart" type="button" aria-label="السلة">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
       <span class="badge" id="cart-count" hidden>0</span>
     </button>
+    </div>
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="القائمة">
     <a href="#games">القضايا</a><a href="#packs">البكجات</a><a href="#how">شلون تنلعب</a><a href="/order/">طلباتي</a><a href="#faq">الأسئلة</a>
@@ -312,7 +322,7 @@ dialog::backdrop { background: rgba(10, 20, 30, .55); }
 
 <footer class="foot">
   <div class="wrap">
-    <span>© <span class="num" id="yr"></span> قيد التحقيق · الكويت</span>
+    <span class="fp-foot"><img src="/img/brand/fizzplay.png" alt="فز و العب" width="110" height="46"><span>© <span class="num" id="yr"></span> قيد التحقيق من شركة فز و العب · الكويت</span></span>
     <span><a id="wa-foot" target="_blank" rel="noopener">تواصل معنا على الواتساب</a></span>
   </div>
 </footer>
