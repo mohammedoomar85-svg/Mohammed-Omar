@@ -124,9 +124,11 @@ export function c5(sectionHtml) {
 // kind: 'lab' (envelope 2) or 'solution' (envelope 3). 168×235 mm = C5 162×229 + 3 mm bleed.
 export function c5Mono(C, kind, contents = []) {
   const ink = '#b3261e', w = 168, h = 235;
-  const lab = kind === 'lab';
-  const no = lab ? '٢' : '٣', title = lab ? 'نتائج المختبر' : 'الحل';
-  const rule = lab ? 'لا يُفتح إلا بعد أن تتفقوا على دليل واحد وترسلوه إلى المختبر.' : 'لا يُفتح إلا بعد أن تعلنوا اتهامكم: مَن، وكيف، ولماذا؟';
+  // kind: 'file' (envelope 1, the case file: opened first), 'lab' (envelope 2) or 'solution' (envelope 3).
+  const lab = kind === 'lab', file = kind === 'file';
+  const no = file ? '١' : lab ? '٢' : '٣', title = file ? 'ملف القضية' : lab ? 'نتائج المختبر' : 'الحل';
+  const rule = file ? 'ابدأوا من هنا: شاهدوا فيديو الافتتاح، ثم افتحوا هذا الظرف.'
+    : lab ? 'لا يُفتح إلا بعد أن تتفقوا على دليل واحد وترسلوه إلى المختبر.' : 'لا يُفتح إلا بعد أن تعلنوا اتهامكم: مَن، وكيف، ولماذا؟';
   const ring = `<svg width="150" height="150" viewBox="0 0 200 200">
     <defs><path id="m${kind}1" d="M100,100 m-80,0 a80,80 0 1,1 160,0"/><path id="m${kind}2" d="M100,100 m-80,0 a80,80 0 0,0 160,0"/></defs>
     <circle cx="100" cy="100" r="97" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="100" cy="100" r="90" fill="none" stroke="${ink}" stroke-width="1.4"/>
@@ -142,14 +144,14 @@ export function c5Mono(C, kind, contents = []) {
     <div style="position:absolute;top:30mm;left:0;right:0;display:flex;justify-content:center">${ring}</div>
     <div style="position:absolute;top:76mm;left:0;right:0;text-align:center">
       <div style="font-size:19px;font-weight:700;letter-spacing:1px">الظرف ${no}</div>
-      <div style="display:inline-block;border:3.5px solid ${ink};padding:0 9mm;margin-top:2mm;font-weight:700;font-size:50px;line-height:1.35">${title}</div>
+      <div style="display:inline-block;border:3.5px solid ${ink};padding:0 9mm;margin-top:2mm;font-weight:700;font-size:${file ? 44 : 50}px;line-height:1.35">${title}</div>
       <div style="font-size:17px;font-weight:700;margin-top:3mm">القضية ${C.CASE.no || C.CASE.id} · «${C.CASE.title}»</div>
     </div>
     <div style="position:absolute;top:${contents.length ? 128 : 140}mm;left:18mm;right:18mm;border:1.6px solid ${ink};padding:3mm 5mm;text-align:center;font-weight:700;font-size:15px;line-height:1.7">⚠ ${rule}</div>
     ${contents.length ? `<div style="position:absolute;top:150mm;left:22mm;right:22mm">
       <div style="font-weight:700;font-size:14px;margin-bottom:1mm">محتويات الظرف</div>
       ${contents.map((t) => `<div style="font-size:13.5px;padding:1.6mm 0;border-bottom:1.2px solid ${ink}">◆ ${t}</div>`).join('')}</div>` : ''}
-    ${lab ? '' : `<div style="position:absolute;top:150mm;left:0;right:0;display:flex;justify-content:center"><div style="width:42mm;height:42mm;border-radius:50%;border:3px solid ${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)"><div style="font-weight:700;font-size:24px">مختوم</div><div style="font-size:12px">بالشمع الأحمر</div></div></div>`}
+    ${lab || file ? '' : `<div style="position:absolute;top:150mm;left:0;right:0;display:flex;justify-content:center"><div style="width:42mm;height:42mm;border-radius:50%;border:3px solid ${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)"><div style="font-weight:700;font-size:24px">مختوم</div><div style="font-size:12px">بالشمع الأحمر</div></div></div>`}
     <div style="position:absolute;bottom:12mm;left:0;right:0;text-align:center;font-size:11.5px">قيد التحقيق — شركة فز و العب · صُنع في الكويت</div>
   </section>`;
 }

@@ -35,6 +35,7 @@ for (const [id, mod] of Object.entries(CASES)) {
   await render(join(dir, `${id}-2-قاعدة-البوكس.pdf`), baseWrap(cfg));
   await render(join(dir, `${id}-3-الملف-حبر-أحمر.pdf`), folderFront(cfg));
   // One-ink envelopes for print (red on kraft); the full-colour ones are kept as -ملون.
+  await render(join(dir, `${id}-3-ظرف-ملف-القضية-A5.pdf`), c5Mono(cfg, 'file', INNER_CFG[id].contents.file));
   await render(join(dir, `${id}-4-ظرف-الحل-A5.pdf`), c5Mono(cfg, 'solution'));
   await render(join(dir, `${id}-5-ظرف-المختبر-A5.pdf`), c5Mono(cfg, 'lab', INNER_CFG[id].contents.lab));
   await render(join(dir, `${id}-4-ظرف-الحل-A5-ملون.pdf`), c5(INNER[id].solution));
