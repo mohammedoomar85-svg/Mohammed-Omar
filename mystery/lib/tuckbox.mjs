@@ -1,10 +1,13 @@
 // Book-style folding carton (tuck end box): stands upright like a book, cardboard, opens from the top only.
-// Front 240 x 330, depth 50. The top lid is hinged on the back panel and tucks in at the front;
+// Front 229 x 315, depth 35. The top lid is hinged on the back panel and tucks in at the front;
 // the bottom flap (on the front panel) is glued closed at packing.
 // Flat layout, left to right: glue flap, back, side, front, side. Printed side = outside.
 import { lidTop, wall, baseBottom } from './box.mjs';
 
-export const TUCKBOX = { W: 240, H: 330, D: 50, TUCK: 20, GLUE: 15, B: 3 };
+// Fits the 225 x 305 mm manila folder with a little room; depth 35 holds 11 sheets, 2 envelopes and 10 photos.
+export const TUCKBOX = { W: 229, H: 315, D: 35, TUCK: 20, GLUE: 15, B: 3 };
+// The front and back art is laid out for 240 x 330 mm; it is scaled down to the box.
+const ART_W = 240, ART_H = 330;
 
 export function tuckGeo() {
   const { W, H, D, TUCK, GLUE, B } = TUCKBOX;
@@ -15,12 +18,17 @@ export function tuckGeo() {
 
 const abs = (x, y, w, h, css = '') => `position:absolute;left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm;${css}`;
 
+const fit = (html, W, H) => {
+  const k = Math.max(W / ART_W, H / ART_H);
+  return `<div style="position:absolute;left:${(W - ART_W * k) / 2}mm;top:${(H - ART_H * k) / 2}mm;width:${ART_W}mm;height:${ART_H}mm;transform:scale(${k});transform-origin:0 0">${html}</div>`;
+};
+
 export function tuckArt(C) {
   const g = tuckGeo(), { W, H, D, xb, xs1, xf, xs2, yLid, yP, cw, ch } = g;
   return `<style>@page tuck { size: ${cw}mm ${ch}mm; margin: 0; }</style>
   <section style="page:tuck;width:${cw}mm;height:${ch}mm;position:relative;overflow:hidden;background:#0b0b0d;direction:rtl;page-break-after:always">
-    <div style="${abs(xf, yP, W, H, 'overflow:hidden;background:#07090d')}">${lidTop(C, W, H)}</div>
-    <div style="${abs(xb, yP, W, H, 'overflow:hidden')}">${baseBottom(C, W, H)}</div>
+    <div style="${abs(xf, yP, W, H, 'overflow:hidden;background:#07090d')}">${fit(lidTop(C, ART_W, ART_H), W, H)}</div>
+    <div style="${abs(xb, yP, W, H, 'overflow:hidden')}">${fit(baseBottom(C, ART_W, ART_H), W, H)}</div>
     ${wall(C, xs1, yP, D, H, 90)}
     ${wall(C, xs2, yP, D, H, 90)}
     ${wall(C, xb, yLid, W, D, 180)}
