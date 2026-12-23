@@ -29,9 +29,9 @@ const ACTIONS = [
   ['back', 'رجعة', 'الدور يرجع بالاتجاه المعاكس.', 4],
   ['skip', 'فوّت', 'اللاعب اللي بعدك يطوفه الدور.', 4],
   ['swap', 'عطني', 'بدّل كل كروتك مع لاعب تختاره.', 2],
-  ['topic', 'سالفة جديدة', 'اختار أي فئة غير الحالية، وطلّع كرتها من كومة الفئات وحطه فوق.', 6],
-  ['wild', 'واسطة', 'جوكر: قل كلمة من السالفة بأي حرف تبيه.', 4],
-  ['all', 'الكل يجاوب', 'اقلب كرت من الكومة. أول واحد يقول كلمة بحرفه ينزّل كرت من يده.', 3],
+  ['topic', 'سالفة جديدة', 'اختار أي فئة غير الحالية، وطلّع كرتها من كومة الفئات وحطه فوق.', 2],
+  ['wild', 'واسطة', 'جوكر: قل كلمة من السالفة بأي حرف تبيه.', 2],
+  ['all', 'الكل يجاوب', 'الكل يتسابق: أول واحد يقول أي كلمة من السالفة، بأي حرف، ينزّل كرت من يده.', 2],
   ['plus', 'زود عليه', 'اللاعب اللي بعدك يسحب كرتين.', 3],
 ];
 
@@ -253,7 +253,7 @@ h1, h2, h3 { font-family: 'Baloo', 'Tajawal', sans-serif; margin: 0; line-height
 .grid { position: absolute; top: 12mm; left: 10.5mm; display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm); outline: 0.2mm dashed #B9B2A2; }
 .label { position: absolute; bottom: 8mm; left: 0; right: 0; text-align: center; font-size: 8pt; color: ${C.muted}; }
 .card { position: relative; overflow: hidden; border: 0.2mm dashed #B9B2A2; background: ${C.bg}; padding: 5mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.card .name { position: absolute; bottom: 3.5mm; left: 0; right: 0; font-family: 'Baloo'; font-weight: 700; font-size: 7pt; color: ${C.muted}; }
+.card .name { position: absolute; bottom: 3.5mm; left: 0; right: 0; text-align: center; font-family: 'Baloo'; font-weight: 700; font-size: 7pt; color: ${C.muted}; }
 
 .dots { display: inline-flex; gap: 1.6mm; align-items: center; }
 .dots i { display: block; width: 3.4mm; height: 3.4mm; }
