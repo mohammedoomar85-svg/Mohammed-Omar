@@ -133,14 +133,6 @@ function catCard([cat, ex, theme], i) {
     <div class="name">على الطاير</div>
   </div>`;
 }
-function blankCat() {
-  return `<div class="card cat blank" style="--c:${C.ink}">
-    <div class="band"><span>السالفة</span>${shapes}</div>
-    <div class="write">اكتب سالفة من عندك</div>
-    <div class="line"></div>
-    <div class="name">على الطاير</div>
-  </div>`;
-}
 
 const backPlay = () => `<div class="card back-play">
   ${shapes}
@@ -183,7 +175,7 @@ const rulesPage = (cats, CATS) => `<section class="sheet rules">
       <h2>بالعلبة</h2>
       <ul>
         <li><b>${ar(play.length)} كرت لعب</b>: ${ar(countLetters)} حرف (منها ${ar(GOLDEN.length)} حروف ذهبية)، ${ar(countActions)} أكشن، و${ar(4)} كروت ملخّص</li>
-        <li><b>${ar(cats.length)} كرت سالفة</b>: ${(() => { const u = [...new Set(CATS.map((c) => c[0]))]; return u.length === CATS.length ? `${ar(CATS.length)} فئة` : `${ar(u.length)} فئات (${u.join('، ')})، كل فئة ${ar(CATS.length / u.length)} كروت بأمثلة مختلفة`; })()}، و${ar(3)} فاضية تكتب فيها من عندك</li>
+        <li><b>${ar(cats.length)} كرت سالفة</b>: ${(() => { const u = [...new Set(CATS.map((c) => c[0]))]; return u.length === CATS.length ? `${ar(CATS.length)} فئة` : `${ar(u.length)} فئات (${u.join('، ')})، كل فئة ${ar(CATS.length / u.length)} كروت بأمثلة مختلفة`; })()}</li>
       </ul>
 
       <h2>التجهيز</h2>
@@ -241,7 +233,7 @@ const rulesPage = (cats, CATS) => `<section class="sheet rules">
 </section>`;
 
 const buildPages = (CATS) => {
-  const cats = [...CATS.map(catCard), ...Array.from({ length: 3 }, blankCat)];
+  const cats = CATS.map(catCard);
   return [
   rulesPage(cats, CATS),
   ...chunk(play, 9).map((c, i, a) => sheet(c, `كروت اللعب · صفحة ${ar(i + 1)} من ${ar(a.length)}`)),
@@ -304,8 +296,6 @@ h1, h2, h3 { font-family: 'Baloo', 'Tajawal', sans-serif; margin: 0; line-height
 .cat .band .dots { background: #fff; padding: 1mm 1.8mm; border-radius: 99px; }
 .cat h2 { flex: 1; display: flex; align-items: center; padding: 0 5mm; font-size: 23pt; font-weight: 800; line-height: 1.15; }
 .cat .ex { font-size: 9pt; color: ${C.muted}; margin-bottom: 11mm; font-weight: 700; }
-.cat .write { margin-top: 26mm; font-weight: 700; color: ${C.muted}; }
-.cat .line { width: 46mm; border-bottom: 0.4mm solid ${C.line}; margin-top: 12mm; }
 
 /* backs */
 .back-play { background: ${C.ink}; color: #fff; justify-content: center; gap: 3mm; }
@@ -362,6 +352,6 @@ for (const e of EDITIONS) {
     const secs = await page.$$('section.sheet');
     for (const i of [0, 12, 20]) if (secs[i]) await secs[i].screenshot({ path: join(here, `shot-${e.file}-${i}.png`) });
   }
-  console.log(`Built ${pages.length} pages: ${play.length} play cards, ${e.cats.length + 3} category cards → print/ala-altayer/${e.file}.pdf`);
+  console.log(`Built ${pages.length} pages: ${play.length} play cards, ${e.cats.length} category cards → print/ala-altayer/${e.file}.pdf`);
 }
 await browser.close();
