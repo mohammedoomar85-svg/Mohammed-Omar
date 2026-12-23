@@ -17,12 +17,12 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = (n) => String(n).replace(/\d/g, (d) => AR[d]);
 
 // ---------- the play deck ----------
-// Letter cards: common letters ×3, less common ×2, the four "golden" (hard) letters ×1.
+// Letter cards: common letters ×3, less common ×2, the four hard letters ×1.
 const LETTERS = [
   ...'بتجحخدرسشصعفقكلمن'.split('').flatMap((l) => [l, l, l]),
   ...'أزطغهوي'.split('').flatMap((l) => [l, l]),
 ];
-const GOLDEN = 'ثذضظ'.split('');
+const RARE = 'ثذضظ'.split('');
 
 // Action cards: [id, name, text, count]
 const ACTIONS = [
@@ -71,12 +71,11 @@ const CATS_GIRLS = [
 // ---------- card faces ----------
 const shapes = `<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>`;
 
-function letterCard(l, i, golden = false) {
-  const col = golden ? C.sun : [C.coral, C.sea, C.ink][i % 3];
-  return `<div class="card letter${golden ? ' golden' : ''}" style="--c:${col}">
+function letterCard(l, i) {
+  const col = [C.coral, C.sea, C.ink][i % 3];
+  return `<div class="card letter" style="--c:${col}">
     <span class="cn tl">${l}</span><span class="cn br">${l}</span>
     <div class="big">${l}</div>
-    ${golden ? '<div class="gold-note">حرف ذهبي: نزّل معه كرت حرف ثاني</div>' : ''}
     <div class="name">على الطاير</div>
   </div>`;
 }
@@ -150,7 +149,7 @@ const backCat = () => `<div class="card back-cat" style="background:${BACK_CAT}"
 // ---------- assemble ----------
 const play = [
   ...LETTERS.map((l, i) => letterCard(l, i)),
-  ...GOLDEN.map((l, i) => letterCard(l, i, true)),
+  ...RARE.map((l, i) => letterCard(l, LETTERS.length + i)),
   ...ACTIONS.flatMap((a) => Array.from({ length: a[3] }, () => actionCard(a))),
   ...Array.from({ length: 4 }, refCard),
 ];
@@ -158,7 +157,7 @@ const play = [
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 const sheet = (cards, label) => `<section class="sheet"><div class="grid">${cards.join('')}</div><div class="label">${label}</div></section>`;
 
-const countLetters = LETTERS.length + GOLDEN.length;
+const countLetters = LETTERS.length + RARE.length;
 const countActions = ACTIONS.reduce((s, a) => s + a[3], 0);
 
 const rulesPage = (cats, CATS) => `<section class="sheet rules">
@@ -174,7 +173,7 @@ const rulesPage = (cats, CATS) => `<section class="sheet rules">
     <div>
       <h2>بالعلبة</h2>
       <ul>
-        <li><b>${ar(play.length)} كرت لعب</b>: ${ar(countLetters)} حرف (منها ${ar(GOLDEN.length)} حروف ذهبية)، ${ar(countActions)} أكشن، و${ar(4)} كروت ملخّص</li>
+        <li><b>${ar(play.length)} كرت لعب</b>: ${ar(countLetters)} حرف، ${ar(countActions)} أكشن، و${ar(4)} كروت ملخّص</li>
         <li><b>${ar(cats.length)} كرت سالفة</b>: ${(() => { const u = [...new Set(CATS.map((c) => c[0]))]; return u.length === CATS.length ? `${ar(CATS.length)} فئة` : `${ar(u.length)} فئات (${u.join('، ')})، كل فئة ${ar(CATS.length / u.length)} كروت بأمثلة مختلفة`; })()}</li>
       </ul>
 
@@ -206,9 +205,6 @@ const rulesPage = (cats, CATS) => `<section class="sheet rules">
         <li>ممنوع تقول كلمة انقالت قبل على نفس السالفة.</li>
         <li><b>«ما تمشي!»</b> أي لاعب يقدر يطعن في كلمة. الكل يصوّت، والأغلبية تقرر، وإذا تعادلوا الكلمة تمشي. إذا انرفضت، ترجع الكرت ليدك وتسحب كرت زيادة.</li>
       </ul>
-
-      <h2>الحروف الذهبية</h2>
-      <p>ث ذ ض ظ صعبة، فلها مكافأة: لما تلعب واحد منها بكلمة صح، نزّل معه أي كرت حرف ثاني من يدك بدون كلمة.</p>
 
       <h2>كروت الأكشن</h2>
       <table>
@@ -270,10 +266,6 @@ h1, h2, h3 { font-family: 'Baloo', 'Tajawal', sans-serif; margin: 0; line-height
 .letter .big { font-family: 'Baloo'; font-weight: 800; font-size: 96pt; line-height: 1; color: var(--c); margin-top: -4mm; }
 .letter .cn { position: absolute; font-family: 'Baloo'; font-weight: 800; font-size: 15pt; color: var(--c); line-height: 1; }
 .letter .tl { top: 5mm; right: 5mm; } .letter .br { bottom: 9mm; left: 5mm; }
-.golden { background: ${C.ink}; border-top-color: ${C.sun}; }
-.golden .big { color: ${C.sun}; }
-.golden .gold-note { color: #fff; font-weight: 700; font-size: 8pt; background: rgba(255,255,255,.1); border-radius: 99px; padding: 0.8mm 3mm; }
-.golden .name { color: ${C.sun}; }
 
 /* actions */
 .action { background: var(--c); color: #fff; justify-content: flex-start; padding-top: 6mm; }
