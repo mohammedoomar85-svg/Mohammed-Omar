@@ -1523,6 +1523,8 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
   try { start = localStorage.getItem('fp-lang') || ((navigator.language || 'ar').slice(0, 2) === 'ar' ? 'ar' : 'en'); } catch (e) {}
   document.getElementById('lang-btn').addEventListener('click', function () { setLang(lang === 'ar' ? 'en' : 'ar'); });
   setLang(start === 'en' ? 'en' : 'ar');
+  // A product link (/shop/?p=<id>, from the QR code on invoices and stickers) opens that product.
+  (function () { var pid = null; try { pid = new URLSearchParams(location.search).get('p'); } catch (e) {} if (pid && byId[pid]) openQV(pid); })();
 })();
 </script>
 <script>

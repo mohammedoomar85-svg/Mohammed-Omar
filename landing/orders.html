@@ -48,7 +48,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
 .empty { text-align: center; color: var(--muted); padding: 30px 8px; }
 .prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .prod { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; font-size: .85rem; }
-.prod svg { width: 100%; height: 46px; }
+.prod svg.qr { width: 110px; height: 110px; display: block; margin: 6px auto; }
 .search { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; }
 
 /* ---- Invoice (driver label) ---- */
@@ -66,7 +66,10 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
 .inv table { width: 100%; border-collapse: collapse; font-size: 9pt; }
 .inv th { text-align: start; border-bottom: 1.5px solid #000; font-size: 8pt; padding: 1mm 0.5mm; }
 .inv td { border-bottom: 1px solid #999; padding: 1.2mm 0.5mm; vertical-align: top; }
-.inv td svg { width: 30mm; height: 7mm; display: block; }
+.inv th:nth-child(1) { width: 47%; } .inv th:nth-child(2) { width: 23%; }
+.inv td:nth-child(3), .inv td:nth-child(4), .inv th:nth-child(3), .inv th:nth-child(4) { white-space: nowrap; padding-inline: 1mm; }
+.inv td .pr { display: flex; gap: 1.5mm; align-items: center; }
+.inv td svg.qr { width: 14mm; height: 14mm; flex: none; display: block; }
 .inv td .code { font-family: monospace; font-size: 7pt; }
 .inv .pay { border: 2.5px solid #000; border-radius: 2mm; padding: 2mm; text-align: center; font-size: 11pt; font-weight: 800; }
 .inv .pay.cod { background: #000; color: #fff; }
@@ -126,6 +129,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
   </section>
 </div>
 <div id="print-area"></div>
+<script src="/qrcode.js"></script>
 <script>
 (function () {
   var FN = 'https://mxocmwkxnihenqmfhjcc.supabase.co/functions/v1/orders';
@@ -167,6 +171,19 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
     return svg;
   }
 
+  // ---- QR code: a phone camera opens the product page ----
+  var SHOP = 'https://fizwalaab.com/shop/?p=';
+  function qr(text) {
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + 2) + ' ' + (r + 2) + 'h1v1h-1z';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + (n + 4) + ' ' + (n + 4)); svg.setAttribute('class', 'qr');
+    svg.setAttribute('shape-rendering', 'crispEdges'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', text);
+    svg.innerHTML = '<rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/>';
+    return svg;
+  }
+
   // ---- Invoice for the driver ----
   function invoice(o) {
     var inv = el('div', 'inv');
@@ -199,7 +216,8 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
     var tb = el('tbody');
     o.items.forEach(function (it) {
       var tr = el('tr');
-      var a = el('td'); a.appendChild(el('div', null, it.ar)); a.appendChild(barcode(it.id)); a.appendChild(el('div', 'code ltr', it.id));
+      var a = el('td'); var pr = el('div', 'pr'); pr.appendChild(qr(SHOP + it.id));
+      var tx = el('div'); tx.appendChild(el('div', null, it.ar)); tx.appendChild(el('div', 'code ltr', it.id)); pr.appendChild(tx); a.appendChild(pr);
       var b = el('td'); b.appendChild(el('div', null, it.type)); var sz = el('b', null, 'حجم ' + it.size); b.appendChild(sz);
       tr.appendChild(a); tr.appendChild(b); tr.appendChild(el('td', null, '× ' + D(it.q))); tr.appendChild(el('td', null, KD(it.price * it.q)));
       tb.appendChild(tr);
@@ -273,7 +291,7 @@ h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
     products = Object.keys(info).map(function (id) { return { id: id, price: info[id][0], ar: info[id][1], type: info[id][2], size: info[id][3] }; });
   }
   function prodCard(p) {
-    var c = el('div', 'prod'); c.appendChild(el('div', null, p.ar)); c.appendChild(barcode(p.id));
+    var c = el('div', 'prod'); c.appendChild(el('div', null, p.ar)); c.appendChild(qr(SHOP + p.id));
     c.appendChild(el('div', 'ltr', p.id)); c.appendChild(el('small', null, p.type + ' · حجم ' + p.size + ' · ' + KD(p.price)));
     return c;
   }
