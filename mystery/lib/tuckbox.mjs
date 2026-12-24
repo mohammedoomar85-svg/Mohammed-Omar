@@ -1,12 +1,12 @@
 // Book-style folding carton (tuck end box): stands upright like a book, cardboard, opens from the top only.
-// Front 166 x 236, depth 35. The top lid is hinged on the back panel and tucks in at the front;
+// Front 200 x 280, depth 40. The top lid is hinged on the back panel and tucks in at the front;
 // the bottom flap (on the front panel) is glued closed at packing.
 // Flat layout, left to right: glue flap, back, side, front, side. Printed side = outside.
 import { lidTop, wall, baseBottom } from './box.mjs';
 
-// A5 size, a little taller: holds C5 envelopes (162 x 229) with A5 papers inside, and 10 x 15 photos. Depth 35.
-// (Earlier sizes: 240 x 330 x 50, then 229 x 315 x 35.)
-export const TUCKBOX = { W: 166, H: 236, D: 35, TUCK: 20, GLUE: 15, B: 3 };
+// 200 x 280 x 40 mm: holds C5 envelopes (162 x 229) with A4 papers folded in half, and 10 x 15 photos.
+// (Earlier sizes: 240 x 330 x 50, 229 x 315 x 35, 166 x 236 x 35.)
+export const TUCKBOX = { W: 200, H: 280, D: 40, TUCK: 20, GLUE: 15, B: 3 };
 // The front and back art is laid out for 240 x 330 mm; it is scaled down to the box.
 const ART_W = 240, ART_H = 330;
 
