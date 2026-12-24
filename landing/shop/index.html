@@ -1476,6 +1476,13 @@ header.top #lang-btn [lang="en"] { font-family: var(--font-body); }
       '',
       (A ? 'الدفع: ' : 'Payment: ') + PAY[pay][lang]
     ].join('\n');
+    // Save the order for the staff orders page and the driver's invoice (prices are checked on the server).
+    try {
+      fetch(SB_URL + '/functions/v1/orders', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'place', order: {
+        no: no, lang: lang, name: v['co-name'], phone: phone, gov: gov.ar, area: v['co-area'], block: v['co-block'], street: v['co-street'], avenue: v['co-avenue'],
+        house: v['co-house'], flat: v['co-flat'], map: v['co-map'], notes: v['co-notes'], pay: pay,
+        items: Object.keys(cart).map(function (k) { return { id: k, q: cart[k] }; }) } }) }).catch(function () {});
+    } catch (e4) {}
     lastOrder = { name: v['co-name'], phone: phone, no: no };
     try { sessionStorage.setItem('fp-last-order', JSON.stringify(lastOrder)); } catch (e3) {}
     setTimeout(function () { openBday('checkout'); }, 900);

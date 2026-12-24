@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>طلبات فز ولعب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Staff page: orders list on screen; driver invoices (100×150 mm labels) when printing. */
+:root {
+  --bg: #FFF8EC; --surface: #FFFFFF; --ink: #111111; --muted: #5E5A52; --line: #EADFC9;
+  --sun: #FFC23D; --coral: #F2604F; --sea: #29A9E1; --ok: #1E9E5A;
+  --font-display: "Baloo Bhaijaan 2", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+h1, h2 { font-family: var(--font-display); line-height: 1.15; margin: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #111; color: #fff; border-radius: 18px; padding: 12px 16px; }
+.top h1 { font-size: 1.4rem; }
+.top .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-start: 4px; }
+.btn { border: 2px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 7px 14px; font-weight: 800; cursor: pointer; }
+.btn.main { background: var(--sun); }
+.btn.sm { padding: 4px 10px; font-size: .9rem; border-width: 1.5px; }
+.top .btn { border-color: #fff; background: transparent; color: #fff; }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 16px; }
+.login { max-width: 380px; margin: 12vh auto 0; display: flex; flex-direction: column; gap: 12px; }
+.login input { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; }
+.err { color: var(--coral); font-weight: 700; min-height: 1.2em; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.tabs .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.order { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.order .row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.order b.no { font-family: var(--font-display); font-size: 1.15rem; direction: ltr; unicode-bidi: isolate; }
+.order small { color: var(--muted); }
+.tag { font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 1px 10px; }
+.tag.new { background: #FFF0C2; } .tag.out { background: #DDF1FB; } .tag.done { background: #DDF5E7; } .tag.cancelled { background: #FBE1DD; }
+.tag.paid { background: var(--ok); color: #fff; } .tag.cod { background: var(--coral); color: #fff; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.empty { text-align: center; color: var(--muted); padding: 30px 8px; }
+.prods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.prod { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; font-size: .85rem; }
+.prod svg { width: 100%; height: 46px; }
+.search { width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; }
+
+/* ---- Invoice (driver label) ---- */
+.inv { width: 100mm; min-height: 150mm; background: #fff; color: #000; padding: 4mm; font-size: 10.5pt; line-height: 1.3; display: flex; flex-direction: column; gap: 2.5mm; margin: 0 auto 16px; border: 1px dashed #bbb; }
+.inv .hd { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 2mm; }
+.inv .hd img { height: 11mm; }
+.inv .hd .meta { text-align: left; font-size: 9pt; }
+.inv .bc { text-align: center; }
+.inv .bc svg { width: 100%; height: 14mm; display: block; }
+.inv .bc b { font-family: monospace; font-size: 12pt; letter-spacing: 1px; }
+.inv .box { border: 1.5px solid #000; border-radius: 2mm; padding: 2mm 2.5mm; }
+.inv .lbl { font-size: 8pt; font-weight: 800; color: #444; }
+.inv .cust { font-size: 12pt; font-weight: 800; }
+.inv .ltr { direction: ltr; unicode-bidi: isolate; }
+.inv table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.inv th { text-align: start; border-bottom: 1.5px solid #000; font-size: 8pt; padding: 1mm 0.5mm; }
+.inv td { border-bottom: 1px solid #999; padding: 1.2mm 0.5mm; vertical-align: top; }
+.inv td svg { width: 30mm; height: 7mm; display: block; }
+.inv td .code { font-family: monospace; font-size: 7pt; }
+.inv .pay { border: 2.5px solid #000; border-radius: 2mm; padding: 2mm; text-align: center; font-size: 11pt; font-weight: 800; }
+.inv .pay.cod { background: #000; color: #fff; }
+.inv .tot { display: flex; justify-content: space-between; font-size: 9.5pt; }
+.inv .foot { margin-top: auto; text-align: center; font-size: 8pt; color: #333; border-top: 1px dashed #000; padding-top: 1.5mm; }
+#print-area { display: none; }
+
+@media print {
+  @page { size: 100mm 150mm; margin: 0; }
+  body { background: #fff; }
+  .wrap { display: none !important; }
+  #print-area { display: block; }
+  .inv { border: 0; margin: 0; page-break-after: always; break-after: page; }
+  #print-area.sheet .prods { grid-template-columns: repeat(3, 1fr); }
+  #print-area.sheet .prod { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login-view" class="login" hidden>
+    <h1>طلبات فز ولعب</h1>
+    <form id="login-form" class="card" style="display:flex;flex-direction:column;gap:12px" novalidate>
+      <label for="pass">كلمة السر (نفس كلمة سر صفحة الإشعارات)</label>
+      <input id="pass" type="password" autocomplete="current-password">
+      <span class="err" id="login-err"></span>
+      <button class="btn main" type="submit" id="login-btn">دخول</button>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <header class="top">
+      <h1>الطلبات <span class="dots"><i style="background:#FFC23D"></i><i style="background:#F2604F"></i><i style="background:#29A9E1"></i></span></h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="refresh-btn" type="button">تحديث</button>
+        <button class="btn" id="logout-btn" type="button">خروج</button>
+      </div>
+    </header>
+    <div class="tabs" role="group">
+      <button class="btn" data-f="new" aria-pressed="true" type="button">جديدة</button>
+      <button class="btn" data-f="out" aria-pressed="false" type="button">مع المندوب</button>
+      <button class="btn" data-f="done" aria-pressed="false" type="button">توصّلت</button>
+      <button class="btn" data-f="all" aria-pressed="false" type="button">الكل</button>
+      <button class="btn" data-f="products" aria-pressed="false" type="button">باركود المنتجات</button>
+    </div>
+    <div id="orders-view">
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn main" id="print-all" type="button">🖨️ اطبع فواتير هالقائمة</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <div id="products-view" hidden>
+      <input class="search" id="p-search" placeholder="دوّر على منتج…">
+      <div style="margin-bottom:12px"><button class="btn main" id="print-prods" type="button">🖨️ اطبع الباركود</button></div>
+      <div class="prods" id="prods"></div>
+    </div>
+  </section>
+</div>
+<div id="print-area"></div>
+<script>
+(function () {
+  var FN = 'https://mxocmwkxnihenqmfhjcc.supabase.co/functions/v1/orders';
+  var STORE = 'fp-notify-pass'; // same password as the notifications page
+  var $ = function (id) { return document.getElementById(id); };
+  var D = function (s) { return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var KD = function (n) { return D((Math.round(n * 1000) / 1000).toFixed(3)) + ' د.ك'; };
+  var dt = new Intl.DateTimeFormat('ar-KW', { timeZone: 'Asia/Kuwait', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  var STATUS = { new: 'جديد', out: 'مع المندوب', done: 'توصّل', cancelled: 'ملغي' };
+  var pass = null, orders = [], filter = 'new', products = null;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function save(p) { pass = p; try { p ? localStorage.setItem(STORE, p) : localStorage.removeItem(STORE); } catch (e) {} }
+  function show(v) { $('login-view').hidden = v !== 'login'; $('app-view').hidden = v !== 'app'; }
+  async function call(body) {
+    body.password = pass;
+    var r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+    var j = await r.json().catch(function () { return {}; });
+    if (r.status === 401) { var e = new Error('not admin'); e.auth = true; throw e; }
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+  }
+
+  // ---- Code 128 (set B) barcode as SVG ----
+  var C128 = ['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+  function barcode(text) {
+    var codes = [104], sum = 104;
+    for (var i = 0; i < text.length; i++) { var v = text.charCodeAt(i) - 32; if (v < 0 || v > 94) v = 31; codes.push(v); sum += v * (i + 1); }
+    codes.push(sum % 103, 106);
+    var x = 10, rects = '';
+    codes.forEach(function (c) {
+      var p = C128[c];
+      for (var k = 0; k < p.length; k++) { var w = +p[k]; if (k % 2 === 0) rects += '<rect x="' + x + '" y="0" width="' + w + '" height="40"/>'; x += w; }
+    });
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + (x + 10) + ' 40');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', text);
+    svg.innerHTML = rects;
+    return svg;
+  }
+
+  // ---- Invoice for the driver ----
+  function invoice(o) {
+    var inv = el('div', 'inv');
+    var hd = el('div', 'hd');
+    var logo = el('img'); logo.src = '/logo-dark.png'; logo.alt = 'فز و العب'; logo.onerror = function () { this.replaceWith(el('b', null, 'فز و العب')); };
+    var meta = el('div', 'meta'); var ttl = el('div', null, 'فاتورة مبيعات'); ttl.style.fontWeight = '800'; ttl.style.fontSize = '11pt';
+    meta.appendChild(ttl); meta.appendChild(el('div', null, 'Sales Invoice'));
+    hd.appendChild(logo); hd.appendChild(meta); inv.appendChild(hd);
+
+    var info = el('div', 'tot');
+    info.appendChild(el('span', null, 'رقم الفاتورة: ' + o.no)); info.appendChild(el('span', null, 'التاريخ: ' + dt.format(new Date(o.created_at))));
+    inv.appendChild(info);
+    var bc = el('div', 'bc'); bc.appendChild(barcode(o.no)); bc.appendChild(el('b', null, o.no)); inv.appendChild(bc);
+
+    var c = el('div', 'box');
+    c.appendChild(el('div', 'lbl', 'العميل'));
+    c.appendChild(el('div', 'cust', o.name));
+    var ph = el('div', 'ltr', '+965 ' + o.phone); ph.style.fontWeight = '800'; ph.style.textAlign = 'right'; c.appendChild(ph);
+    c.appendChild(el('div', 'lbl', 'العنوان'));
+    c.appendChild(el('div', null, [o.gov, o.area].filter(Boolean).join(' – ')));
+    c.appendChild(el('div', null, 'قطعة ' + o.block + ' · شارع ' + o.street + (o.avenue ? ' · جادة ' + o.avenue : '')));
+    c.appendChild(el('div', null, 'منزل/مبنى ' + o.house + (o.flat ? ' · ' + o.flat : '')));
+    if (o.notes) { c.appendChild(el('div', 'lbl', 'ملاحظات العميل')); c.appendChild(el('div', null, o.notes)); }
+    if (o.map) { var m = el('div', 'ltr', o.map); m.style.fontSize = '7pt'; m.style.wordBreak = 'break-all'; c.appendChild(m); }
+    inv.appendChild(c);
+
+    var t = el('table'); var hr = el('tr');
+    ['المنتج', 'النوع / الحجم', 'العدد', 'السعر'].forEach(function (h) { hr.appendChild(el('th', null, h)); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th);
+    var tb = el('tbody');
+    o.items.forEach(function (it) {
+      var tr = el('tr');
+      var a = el('td'); a.appendChild(el('div', null, it.ar)); a.appendChild(barcode(it.id)); a.appendChild(el('div', 'code ltr', it.id));
+      var b = el('td'); b.appendChild(el('div', null, it.type)); var sz = el('b', null, 'حجم ' + it.size); b.appendChild(sz);
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(el('td', null, '× ' + D(it.q))); tr.appendChild(el('td', null, KD(it.price * it.q)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); inv.appendChild(t);
+
+    var tots = el('div');
+    [['المنتجات', o.sub], ['التوصيل', o.delivery]].forEach(function (r) { var d = el('div', 'tot'); d.appendChild(el('span', null, r[0])); d.appendChild(el('span', null, r[1] > 0 ? KD(r[1]) : 'مجاني')); tots.appendChild(d); });
+    var tt = el('div', 'tot'); tt.style.fontWeight = '800'; tt.style.fontSize = '11pt'; tt.appendChild(el('span', null, 'المجموع')); tt.appendChild(el('span', null, KD(o.total))); tots.appendChild(tt);
+    inv.appendChild(tots);
+
+    var pay = el('div', 'pay' + (o.paid ? '' : ' cod'));
+    pay.textContent = o.paid ? 'مدفوع بالكامل — المبلغ المطلوب: ٠٫٠٠٠ د.ك' : 'الدفع عند الاستلام — المبلغ المطلوب: ' + KD(o.total);
+    inv.appendChild(pay);
+    inv.appendChild(el('div', 'foot', 'شكراً لتعاملكم مع فز و العب · fizwalaab.com · واتساب ‎+965 55803175'));
+    return inv;
+  }
+  function printNodes(nodes, sheet) {
+    var pa = $('print-area'); pa.textContent = ''; pa.className = sheet ? 'sheet' : '';
+    var pg = $('page-size') || document.head.appendChild(el('style')); pg.id = 'page-size';
+    pg.textContent = sheet ? '@media print { @page { size: A4; margin: 8mm; } }' : '';
+    nodes.forEach(function (n) { pa.appendChild(n); });
+    setTimeout(function () { window.print(); }, 300);
+  }
+
+  // ---- Orders list ----
+  function visible() { return orders.filter(function (o) { return filter === 'all' ? true : o.status === filter; }); }
+  function render() {
+    var list = $('list'); list.textContent = '';
+    var rows = visible();
+    if (!rows.length) { list.appendChild(el('div', 'empty', filter === 'new' ? 'ما في طلبات جديدة. أول ما أحد يطلب من الموقع بيطلع هني.' : 'ما في طلبات هني.')); return; }
+    rows.forEach(function (o) {
+      var c = el('div', 'card order');
+      var r1 = el('div', 'row');
+      var left = el('div'); left.appendChild(el('b', 'no', o.no)); left.appendChild(document.createTextNode(' '));
+      left.appendChild(el('span', 'tag ' + o.status, STATUS[o.status]));
+      left.appendChild(document.createTextNode(' '));
+      left.appendChild(el('span', 'tag ' + (o.paid ? 'paid' : 'cod'), o.paid ? 'مدفوع' : 'عند الاستلام'));
+      r1.appendChild(left); r1.appendChild(el('b', null, KD(o.total)));
+      c.appendChild(r1);
+      c.appendChild(el('div', null, o.name + ' · ' + [o.gov, o.area].filter(Boolean).join(' – ')));
+      c.appendChild(el('small', null, dt.format(new Date(o.created_at)) + ' · ' + o.items.map(function (i) { return i.ar + (i.q > 1 ? ' ×' + D(i.q) : ''); }).join('، ')));
+      var acts = el('div', 'acts');
+      var pr = el('button', 'btn sm main', '🧾 اطبع الفاتورة'); pr.type = 'button'; pr.onclick = function () { printNodes([invoice(o)]); };
+      acts.appendChild(pr);
+      var wa = el('a', 'btn sm', 'واتساب'); wa.href = 'https://wa.me/965' + o.phone; wa.target = '_blank'; wa.rel = 'noopener'; wa.style.textDecoration = 'none';
+      acts.appendChild(wa);
+      [['out', 'مع المندوب'], ['done', 'توصّل'], ['cancelled', 'إلغاء'], ['new', 'رجّعه جديد']].forEach(function (s) {
+        if (s[0] === o.status) return;
+        var b = el('button', 'btn sm', s[1]); b.type = 'button'; b.onclick = function () { setOrder(o, { status: s[0] }); }; acts.appendChild(b);
+      });
+      var pb = el('button', 'btn sm', o.paid ? 'خلّه غير مدفوع' : 'صار مدفوع ✓'); pb.type = 'button'; pb.onclick = function () { setOrder(o, { paid: !o.paid }); };
+      acts.appendChild(pb);
+      c.appendChild(acts);
+      list.appendChild(c);
+    });
+  }
+  async function setOrder(o, patch) {
+    try { await call(Object.assign({ action: 'set', no: o.no }, patch)); Object.assign(o, patch); render(); }
+    catch (e) { if (e.auth) return logout(); alert('ما قدرت أحفظ. جرّب مرة ثانية.'); }
+  }
+  async function refresh() {
+    try { orders = (await call({ action: 'list' })).orders || []; render(); }
+    catch (e) { if (e.auth) return logout(); $('list').textContent = ''; $('list').appendChild(el('div', 'empty', 'ما قدرت أجيب الطلبات. اضغط تحديث.')); }
+  }
+
+  // ---- Product barcodes ----
+  async function loadProducts() {
+    if (products) return;
+    var info = await (await fetch('/shop/order-info.json')).json();
+    products = Object.keys(info).map(function (id) { return { id: id, price: info[id][0], ar: info[id][1], type: info[id][2], size: info[id][3] }; });
+  }
+  function prodCard(p) {
+    var c = el('div', 'prod'); c.appendChild(el('div', null, p.ar)); c.appendChild(barcode(p.id));
+    c.appendChild(el('div', 'ltr', p.id)); c.appendChild(el('small', null, p.type + ' · حجم ' + p.size + ' · ' + KD(p.price)));
+    return c;
+  }
+  function renderProducts() {
+    var q = $('p-search').value.trim(), box = $('prods'); box.textContent = '';
+    products.filter(function (p) { return !q || p.ar.indexOf(q) >= 0 || p.id.toLowerCase().indexOf(q.toLowerCase()) >= 0; })
+      .forEach(function (p) { box.appendChild(prodCard(p)); });
+  }
+
+  function setFilter(f) {
+    filter = f;
+    document.querySelectorAll('.tabs .btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+    $('orders-view').hidden = f === 'products'; $('products-view').hidden = f !== 'products';
+    if (f === 'products') loadProducts().then(renderProducts).catch(function () { $('prods').textContent = 'ما قدرت أجيب المنتجات.'; });
+    else render();
+  }
+  document.querySelectorAll('.tabs .btn').forEach(function (b) { b.onclick = function () { setFilter(b.dataset.f); }; });
+  $('p-search').addEventListener('input', renderProducts);
+  $('print-all').onclick = function () { var r = visible(); if (r.length) printNodes(r.map(invoice)); };
+  $('print-prods').onclick = function () {
+    var g = el('div', 'prods'); Array.prototype.forEach.call($('prods').children, function (c) { g.appendChild(c.cloneNode(true)); });
+    var page = el('div'); page.style.padding = '6mm'; page.appendChild(g); printNodes([page], true);
+  };
+  $('refresh-btn').onclick = refresh;
+  function logout() { save(null); show('login'); }
+  $('logout-btn').onclick = logout;
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('login-err').textContent = ''; $('login-btn').disabled = true;
+    save($('pass').value);
+    try { orders = (await call({ action: 'list' })).orders || []; show('app'); render(); }
+    catch (er) { save(null); $('login-err').textContent = er.auth ? 'كلمة السر غلط.' : 'صار خطأ، جرّب مرة ثانية.'; }
+    $('login-btn').disabled = false;
+  });
+  try { pass = localStorage.getItem(STORE); } catch (e) {}
+  if (pass) { show('app'); refresh(); } else show('login');
+})();
+</script>
+</body>
+</html>
