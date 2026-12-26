@@ -9,6 +9,8 @@ import { fontCssPrint } from './lib/fonts.mjs';
 import * as P from './case6/pages.mjs';
 import { PRINTS, PRINT_CSS, printSheets } from './case6/prints.mjs';
 import { folderCover } from './case6/cover.mjs';
+import * as S from './case6/story.mjs';
+import { buildDigital } from './lib/digital.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, 'out');
@@ -53,6 +55,24 @@ await lab.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
 await lab.evaluate(() => document.fonts.ready);
 for (let i = 0; i < PRINTS.length; i++) await lab.locator('section.pr').nth(i).screenshot({ path: join(pdir, PRINTS[i][0] + '.jpg'), type: 'jpeg', quality: 92, scale: 'device' });
 console.log(`  out/photo-prints-903/ (${PRINTS.length} JPG)`);
+
+// Digital edition (played on the site with a code): the same documents, one per screen, encrypted (lib/digital.mjs).
+// fazz-kbar/build.mjs copies out/digital/play/903/data into the store's /play/903/.
+if (!process.argv.includes('--no-digital')) {
+  const PHOTO_T = { '01-lama': 'لمى خطيب (الضحية)', '02-ghadeer': 'غدير علي', '03-farah': 'فرح مطر', '04-noof': 'نوف محمد', '05-mariam': 'مريم يعقوب', '06-shaima': 'شيماء جليل',
+    '07-room4': 'الغرفة ٤ صباح السبت', '08-room2': 'الغرفة ٢', '09-wall': 'جدار الغرفة ٤ من الحوش', '10-shabba': 'الشبّة وجلسة السهرة' };
+  await buildDigital({ browser, doc, here, out: OUT, dist: join(OUT, 'digital'), caseId: '903', scale: 2.4, withText: true, parts: {
+    e1: { pages: [{ title: 'طريقة اللعب', html: P.rules() }, { title: 'رسالة المقدّم', html: P.letter() }, { title: 'محضر البلاغ والمعاينة', html: P.report() }, { title: 'ملفات الأشخاص', html: P.people() },
+        ...P.statementsEach(), { title: 'مخطط المزرعة', html: P.plan() }, { title: 'قروب «دفعة ٢٠١٦»', html: P.group() }, { title: 'محادثات من هاتف لمى', html: P.chats() },
+        { title: 'محضر التفتيش', html: P.search() }, { title: 'إيصالان من مطبخ المزرعة', html: P.receipt() }],
+      photos: PRINTS.map(([k]) => ({ title: PHOTO_T[k] || k, file: join(pdir, k + '.jpg') })),
+      videos: [],  // the opening video is public (no spoilers): served as play/903/opening.mp4
+      data: { title: S.CASE.title, hints: S.HINTS, lab: { q: S.STAGE1.q, options: S.STAGE1.options, answer: S.STAGE1.answer, wrong: S.STAGE1.wrong, done: S.STAGE1.done },
+        final: { who: S.FINAL.who, how: S.FINAL.how, why: S.FINAL.why } } },
+    e2: { pages: [{ title: 'تقرير المختبر', html: P.lab() }, { title: 'تقرير الطب الشرعي', html: P.forensic() }, { title: 'سجلات طلبها المقدّم', html: P.records() }, ...P.secondEach()] },
+    sol: { pages: [{ title: 'الحل', html: P.solution() }], data: { answer: S.FINAL.answer } },
+  } });
+}
 
 if (process.argv.includes('--png')) {
   const prev = join(OUT, 'preview-903');

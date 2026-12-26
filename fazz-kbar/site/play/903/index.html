@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القضية 903 · رحلة الصديقات · قيد التحقيق</title>
+<link rel="icon" href="/img/brand/icon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Tajawal:wght@400;500;700;800&display=swap">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<style>
+:root { --bg: #07090d; --card: #11151d; --line: #262c38; --ink: #eef0f4; --muted: #98a0ae; --gold: #f2c200; --red: #b3261e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Tajawal, Tahoma, system-ui, sans-serif; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 90px; }
+header { display: flex; align-items: center; gap: 10px; padding: 6px 0 14px; }
+header .t { font-weight: 700; font-size: 18px; line-height: 1.3; }
+header .t small { display: block; color: var(--gold); font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 3px; }
+header a { margin-inline-start: auto; color: var(--muted); font-size: 14px; }
+.tape { background: var(--gold); color: #111; font-weight: 700; padding: 5px 0; text-align: center; transform: rotate(-1deg); margin: 0 -20px 18px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+h2 { font-size: 20px; margin: 0 0 8px; } .muted { color: var(--muted); line-height: 1.8; margin: 0; }
+nav.tabs { position: fixed; bottom: 0; inset-inline: 0; z-index: 5; display: flex; background: #0c0f15; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav.tabs button { flex: 1; background: none; border: 0; color: var(--muted); padding: 10px 2px 12px; font-size: 12.5px; font-weight: 700; position: relative; }
+nav.tabs button span { display: block; font-size: 20px; }
+nav.tabs button[aria-current="true"] { color: var(--gold); }
+nav.tabs button.lock { opacity: .45; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.doc { background: #f3efe4; color: #1b1b1b; border: 0; border-radius: 10px; padding: 0; overflow: hidden; text-align: start; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.doc .im { aspect-ratio: 3/4; background: #d9d3c4 center top/cover; }
+.doc.ph .im { aspect-ratio: 1; background-position: center; }
+.doc b { display: block; padding: 8px 10px; font-size: 13.5px; line-height: 1.4; }
+.doc.seen b::after { content: ' ✓'; color: #2a7a3b; }
+.sec { color: var(--gold); font-weight: 700; margin: 18px 0 10px; font-size: 15px; }
+.opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.opts label { display: flex; gap: 10px; align-items: center; background: #07090d; border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; line-height: 1.6; }
+.opts input { accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+.go { width: 100%; background: var(--gold); color: #111; border: 0; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 16px; }
+.go.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-top: 8px; }
+.msg { border-radius: 12px; padding: 12px 14px; margin-top: 12px; line-height: 1.8; }
+.msg.bad { background: #2a0f0c; border: 1px solid #5a1d16; } .msg.good { background: #0f2a1b; border: 1px solid #1d5a35; }
+.hint { border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; line-height: 1.9; }
+.hint b { color: var(--gold); }
+.lockbox { text-align: center; padding: 30px 16px; } .lockbox .ic { font-size: 44px; }
+.tv { margin-top: 10px; width: 100%; background: #1c2330; color: var(--ink); border: 1px solid var(--line); } .tvhelp { margin-top: 10px; line-height: 1.9; font-size: .95rem; }
+.vid video { width: 100%; max-height: 75vh; border-radius: 12px; background: #000; display: block; }
+/* viewer */
+#viewer { position: fixed; inset: 0; z-index: 20; background: #000; display: flex; flex-direction: column; }
+#viewer[hidden] { display: none; }
+#viewer .bar { display: flex; align-items: center; gap: 6px; padding: 10px 10px; background: #0c0f15; }
+#viewer .bar b { flex: 1; font-size: 14px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#viewer .bar button { background: #1b2230; color: var(--ink); border: 0; border-radius: 10px; min-width: 38px; height: 40px; font-size: 17px; flex: none; }
+#viewer .sc { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+#viewer img { display: block; margin: 0 auto; width: calc(100% * var(--z, 1)); max-width: none; }
+#viewer .bar #v-m { min-width: 64px; font-weight: 700; font-size: 14px; padding: 0 10px; background: var(--gold, #f2c200); color: #111; }
+#v-txt { white-space: pre-wrap; direction: rtl; text-align: right; background: #0f131a; color: #e6e2d8; font-size: calc(19px * var(--z, 1)); line-height: 1.95; padding: 22px 18px 60px; max-width: 760px; margin: 0 auto; min-height: 100%; font-family: 'Tajawal', system-ui, sans-serif; }
+#v-txt[hidden], #v-img[hidden] { display: none; }
+#v-txt { white-space: normal; } #v-txt p { margin: 0 0 10px; } #v-txt h3 { margin: 0 0 14px; font-size: 1.25em; color: #f2c200; } #v-txt b { color: #ffd84d; }
+/* reader: large text, light paper by default (easier on the eyes), dark on request */
+#v-txt { font-size: calc(20px * var(--z, 1)); line-height: 2.05; padding: 26px 20px 80px; max-width: 720px; }
+#viewer.paper .sc { background: #f4efe2; }
+#viewer.paper #v-txt { background: #f4efe2; color: #1d1b17; }
+#viewer.paper #v-txt h3 { color: #8f1d17; } #viewer.paper #v-txt b { color: #000; }
+#v-txt p { margin: 0 0 14px; } #v-txt h3 { font-size: 1.3em; line-height: 1.6; border-bottom: 2px solid currentColor; padding-bottom: 8px; }
+#viewer .bar #v-th { font-size: 16px; }
+#viewer.paper .readtip { background: #e8dfc9; border-color: #cfc2a3; color: #2a261f; }
+.readtip { background: #10202e; border: 1px solid #1f3b52; border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; line-height: 1.8; font-size: 14.5px; }
+/* print */
+.printcard { border-color: #4a3d10; background: linear-gradient(135deg, #1b1708, #11151d 60%); }
+.printcard h2 { color: var(--gold); }
+.printcard ul { margin: 8px 0 12px; padding-inline-start: 20px; line-height: 1.9; color: var(--ink); }
+.prow { display: flex; gap: 8px; flex-wrap: wrap; } .prow .go { flex: 1 1 140px; margin-top: 0; }
+.go[disabled] { opacity: .45; }
+/* accusation: big tappable cards, no typing */
+.step { display: flex; align-items: center; gap: 10px; margin: 22px 0 10px; }
+.step i { font-style: normal; background: var(--gold); color: #111; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; flex: none; }
+.step b { font-size: 18px; }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.who label { position: relative; background: #0c0f15; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; text-align: center; }
+.who .pic { aspect-ratio: 4/5; background: #1b2230 center 20%/cover; }
+.who span { display: block; padding: 8px 4px 10px; font-weight: 700; font-size: 15px; }
+.who input, .ch input { position: absolute; opacity: 0; pointer-events: none; }
+.who label:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,194,0,.25); }
+.who label:has(input:checked)::after { content: '✓'; position: absolute; top: 6px; inset-inline-start: 6px; background: var(--gold); color: #111; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; }
+.ch { display: flex; flex-direction: column; gap: 8px; }
+.ch label { position: relative; display: flex; gap: 12px; align-items: flex-start; background: #0c0f15; border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; line-height: 1.75; font-size: 15.5px; }
+.ch label::before { content: ''; flex: none; width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--muted); }
+.ch label:has(input:checked) { border-color: var(--gold); background: #1a1708; }
+.ch label:has(input:checked)::before { border-color: var(--gold); background: radial-gradient(var(--gold) 45%, transparent 50%); }
+.summary { margin-top: 18px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; line-height: 1.9; }
+/* gate */
+#gate { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle at 50% 20%, #182235, #07090d 70%); display: grid; place-items: center; padding: 18px; }
+#gate[hidden] { display: none; }
+#gate form { width: min(420px, 100%); text-align: center; }
+#gate h1 { font-size: 28px; margin: 10px 0 4px; } #gate p { color: var(--muted); line-height: 1.8; }
+#gate input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #07090d; color: var(--ink); font: 700 22px 'Courier Prime', ui-monospace, monospace; text-align: center; letter-spacing: 2px; direction: ltr; text-transform: uppercase; margin: 8px 0; }
+#gate .e { color: #ff8a7a; min-height: 1.6em; font-weight: 700; }
+#gate a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div id="gate">
+  <form novalidate>
+    <div style="font-size:48px">🔍</div>
+    <h1>القضية 903: «رحلة الصديقات»</h1>
+    <p>اكتبوا كود القضية. يصلكم على الواتساب وفي صفحة الطلب بعد الدفع.</p>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QT-XXXX-XXXX" aria-label="كود القضية">
+    <div class="e" id="gerr" role="alert"></div>
+    <button class="go" type="submit">افتح الملف</button>
+    <p style="margin-top:14px">ليس لديكم كود؟ <a href="/">اطلبوا القضية</a></p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header><div class="t"><small>CID-903</small>رحلة الصديقات</div><a href="/">قيد التحقيق</a></header>
+  <section id="t-file"></section>
+  <section id="t-photos" hidden></section>
+  <section id="t-video" hidden></section>
+  <section id="t-lab" hidden></section>
+  <section id="t-hints" hidden></section>
+  <section id="t-accuse" hidden></section>
+</div>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-t="file" aria-current="true"><span>📁</span>الملف</button>
+  <button data-t="video"><span>🎬</span>الفيديو</button>
+  <button data-t="photos"><span>📷</span>الصور</button>
+  <button data-t="lab"><span>🔬</span>المختبر</button>
+  <button data-t="hints"><span>💡</span>التلميحات</button>
+  <button data-t="accuse"><span>⚖️</span>الاتهام</button>
+</nav>
+
+<div id="viewer" hidden>
+  <div class="bar"><button id="v-x" aria-label="إغلاق">✕</button><b id="v-t"></b><button id="v-m" type="button"></button><button id="v-th" type="button" aria-label="لون الصفحة">🌗</button><button id="v-zo" aria-label="تصغير">−</button><button id="v-zi" aria-label="تكبير">+</button><button id="v-p" aria-label="السابق">→</button><button id="v-n" aria-label="التالي">←</button></div>
+  <div class="sc" id="v-sc"><img id="v-img" alt=""><div id="v-txt" hidden></div></div>
+</div>
+
+<script src="/config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CASE = '903', BASE = 'data/', LS = 'case-' + CASE + '-';
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (k, d) { try { var v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  var put = function (k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var device = (function () { var d; try { d = localStorage.getItem('fzk-device'); } catch (e) {}
+    if (!d) { d = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem('fzk-device', d); } catch (e) {} } return d; })();
+
+  // ---- decryption: each file is iv(12) + AES-GCM ciphertext, key per part from fzk_case_open
+  var KEYS = {}, cache = {};
+  function key(part) { return KEYS[part] instanceof CryptoKey ? Promise.resolve(KEYS[part]) :
+    crypto.subtle.importKey('raw', Uint8Array.from(atob(KEYS[part]), function (c) { return c.charCodeAt(0); }), 'AES-GCM', false, ['decrypt']).then(function (k) { return (KEYS[part] = k); }); }
+  function open(part, file) {
+    if (cache[file]) return cache[file];
+    return (cache[file] = Promise.all([key(part), fetch(BASE + file).then(function (r) { if (!r.ok) throw new Error('missing ' + file); return r.arrayBuffer(); })])
+      .then(function (a) { var b = new Uint8Array(a[1]); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, a[0], b.slice(12)); }));
+  }
+  var json = function (part) { return open(part, part + '.json.bin').then(function (b) { return JSON.parse(new TextDecoder().decode(b)); }); };
+  var urls = {};
+  var img = function (part, f) { return urls[f] ? Promise.resolve(urls[f]) : open(part, f).then(function (b) { return (urls[f] = URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))); }); };
+
+  // ---- gate
+  var C = window.FZK;
+  var ERR = { 'invalid code': 'الكود غير صحيح.', 'code is for another case': 'هذا الكود لقضية أخرى.', 'too many devices': 'فُتح هذا الكود على العدد المسموح من الأجهزة. راسلونا على الواتساب لتغيير الجهاز.', 'case not ready': 'القضية غير جاهزة على الخادم بعد. راسلونا على الواتساب.' };
+  function rpc(fn, body) {
+    return fetch(C.SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: C.SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'error'); e.server = true; throw e; } return j; }); });
+  }
+  function unlock(code) {
+    return rpc('fzk_case_open', { p_code: code, p_case: CASE, p_device: device }).then(function (k) {
+      if (!k || !k.e1) throw Object.assign(new Error('no keys'), { server: true });
+      KEYS = k; put('code', code); return json('e1');
+    });
+  }
+  $('gate').querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('code').value.toUpperCase().replace(/\s/g, ''), b = this.querySelector('button');
+    if (code.length < 8) return void ($('gerr').textContent = 'اكتبوا الكود كاملاً.');
+    b.disabled = true; b.textContent = 'جاري الفتح…';
+    unlock(code).then(start).catch(function (x) { $('gerr').textContent = x.server ? (ERR[x.message] || 'تعذّر فتح الملف.') : 'تعذّر الاتصال بالخادم. تأكدوا من الإنترنت.'; })
+      .finally(function () { b.disabled = false; b.textContent = 'افتح الملف'; });
+  });
+
+  // ---- the case
+  var E1, E2, state = { seen: get('seen', {}), lab: get('lab', null), hints: get('hints', 0), solved: get('solved', false) };
+  function save() { put('seen', state.seen); put('lab', state.lab); put('hints', state.hints); put('solved', state.solved); }
+
+  function start(m) {
+    E1 = m; $('gate').hidden = true; $('app').hidden = false; $('tabs').hidden = false;
+    var p = state.lab === E1.lab.answer ? json('e2').then(function (x) { E2 = x; }) : Promise.resolve();
+    p.then(function () { renderAll(); if (startTab) tab(startTab); });
+  }
+  function renderAll() { renderFile(); renderVideo(); renderPhotos(); renderLab(); renderHints(); renderAccuse(); }
+
+  function docGrid(part, list, cls) {
+    return '<div class="docs">' + list.map(function (d, i) {
+      return '<button class="doc ' + (cls || '') + (state.seen[d.f] ? ' seen' : '') + '" data-part="' + part + '" data-i="' + i + '" data-cls="' + (cls || '') + '"><div class="im" data-f="' + d.f + '" data-part="' + part + '"></div><b>' + esc(d.t) + '</b></button>';
+    }).join('') + '</div>';
+  }
+  function thumbs(root) {
+    root.querySelectorAll('.im[data-f]').forEach(function (el) { img(el.dataset.part, el.dataset.f).then(function (u) { el.style.backgroundImage = 'url(' + u + ')'; }); });
+    root.querySelectorAll('.doc').forEach(function (b) { b.onclick = function () { var part = b.dataset.part, m = part === 'e2' ? E2 : E1; view(part, b.dataset.cls === 'ph' ? m.photos : m.pages, +b.dataset.i); }; });
+  }
+  function renderFile() {
+    var r = $('t-file');
+    r.innerHTML = '<div class="tape">مسرح جريمة — ممنوع الاقتراب — مسرح جريمة</div>' +
+      '<div class="card"><h2>طريقة اللعب</h2><p class="muted">شاهدوا <b>فيديو الافتتاح</b> أولاً، ثم اقرأوا رسالة المقدّم وكل الأوراق والصور. قارنوا الأوقات بالدقيقة، ولا تثقوا بأي كلام قبل أن تجدوا ما يؤكده. ' +
+      'حين تتفقون على دليل واحد، أرسلوه إلى <b>المختبر</b> فيُفتح لكم الظرف ٢. وحين تعرفون مَن وكيف ولماذا، انتقلوا إلى <b>الاتهام</b> واختاروا من الخيارات.</p></div>' +
+      '<div class="card printcard"><h2>🖨 ننصحكم بالطباعة</h2><p class="muted">القضية ألذّ والأوراق بين أيديكم على الطاولة: تتقاسمونها، وتكتبون عليها، وتضعون الإفادات جنباً إلى جنب.</p>' +
+      '<ul><li>اطبعوا على ورق <b>A4</b>، والأفضل وجهاً واحداً.</li><li>اطبعوا <b>الظرف ١</b> الآن. والظرف ٢ لا يُطبع إلا بعد المختبر، والحل بعد الاتهام، حتى لا تنكشف القضية.</li><li>لا طابعة؟ اقرأوا من الجوال: اضغطوا أي ورقة، ثم <b>«🔤 نص»</b> لتكبير الكلام.</li></ul>' +
+      '<div class="prow"><button class="go" id="pr-e1">اطبعوا الظرف ١ (' + E1.pages.length + ' ورقة)</button><button class="go ghost" id="pr-ph">اطبعوا الصور</button>' +
+      (E2 ? '<button class="go ghost" id="pr-e2">اطبعوا الظرف ٢</button>' : '') + '</div></div>' +
+      '<div class="sec">الظرف ١ — ' + E1.pages.length + ' ورقة</div>' + docGrid('e1', E1.pages) +
+      (E2 ? '<div class="sec">الظرف ٢ — ' + E2.pages.length + ' أوراق</div>' + docGrid('e2', E2.pages)
+          : '<div class="card lockbox" style="margin-top:18px"><div class="ic">🔒</div><b>الظرف ٢ مغلق</b><p class="muted">يُفتح حين ترسلون الدليل الصحيح إلى المختبر.</p></div>');
+    thumbs(r);
+    $('pr-e1').onclick = function () { printDocs(this, 'e1', E1.pages, 'الظرف ١'); };
+    $('pr-ph').onclick = function () { printDocs(this, 'e1', E1.photos, 'صور القضية', true); };
+    if (E2) $('pr-e2').onclick = function () { printDocs(this, 'e2', E2.pages, 'الظرف ٢'); };
+  }
+  // Print: the decrypted page images, one A4 sheet each, in a hidden frame (no file to share).
+  function printDocs(btn, part, list, label, photos) {
+    var t = btn.textContent; btn.disabled = true; btn.textContent = 'جاري التجهيز…';
+    Promise.all(list.map(function (d) { return img(part, d.f); })).then(function (us) {
+      var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+      document.body.appendChild(f);
+      var css = photos
+        ? '@page{size:A4;margin:12mm}body{margin:0;font-family:Tajawal,sans-serif}figure{margin:0 0 8mm;break-inside:avoid;text-align:center}img{max-width:100%;max-height:120mm}figcaption{font-weight:700;margin-top:2mm}'
+        : '@page{size:A4;margin:0}body{margin:0}img{display:block;width:210mm;height:297mm;object-fit:contain;break-after:page}';
+      var body = us.map(function (u, i) { return photos ? '<figure><img src="' + u + '"><figcaption>' + esc(list[i].t) + '</figcaption></figure>' : '<img src="' + u + '">'; }).join('');
+      var dd = f.contentDocument; dd.open(); dd.write('<!doctype html><html dir="rtl"><head><title>القضية 903 · ' + label + '</title><style>' + css + '</style></head><body>' + body + '</body></html>'); dd.close();
+      var imgs = [].slice.call(dd.images);
+      return Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (ok) { im.onload = im.onerror = ok; }); })).then(function () {
+        f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 60000);
+      });
+    }).catch(function () { alert('تعذّر تجهيز الطباعة. تأكدوا من الإنترنت وحاولوا مرة أخرى.'); })
+      .finally(function () { btn.disabled = false; btn.textContent = t; });
+  }
+  // Videos. Public ones (the opening, no spoilers) are plain files a TV can stream; others are decrypted when tapped.
+  var PUBLIC_VIDEOS = [{ t: 'افتتاح القضية', u: '/v/903/opening.mp4' }];
+  function renderVideo() {
+    var r = $('t-video'), V = PUBLIC_VIDEOS.concat(E1.videos || []);
+    r.innerHTML = '<div class="sec">الفيديو</div>' + (V.length ? V.map(function (v, i) {
+      return '<div class="card"><h2>' + esc(v.t) + '</h2><div class="vid" id="vid-' + i + '">' + (v.u
+        ? '<video controls playsinline preload="metadata" x-webkit-airplay="allow" src="' + v.u + '"></video>'
+        : '<button class="go" data-v="' + i + '">▶ شغّل</button>') + '</div>' +
+        '<button class="go tv" data-tv="' + i + '" type="button">📺 شغّل على التلفزيون</button><div class="muted tvhelp" id="tvh-' + i + '" hidden></div></div>'; }).join('')
+      : '<div class="card"><p class="muted">لا يوجد فيديو لهذه القضية.</p></div>');
+    function load(i) {
+      var box = $('vid-' + i), v = box.querySelector('video');
+      if (v) return Promise.resolve(v);
+      var b = box.querySelector('button'); if (b) { b.disabled = true; b.textContent = 'جاري التحميل…'; }
+      return open('e1', V[i].f).then(function (buf) {
+        box.innerHTML = '<video controls autoplay playsinline x-webkit-airplay="allow" src="' + URL.createObjectURL(new Blob([buf], { type: 'video/mp4' })) + '"></video>';
+        return box.querySelector('video');
+      }).catch(function (e) { if (b) { b.disabled = false; b.textContent = 'ما اشتغل. جرّب مرة ثانية'; } throw e; });
+    }
+    function help(i) {
+      var h = $('tvh-' + i); h.hidden = false;
+      h.innerHTML = '<b>اعرض شاشة جهازك على التلفزيون:</b><br>• آيفون: افتح مركز التحكم ← «دَفْق الشاشة / Screen Mirroring» ← اختر التلفزيون.<br>• أندرويد: من الإعدادات السريعة ← «Smart View» أو «Cast».<br>ثم شغّل الفيديو واجعله بملء الشاشة.';
+    }
+    r.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { load(+b.dataset.v).then(function (v) { v.play().catch(function () {}); }, function () {}); }; });
+    r.querySelectorAll('[data-tv]').forEach(function (b) { b.onclick = function () {
+      var i = +b.dataset.tv;
+      load(i).then(function (v) {
+        if (v.webkitShowPlaybackTargetPicker) { v.webkitShowPlaybackTargetPicker(); return; }   // Safari: AirPlay
+        if (v.remote && v.remote.prompt) { v.remote.prompt().catch(function () { help(i); }); return; }   // Chrome: Cast
+        help(i);
+      }, function () { help(i); });
+    }; });
+  }
+  function renderPhotos() { var r = $('t-photos'); r.innerHTML = '<div class="sec">صور القضية — ' + E1.photos.length + ' صورة</div>' + docGrid('e1', E1.photos, 'ph'); thumbs(r); }
+
+  function renderLab() {
+    var r = $('t-lab'), L = E1.lab;
+    if (E2) { r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><div class="msg good">' + (L.done || 'فحص المختبر الدليل. النتائج في الظرف ٢.') + '</div><button class="go" style="margin-top:12px" id="to-e2">افتحوا الظرف ٢</button></div>';
+      $('to-e2').onclick = function () { tab('file'); setTimeout(function () { var s = document.querySelectorAll('#t-file .sec')[1]; if (s) s.scrollIntoView({ behavior: 'smooth' }); }, 50); }; return; }
+    r.innerHTML = '<div class="card"><h2>🔬 المختبر</h2><p class="muted">' + esc(L.q) + ' اتفقوا جميعاً قبل الإرسال: دليل واحد فقط.</p><div class="opts">' +
+      L.options.map(function (o) { return '<label><input type="radio" name="lab" value="' + o[0] + '">' + esc(o[1]) + '</label>'; }).join('') +
+      '</div><button class="go" id="lab-go">أرسلوا إلى المختبر</button><div id="lab-m"></div></div>';
+    $('lab-go').onclick = function () {
+      var c = r.querySelector('input[name=lab]:checked'); if (!c) return;
+      if (c.value !== L.answer) { $('lab-m').innerHTML = '<div class="msg bad">' + esc(L.wrong) + '</div>'; return; }
+      state.lab = c.value; save();
+      json('e2').then(function (x) { E2 = x; renderAll(); tab('lab'); });
+    };
+  }
+  function renderHints() {
+    var r = $('t-hints'), H = E1.hints, n = state.hints;
+    r.innerHTML = '<div class="card"><h2>💡 التلميحات</h2><p class="muted">' + H.length + ' تلميحات بالترتيب. لا تفتحوها إلا إذا تعثرتم.</p>' +
+      H.slice(0, n).map(function (h, i) { return '<div class="hint"><b>تلميح ' + (i + 1) + ':</b> ' + h + '</div>'; }).join('') +
+      (n < H.length ? '<button class="go ghost" id="h-go">افتح التلميح ' + (n + 1) + '</button>' : '') + '</div>';
+    var b = $('h-go'); if (b) b.onclick = function () { if (!confirm('هل أنتم متأكدون من فتح التلميح ' + (n + 1) + '؟')) return; state.hints++; save(); renderHints(); };
+  }
+  function renderAccuse() {
+    var r = $('t-accuse'), F = E1.final;
+    if (!E2) { r.innerHTML = '<div class="card lockbox"><div class="ic">🔒</div><b>الاتهام بعد المختبر</b><p class="muted">أرسلوا الدليل الصحيح إلى المختبر أولاً، واقرأوا الظرف ٢.</p></div>'; return; }
+    var pic = function (name) { var p = (E1.photos || []).filter(function (x) { return x.t.indexOf(name) === 0; })[0]; return p ? p.f : ''; };
+    var who = '<div class="who">' + F.who.options.slice().sort(function (a, b) { return a[1].localeCompare(b[1], 'ar'); }).map(function (o) {
+      return '<label><input type="radio" name="who" value="' + o[0] + '"><div class="pic" data-pf="' + pic(o[1]) + '"></div><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div>';
+    var ch = function (k) { return '<div class="ch">' + F[k].options.map(function (o) {
+      return '<label><input type="radio" name="' + k + '" value="' + o[0] + '"><span>' + esc(o[1]) + '</span></label>'; }).join('') + '</div>'; };
+    r.innerHTML = '<div class="card"><h2>⚖️ الاتهام</h2><p class="muted">لا كتابة: اختاروا جواباً واحداً لكل سؤال. اتفقوا جميعاً أولاً، فيجب أن تصيبوا في الثلاثة.</p>' +
+      '<div class="step"><i>١</i><b>' + esc(F.who.q) + '</b></div>' + who +
+      '<div class="step"><i>٢</i><b>' + esc(F.how.q) + '</b></div>' + ch('how') +
+      '<div class="step"><i>٣</i><b>' + esc(F.why.q) + '</b></div>' + ch('why') +
+      '<div class="summary" id="a-sum" hidden></div>' +
+      '<button class="go" id="a-go" style="margin-top:16px">قدّموا الاتهام</button><div id="a-m"></div></div><div id="sol"></div>';
+    r.querySelectorAll('[data-pf]').forEach(function (el) { if (el.dataset.pf) img('e1', el.dataset.pf).then(function (u) { el.style.backgroundImage = 'url(' + u + ')'; }); });
+    var pick = function () { var v = {}; ['who', 'how', 'why'].forEach(function (k) { var c = r.querySelector('input[name=' + k + ']:checked'); v[k] = c && c.value; }); return v; };
+    var label = function (k, v) { var o = F[k].options.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : '—'; };
+    r.addEventListener('change', function () { var v = pick(), s = $('a-sum'); s.hidden = false;
+      s.innerHTML = '<b>اتهامكم:</b><br>١. ' + esc(label('who', v.who)) + '<br>٢. ' + esc(label('how', v.how)) + '<br>٣. ' + esc(label('why', v.why)); });
+    var showSol = function () { json('sol').then(function (S) { $('sol').innerHTML = '<div class="sec">الظرف ٣ — الحل</div>' + docGrid('sol', S.pages) +
+        '<button class="go ghost" id="pr-sol" style="margin-top:12px">🖨 اطبعوا الحل</button>'; thumbs($('sol'));
+      $('sol').querySelectorAll('.doc').forEach(function (b) { b.onclick = function () { view('sol', S.pages, +b.dataset.i); }; });
+      $('pr-sol').onclick = function () { printDocs(this, 'sol', S.pages, 'الحل'); }; }); };
+    $('a-go').onclick = function () {
+      var v = pick();
+      if (!v.who || !v.how || !v.why) { $('a-m').innerHTML = '<div class="msg bad">اختاروا جواباً لكل سؤال من الثلاثة.</div>'; return; }
+      if (!confirm('هل اتفقتم جميعاً على هذا الاتهام؟')) return;
+      json('sol').then(function (S) {
+        var A = S.answer, ok = ['who', 'how', 'why'].filter(function (k) { return v[k] === A[k]; }).length;
+        if (ok === 3) { state.solved = true; save(); $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b> حللتم القضية. اقرأوا الحل في الأسفل لتعرفوا كل ما حدث.</div>'; showSol(); }
+        else $('a-m').innerHTML = '<div class="msg bad">اتهامكم غير مكتمل: ' + ok + ' من ٣ صحيحة. عودوا إلى الأدلة وحاولوا مرة أخرى.</div><button class="go ghost" id="give">نستسلم: اكشفوا الحل</button>';
+        var g = $('give'); if (g) g.onclick = function () { if (confirm('هل أنتم متأكدون؟ سيظهر الحل كاملاً.')) showSol(); };
+      });
+    };
+    if (state.solved) { $('a-m').innerHTML = '<div class="msg good"><b>أحسنتم! 🎉</b></div>'; showSol(); }
+  }
+
+  // ---- viewer
+  var V = { part: null, list: null, i: 0, z: 1 };
+  function view(part, list, i) { V.part = part; V.list = list; V.i = i; V.z = 1; $('viewer').hidden = false; show(); }
+  // Documents have their text too (d.x): «نص» shows it large and readable, «الأصل» shows the paper.
+  var textMode = get('text', innerWidth < 760), paper = get('paper', true);
+  $('viewer').classList.toggle('paper', paper);
+  $('v-th').onclick = function () { paper = !paper; put('paper', paper); $('viewer').classList.toggle('paper', paper); };
+  function show() {
+    var d = V.list[V.i], t = !!(d.x && textMode);
+    $('v-t').textContent = d.t; $('v-m').hidden = !d.x; $('v-m').textContent = textMode ? '🖼 الأصل' : '🔤 نص';
+    $('v-img').hidden = t; $('v-txt').hidden = !t; $('v-th').hidden = !t; $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z);
+    if (t) { $('v-txt').innerHTML = d.x.split('\n').map(function (l, k) {
+        var m = /^([^:·]{1,26})(:|  ·  )(.*)$/.exec(l);   // «وليد: …» and «الوقت · …»: the name or key in bold
+        if (m && m[2] === ':' && /\d$/.test(m[1]) && /^\d/.test(m[3])) m = null;   // a clock time such as 10:41, not a key
+        return k === 0 ? (get('tip', 0) < 2 ? '<div class="readtip" dir="rtl">هذا نص الورقة مكبّراً للقراءة. <b>«🖼 الأصل»</b> يعرض الورقة كما هي، و<b>+ / −</b> لحجم الخط، و<b>🌗</b> للون الصفحة.</div>' : '') + '<h3>' + esc(l) + '</h3>' : '<p>' + (m ? '<b>' + esc(m[1]) + (m[2] === ':' ? ':' : ' —') + '</b> ' + esc(m[3]) : esc(l)) + '</p>';
+      }).join(''); $('v-sc').scrollTop = 0; }
+    else { $('v-img').src = ''; img(V.part, d.f).then(function (u) { $('v-img').src = u; $('v-sc').scrollTop = 0; }); }
+    state.seen[d.f] = 1; save();
+  }
+  $('v-m').onclick = function () { textMode = !textMode; put('text', textMode); V.z = 1; show(); };
+  $('v-x').onclick = function () { put('tip', get('tip', 0) + 1); $('viewer').hidden = true; renderFile(); renderPhotos(); };
+  $('v-n').onclick = function () { if (V.i < V.list.length - 1) { V.i++; show(); } };
+  $('v-p').onclick = function () { if (V.i > 0) { V.i--; show(); } };
+  $('v-zi').onclick = function () { V.z = Math.min(2.5, V.z + 0.15); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
+  $('v-zo').onclick = function () { V.z = Math.max(0.7, V.z - 0.15); $('v-img').style.setProperty('--z', V.z); $('v-txt').style.setProperty('--z', V.z); };
+
+  // ---- tabs
+  function tab(t) { document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.t === t); });
+    ['file', 'video', 'photos', 'lab', 'hints', 'accuse'].forEach(function (k) { $('t-' + k).hidden = k !== t; }); scrollTo(0, 0); }
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { tab(b.dataset.t); }; });
+
+  // ---- boot: a code in the link or one saved on this device
+  var fromUrl = (/[?&]code=([A-Za-z0-9-]+)/.exec(location.search) || [])[1];
+  var startTab = (/^#(file|video|photos|lab|hints|accuse)$/.exec(location.hash) || [])[1];  // e.g. …/play/903/#lab
+  if (fromUrl) try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  var saved = (fromUrl || get('code', '') || '').toUpperCase();
+  if (saved) { $('code').value = saved; $('gate').querySelector('form').requestSubmit(); }
+})();
+</script>
+</body>
+</html>

@@ -276,6 +276,14 @@ export function statements() {
   return stPages(Object.entries(S.STATEMENTS).map(([key, st], i) => [key, st, 'إ/٠' + ar(i + 1)]), 4, 1, 'محاضر الإفادات');
 }
 
+// Digital edition: one statement per page (the print run pairs them).
+export function statementsEach() {
+  return Object.entries(S.STATEMENTS).map(([key, st], i) => ({ title: 'إفادة ' + PEOPLE[key].short, html: stPage(key, st, 'إ/٠' + ar(i + 1), 4, 1) }));
+}
+export function secondEach() {
+  return Object.entries(S.SECOND).map(([key, st], i) => ({ title: 'إفادة ثانية: ' + PEOPLE[key].short, html: stPage(key, st, 'إ/١' + ar(i), 14, 2, 'محضر إفادة ثانية') }));
+}
+
 export function plan() {
   return page(`<div class="pad">
     ${head('مخطط المزرعة', 'خ/٠١')}
